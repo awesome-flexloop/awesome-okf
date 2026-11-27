@@ -9,7 +9,7 @@ description: "面向终端任务的 AI 产品与工具——浏览器/移动端�
 
 面向终端任务的 AI 产品与工具——浏览器/移动端自动化、Agent 桌面工作台、网页数据采集、垂直创作工具、量化/翻译/CAD 等任务型产品与能力交易平台。
 
-本类共 **43 个知识包**，分布于 **43 个生态/项目目录**。
+本类共 **44 个知识包**，分布于 **44 个生态/项目目录**。
 
 ## 束导航
 
@@ -58,6 +58,7 @@ description: "面向终端任务的 AI 产品与工具——浏览器/移动端�
 | [🎓 AgentMore × OpenMAIC 学习搭子教学 Skill](agentmore-openmaic/index.md) | 1 | 智谱清言 AgentMore 官方公告经 OpenMAIC 官方仓库交叉核验——学习搭子新增费曼学习/习题带练两项技能（各三轮法），同步上新 8 个面向教师/培训者的 OpenMAIC 教学 Skill（13 项 P0/P1 核验 7✅/6⚠️/0❌，Star 多口径与 License 三源互斥并列登记） |
 | [🧬 Craft Anything 净室复刻引擎](craft-anything/index.md) | 1 | 微信博文经 OKF v0.2 七阶段转化——纯 Rust 开源（Apache-2.0）净室引擎：看懂任意软件后让 AI 造你自己的版本，Study→Build→Check→Ready 四步、1440/768/390 三宽度可量化相似度（布局+SSIM 均值，最多 6 轮或达 90%）、314 工具兼具 CLI 与 MCP 双入口，含安装实操与三项勘误（23 项 P0/P1 核验 12✅/11⚠️/0❌） |
 | [📊 Univer 嵌入式 Office SDK：人与 AI agent 共用一套 API](univer-office-sdk/index.md) | 1 | 微信博文经 OKF v0.2 七阶段转化——TypeScript/Apache-2.0 表格与文档引擎：preset 十几行嵌入、Facade API 与 Steady 生命周期、Command/Mutation/Operation 与 agent 命令闸门、Web/Server/AI 三 SDK 授权分界、JSON 快照 ≠ XLSX 导出；F-001~F-072 双份登记、24 项 P0 核验 17✅/7⚠️/0❌，七条口径勘误（26k→30,434 Star、CLI 写法演进、Steady 等待段被省略等）在束首页显式标注，status: stable，examples 为官方流程重组未实机运行 |
+| [🔎 SAG-Wiki 与 SAG2 检索教程](sag-wiki/index.md) | 1 | 微信博文经 OKF v0.2 七阶段转化——本地知识库工具教程：SAG2 建库 0 模型调用、11,656 段 2.36 秒；BM25 候选 + Jev 判断 + 两轮扩展把 MuSiQue R@10 做到 86.62%，桌面/CLI/API 三形态可照做流程；F-001~F-059 双份登记、20 项 P0 核验 15✅/1⚠️/4❌，4 条源文硬错误（R@5 80.04→80.36、81.10→81.12、建库 8分32秒→652.8 秒、`sag api mcp config` 无此命令）在束首页显式勘误，examples 未实机逐条运行 |
 
 ```{toctree}
 :hidden:
@@ -106,4 +107,5 @@ workbuddy-wechat-chat-forward-skills/index
 wechatbridge/index
 wechatbridge-ios-relay/index
 univer-office-sdk/index
+sag-wiki/index
 ```
