@@ -9,7 +9,7 @@ description: "AI 工程方法论、上下文工程、安全红队与行业趋势
 
 AI 工程方法论、上下文工程、安全红队与行业趋势研究——Token 经济与成本、免费 API 生态、Agent 工作流实践、行业研究及博文核验转化束。
 
-本类共 **35 个知识包**，分布于 **33 个生态/项目目录**。
+本类共 **36 个知识包**，分布于 **34 个生态/项目目录**。
 
 ## 束导航
 
@@ -48,6 +48,7 @@ AI 工程方法论、上下文工程、安全红队与行业趋势研究——To
 | [✅ Claude Code 团队的验证方法论](claude-code-verification/index.md) | 1 | claude.dev 官方博文深度研读教程——E2E/属性/差分三类测试、verify skill 端到端冒烟、按 diff 触发的可靠性清单、检查不可自改、observe 模式门禁与漏检规则化；71 条事实分层登记，含 2 篇可复现实践 |
 | [🤖 Claude Agent SDK 生产级智能体构建指南](claude-agent-sdk-production/index.md) | 1 | Stackademic 博文经 OKF v0.2 七阶段转化并核验 Anthropic 官方文档——发布与更名、六项能力、安装与最小 agent、权限与 hooks、生产五纪律与 SDK/raw API 选型；87 条事实、11 个 P0 集群（✅8/⚠️3/❌0），勘误 E-1~E-4（非操作教程，无 examples） |
 | [🍎 Apple 健康 AI 使用研究（Apple Health AI Usage Study）教程](apple-health-ai-usage-study/index.md) | 1 | Apple Newsroom 2026-11-15 官方公告经七概念 R→I→E→A→V 转化——研究四轴（信任/回答质量/理解/日常健康行动）、OpenEvidence 临床接地与可回溯引文、隐私与非诊断护栏、准入门槛与 Apple 健康研究谱系，「公告四层核验」L1 可迁移模式；48 条 F 编号事实 / S1～S14 信源分层 / 媒体单源降级 / 四视角 8 条审查意见，非操作实测、非参与建议、非医疗建议 |
+| [🔄 MoLT 教程：循环之间该传什么](molt-mixture-of-loops-transformer/index.md) | 1 | 微信博文入口 + arXiv:2611.34923v1 PDF 全文核验——MoLA 单一 softmax 的 KV 记忆、MoLT-R/KV/U-MoLT 三形态、Loop Forcing 与单遍 MoL 解码、五列算力账与证据边界、「接口先于算子」L1 可迁移模式；56 条事实 / 4 条口径裁决 / 四视角 7 条意见（采纳 6 条），非复现实测，公众号正文受扫码拦截未获取 |
 
 ```{toctree}
 :hidden:
@@ -86,4 +87,5 @@ claude-agent-sdk-production/index
 claude-code-verification/index
 tokeneconomizer-experience-cost-control/index
 apple-health-ai-usage-study/index
+molt-mixture-of-loops-transformer/index
 ```
