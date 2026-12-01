@@ -2,7 +2,7 @@
 okf_version: "0.2"
 type: group
 title: "🏭 AI 行业与商业趋势"
-description: "AI 行业与商业趋势知识包——AI 变现指南、自动赚钱系统、成本优化、大模型对比与评测快报、能源管理、硬件设计、监管治理、平台生态、创业趋势、具身智能与运营商 AI 商业化（中标全栈/Token 经营）、互联网大厂从业者增量判据与赛道选择、个人变现方向发现方法论、零基础 AI 实操赚钱项目教程、AI 科学创新工坊双赛道活动规则、千问Go!「我的应用」厂商公告、头条号变现体系、知乎盐言作者平台、WorkBuddy 1024 造物挑战大赛规则、豆包直播间嵌入抖音电商、抖音算力扩张与 AI 电商、AI 图像服务与内容变现、壁纸主题选择与上传判断、微信小店（入驻/保证金/结算/全域场景/优选联盟/合规）、剪流AI 员工手机（官网全站解构·四档定价·证据分层·三账验收）、快手发布壁纸作品引流（口令·发布·作业交付，ASR 转写讲师演示口径）、AI 漫剧 OPC 转向（知乎专栏转化：成本结构塌陷·内容判断力·注意力两层模型·组织职能上移·预测边界，flagged 单源访谈）、WorkBuddy × 混元 Hy4「体验官」征集活动规则解构 Wiki 教程与定制参赛方案（活动页单源，flagged）等 47 束行业与平台分析。"
+description: "AI 行业与商业趋势知识包——AI 变现指南、自动赚钱系统、成本优化、大模型对比与评测快报、能源管理、硬件设计、监管治理、平台生态、创业趋势、具身智能与运营商 AI 商业化（中标全栈/Token 经营）、互联网大厂从业者增量判据与赛道选择、个人变现方向发现方法论、零基础 AI 实操赚钱项目教程、AI 科学创新工坊双赛道活动规则、千问Go!「我的应用」厂商公告、头条号变现体系、知乎盐言作者平台、WorkBuddy 1024 造物挑战大赛规则、豆包直播间嵌入抖音电商、抖音算力扩张与 AI 电商、AI 图像服务与内容变现、壁纸主题选择与上传判断、微信小店（入驻/保证金/结算/全域场景/优选联盟/合规）、剪流AI 员工手机（官网全站解构·四档定价·证据分层·三账验收）、快手发布壁纸作品引流（口令·发布·作业交付，ASR 转写讲师演示口径）、AI 漫剧 OPC 转向（知乎专栏转化：成本结构塌陷·内容判断力·注意力两层模型·组织职能上移·预测边界，flagged 单源访谈）、WorkBuddy × 混元 Hy4「体验官」征集活动规则解构 Wiki 教程与定制参赛方案（活动页单源，flagged）、支付宝 SkillPay 与 Skill 变现（微信博文转化：买断／订阅两种交付边界、云端沙盒调用形态、创作者上架六步、限时 0% 服务费与 1% 通道费分账，68 条事实 F-001～F-068、20 项 P0 核验、四视角对抗审查，flagged：规则级声明无官方原文）等 48 束行业与平台分析。"
 ---
 
 # 🏭 AI 行业与商业趋势
@@ -67,6 +67,7 @@ description: "AI 行业与商业趋势知识包——AI 变现指南、自动赚
 | [content-creation-three-rules](content-creation-three-rules/index.md) | 14 | 内容创作三原则——课程课后复盘转化：模仿的结构层／表达层分层与平台原创条款反向约束、利他内容的两种价值与自拟选题三问、四指标映射改述为待检验假设与单变量记录法（40 条事实 F-001～F-040；flagged：单源商业培训材料、`route: chaptered-summary` 去品牌化、8 条四视角对抗审查全采纳、官方条款仅微信视频号适用，非操作教程、非法律意见） |
 | [short-story-writing-system](short-story-writing-system/index.md) | 31 | 短故事创作与投稿变现——付费课程双通道转化：三套目录对账、39／40 节双时点快照、课堂方法链与按课次走查、全量录播覆盖矩阵与双包分账（事实台账按轮次顺延、七轮四视角对抗审查 8+6+6+6+5+4+6 条；flagged：本包课程本体 12/12 属 11-10 目录时点（11-09 为 10/10）、赠课 30 节另立包、独立讲义附件与可检索字幕轨未取得而课件画面文字与烧录字幕的像素载体已取得、画面已作视觉理解但不逐字转录、`route: chaptered-summary` 去品牌化、非平台操作手册） |
 | [ai-assisted-content-operations](ai-assisted-content-operations/index.md) | 16 | AI 辅助内容运营——30 节搭售赠课独立成包：账号定位与人设、平台机制与冷启动、选题到脚本批量生产、视觉素材与成片收口、变现结构与付费投放次序、受众分层与异常诊断（事实台账按轮次顺延、30/30 内容级覆盖属 11-09 目录时点、两轮四视角对抗审查 8+4 条全采纳；flagged：单源商业培训材料、`route: chaptered-summary` 去品牌化、平台规则类说法均为待核验主张、收益与效果数字不采信、非平台操作手册、非变现承诺） |
+| [skillpay-skill-monetization](skillpay-skill-monetization/index.md) | 17 | 微信博文转化：支付宝 SkillPay 与 Skill 变现——买断／订阅两种交付边界、云端沙盒只回传本次任务指令、创作者上架六步与「付费模式不可改」约束、0% 限时服务费与 1% 通道费分账（68 条事实 F-001～F-068、20 项 P0 核验、四视角对抗审查 6 条采纳；flagged：规则级声明无官方原文、独立信源仅 1 个，非操作教程、非上架建议） |
 
 ## 阅读建议
 
@@ -86,6 +87,8 @@ description: "AI 行业与商业趋势知识包——AI 变现指南、自动赚
 - **关注内容方法论的证据边界**：[内容创作三原则](content-creation-three-rules/index.md) 用一篇单源课后复盘演示「断言降级为待判断问题」——把「抄≠抄袭」拆成结构层／表达层，把四指标映射当假设而非结论，适合与 [壁纸主题选择与上传判断](wallpaper-selection-directions/index.md) 连读，比较「只有原则」与「只有清单」两类课程材料的转化方式。
 - **关注课程材料转化的口径分账**：[短故事创作与投稿变现](short-story-writing-system/index.md) 用一门付费写作课的公开面演示「三套目录对账 + 课时分类计数 + 承诺／观察／个案三级分账」，第二轮补上「同一字段跨时点分账 + 逐条 id 对账」，第三轮再补「不同会话通道的证据层级分账 + ASR 派生稿引用体例」，适合与 [内容创作三原则](content-creation-three-rules/index.md)、[壁纸主题选择与上传判断](wallpaper-selection-directions/index.md) 连读，比较「有完整目录」「只有原则」「只有清单」三类源材料的处理方式。
 - **关注搭售内容的产品线分账**：[短故事创作与投稿变现](short-story-writing-system/index.md) 第四轮把全课 40 节录播补齐后，按产品线把 30 节赠课切给独立的 [AI 辅助内容运营](ai-assisted-content-operations/index.md)，两包 F 编号独立、结论互不印证；适合连读[全量录播覆盖与双包分账](short-story-writing-system/references/full-course-coverage.md)，比较「同一会话通道、不同主题域」的分账写法。
+- **关注数字能力的交付边界**：[skillpay-skill-monetization](skillpay-skill-monetization/index.md) 用一篇单源微信教程演示「买方持有的是文件还是能力」这一判据，适合与 [wechat-mini-shop](wechat-mini-shop/index.md)（交易平台规则）和 [ai-side-hustle-playbook](ai-side-hustle-playbook/index.md)（一般副业路径）对照；该包 `status: flagged`，费率与定价须按当日版本复核。
+
 > **时效性提示**：本组内容多为 2026-07 前后的行业快照，定价、产品与监管条款请以官方最新发布为准。
 
 ```{toctree}
@@ -139,4 +142,5 @@ ai-comic-drama-opc-transition/index
 content-creation-three-rules/index
 short-story-writing-system/index
 ai-assisted-content-operations/index
+skillpay-skill-monetization/index
 ```
