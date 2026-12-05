@@ -32,7 +32,7 @@ description: "技术知识超类——开源项目源码中文教程按技术生
 | 分组 | 束数 | 一句话简介 |
 |------|------|-----------|
 | [🔨 构建与包管理（build）](build/index.md) | 4 | Conda 生态 · scikit-build · CMake · 通用开发工具（Ninja/Copier/PyInvoke/Nuitka 等） |
-| [🐍 Python 语言核心（python）](python/index.md) | 2 | CPython 解释器核心架构 · Python 3.14 标准库新特性 |
+| [🐍 Python 语言核心（python）](python/index.md) | 3 | CPython 解释器核心架构 · Python 3.14 标准库新特性 · free-threading（no-GIL）系统教程 |
 | [🦀 Rust 语言核心（rust）](rust/index.md) | 3 | rustc 编译器流水线 · Cargo 构建系统 · RFC 设计决策 |
 
 ### 📡 通信与系统底层

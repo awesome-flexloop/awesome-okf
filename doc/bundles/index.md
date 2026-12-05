@@ -3,7 +3,7 @@ okf_version: "0.2"
 type: bundles-index
 title: "知识包总索引"
 description: "awesome-okf-xs 知识包（bundles）学科导航——按学科逻辑组织的开源项目源码中文教程与人文经典教程"
-total_bundles: 762
+total_bundles: 763
 groups: 65
 domains: 9
 ---
@@ -12,7 +12,7 @@ domains: 9
 
 > **OKF (Open Knowledge Format)** 知识包是面向开源项目源码与人文经典的系统化中文教程，遵循 [OKF v0.2 规范](meta/okf-spec/index.md)，每个知识包包含概念文档（concepts/）、实战示例（examples/）、信源参考（references/）三层结构。
 >
-> 当前共 **762 个知识包**，按学科逻辑分为 **9 个技术域、65 个分组**（8 个学科域 + 1 个规范锚点）。
+> 当前共 **763 个知识包**，按学科逻辑分为 **9 个技术域、65 个分组**（8 个学科域 + 1 个规范锚点）。
 
 ***
 
@@ -135,7 +135,7 @@ flowchart TD
 | [🎤 声乐教学（Vocal）](yishu/vocal/index.md)   | 2  | 美通唱法与咽音体系（林俊卿咽音练声八步骤、嗓音科学、常见毛病纠正与每日练声清单）+ 手势辅助声乐教学（柯尔文手势、课堂五类手势、指挥基础、体态律动） |
 | [🚩 红歌教学（Hongge）](yishu/hongge/index.md)  | 1  | 红歌教学教程一束——曲谱库建设与版权合规、教学型赏析六步框架与三期曲目示范、歌谱正版获取、柯尔文手势与声乐合唱结合（完整教案·曲谱库指南·16 周路线） |
 
-### ⚙️ [技术](jishu/index.md) · 563 束 · 19 组
+### ⚙️ [技术](jishu/index.md) · 564 束 · 19 组
 
 | 分组                                               | 束数  | 说明                                                                                                         |
 | ------------------------------------------------ | --- | ---------------------------------------------------------------------------------------------------------- |
@@ -149,7 +149,7 @@ flowchart TD
 | [📐 可视化与创意编程（viz）](jishu/viz/index.md)           | 5   | 3Blue1Brown 生态——ManimGL 动画引擎 · 视频场景 · 字幕工具链 · React 官网 · Anime.js×Three.js 适配器                                                     |
 | [🦀 Rust 语言核心（rust）](jishu/rust/index.md)        | 3   | rustc 编译器流水线 · Cargo 构建系统 · RFC 设计决策                                                                       |
 | [🌐 Web 开发（web）](jishu/web/index.md)             | 3   | FastAPI · GraphQL · HTML 声明式局部更新                                                                                          |
-| [🐍 Python 语言核心（python）](jishu/python/index.md)  | 2   | CPython 解释器核心架构 · Python 3.14 标准库新特性                                                                                            |
+| [🐍 Python 语言核心（python）](jishu/python/index.md)  | 3   | CPython 解释器核心架构 · Python 3.14 标准库新特性 · free-threading（no-GIL）系统教程                                                                                            |
 | [💻 终端渲染（terminal）](jishu/terminal/index.md)     | 2   | Textualize 终端生态（rich/textual）与 OpenTUI 终端 UI（TypeScript API + Zig native core）源码中文教程                                                                       |
 | [🔧 开发与协作（dev）](jishu/dev/index.md)            | 9   | Git 版本控制 · GitHub 平台（Gist/Actions）· 开源实践（参与/项目准备/README 模板）· public-apis 公共 API 清单 · Plane 开源项目管理平台自托管教程（三套版本/三层时间尺度/部署运维）· 钉钉工作区 CLI（命令契约/静态管线/Agent 集成）· SkylineVPN CLI 发行工程（双寻址拓扑/双哈希校验/泄漏扫描/发布门）· SkylineVPN 规则清单仓（gfwlist 编译/父后缀归约/日期 tag + latest 双通道） |
 | [🚗 智能驾驶与无人驾驶（autonomous）](jishu/autonomous/index.md) | 4 | Autoware 安装与基础 · ROS2 概念 · DDS 与 QoS · 数据集/术语/资源生态                                            |
