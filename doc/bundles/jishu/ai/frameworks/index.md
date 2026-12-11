@@ -9,7 +9,7 @@ description: "Agent 与 LLM 应用的开发框架、运行时与代码库教程�
 
 Agent 与 LLM 应用的开发框架、运行时与代码库教程——以 ai-agent（69 束）与 langchain-ai（19 束）两大仓库集群为核心，辅以极简框架、分词、推理、决策模型、AI 原生搜索引擎（XERJ）、嵌入式向量检索库（Zvec）与 JIT 编译量化 GEMM 内核库（Humming）等基础库。
 
-本类共 **103 个知识包**，分布于 **13 个生态/项目目录**。
+本类共 **104 个知识包**，分布于 **14 个生态/项目目录**。
 
 ## 束导航
 
@@ -28,6 +28,7 @@ Agent 与 LLM 应用的开发框架、运行时与代码库教程——以 ai-ag
 | [🐦 Humming 量化 GEMM 内核库](humming/index.md) | 1 | JIT 编译的量化推理 GEMM 内核库源码教程——统一量化表示与支持矩阵、三层配置架构、三条 CUDA 流水线、MoE grouped 路径与 vLLM 集成 |
 | [⚡ Zvec 嵌入式向量数据库](zvec/index.md) | 1 | Alibaba 开源进程内向量检索库源码教程——四层 C++ 架构（ailego/turbo/core/db）、六种索引、RaBitQ 量化双轨、FTS/ANTLR 过滤引擎、混合检索与 MCP/zvec-grep Agent 集成 |
 | [Microsoft Agent Framework](microsoft-agent-framework/index.md) | 1 | 微软 MAF 官方文档与 Build 2026 公告中文教程——四支柱、代理管道、Harness、工具/技能/MCP、记忆/RAG/FIDES、工作流、托管运维、迁移与 CodeAct（16 概念 + 6 示例，F-001~F-170；含 1.25.0 源码核验） |
+| [Freehand 极简 Agent Harness](freehand-agent-harness/index.md) | 1 | 微信博文经 OKF v0.2 七阶段转化（技术综述非操作教程）——202 词提示词＋单 bash、策略／执行／记忆三轴交还模型、transcript 自编辑与 last_good 回滚、无沙箱执行后撤销兜底、小模型结论反转（14 项 P0 核验 12✅/1⚠️/1❌，31 项源码级比对全通过） |
 
 ```{toctree}
 :hidden:
@@ -46,4 +47,5 @@ vllm/index
 humming/index
 zvec/index
 microsoft-agent-framework/index
+freehand-agent-harness/index
 ```
