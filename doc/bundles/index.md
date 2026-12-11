@@ -3,7 +3,7 @@ okf_version: "0.2"
 type: bundles-index
 title: "知识包总索引"
 description: "awesome-okf-xs 知识包（bundles）学科导航——按学科逻辑组织的开源项目源码中文教程与人文经典教程"
-total_bundles: 764
+total_bundles: 765
 groups: 65
 domains: 9
 ---
@@ -12,7 +12,7 @@ domains: 9
 
 > **OKF (Open Knowledge Format)** 知识包是面向开源项目源码与人文经典的系统化中文教程，遵循 [OKF v0.2 规范](meta/okf-spec/index.md)，每个知识包包含概念文档（concepts/）、实战示例（examples/）、信源参考（references/）三层结构。
 >
-> 当前共 **764 个知识包**，按学科逻辑分为 **9 个技术域、65 个分组**（8 个学科域 + 1 个规范锚点）。
+> 当前共 **765 个知识包**，按学科逻辑分为 **9 个技术域、65 个分组**（8 个学科域 + 1 个规范锚点）。
 
 ***
 
@@ -135,7 +135,7 @@ flowchart TD
 | [🎤 声乐教学（Vocal）](yishu/vocal/index.md)   | 2  | 美通唱法与咽音体系（林俊卿咽音练声八步骤、嗓音科学、常见毛病纠正与每日练声清单）+ 手势辅助声乐教学（柯尔文手势、课堂五类手势、指挥基础、体态律动） |
 | [🚩 红歌教学（Hongge）](yishu/hongge/index.md)  | 1  | 红歌教学教程一束——曲谱库建设与版权合规、教学型赏析六步框架与三期曲目示范、歌谱正版获取、柯尔文手势与声乐合唱结合（完整教案·曲谱库指南·16 周路线） |
 
-### ⚙️ [技术](jishu/index.md) · 565 束 · 19 组
+### ⚙️ [技术](jishu/index.md) · 566 束 · 19 组
 
 | 分组                                               | 束数  | 说明                                                                                                         |
 | ------------------------------------------------ | --- | ---------------------------------------------------------------------------------------------------------- |
@@ -154,7 +154,7 @@ flowchart TD
 | [🔧 开发与协作（dev）](jishu/dev/index.md)            | 9   | Git 版本控制 · GitHub 平台（Gist/Actions）· 开源实践（参与/项目准备/README 模板）· public-apis 公共 API 清单 · Plane 开源项目管理平台自托管教程（三套版本/三层时间尺度/部署运维）· 钉钉工作区 CLI（命令契约/静态管线/Agent 集成）· SkylineVPN CLI 发行工程（双寻址拓扑/双哈希校验/泄漏扫描/发布门）· SkylineVPN 规则清单仓（gfwlist 编译/父后缀归约/日期 tag + latest 双通道） |
 | [🚗 智能驾驶与无人驾驶（autonomous）](jishu/autonomous/index.md) | 4 | Autoware 安装与基础 · ROS2 概念 · DDS 与 QoS · 数据集/术语/资源生态                                            |
 | [🖥️ GUI 桌面开发（gui）](jishu/gui/index.md) | 6 | Qt/PyQt 桌面开发（Qt for Python 官方机制 · PyQt5 实战）· tkinter 标准库生态（GUI 设计 · 手册 · tkinterx 扩展库） |
-| [🏠 物联网（IoT）](jishu/iot/index.md) | 11 | Home Assistant 源码解读 · TuyaOpen IoT SDK · 向日葵远控产品矩阵 · 贝锐生态 · 厂商与工具横向对比 · 星辰300 端侧 AI 资讯核验 · 嵌入式周报·第三期资讯核验 · RISC-V 车规 MCU 博文核验 · openTPU 加速器源码精读 · HWE Bench LLM 硬件基准源码精读 · RTX Spark Windows本地AI PC概念教程 |
+| [🏠 物联网（IoT）](jishu/iot/index.md) | 12 | Home Assistant 源码解读 · TuyaOpen IoT SDK · 向日葵远控产品矩阵 · 贝锐生态 · 厂商与工具横向对比 · 星辰300 端侧 AI 资讯核验 · 嵌入式周报·第三期资讯核验 · RISC-V 车规 MCU 博文核验 · openTPU 加速器源码精读 · HWE Bench LLM 硬件基准源码精读 · RTX Spark Windows本地AI PC概念教程 · McuBuddy MCU 调试 MCP 工具博文核验 |
 | [🖥️ 系统与基础设施（systems）](jishu/systems/index.md) | 5 | WSL 子系统中文教程 · WSL 自定义发行版构建 · PowerShell 5 困境防御 · openKylin kylin-wlcom Wayland 合成器（wlroots 0.17）源码精读 |
 | [☁️ 云厂商开放 API SDK（cloud）](jishu/cloud/index.md) | 1 | 腾讯云 Python SDK（tencentcloud-sdk-python）源码精读——TC3 签名 · 凭证提供链 · 重试熔断 · httpx 异步栈 · 代码生成产品层 |
 | [🏗️ 基础设施即代码与云应用部署（iac）](jishu/iac/index.md) | 2 | SST v4.17.2 源码与官方文档教程——配置模型、Pulumi 执行路径、provider/组件、runtime、资源链接与 Live/Mosaic 开发边界；微信云托管官方文档教程——资源模型、发布单灰度、调用身份透传、生态集成、计费口径与安全迁移边界 |
