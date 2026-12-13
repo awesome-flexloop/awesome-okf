@@ -22,7 +22,11 @@
   3) **行尾归一自证**：字节数跨行尾口径不可比（工作区 CRLF / 仓库 LF，同一份
      内容每行多 1 字节，而计数完全不变）。本 gate 实测「工作区字节 − CRLF
      行数」与 HEAD 的残差，残差超过容差即判定字节基线不可引用——这是 E-05
-     的自动化预防，防止「计数验算通过、字节维度失效」再次静默发生；
+     的自动化预防，防止「计数验算通过、字节维度失效」再次静默发生。
+     归一只在「已跟踪且工作区内容与 HEAD 一致」的集合上自证；未跟踪新增与
+     未提交修改属于合法的在途工作，不是行尾口径问题，单独列报且不参与残差
+     （2026-12-13 修正：原实现把目录下全部 md 含未跟踪文件一起求和，
+     在有在途产物的脏工作树上恒假红，且把残差误归因为行尾口径失效）；
   4) **.spec/ 泄漏守卫**：确认工作区 .spec 内部工作稿没有被计入基线。
 
 用法:
@@ -94,6 +98,7 @@ def head_baseline() -> dict[str, int] | None:
     md_count = 0
     content_count = 0
     total_bytes = 0
+    sizes: dict[str, int] = {}
     for line in out.strip().split("\n"):
         if not line:
             continue
@@ -109,12 +114,14 @@ def head_baseline() -> dict[str, int] | None:
             continue
         md_count += 1
         total_bytes += size
+        sizes[path] = size
         if not re.search(r"/(index|log)\.md$", path):
             content_count += 1
     return {
         "md": md_count,
         "content": content_count,
         "bytes": total_bytes,
+        "sizes": sizes,
     }
 
 
@@ -141,6 +148,9 @@ def worktree_line_ending_delta(root: Path | None = None) -> tuple[int, int, int]
     root 仅供自检探针注入夹具（默认校验真实工作区）。CI 是 LF 检出且 .spec/
     被 .gitignore 忽略（不存在），直接读工作区时两个维度恒为 0，不能据此
     判断规则是否可命中。
+
+    ⚠️ 本函数只供自检探针使用；E-05 归一自证走 classify_md_paths() +
+    e05_accounting()，因为它必须把未跟踪新增与未提交修改排除在残差之外。
     """
     base = BUNDLES if root is None else root
     crlf_lines = 0
@@ -156,6 +166,94 @@ def worktree_line_ending_delta(root: Path | None = None) -> tuple[int, int, int]
         if "/.spec/" in rel or rel.startswith(".spec/"):
             spec_bytes += len(raw)
     return crlf_lines, crlf_files, spec_bytes
+
+
+def git_paths(*args: str) -> list[str] | None:
+    """git 路径列表（NUL 分隔，避免路径含空格被截断）；git 不可用时返回 None。"""
+    out = git(*args)
+    if out is None:
+        return None
+    return [p for p in out.split("\0") if p]
+
+
+def classify_md_paths() -> dict[str, list[str]] | None:
+    """把 doc/bundles 下的 md 按「相对 HEAD 的状态」分三类。
+
+    clean    已跟踪且工作区内容与 HEAD 一致（行尾差异由 git 归一化吸收）
+    modified 已跟踪但工作区内容与 HEAD 不同（未提交修改 / 已暂存变更 / 已删除）
+    untracked 未跟踪新增（--exclude-standard 已排除 .gitignore 忽略的 .spec/）
+
+    只有 clean 集合可用于 E-05 归一自证：modified 与 untracked 的字节差来自
+    在途工作内容，与行尾口径无关，混入残差会把「脏工作树」误判成「口径失效」。
+    """
+    tracked = git_paths("ls-files", "-z", "--", "doc/bundles")
+    untracked = git_paths("ls-files", "-z", "--others", "--exclude-standard", "--", "doc/bundles")
+    changed = git_paths("diff", "--name-only", "-z", "HEAD", "--", "doc/bundles")
+    if tracked is None or untracked is None or changed is None:
+        return None
+    md = lambda ps: [p for p in ps if p.endswith(".md")]
+    t, u, c = md(tracked), md(untracked), set(md(changed))
+    return {
+        "clean": [p for p in t if p not in c],
+        "modified": [p for p in t if p in c],
+        "untracked": u,
+    }
+
+
+def read_size_and_crlf(paths: list[str]) -> dict[str, tuple[int, int]]:
+    """读工作区文件的 (字节数, CRLF 行数)；工作区已删除的文件跳过。"""
+    stats: dict[str, tuple[int, int]] = {}
+    for rel in paths:
+        try:
+            raw = (REPO_ROOT / rel).read_bytes()
+        except OSError:
+            continue
+        stats[rel] = (len(raw), raw.count(b"\r\n"))
+    return stats
+
+
+def e05_accounting(
+    classes: dict[str, list[str]],
+    head_sizes: dict[str, int],
+    stats: dict[str, tuple[int, int]],
+) -> dict[str, int]:
+    """E-05 归一自证的纯计算：只对 clean 集合求残差，其余两类单独列报。
+
+    残差 = clean 工作区字节 − clean CRLF 行数 − clean 对应的 HEAD 字节。
+    干净检出或纯行尾差异时残差应为 0；clean 集合仍出现残差即说明字节口径
+    真的不可比（.gitattributes / core.autocrlf 变更、二进制内容等）。
+    """
+    def agg(paths: list[str]) -> tuple[int, int, int, int, int]:
+        files = ws = crlf = crlf_files = head = 0
+        for rel in paths:
+            if rel not in stats:
+                continue
+            files += 1
+            size, c = stats[rel]
+            ws += size
+            crlf += c
+            if c:
+                crlf_files += 1
+            head += head_sizes.get(rel, 0)
+        return files, ws, crlf, crlf_files, head
+
+    c_files, c_ws, c_crlf, c_crlf_files, c_head = agg(classes["clean"])
+    m_files, m_ws, m_crlf, _, m_head = agg(classes["modified"])
+    u_files, u_ws, u_crlf, _, _ = agg(classes["untracked"])
+    normalized = c_ws - c_crlf
+    return {
+        "clean_files": c_files,
+        "clean_ws_bytes": c_ws,
+        "clean_crlf_lines": c_crlf,
+        "clean_crlf_files": c_crlf_files,
+        "clean_head_bytes": c_head,
+        "normalized": normalized,
+        "residual": normalized - c_head,
+        "modified_files": m_files,
+        "modified_delta": (m_ws - m_crlf) - m_head,
+        "untracked_files": u_files,
+        "untracked_bytes": u_ws - u_crlf,
+    }
 
 
 def bundles_total_from_index() -> int | None:
@@ -204,22 +302,24 @@ def main() -> int:
     print(f"  工作区 .spec/ 内部工作稿: {spec_n} 个 md（被 .gitignore 忽略，**不得计入基线**）")
 
     # --- 行尾归一（E-05 预防措施）：字节数跨口径不可比，须能自证归一成立 ---
-    crlf_lines, crlf_files, spec_bytes = worktree_line_ending_delta()
-    ws_tracked_bytes = 0
-    for p in BUNDLES.rglob("*.md"):
-        rel = p.relative_to(BUNDLES).as_posix()
-        if "/.spec/" in rel or rel.startswith(".spec/"):
-            continue
-        ws_tracked_bytes += p.stat().st_size
-    normalized = ws_tracked_bytes - crlf_lines
-    residual = normalized - baseline["bytes"]
+    classes = classify_md_paths()
+    if classes is None:
+        print("SKIP: git 不可用或非 git 仓库，跳过基线校验（不误伤 CI）")
+        return 0
+    stats = read_size_and_crlf(classes["clean"] + classes["modified"] + classes["untracked"])
+    acct = e05_accounting(classes, baseline["sizes"], stats)
     print()
     print(f"  行尾归一校验（E-05）:")
-    print(f"    工作区已跟踪字节     : {ws_tracked_bytes}")
-    print(f"    − CRLF 行尾行数      : {crlf_lines}  ({crlf_files} 个文件带 CRLF)")
-    print(f"    = 归一后字节         : {normalized}")
-    print(f"    HEAD 提交态字节      : {baseline['bytes']}")
-    print(f"    残差                 : {residual:+d}")
+    print(f"    已跟踪且未改动 md    : {acct['clean_files']} 个")
+    print(f"    工作区字节           : {acct['clean_ws_bytes']}")
+    print(f"    − CRLF 行尾行数      : {acct['clean_crlf_lines']}  ({acct['clean_crlf_files']} 个文件带 CRLF)")
+    print(f"    = 归一后字节         : {acct['normalized']}")
+    print(f"    HEAD 对应字节        : {acct['clean_head_bytes']}")
+    print(f"    残差                 : {acct['residual']:+d}")
+    print(f"    已排除·未跟踪新增 md : {acct['untracked_files']} 个 / {acct['untracked_bytes']} 字节"
+          f"（未提交在途产物，不参与 E-05）")
+    print(f"    已排除·未提交修改 md : {acct['modified_files']} 个 / 归一后 {acct['modified_delta']:+d} 字节"
+          f"（不参与 E-05）")
 
     if "--print-only" in sys.argv:
         return 0
@@ -227,11 +327,11 @@ def main() -> int:
     errors: list[str] = []
 
     # --- 检查 0：行尾归一必须成立（否则字节数不可引用）---
-    if crlf_lines and abs(residual) > max(2048, baseline["bytes"] // 1000):
+    if acct["clean_files"] and abs(acct["residual"]) > max(2048, baseline["bytes"] // 1000):
         errors.append(
-            f"[行尾归一失效] 工作区归一后字节与 HEAD 残差 {residual:+d} 超过容差；"
-            f"字节数基线不可引用——工作区存在 CRLF 行尾以外的内容漂移，"
-            f"请先提交或 stash 工作区变更再复跑")
+            f"[行尾归一失效] 已排除未提交改动后，归一后字节与 HEAD 残差 {acct['residual']:+d} "
+            f"仍超过容差；字节数基线不可引用——已跟踪且未改动的文件与 HEAD 之间存在 "
+            f"CRLF 行尾以外的口径差异，请检查 .gitattributes / core.autocrlf 或二进制内容")
 
     # --- 检查 1：目标文件不得引用非 HEAD 口径的精确数字 ---
     md_str = str(baseline["md"])
@@ -378,6 +478,37 @@ def self_test() -> int:
     check("白名单含当前 HEAD 快照值", 96239422 in KNOWN_BYTE_SNAPSHOTS)
     check("白名单放行已登记值", 96239422 in KNOWN_BYTE_SNAPSHOTS)
     check("白名单拦截未登记值", 999999999 not in KNOWN_BYTE_SNAPSHOTS)
+
+    # 探针 6：E-05 只在 clean 集合上自证——未跟踪新增与未提交修改不得进残差
+    #   2026-12-13 修正前的实现在脏工作树上恒假红：它把目录下全部 md（含未跟踪
+    #   在途产物）求和后与 HEAD 比，残差被误归因为「行尾归一失效」。
+    head_sizes = {"a.md": 10, "b.md": 20}
+    stats = {
+        "a.md": (11, 1),        # clean：CRLF 膨胀 1 字节，归一后应等于 HEAD
+        "b.md": (25, 0),        # modified：未提交修改，不进残差
+        "c.md": (500_000, 0),   # untracked：在途新增，不进残差
+    }
+    acct = e05_accounting(
+        {"clean": ["a.md"], "modified": ["b.md"], "untracked": ["c.md"]},
+        head_sizes, stats)
+    check("E-05 排除未跟踪新增", acct["residual"] == 0 and acct["untracked_bytes"] == 500_000,
+          f"acct={acct}")
+    check("E-05 排除未提交修改", acct["modified_delta"] == 5 and acct["residual"] == 0,
+          f"acct={acct}")
+    check("E-05 归一吸收 clean 文件的 CRLF", acct["normalized"] == 10, f"acct={acct}")
+
+    # 探针 7：clean 集合仍须能命中真实口径异常（排除在途改动后门禁不失明）
+    bad = e05_accounting(
+        {"clean": ["a.md"], "modified": [], "untracked": []},
+        {"a.md": 10}, {"a.md": (40, 0)})
+    check("E-05 仍能命中真实残差", bad["residual"] == 30, f"bad={bad}")
+
+    # 探针 8：工作区已删除的已跟踪文件不得让统计崩溃
+    gone = e05_accounting(
+        {"clean": ["a.md", "missing.md"], "modified": [], "untracked": []},
+        {"a.md": 10, "missing.md": 99}, {"a.md": (11, 1)})
+    check("E-05 跳过工作区已删除文件", gone["residual"] == 0 and gone["clean_files"] == 1,
+          f"gone={gone}")
 
     print()
     if failures:
