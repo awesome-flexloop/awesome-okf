@@ -9,6 +9,7 @@
 | [性学经典著作阅读教程](classics-reading/index.md) | 以"方法论范式为入口"的性学经典阅读教程——六大板块著作提要、译本选择指南与分阶段阅读计划 |
 | [《汉书·艺文志》房中八家研读教程](fangzhong-bajia-reading/index.md) | 以《汉志·方技略》房中类八家著录为锚点的专题深读——著录、辑佚、出土互证与现代解读四线组织 |
 | [马王堆房中简帛阅读教程](mawangdui-fangzhong-reading/index.md) | 以马王堆三号汉墓出土房中简帛为锚点的专题深读——出土文本、整理史、研究史三线组织 |
+| [《男性性行为》（金赛 1948）阅读教程](male-sexual-behavior/index.md) | 金赛 1948 年男卷单书深读——三部分结构、性史访谈法、非概率样本与 ASA 统计审查、九类性出口、金赛量表、数字口径地图、表 34 争议、后续影响与中文节译链 |
 | [奥维德《爱经》专题阅读教程](ars-amatoria-reading/index.md) | 古罗马《爱经》三卷讲读、成书年代四说与版本口径、公元 8 年放逐与奥古斯都立法、接受史与审查史、戴望舒 1929 以来中文译介、注疏本与研究方向，并以印度《欲经》与中国房中文献作三方对照 |
 
 ```{toctree}
@@ -18,5 +19,6 @@
 classics-reading/index
 fangzhong-bajia-reading/index
 mawangdui-fangzhong-reading/index
+male-sexual-behavior/index
 ars-amatoria-reading/index
 ```
