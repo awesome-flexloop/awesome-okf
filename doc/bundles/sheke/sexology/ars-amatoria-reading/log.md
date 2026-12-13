@@ -1,5 +1,23 @@
 # 更新日志
 
+## 2026-12-13
+
+### 续修（登记面收口）
+- 复核发现 2026-12-12 的 V 阶段 P0「已登记」声明未完全落地：`doc/index.md` 两处仍为 766，`README.md` 徽章仍为 767（正文与合计已是 768）
+- 已修正：README 徽章 767→768；`doc/index.md` 两处 766→768；与总索引 frontmatter 768 对齐
+- 检索词典：`doc/_search/okf-userdict.txt` 增补「奥维德」「爱经」「欲经」「卡玛苏特拉」，避免中文连写查询切词 0 命中
+
+### 复核（本次实跑）
+- `scripts/check-bundles-index.py`：通过（9 域 / 65 组 / 768 束，五面一致）
+- `scripts/check-toctrees.py`：本束与 `doc/bundles/sheke` 域全量通过
+- 单包 Sphinx `-b dummy`：24 个源文件构建成功，0 错误/0 警告
+- 束内相对链接 167 条：0 断链
+- facts.md：211 条事实编号齐全；束内引用 1008 处，本地未定义 0；`references/04` 的 F-ANCIENT-030、F-WEST-033～036 为 classics-reading 跨包引用，已在目标包核实存在
+- UTF-8/BOM 与 frontmatter：24 个文件、20 个 frontmatter 块均通过
+
+### 说明
+- README 徽章曾在本轮被并行会话回写为 767，已再次校正为 768；若后续并行提交再次覆盖，以总索引 frontmatter 为准
+
 ## 2026-12-12
 
 ### 创建
