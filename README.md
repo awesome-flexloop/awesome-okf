@@ -16,7 +16,7 @@ sources:
 
 ![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-green)
 ![OKF Version: 0.2](https://img.shields.io/badge/OKF-v0.2-blue)
-![Bundles: 772](https://img.shields.io/badge/Bundles-776-orange)
+![Bundles: 776](https://img.shields.io/badge/Bundles-776-orange)
 ![Domains: 9](https://img.shields.io/badge/Domains-9-purple)
 
 ## 这是什么
@@ -111,7 +111,7 @@ invoke gates.all
 |--------|------|-----------|
 | [OKF v0.2 规范本体](doc/bundles/meta/okf-spec/index.md) | 规范·格式 | 所有知识包的格式宪法——写包/读包之前先看这一本，含概念、示例、信源三层结构定义 |
 | [王阳明心学 5 束合集](doc/bundles/guoxue/yangming/index.md) | 国学·阳明 | 《传习录》精读 + 心即理·知行合一·致良知·四句教 + 功夫论实践 + 生平年谱与弟子流派 |
-| [AI & 大模型生态（323 束）](doc/bundles/jishu/ai/index.md) | 技术·AI | Trae / DeepSeek / Anthropic / Coze / 智谱 / 腾讯 NCNN / LangChain / 知乎 CLI 等 AI Agent 工具链源码教程 |
+| [AI & 大模型生态（325 束）](doc/bundles/jishu/ai/index.md) | 技术·AI | Trae / DeepSeek / Anthropic / Coze / 智谱 / 腾讯 NCNN / LangChain / 知乎 CLI 等 AI Agent 工具链源码教程 |
 | [第一性原理方法论](doc/bundles/zhexue/methodology/index.md) | 哲学·方法论 | 可迁移的思维方法：哲学起源 → 物理学应用 → 商业创新案例 → 方法论框架 → 六步练习手册 |
 | [AI 行业与商业趋势 48 束](doc/bundles/sheke/industry/index.md) | 社科·行业 | AI 变现指南 / Copilot 成本 / 国产大模型对比 / EMS 能源 / 硬件设计工具 / 监管治理 / 微信小店平台规则 / 剪流AI 员工手机官网解构 / 快手壁纸发布引流 / AI 漫剧 OPC 转向结构化学习（信源分层与预测边界） 快照分析 |
 
