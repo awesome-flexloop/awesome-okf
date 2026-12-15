@@ -17,6 +17,7 @@ description: 秒悟（Meoo）AI 应用平台中文教程——大使入驻指南
 * [miaowu-douzhanggui-case/](miaowu-douzhanggui-case/index.md) —— 「豆掌柜」拼豆店门店管理副业案例拆解（单源案例：需求发现/工具层降摩擦/客户开发与试用/成交边界与洞察，60 条事实）
 * [miaowu-side-hustle-tutorial/](miaowu-side-hustle-tutorial/index.md) —— 秒悟副业接单教程（六步：选题观察/需求假设/首版构建/跑店试用/报价维护/验收；与案例束互补，43 条教程构造）
 * [miaowu-miniprogram-publish-guide/](miaowu-miniprogram-publish-guide/index.md) —— 微信小程序发布指南（四步发布链：账号备案/绑定授权/提审/正式发布；三类卡点：隐私指引、定位与 UGC、微信登录；权限四面与 24 项发布清单；64 条编号事实、21 项核验 12✅9⚠️0❌、模式「审核—发布两段式」）
+* [miaowu-dual-miniprogram/](miaowu-dual-miniprogram/index.md) —— 双端小程序能力解读（微信+支付宝：四账分账、未备案受限上架 50 人/天与 90 天死线、跨端登录态不互通、18 项上线清单；46 条事实、15 项 P0 核验 10✅4⚠️1❌、模式「四账分账」）
 
 ```{toctree}
 :hidden:
@@ -31,5 +32,6 @@ miaowu-product-guide/index
 miaowu-douzhanggui-case/index
 miaowu-side-hustle-tutorial/index
 miaowu-miniprogram-publish-guide/index
+miaowu-dual-miniprogram/index
 log
 ```
