@@ -1,5 +1,15 @@
 # 更新日志
 
+## 2026-12-15
+
+**New Bundle**: 新增 `miaowu-cloud-readiness`（秒悟 Meoo 云服务自测与上线就绪指南）
+
+* 微信公众号「秒悟Meoo」2026-11-16 公开文章《应用能放心给别人用吗？上线前自测这 3 条！》转化：三问定后端（持久化/身份差异/无人值守）→ 六类云能力对照 → 三个坑（登录≠安全 / 密钥不进前端 / 保存≠刷新）→ 运行时三段分离（开发沙箱 / 已发布应用 / 云服务）→ 共享实例与开发/线上双环境 → 24 条上线前自测清单
+* 结构：`index.md` + `log.md` + `concepts/`（00-overview / 01-three-questions / 02-six-capabilities / 03-three-pitfalls / 04-runtime-topology / 05-sharing-and-envs / 06-launch-checklist / 07-boundaries）+ `references/`（source-ledger F-001–F-048 + T-001–T-024 + knowledge-map 6 条洞察 + verification 16 项 P0）；**不设 `examples/`**（源文无命令流与配置片段，两问可复现性判定均为否）
+* 性质：平台方自述**单源**；48 条事实中 15 条带 `single-source/flagged`。「认证≠授权」「密钥不进客户端」两条通用判据经 OWASP `S4`/`S5`/`S6` 独立背书，构成可脱平台迁移的 M2/M3
+* 时态项：开发/线上双环境原文为「**正在测试**」（F-042），全束按测试态标注，禁止读作已 GA
+* 计数同步：`miaowu` 组 8 → 9 束
+
 ## 2026-10-29
 
 **New Bundle**: 新增 `miaowu-douzhanggui-case`（秒悟 Meoo 副业案例：「豆掌柜」拼豆店门店管理应用）

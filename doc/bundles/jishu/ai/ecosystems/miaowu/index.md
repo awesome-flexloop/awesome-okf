@@ -1,7 +1,7 @@
 ---
 okf_version: "0.2"
 title: 秒悟（Miaowu/Meoo）AI 平台
-description: 秒悟（Meoo）AI 应用平台中文教程——大使入驻指南、实训案例、应用赏金广场（AI Builder Growth 共创计划：25 条共创技能清单）、产品增长 Skill 包选型与使用教程（22 条清单与六技能实战）、CLI 部署与开放平台集成指南、产品功能全景指南、「豆掌柜」拼豆店门店管理副业案例拆解、副业接单操作教程（六步方法与 43 条教程构造）、微信小程序发布指南（四步发布链、三类卡点与 24 项发布清单）、AI 客服与工单升级教程（双渠道双名、截图先行证据分级、转人工摘要四问、三类信息缺口、五类报错接官方 FAQ 阈值）。
+description: 秒悟（Meoo）AI 应用平台中文教程——大使入驻指南、实训案例、应用赏金广场（AI Builder Growth 共创计划：25 条共创技能清单）、产品增长 Skill 包选型与使用教程（22 条清单与六技能实战）、CLI 部署与开放平台集成指南、产品功能全景指南、「豆掌柜」拼豆店门店管理副业案例拆解、副业接单操作教程（六步方法与 43 条教程构造）、云服务自测与上线就绪指南（三问定后端、六类云能力、三个坑、运行时三段分离、24 条上线前清单）、微信小程序上线案例（从构思到上线复测的五段全链路与五道闸）、微信小程序发布指南（四步发布链、三类卡点与 24 项发布清单）、AI 客服与工单升级教程（双渠道双名、截图先行证据分级、转人工摘要四问、三类信息缺口、五类报错接官方 FAQ 阈值）。
 ---
 
 # 秒悟（Miaowu/Meoo）AI 平台
@@ -16,10 +16,12 @@ description: 秒悟（Meoo）AI 应用平台中文教程——大使入驻指南
 * [miaowu-product-guide/](miaowu-product-guide/index.md) —— 秒悟产品功能全景指南（14 官方页 150 条事实：模式/模型/Web/小程序/云服务/AI/素材/技能/连接器）
 * [miaowu-douzhanggui-case/](miaowu-douzhanggui-case/index.md) —— 「豆掌柜」拼豆店门店管理副业案例拆解（单源案例：需求发现/工具层降摩擦/客户开发与试用/成交边界与洞察，60 条事实）
 * [miaowu-side-hustle-tutorial/](miaowu-side-hustle-tutorial/index.md) —— 秒悟副业接单教程（六步：选题观察/需求假设/首版构建/跑店试用/报价维护/验收；与案例束互补，43 条教程构造）
-* [miaowu-miniprogram-publish-guide/](miaowu-miniprogram-publish-guide/index.md) —— 微信小程序发布指南（四步发布链：账号备案/绑定授权/提审/正式发布；三类卡点：隐私指引、定位与 UGC、微信登录；权限四面与 24 项发布清单；64 条编号事实、21 项核验 12✅9⚠️0❌、模式「审核—发布两段式」）
+* [miaowu-cloud-readiness/](miaowu-cloud-readiness/index.md) —— 云服务自测与上线就绪指南（三问定后端 · 六类云能力 · 三个坑 · 运行时三段分离 · 共享实例与双环境 · 24 条上线前清单；单源厂商口径，48 条事实）
+* [miaowu-miniprogram-launch-case/](miaowu-miniprogram-launch-case/index.md) —— 微信小程序上线案例（警官做心理健康小程序：构思/搭建/音频时间轴/备案发布/上线后复测五段；76 条编号事实、23 项核验 17✅6⚠️0❌、24 项上线前检查清单、模式「五闸上线」）
 * [miaowu-dual-miniprogram/](miaowu-dual-miniprogram/index.md) —— 双端小程序能力解读（微信+支付宝：四账分账、未备案受限上架 50 人/天与 90 天死线、跨端登录态不互通、18 项上线清单；46 条事实、15 项 P0 核验 10✅4⚠️1❌、模式「四账分账」）
-
+* [miaowu-miniprogram-publish-guide/](miaowu-miniprogram-publish-guide/index.md) —— 微信小程序发布指南（四步发布链：账号备案/绑定授权/提审/正式发布；三类卡点：隐私指引、定位与 UGC、微信登录；权限四面与 24 项发布清单；64 条编号事实、21 项核验 12✅9⚠️0❌、模式「审核—发布两段式」）
 * [miaowu-ai-support/](miaowu-ai-support/index.md) —— AI 客服与工单升级教程（双渠道双名：官网小 Me／钉钉群喵仔；截图先行与证据四级分级；转人工摘要四问；三类问题三种信息缺口；五类报错接官方 FAQ 阈值 10–30 分钟签发/超 1 小时提工单；38 条事实、18 项 P0 核验 7✅5⚠️3❌ 单源）
+
 ```{toctree}
 :hidden:
 :maxdepth: 7
@@ -32,8 +34,10 @@ miaowu-cli-open-guide/index
 miaowu-product-guide/index
 miaowu-douzhanggui-case/index
 miaowu-side-hustle-tutorial/index
-miaowu-miniprogram-publish-guide/index
+miaowu-cloud-readiness/index
+miaowu-miniprogram-launch-case/index
 miaowu-dual-miniprogram/index
+miaowu-miniprogram-publish-guide/index
 miaowu-ai-support/index
 log
 ```
