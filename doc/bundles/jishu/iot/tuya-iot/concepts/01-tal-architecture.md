@@ -209,9 +209,9 @@ OPERATE_RET tal_cellular_init(void)
 
 ## 相关概念
 
-- [TuyaOpen IoT 框架概览](/concepts/00-overview.md)
-- [系统服务](/concepts/02-system-services.md)
-- [网络栈](/concepts/03-network-stack.md)
-- [安全与 KV 存储](/concepts/04-security-kv.md)
-- [BSP 板级支持](/concepts/09-board-support.md)
-- [构建系统](/concepts/06-build-system.md)
+- [TuyaOpen IoT 框架概览](00-overview.md)
+- [系统服务](02-system-services.md)
+- [网络栈](03-network-stack.md)
+- [安全与 KV 存储](04-security-kv.md)
+- [BSP 板级支持](09-board-support.md)
+- [构建系统](06-build-system.md)

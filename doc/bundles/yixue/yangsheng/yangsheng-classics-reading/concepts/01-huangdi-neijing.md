@@ -18,7 +18,7 @@ sources:
 
 后世谈养生，绕不开《黄帝内经》。它之所以被称为源头，不是因为最古老（事实上它的成书年代聚讼纷纭），而是因为它一举立下了两个至今仍在使用的命题：怎么养——"法于阴阳"；为什么养——"治未病"。此后两千多年，从嵇康到孙思邈再到高濂，养生著作大都在这两个命题之内做展开。
 
-![上古明堂之下，帝王与医者席地问对，远山云气环绕。](/_static/bundles/yixue/yangsheng/yangsheng-classics-reading/images/neijing-huangdi-qibo.jpg)
+![上古明堂之下，帝王与医者席地问对，远山云气环绕。](../../../../../_static/bundles/yixue/yangsheng/yangsheng-classics-reading/images/neijing-huangdi-qibo.jpg)
 
 ## 两大命题
 

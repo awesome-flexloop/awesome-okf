@@ -26,7 +26,7 @@ Kylin Agent Runtime 是 openKylin 社区在 Hermes Agent 之上改进的智能�
 
 `pyproject.toml` 声明 name = "kylin-agent-runtime"、version = "1.0.1"、requires-python = ">=3.11"、license = MIT、authors = [{name = "Nous Research"}]（F-001）。上游血缘在仓内仍然显眼：开发指南 AGENTS.md 标题为 "Hermes Agent - Development Guide"，功能清单文档标题为 "Hermes Agent 功能清单"（F-013、F-017）。
 
-"自进化"在代码中不是单一记忆机制，而是三条治理强度不同的学习回路（I-4）：技能策展回路让技能库随使用自动流转状态，用户画像回路在置信度门槛和加密存储下学习用户，会话记忆回路以 SQLite 全文检索沉淀全部会话。三者各自有独立存储、独立策略，详见 [记忆与上下文](/concepts/07-memory-and-context.md)。
+"自进化"在代码中不是单一记忆机制，而是三条治理强度不同的学习回路（I-4）：技能策展回路让技能库随使用自动流转状态，用户画像回路在置信度门槛和加密存储下学习用户，会话记忆回路以 SQLite 全文检索沉淀全部会话。三者各自有独立存储、独立策略，详见 [记忆与上下文](07-memory-and-context.md)。
 
 ## 自进化闭环的三条回路
 
@@ -146,8 +146,8 @@ kylin-agent-runtime dashboard
 
 ## 相关概念
 
-- [架构与模块地图](/concepts/01-architecture-module-map.md) —— 三代同层结构与读码路径
-- [Agent 核心对话环](/concepts/02-agent-core-loop.md) —— AIAgent 转发壳与迭代机制
-- [CLI 与 TUI](/concepts/03-cli-and-tui.md) —— 双 CLI、48 个子命令与 Dashboard
+- [架构与模块地图](01-architecture-module-map.md) —— 三代同层结构与读码路径
+- [Agent 核心对话环](02-agent-core-loop.md) —— AIAgent 转发壳与迭代机制
+- [CLI 与 TUI](03-cli-and-tui.md) —— 双 CLI、48 个子命令与 Dashboard
 - [hermes-agent](../../hermes-agent/index.md) —— 上游 Hermes Agent 知识束
-- [AISubsystem SIG 信源](/references/community-sig.md) —— 社区归属与采集边界
+- [AISubsystem SIG 信源](../references/community-sig.md) —— 社区归属与采集边界

@@ -182,8 +182,8 @@ Dev Skills 不是文档的替代品，而是 AI 助手的「操作手册」。�
 
 ## 相关概念
 
-- [构建系统](/concepts/06-build-system.md)
-- [BSP 板级支持](/concepts/09-board-support.md)
-- [IoT 开发完整工作流](/concepts/14-iot-workflow.md)
-- [TAL 抽象层架构](/concepts/01-tal-architecture.md)
-- [OpenClaw 云 API](/concepts/12-openclaw-api.md)
+- [构建系统](06-build-system.md)
+- [BSP 板级支持](09-board-support.md)
+- [IoT 开发完整工作流](14-iot-workflow.md)
+- [TAL 抽象层架构](01-tal-architecture.md)
+- [OpenClaw 云 API](12-openclaw-api.md)

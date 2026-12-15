@@ -209,6 +209,6 @@ sources:
 
 ## 相关概念
 
-- [/concepts/00-cli-overview.md](/concepts/00-cli-overview.md) —— 事实清单的读者视角导览
-- [/references/source-code-map.md](/references/source-code-map.md) —— 源码结构地图
-- [/references/exit-code-contract.md](/references/exit-code-contract.md) —— 退出码契约全表
+- [/concepts/00-cli-overview.md](../concepts/00-cli-overview.md) —— 事实清单的读者视角导览
+- [/references/source-code-map.md](source-code-map.md) —— 源码结构地图
+- [/references/exit-code-contract.md](exit-code-contract.md) —— 退出码契约全表

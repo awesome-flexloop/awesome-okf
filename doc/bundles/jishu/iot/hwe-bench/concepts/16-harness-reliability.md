@@ -53,11 +53,11 @@ F-126 记载了完整事故链（[diary 2026-09-25 L72-L88](https://github.com/F
 - **LUT4/DFF 解析失败永不替 0**：设了 LUT 目标时 0 LUT4 是最佳面积分，日志格式漂移若被静默替成 0，会让每个假设都「获胜」——那就是假通过。代码选择大声失败（`fpga_report_unparsed`），失败只丢这一个候选（F-075）。
 - **formal 计数 TOTAL=0 强制 FAIL**：PASS+FAIL=0 时记 `no_checks_generated` 并判失败，防止 genchecks 崩溃只产出一个空过任务被当成全过（F-053）；若输出里确有 SBY DONE/engine status 痕迹，再改判 `make_failed_during_execution`，区分「没生成」与「跑到一半死掉」（F-056）。
 
-崩溃是假失败，替零/空过是假通过——非对称性比故障频率更重要。Fmax 取最后一条布线后输出、3 seed 至少 2 个成功才计分等同源设计见 [07-fpga-fitness](/concepts/07-fpga-fitness.md)。
+崩溃是假失败，替零/空过是假通过——非对称性比故障频率更重要。Fmax 取最后一条布线后输出、3 seed 至少 2 个成功才计分等同源设计见 [07-fpga-fitness](07-fpga-fitness.md)。
 
 ## 编排方自身也是故障源：heredoc 落主树事故
 
-故障不只来自 agent 或环境，也来自编排方自己。gemini 破损槽 1 的一次 heredoc 重定向落到 orchestrator **主树**（bash 工具继承主树 cwd），alu.sv/ex_stage.sv 两个游离文件阻塞了 slot0 一个干净的 **+28.5%** 胜场合并；修复方式是合并前 `git checkout HEAD -- cores/<target>/` 清主树（F-037，[worktree.py L155-L174](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/tools/worktree.py#L155-L174)）。隔离边界必须同时覆盖 agent 的 cwd 与 harness 自己的文件描述符；信任边界的整体设计见 [03-worktree-sandbox](/concepts/03-worktree-sandbox.md)。
+故障不只来自 agent 或环境，也来自编排方自己。gemini 破损槽 1 的一次 heredoc 重定向落到 orchestrator **主树**（bash 工具继承主树 cwd），alu.sv/ex_stage.sv 两个游离文件阻塞了 slot0 一个干净的 **+28.5%** 胜场合并；修复方式是合并前 `git checkout HEAD -- cores/<target>/` 清主树（F-037，[worktree.py L155-L174](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/tools/worktree.py#L155-L174)）。隔离边界必须同时覆盖 agent 的 cwd 与 harness 自己的文件描述符；信任边界的整体设计见 [03-worktree-sandbox](03-worktree-sandbox.md)。
 
 ## 预防设施
 
@@ -78,7 +78,7 @@ F-126 记载了完整事故链（[diary 2026-09-25 L72-L88](https://github.com/F
 
 ## 隔离强化：剥离成果与每 run 一个 OS 账号
 
-为防训练泄漏与跨会话污染，runner 克隆时**剥离成果与研究目录、删 tag、造无父根根提交并 gc**（runner.py L267-L398，F-116）。V2 进一步把读权限从「按 CLI 不一」改为**每个并发 run 一个 OS 账号、隐藏程序对任何 CLI 都不可读**（F-124）；首 rep 监看、剥离成果等运维规则也由 scribe 沉淀进 lessons 体系（F-034，见 [12-scribe-lessons](/concepts/12-scribe-lessons.md)）。
+为防训练泄漏与跨会话污染，runner 克隆时**剥离成果与研究目录、删 tag、造无父根根提交并 gc**（runner.py L267-L398，F-116）。V2 进一步把读权限从「按 CLI 不一」改为**每个并发 run 一个 OS 账号、隐藏程序对任何 CLI 都不可读**（F-124）；首 rep 监看、剥离成果等运维规则也由 scribe 沉淀进 lessons 体系（F-034，见 [12-scribe-lessons](12-scribe-lessons.md)）。
 
 ## 遥测样本与证据边界
 
@@ -88,7 +88,7 @@ F-126 记载了完整事故链（[diary 2026-09-25 L72-L88](https://github.com/F
 
 ## 相关概念
 
-- [隔离与信任边界：git worktree、路径白名单与契约指纹](/concepts/03-worktree-sandbox.md)
-- [经验积累：append-only LESSONS.md、scribe 角色与 lessons 消融](/concepts/12-scribe-lessons.md)
-- [V1 排行榜：16 模型、失败模式谱与两个对照的崩溃](/concepts/14-v1-leaderboard.md)
-- [HWE Bench 事实登记表 F-001~F-126](/references/facts.md)
+- [隔离与信任边界：git worktree、路径白名单与契约指纹](03-worktree-sandbox.md)
+- [经验积累：append-only LESSONS.md、scribe 角色与 lessons 消融](12-scribe-lessons.md)
+- [V1 排行榜：16 模型、失败模式谱与两个对照的崩溃](14-v1-leaderboard.md)
+- [HWE Bench 事实登记表 F-001~F-126](../references/facts.md)

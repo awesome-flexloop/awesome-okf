@@ -90,8 +90,8 @@ flowchart TB
 
 本教程属于 **08-systems-infrastructure** 主题，与该主题下其他 Wiki 的关系：
 
-- [📘 Git 高级命令 Wiki 教程](../git-advanced-wiki/README.md)：聚焦 `git clone --no-local --bare` 等高级参数，是理解元仓库 Git 操作底层行为的补充
-- [🔄 Git+百度网盘跨设备同步方案](../git-baidu-sync/README.md)：基于 git clone 高级参数构建的跨设备私有仓库同步实战方案
+- [📘 Git 高级命令 Wiki 教程](../../../../../../../README.md)：聚焦 `git clone --no-local --bare` 等高级参数，是理解元仓库 Git 操作底层行为的补充
+- [🔄 Git+百度网盘跨设备同步方案](../../../../../../../README.md)：基于 git clone 高级参数构建的跨设备私有仓库同步实战方案
 
 三者分别从“Git 底层机制”"私有同步实践"“开源组织治理”三个角度覆盖 Git 与 GitHub 生态的不同侧面。
 

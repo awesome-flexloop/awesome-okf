@@ -59,7 +59,7 @@ README 模型清单共 2 个模型，权重均发布于 HuggingFace `maidalun102
 | `bce-embedding-base_v1` | `EmbeddingModel` | 中、英 | 279M |
 | `bce-reranker-base_v1` | `RerankerModel` | 中、英、日、韩 | 279M |
 
-两者即构造器的默认 `model_name_or_path` 取值（F-bc-005、F-bc-013），不传参数即可加载默认模型。README 另声明两点使用语义（F-bc-028）：`RerankerModel` 支持长 passage 重排序（"more than 512 tokens, less than 32k tokens"，实现机制见 [/concepts/02-reranker-model.md](/concepts/02-reranker-model.md)）；`EmbeddingModel` 则 "does not need specific instructions"，即自家嵌入模型不需要查询指令前缀——这一声明与指令字典的设计动机密切相关（见 [/concepts/03-query-instruction.md](/concepts/03-query-instruction.md)）。
+两者即构造器的默认 `model_name_or_path` 取值（F-bc-005、F-bc-013），不传参数即可加载默认模型。README 另声明两点使用语义（F-bc-028）：`RerankerModel` 支持长 passage 重排序（"more than 512 tokens, less than 32k tokens"，实现机制见 [/concepts/02-reranker-model.md](02-reranker-model.md)）；`EmbeddingModel` 则 "does not need specific instructions"，即自家嵌入模型不需要查询指令前缀——这一声明与指令字典的设计动机密切相关（见 [/concepts/03-query-instruction.md](03-query-instruction.md)）。
 
 ## 三种调用路径
 
@@ -91,7 +91,7 @@ from BCEmbedding import EmbeddingModel   # OK：经 __all__ 导出
 from BCEmbedding import RerankerModel    # OK
 ```
 
-框架集成层（LangChain / LlamaIndex）则是另一套路：`BCERerank` 封装类在 `BCEmbedding/tools/` 下按框架分目录提供，详见 [/concepts/04-framework-integrations.md](/concepts/04-framework-integrations.md)。
+框架集成层（LangChain / LlamaIndex）则是另一套路：`BCERerank` 封装类在 `BCEmbedding/tools/` 下按框架分目录提供，详见 [/concepts/04-framework-integrations.md](04-framework-integrations.md)。
 
 ## 注意事项
 
@@ -101,6 +101,6 @@ from BCEmbedding import RerankerModel    # OK
 
 ## 相关概念
 
-- [/concepts/01-embedding-model.md](/concepts/01-embedding-model.md) — EmbeddingModel 构造参数与 encode 数据流详解
-- [/concepts/02-reranker-model.md](/concepts/02-reranker-model.md) — RerankerModel 打分与重排序接口详解
-- [/concepts/03-query-instruction.md](/concepts/03-query-instruction.md) — 指令字典与跨语种检索
+- [/concepts/01-embedding-model.md](01-embedding-model.md) — EmbeddingModel 构造参数与 encode 数据流详解
+- [/concepts/02-reranker-model.md](02-reranker-model.md) — RerankerModel 打分与重排序接口详解
+- [/concepts/03-query-instruction.md](03-query-instruction.md) — 指令字典与跨语种检索

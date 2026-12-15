@@ -19,7 +19,7 @@ sources:
 
 单个API调用是Protocol的一个组成部分，但Protocol还包含状态管理、能力协商、消息序列、安全认证等更宏观的规则。
 
-> 💡 **基础概念回顾**：如果你对通用网络协议（OSI模型、TCP/IP、HTTP设计原则）不熟悉，请先阅读[通用Wiki - Protocol章节](../interface-api-abi-protocol-wiki/04-protocol.md)。Agent协议的完整详解在[agent-communication-protocols](../agent-communication-protocols/00-overview.md)。
+> 💡 **基础概念回顾**：如果你对通用网络协议（OSI模型、TCP/IP、HTTP设计原则）不熟悉，请先阅读[通用Wiki - Protocol章节](../interface-api-abi-protocol-wiki/04-protocol.md)。Agent协议的完整详解在[agent-communication-protocols](00-overview.md)。
 
 ## Agent Protocol的核心特征
 
@@ -156,7 +156,7 @@ sequenceDiagram
 | 总览 | [00 - 总览](00-overview.md) |
 | 上一章 | [03 - Agent ABI](03-agent-abi.md) |
 | 下一章 | [05 - 对比分析](05-agent-comparison.md) |
-| 协议详解 | [agent-communication-protocols](../agent-communication-protocols/00-overview.md) |
+| 协议详解 | [agent-communication-protocols](00-overview.md) |
 
 ---
 

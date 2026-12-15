@@ -113,7 +113,7 @@ sudo systemctl reload xerj
 
 **每个打开的 segment 占 3 个文件描述符**（data / sidx / ids）——1000 段的索引约需 **3000 个 fd**（F-299）。systemd 单元里的 `LimitNOFILE=1048576` 绰绰有余；不用 systemd 就自己设 `ulimit -n 1048576`。
 
-> 这条约束直接来自 [11 存储](/concepts/11-storage-compression-clustering.md) 的三文件结构——**架构决策会以运维约束的形式回来找你**。
+> 这条约束直接来自 [11 存储](11-storage-compression-clustering.md) 的三文件结构——**架构决策会以运维约束的形式回来找你**。
 
 ## 备份与恢复
 
@@ -219,7 +219,7 @@ curl -s http://127.0.0.1:8080/v1/health | jq .version
 
 ### 磁盘格式与回退
 
-格式标记在 `<data_dir>/<index>/xerj_meta.json`（见 [11 存储](/concepts/11-storage-compression-clustering.md)）。回退就是重装上一个二进制（F-255）：对标记版本仍可被旧二进制读取的索引有效；标记已越过的索引在旧二进制下打不开，回退意味着**恢复升级前的备份**。
+格式标记在 `<data_dir>/<index>/xerj_meta.json`（见 [11 存储](11-storage-compression-clustering.md)）。回退就是重装上一个二进制（F-255）：对标记版本仍可被旧二进制读取的索引有效；标记已越过的索引在旧二进制下打不开，回退意味着**恢复升级前的备份**。
 
 ## 排障：症状 → 指标 → 日志 → 配置键
 
@@ -354,8 +354,8 @@ scrape_configs:
 
 ## 相关概念
 
-- [13 生产运维与排障](/concepts/13-operations-and-troubleshooting.md)：本文
-- [11 存储、压缩与集群现状](/concepts/11-storage-compression-clustering.md)：三文件结构、集群现状、格式标记
-- [12 配置与环境变量](/concepts/12-config-and-environment.md)：未接线键与热加载边界
-- [07 ES 兼容与基准诚实性](/concepts/07-es-compat-and-benchmarks.md)：一致性与基准口径
-- 事实来源：[第二轮事实清单](/references/facts-docs.md)
+- [13 生产运维与排障](13-operations-and-troubleshooting.md)：本文
+- [11 存储、压缩与集群现状](11-storage-compression-clustering.md)：三文件结构、集群现状、格式标记
+- [12 配置与环境变量](12-config-and-environment.md)：未接线键与热加载边界
+- [07 ES 兼容与基准诚实性](07-es-compat-and-benchmarks.md)：一致性与基准口径
+- 事实来源：[第二轮事实清单](../references/facts-docs.md)

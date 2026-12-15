@@ -50,6 +50,6 @@ sources:
 
 ## 相关概念
 
-- [SST v4.17.2 固定源码快照](/references/source-v4.17.2.md)
-- [SST 官方文档（2026-10-20 采集）](/references/official-docs-2026-10-20.md)
-- [CLI 到项目执行生命周期](/concepts/02-cli-project-lifecycle.md)
+- [SST v4.17.2 固定源码快照](references/source-v4.17.2.md)
+- [SST 官方文档（2026-10-20 采集）](references/official-docs-2026-10-20.md)
+- [CLI 到项目执行生命周期](concepts/02-cli-project-lifecycle.md)

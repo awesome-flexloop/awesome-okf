@@ -253,7 +253,7 @@ TIRx 在 `tirx::attr` 命名空间定义了属性键常量，包括 `buffer_boun
 
 ## 相关概念
 
-- [Buffer/Var/IterVar 核心类型](/concepts/06-buffer-var-itervar.md)
-- [SBlock 声明式调度](/concepts/07-sblock-schedule.md)
-- [调度原语](/concepts/08-schedule-primitives.md)
-- [Pass 基础设施](/concepts/03-pass-infrastructure.md)
+- [Buffer/Var/IterVar 核心类型](06-buffer-var-itervar.md)
+- [SBlock 声明式调度](07-sblock-schedule.md)
+- [调度原语](08-schedule-primitives.md)
+- [Pass 基础设施](03-pass-infrastructure.md)

@@ -341,4 +341,4 @@ sequenceDiagram
 
 ---
 
-**上一章**：[常见问题与注意事项](05-faq-notes.md) | **返回首页**：[Wiki教程首页](README.md)
+**上一章**：[常见问题与注意事项](05-faq-notes.md) | **返回首页**：[Wiki教程首页](../../../../../../README.md)

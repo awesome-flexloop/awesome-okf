@@ -202,8 +202,8 @@ T5/T5AI 使用 WCH 双串口芯片（VID 0x1a86 PID 0x55d2）：
 
 ## 相关概念
 
-- [构建系统](/concepts/06-build-system.md)
-- [TAL 抽象层架构](/concepts/01-tal-architecture.md)
-- [外设驱动](/concepts/10-peripherals.md)
-- [AI 开发技能体系](/concepts/11-dev-skills.md)
-- [IoT 开发完整工作流](/concepts/14-iot-workflow.md)
+- [构建系统](06-build-system.md)
+- [TAL 抽象层架构](01-tal-architecture.md)
+- [外设驱动](10-peripherals.md)
+- [AI 开发技能体系](11-dev-skills.md)
+- [IoT 开发完整工作流](14-iot-workflow.md)

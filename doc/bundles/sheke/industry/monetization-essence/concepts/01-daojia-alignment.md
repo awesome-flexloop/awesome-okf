@@ -58,7 +58,7 @@ sources:
 
 ## 4. 落地：作为 agent 治理层价值观
 
-在 [apps/agent-monetize](../../../../../apps/agent-monetize/README.md) 参考平台中，本框架落实为 `tao/` 治理门控：
+在 [apps/agent-monetize](../../../../../../../../apps/agent-monetize/README.md) 参考平台中，本框架落实为 `tao/` 治理门控：
 
 - **无为门（wuyou）**：机会确定性/预期收益低于阈值 → "待时"不行动（动善时）；
 - **知止门（zhizhi）**：单通道收益上限、总亏损红线 → 强制停止（知足知止）；

@@ -132,7 +132,7 @@ fusermount -u merged
 fuse-overlayfs -o lowerdir=lower1:lower2,upperdir=upper,workdir=work,debug,foreground merged
 ```
 
-`debug` 和 `foreground` 选项说明参见 [挂载选项](../concepts/04-mount-options.md#debug调试模式)。
+`debug` 和 `foreground` 选项说明参见 [挂载选项](../concepts/04-mount-options.md#debug)。
 
 ---
 

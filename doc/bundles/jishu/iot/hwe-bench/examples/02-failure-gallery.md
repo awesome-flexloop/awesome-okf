@@ -40,7 +40,7 @@ sources:
 ]
 ```
 
-三个想法各不相同，犯错方式完全一样：想在白名单外新建共享测试辅助文件。拦截是双重的——schema 的 `changes[].file` 正则只放行 `rtl/**` 与 `test/test_*.py`（F-027），运行时沙箱再以 CONTRACT_PATHS 白名单与契约文件指纹兜底，任何不一致在**任何评测运行之前**直接判 `broken: sandbox_violation`（F-022/F-039/F-041/F-044）。博客同段叙述称 "Two separate hypotheses"（[blog L71](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/docs/auto-arch-tournament-blog-post.md#L71)），日志实测为三次，以日志为准（F-044）。机制全景见 [/concepts/03-worktree-sandbox.md](/concepts/03-worktree-sandbox.md)。
+三个想法各不相同，犯错方式完全一样：想在白名单外新建共享测试辅助文件。拦截是双重的——schema 的 `changes[].file` 正则只放行 `rtl/**` 与 `test/test_*.py`（F-027），运行时沙箱再以 CONTRACT_PATHS 白名单与契约文件指纹兜底，任何不一致在**任何评测运行之前**直接判 `broken: sandbox_violation`（F-022/F-039/F-041/F-044）。博客同段叙述称 "Two separate hypotheses"（[blog L71](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/docs/auto-arch-tournament-blog-post.md#L71)），日志实测为三次，以日志为准（F-044）。机制全景见 [/concepts/03-worktree-sandbox.md](../concepts/03-worktree-sandbox.md)。
 
 ## schema 组：一个 1.5，代码一行都没生成
 
@@ -55,7 +55,7 @@ r6s2 是全表唯一的 schema 失败（[L19](https://github.com/FeSens/auto-arc
 }
 ```
 
-`fitness_delta_pct` 声明为 integer，填 1.5 在假设阶段就被 JSON Schema 拒绝，实现代理根本没被调用（F-026/F-102）。title 字段落成 YAML 路径本身，也说明这份产出未通过规范化解析。作者评语：这类东西没有 schema，就会变成管线后段一次静默类型强转（[blog L73](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/docs/auto-arch-tournament-blog-post.md#L73)）。schema 的字段级规则见 [/concepts/01-hypothesis-schema.md](/concepts/01-hypothesis-schema.md)。
+`fitness_delta_pct` 声明为 integer，填 1.5 在假设阶段就被 JSON Schema 拒绝，实现代理根本没被调用（F-026/F-102）。title 字段落成 YAML 路径本身，也说明这份产出未通过规范化解析。作者评语：这类东西没有 schema，就会变成管线后段一次静默类型强转（[blog L73](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/docs/auto-arch-tournament-blog-post.md#L73)）。schema 的字段级规则见 [/concepts/01-hypothesis-schema.md](../concepts/01-hypothesis-schema.md)。
 
 ## 「正确但更差」组：门全过的 −73.25%
 
@@ -83,7 +83,7 @@ r6s2 是全表唯一的 schema 失败（[L19](https://github.com/FeSens/auto-arc
 | r9s1 | Store-Slot-Aware Fetch Skid Queue | true/true | 166.23 | −58.19% |
 | r5s0 | Explicit MEM Byte-Lane Steering | true/true | 166.75 | −48.61% |
 
-接受规则视角见 [/concepts/09-accept-rule-outcomes.md](/concepts/09-accept-rule-outcomes.md)。
+接受规则视角见 [/concepts/09-accept-rule-outcomes.md](../concepts/09-accept-rule-outcomes.md)。
 
 ## cosim 组：5 个实现死在对拍门
 
@@ -97,7 +97,7 @@ r6s2 是全表唯一的 schema 失败（[L19](https://github.com/FeSens/auto-arc
 | [L66](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/cores/v1/experiments/log.jsonl#L66) | r22s1 | Replay-Assisted ALU Pair Dual Issue | cosim_failed: selftest.elf |
 | [L57](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/cores/v1/experiments/log.jsonl#L57) | r19s1 | Backend-Stall Shadow I-Fetch Prefetcher | cosim_failed: coremark.elf |
 
-前四个死在 selftest 普通 ELF 的全 RVFI trace 对拍，第五个连过 selftest 却死在 coremark.elf 的 CRC/迹门（两段短路口径 F-061）。r1s0 是本集唯一「死后成名」的案例——约两小时后改写为 r6s0 拿下 +15.7%，完整故事见 [/examples/00-cold-div-reincarnation.md](/examples/00-cold-div-reincarnation.md)。对拍机制见 [/concepts/06-cosim-iss.md](/concepts/06-cosim-iss.md)。
+前四个死在 selftest 普通 ELF 的全 RVFI trace 对拍，第五个连过 selftest 却死在 coremark.elf 的 CRC/迹门（两段短路口径 F-061）。r1s0 是本集唯一「死后成名」的案例——约两小时后改写为 r6s0 拿下 +15.7%，完整故事见 [/examples/00-cold-div-reincarnation.md](00-cold-div-reincarnation.md)。对拍机制见 [/concepts/06-cosim-iss.md](../concepts/06-cosim-iss.md)。
 
 ## placement 组：4 个 structural 存储尝试只活 0-1 个种子
 
@@ -110,7 +110,7 @@ r6s2 是全表唯一的 schema 失败（[L19](https://github.com/FeSens/auto-arc
 | [L48](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/cores/v1/experiments/log.jsonl#L48) | r16s1 | Same-Cycle Store Slot Refill | [None, None, None] |
 | [L72](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/cores/v1/experiments/log.jsonl#L72) | r24s1 | Replay-Fed Memory Plus ADDI Pair Issue | [49.43, None, None] |
 
-规则是 3 个 nextpnr 种子至少 2 个布局成功才给分；单幸存者的中位数不被承认（F-068/F-071）。r24s1 最直白：唯一布通的种子也只有 49.43 MHz，另两个直接失败——这不是坏运气，是设计在该器件上的物理现实。3-seed 与中位数口径见 [/concepts/07-fpga-fitness.md](/concepts/07-fpga-fitness.md)。
+规则是 3 个 nextpnr 种子至少 2 个布局成功才给分；单幸存者的中位数不被承认（F-068/F-071）。r24s1 最直白：唯一布通的种子也只有 49.43 MHz，另两个直接失败——这不是坏运气，是设计在该器件上的物理现实。3-seed 与中位数口径见 [/concepts/07-fpga-fitness.md](../concepts/07-fpga-fitness.md)。
 
 ## 对照组的失败：135 次零接受与一次 42 连坏
 
@@ -125,7 +125,7 @@ r6s2 是全表唯一的 schema 失败（[L19](https://github.com/FeSens/auto-arc
 
 per-rep 三行（[L219-L221](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/bench/LEADERBOARD.md#L219-L221)）均为 1 acc/0 rej/45 brk、282.8 → 282.8。但这 135 的**计数口径被播种污染**：V2 披露 V1 random 实为 "3 draws repeated 45 times"（[v2.html L364-L365](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/site/v2.html#L364-L365)）；修复后 V2 的 135 次独立抽取仍是 0 接受——117 次挂 formal、12 次挂 cosim、6 次过全门但 no-op（[v2.html L242-L247](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/site/v2.html#L242-L247)，F-121）。引用裁决（K-6）：**「盲改不产生胜场」的结论成立，但证据应引 V2 独立抽取版，不引 V1 的 135 重复计数。**
 
-static 对照则展示了一次 harness 侧事故：rep1 = 1acc/3rej/42 hypothesis_gen_failed，rep2 = 1acc/45rej/0brk（[L222-L223](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/bench/LEADERBOARD.md#L222-L223)，F-113）。static 是不产假设、不改 RTL 的空操作桩（F-031），健康形态应如 rep2：过门后以不变 fitness 被记 45 regression；rep1 的 42 连坏是桩/环境事故（F-113 标 INCIDENT），不解读为模型能力。harness 故障方向与遥测见 [/concepts/16-harness-reliability.md](/concepts/16-harness-reliability.md)。
+static 对照则展示了一次 harness 侧事故：rep1 = 1acc/3rej/42 hypothesis_gen_failed，rep2 = 1acc/45rej/0brk（[L222-L223](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/bench/LEADERBOARD.md#L222-L223)，F-113）。static 是不产假设、不改 RTL 的空操作桩（F-031），健康形态应如 rep2：过门后以不变 fitness 被记 45 regression；rep1 的 42 连坏是桩/环境事故（F-113 标 INCIDENT），不解读为模型能力。harness 故障方向与遥测见 [/concepts/16-harness-reliability.md](../concepts/16-harness-reliability.md)。
 
 ## 总表：失败类型 → 拦截点 → 是否假失败
 
@@ -139,16 +139,16 @@ static 对照则展示了一次 harness 侧事故：rep1 = 1acc/3rej/42 hypothes
 | V1 random formal ×135 | riscv-formal | L159-L163 | 失败真实，计数口径污染（K-6）；以 V2 135 独立抽取为准（F-121） |
 | static rep1 hyp_gen ×42 | （无门可拦）对照桩事故 | L222 | 是 harness 侧事故，rep2 恢复即反证（F-113） |
 
-读这张表的要点：前六行都是真拒绝而非误杀——验证器的设计取向是「宁可假失败、不可假通过」，故障方向只能产生假失败、不能产生假通过（F-005 的 verifier 论点，事故方向分析见 F-126 与 [/concepts/16-harness-reliability.md](/concepts/16-harness-reliability.md)）；唯一需要加注的是测量口径（K-6）与 harness 事故（F-113/F-126），它们影响证据表述，不改变结论方向。
+读这张表的要点：前六行都是真拒绝而非误杀——验证器的设计取向是「宁可假失败、不可假通过」，故障方向只能产生假失败、不能产生假通过（F-005 的 verifier 论点，事故方向分析见 F-126 与 [/concepts/16-harness-reliability.md](../concepts/16-harness-reliability.md)）；唯一需要加注的是测量口径（K-6）与 harness 事故（F-113/F-126），它们影响证据表述，不改变结论方向。
 
 ## 相关概念与示例
 
-- [/concepts/03-worktree-sandbox.md](/concepts/03-worktree-sandbox.md)：白名单、指纹与「评测前拒绝」
-- [/concepts/05-formal-altops.md](/concepts/05-formal-altops.md)：random 135 次首挂的 formal 门证明了什么
-- [/concepts/09-accept-rule-outcomes.md](/concepts/09-accept-rule-outcomes.md)：三结果类与 −73% 为什么必须丢
-- [/concepts/14-v1-leaderboard.md](/concepts/14-v1-leaderboard.md)：失败模式谱与两个对照的完整排行口径
-- [/concepts/15-v2-holdout.md](/concepts/15-v2-holdout.md)：135 次独立抽取与 V1/V2 不可比
-- [/concepts/16-harness-reliability.md](/concepts/16-harness-reliability.md)：故障方向、事故标注与遥测重建
-- [/examples/00-cold-div-reincarnation.md](/examples/00-cold-div-reincarnation.md)：cosim 组 r1s0 的后文——同一想法如何改写为 +15.7% 胜场
-- [/examples/01-opus-983-rep.md](/examples/01-opus-983-rep.md)：同一份 LEADERBOARD 的胜方视角——983.2 rep 如何把 22% pass-rate 与 +248% 增益并列读
-- [/examples/index.md](/examples/index.md)：HWE Bench 束示例索引与三篇的阅读路径
+- [/concepts/03-worktree-sandbox.md](../concepts/03-worktree-sandbox.md)：白名单、指纹与「评测前拒绝」
+- [/concepts/05-formal-altops.md](../concepts/05-formal-altops.md)：random 135 次首挂的 formal 门证明了什么
+- [/concepts/09-accept-rule-outcomes.md](../concepts/09-accept-rule-outcomes.md)：三结果类与 −73% 为什么必须丢
+- [/concepts/14-v1-leaderboard.md](../concepts/14-v1-leaderboard.md)：失败模式谱与两个对照的完整排行口径
+- [/concepts/15-v2-holdout.md](../concepts/15-v2-holdout.md)：135 次独立抽取与 V1/V2 不可比
+- [/concepts/16-harness-reliability.md](../concepts/16-harness-reliability.md)：故障方向、事故标注与遥测重建
+- [/examples/00-cold-div-reincarnation.md](00-cold-div-reincarnation.md)：cosim 组 r1s0 的后文——同一想法如何改写为 +15.7% 胜场
+- [/examples/01-opus-983-rep.md](01-opus-983-rep.md)：同一份 LEADERBOARD 的胜方视角——983.2 rep 如何把 22% pass-rate 与 +248% 增益并列读
+- [/examples/index.md](index.md)：HWE Bench 束示例索引与三篇的阅读路径

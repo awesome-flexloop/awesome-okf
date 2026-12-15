@@ -52,7 +52,7 @@ device 分支（F-bc-007）是 EmbeddingModel 最复杂的一段构造逻辑：
 
 device 确定后依次执行：`use_fp16=True` 时 `model.half()`；随后 `model.eval()` 并 `model.to(self.device)`；若 `num_gpus>1` 则以 `torch.nn.DataParallel` 包装（F-bc-008）。
 
-**注意 xpu 分支是 EmbeddingModel 独有**——`RerankerModel` 的 device 分支没有 xpu 支持（F-bc-014），两个类在硬件适配上并不对称，详见 [/concepts/02-reranker-model.md](/concepts/02-reranker-model.md) 的对比。
+**注意 xpu 分支是 EmbeddingModel 独有**——`RerankerModel` 的 device 分支没有 xpu 支持（F-bc-014），两个类在硬件适配上并不对称，详见 [/concepts/02-reranker-model.md](02-reranker-model.md) 的对比。
 
 ## encode 数据流
 
@@ -73,7 +73,7 @@ encode(
 
 1. **多卡 batch 放大**：`num_gpus>1` 时 `batch_size` 先乘以 `num_gpus`（F-bc-012）。
 2. **输入规范化**：`str` 输入先转为单元素 list（F-bc-010）。
-3. **指令前缀拼接**：`query_instruction` 为非空字符串时，拼接为每条句子的前缀（F-bc-010）。对 BCE 自家模型应留空——README 声明 "does not need specific instructions"（F-bc-028）；该参数主要为第三方模型（BGE/e5）的适配而设，背景见 [/concepts/03-query-instruction.md](/concepts/03-query-instruction.md)。
+3. **指令前缀拼接**：`query_instruction` 为非空字符串时，拼接为每条句子的前缀（F-bc-010）。对 BCE 自家模型应留空——README 声明 "does not need specific instructions"（F-bc-028）；该参数主要为第三方模型（BGE/e5）的适配而设，背景见 [/concepts/03-query-instruction.md](03-query-instruction.md)。
 4. **分词**：按 batch 调用 `tokenizer(padding=True, truncation=True, max_length=max_length, return_tensors="pt")`，并将输入移至 device（F-bc-010）。`max_length=512` 为默认截断上限。
 5. **前向推理**：`self.model(**inputs_on_device, return_dict=True)`。
 6. **pooling**（F-bc-011）：
@@ -111,6 +111,6 @@ embeddings = model.encode(
 
 ## 相关概念
 
-- [/concepts/00-quickstart.md](/concepts/00-quickstart.md) — 安装与三种调用路径
-- [/concepts/02-reranker-model.md](/concepts/02-reranker-model.md) — RerankerModel（device 支持不对称的对照）
-- [/concepts/03-query-instruction.md](/concepts/03-query-instruction.md) — query_instruction 与指令字典
+- [/concepts/00-quickstart.md](00-quickstart.md) — 安装与三种调用路径
+- [/concepts/02-reranker-model.md](02-reranker-model.md) — RerankerModel（device 支持不对称的对照）
+- [/concepts/03-query-instruction.md](03-query-instruction.md) — query_instruction 与指令字典

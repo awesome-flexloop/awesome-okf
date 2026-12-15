@@ -106,7 +106,7 @@ src/swerex/
 | `exception_handler` | `server.py:105` | F-076 |
 | `main` | `server.py:193` | F-079 |
 
-完整事实清单（F-001 ~ F-114）见 [spec/facts.md](/spec/facts.md)，其中每条均带文件路径与行号。
+完整事实清单（F-001 ~ F-114）见 [spec/facts.md](../spec/facts.md)，其中每条均带文件路径与行号。
 
 ## 数据契约（Pydantic 模型）
 
@@ -122,6 +122,6 @@ src/swerex/
 
 ## 相关文档
 
-- [官方文档信源](/references/official-docs-source.md)
-- [验证报告](/references/verification.md)
-- [源码地图概念篇](/concepts/08-source-map.md)
+- [官方文档信源](official-docs-source.md)
+- [验证报告](verification.md)
+- [源码地图概念篇](../concepts/08-source-map.md)

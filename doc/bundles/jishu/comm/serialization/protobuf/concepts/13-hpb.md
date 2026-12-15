@@ -16,7 +16,7 @@ sources:
     title: "protobuf 仓库结构与构建系统信源"
 ---
 
-hpb 是 C++ 的多后端（multibackend）API 层：同一套模板 API 在编译期按 `HPB_INTERNAL_BACKEND` 宏选择 upb 轻量内核或 C++ 全功能内核（F-RT-059），配合 hpb_generator 代码生成器（以 protoc 插件身份实现）形成完整的开发闭环。它是"双运行时内核"洞察在 C++ 侧的体现——与 Rust 的 kernel 编译开关（见 [upb 内核与 Rust 双 kernel 运行时](/concepts/12-upb-and-rust-runtime.md)）互为印证。本篇从模板 API 讲到后端选择、代理技巧、错误体系与生成器。
+hpb 是 C++ 的多后端（multibackend）API 层：同一套模板 API 在编译期按 `HPB_INTERNAL_BACKEND` 宏选择 upb 轻量内核或 C++ 全功能内核（F-RT-059），配合 hpb_generator 代码生成器（以 protoc 插件身份实现）形成完整的开发闭环。它是"双运行时内核"洞察在 C++ 侧的体现——与 Rust 的 kernel 编译开关（见 [upb 内核与 Rust 双 kernel 运行时](12-upb-and-rust-runtime.md)）互为印证。本篇从模板 API 讲到后端选择、代理技巧、错误体系与生成器。
 
 ## hpb 顶层结构
 
@@ -26,7 +26,7 @@ hpb/ 顶层文件：hpb.h、arena.h、status.h、status.cc、status_test.cc、mu
 
 hpb.h（namespace hpb）模板函数（F-RT-056）：`CreateMessage<T>(Arena&)`、`CloneMessage<T>(Ptr<T>, Arena&)`、`DeepCopy`（3 个重载）、`ClearMessage<T>`、`Parse<T>(absl::string_view, ParseOptions)` 返回 `hpb::StatusOr<T>`、`Parse(internal::PtrOrRaw<T>, bytes, ExtensionRegistry&)`、`Serialize<T>` 返回 `absl::StatusOr<absl::string_view>`；按 `HPB_INTERNAL_BACKEND` 包含 `hpb/backend/upb/upb.h` 或 `hpb/backend/cpp/cpp.h`——每个 API 调用都在编译期绑定到选定后端。
 
-Arena 适配（F-RT-057）：`class Arena` 构造 `Arena()`、`Arena(char* initial_block, size_t size)`、`explicit Arena(size_t size_hint)`；upb 后端下提供 `Fuse(Arena&)`、`IsFused(Arena&)`、`RefArena(const Arena&)`；内部成员 `backend::Arena arena_`，`friend struct hpb::internal::PrivateAccess`（Arena 融合语义见 [Arena 内存管理](/concepts/04-arena-memory-management.md)）。
+Arena 适配（F-RT-057）：`class Arena` 构造 `Arena()`、`Arena(char* initial_block, size_t size)`、`explicit Arena(size_t size_hint)`；upb 后端下提供 `Fuse(Arena&)`、`IsFused(Arena&)`、`RefArena(const Arena&)`；内部成员 `backend::Arena arena_`，`friend struct hpb::internal::PrivateAccess`（Arena 融合语义见 [Arena 内存管理](04-arena-memory-management.md)）。
 
 扩展访问（F-RT-062）：`class ExtensionRegistry`（extension.h L38）及模板函数组 GetExtension/SetExtension/HasExtension/ClearExtension（L98-192 区间的 8 个模板签名，含 `DeductionBarrier` 形参的写法——用于阻止模板参数推导的隔离类型）。
 
@@ -79,7 +79,7 @@ template <typename T> class StatusOr {
 
 ## hpb_generator：以插件身份实现
 
-hpb_generator/ 目录（F-RT-065、F-REPO-018）含 generator.h/.cc、protoc-gen-hpb.cc、context.h、gen_accessors.h/.cc、gen_enums.h/.cc、gen_extensions.h/.cc、gen_messages.h/.cc、gen_repeated_fields.h/.cc、gen_utils.h/.cc、keywords.h/.cc、names.h/.cc、README.md、tests/。生成流水线按构件拆分为五个模块：gen_accessors（访问器）、gen_enums（枚举）、gen_extensions（扩展）、gen_messages（消息）、gen_repeated_fields（repeated 字段），各自 .h/.cc 成对；keywords.h/.cc 处理 C++ 关键字冲突转义，names.h/.cc 承担命名解析，gen_utils.h/.cc 提供共享工具。插件入口是 protoc-gen-hpb.cc——按 "protoc-gen-" 前缀命名规则被 `--hpb_out` 发现（见 [插件协议（plugin.proto）](/concepts/10-plugin-protocol.md)）。
+hpb_generator/ 目录（F-RT-065、F-REPO-018）含 generator.h/.cc、protoc-gen-hpb.cc、context.h、gen_accessors.h/.cc、gen_enums.h/.cc、gen_extensions.h/.cc、gen_messages.h/.cc、gen_repeated_fields.h/.cc、gen_utils.h/.cc、keywords.h/.cc、names.h/.cc、README.md、tests/。生成流水线按构件拆分为五个模块：gen_accessors（访问器）、gen_enums（枚举）、gen_extensions（扩展）、gen_messages（消息）、gen_repeated_fields（repeated 字段），各自 .h/.cc 成对；keywords.h/.cc 处理 C++ 关键字冲突转义，names.h/.cc 承担命名解析，gen_utils.h/.cc 提供共享工具。插件入口是 protoc-gen-hpb.cc——按 "protoc-gen-" 前缀命名规则被 `--hpb_out` 发现（见 [插件协议（plugin.proto）](10-plugin-protocol.md)）。
 
 generator.h 在 `namespace google::protobuf::hpb_generator` 下声明 `class Generator : public protoc::CodeGenerator`（`namespace protoc = ::google::protobuf::compiler`，F-RT-066）——它不是 main.cc 里的内置注册项，而是标准 protoc 插件。context.h 定义 `struct Options` 与 `class Context final`（F-RT-067）承载生成上下文。
 
@@ -89,7 +89,7 @@ generator.h 在 `namespace google::protobuf::hpb_generator` 下声明 `class Gen
 
 ## 相关概念
 
-- [upb 内核与 Rust 双 kernel 运行时](/concepts/12-upb-and-rust-runtime.md) —— 双内核洞察的 Rust 侧对应
-- [插件协议（plugin.proto）](/concepts/10-plugin-protocol.md) —— hpb_generator 的通信协议
-- [Python 运行时（upb C 扩展）](/concepts/11-python-runtime.md) —— upb 内核的另一绑定形态
-- [Arena 内存管理](/concepts/04-arena-memory-management.md) —— Fuse/IsFused 的内存语义
+- [upb 内核与 Rust 双 kernel 运行时](12-upb-and-rust-runtime.md) —— 双内核洞察的 Rust 侧对应
+- [插件协议（plugin.proto）](10-plugin-protocol.md) —— hpb_generator 的通信协议
+- [Python 运行时（upb C 扩展）](11-python-runtime.md) —— upb 内核的另一绑定形态
+- [Arena 内存管理](04-arena-memory-management.md) —— Fuse/IsFused 的内存语义

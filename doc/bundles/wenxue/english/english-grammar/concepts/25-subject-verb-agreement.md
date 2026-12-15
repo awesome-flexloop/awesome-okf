@@ -481,15 +481,15 @@ No less than 和 as well as 一样是比较级的连词，主语动词一致性�
 
 ### 前置知识
 
-- [24 关系从句](/concepts/24-relative-clauses.md) — 分裂句 it is … that … 中关系从句的主语单复数须视先行词而定
+- [24 关系从句](24-relative-clauses.md) — 分裂句 it is … that … 中关系从句的主语单复数须视先行词而定
 
 ### 进阶拓展
 
-- [26 倒装句](/concepts/26-inversion.md) — 同属句法综合应用篇的修辞句型，完成主谓一致后进入倒装规则
+- [26 倒装句](26-inversion.md) — 同属句法综合应用篇的修辞句型，完成主谓一致后进入倒装规则
 
 ### 关联参考
 
-- [20 对等连词](/concepts/20-coordinate-conjunctions.md) — and/or/either…or/neither…nor 连接主语时的单复数判断依据
-- [18 动名词](/concepts/18-gerunds.md) — 动名词作主语时动词用单数
-- [19 不定式短语](/concepts/19-infinitives.md) — 不定式短语作主语时动词用单数
-- [22 名词从句](/concepts/22-noun-clauses.md) — 名词从句作主语时动词用单数
+- [20 对等连词](20-coordinate-conjunctions.md) — and/or/either…or/neither…nor 连接主语时的单复数判断依据
+- [18 动名词](18-gerunds.md) — 动名词作主语时动词用单数
+- [19 不定式短语](19-infinitives.md) — 不定式短语作主语时动词用单数
+- [22 名词从句](22-noun-clauses.md) — 名词从句作主语时动词用单数

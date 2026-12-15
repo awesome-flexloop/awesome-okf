@@ -201,9 +201,9 @@ AI 组件对资源要求较高，建议在 T5AI 或 ESP32-S3 等具备足够 RAM
 
 ## 相关概念
 
-- [TuyaOpen IoT 框架概览](/concepts/00-overview.md)
-- [P2P 通信](/concepts/07-p2p-communication.md)
-- [外设驱动](/concepts/10-peripherals.md)
-- [第三方库集成](/concepts/05-third-party-libs.md)（LVGL/MicroPython）
-- [BSP 板级支持](/concepts/09-board-support.md)
-- [IoT 开发完整工作流](/concepts/14-iot-workflow.md)
+- [TuyaOpen IoT 框架概览](00-overview.md)
+- [P2P 通信](07-p2p-communication.md)
+- [外设驱动](10-peripherals.md)
+- [第三方库集成](05-third-party-libs.md)（LVGL/MicroPython）
+- [BSP 板级支持](09-board-support.md)
+- [IoT 开发完整工作流](14-iot-workflow.md)

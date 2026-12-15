@@ -944,13 +944,13 @@ After the stroke, John is not <u>the man</u> <u>who he used to be</u>. 先行词
 
 ### 前置知识
 
-- [23 副词从句](/concepts/23-adverb-clauses.md) — 副词从句外加连词的构造，与关系从句内含改写的构造形成对比
+- [23 副词从句](23-adverb-clauses.md) — 副词从句外加连词的构造，与关系从句内含改写的构造形成对比
 
 ### 进阶拓展
 
-- [28 关系从句简化](/concepts/28-reduced-relative-clauses.md) — 关系从句如何省略关系词与 be 动词，简化为分词等结构
+- [28 关系从句简化](28-reduced-relative-clauses.md) — 关系从句如何省略关系词与 be 动词，简化为分词等结构
 
 ### 关联参考
 
-- [22 名词从句](/concepts/22-noun-clauses.md) — 复合关系代词引导的从句升格为名词从句，「厘清混淆点」一节与名词从句直接对比
-- [13 分词](/concepts/13-participles.md) — 分词作形容词的用法是关系从句省略简化后的产物
+- [22 名词从句](22-noun-clauses.md) — 复合关系代词引导的从句升格为名词从句，「厘清混淆点」一节与名词从句直接对比
+- [13 分词](13-participles.md) — 分词作形容词的用法是关系从句省略简化后的产物

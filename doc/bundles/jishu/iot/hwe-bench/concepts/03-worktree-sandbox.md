@@ -67,15 +67,15 @@ don't-touch 清单覆盖 tools/、schemas/、formal 六件、formal/riscv-formal
 
 ## 实测三次越权：全部在评测前拒绝
 
-v1 运行中沙箱抓到三次真实越权：r4s0、r9s0、r24s0 三个槽都试图新增白名单之外的 `test/_helpers.py`，全部在任何评测运行之前被拒绝，计入 9 个 broken（F-044，log.jsonl L11/L26/L71）。失败实例见 [/examples/02-failure-gallery.md](/examples/02-failure-gallery.md)。
+v1 运行中沙箱抓到三次真实越权：r4s0、r9s0、r24s0 三个槽都试图新增白名单之外的 `test/_helpers.py`，全部在任何评测运行之前被拒绝，计入 9 个 broken（F-044，log.jsonl L11/L26/L71）。失败实例见 [/examples/02-failure-gallery.md](../examples/02-failure-gallery.md)。
 
 ## 边界：防文件篡改，不防测量契约漏洞
 
-沙箱回答的问题是「agent 有没有改考题」：契约文件、formal 检出、EDA 二进制都在指纹内，且整套机制 fail-closed——任何不一致一律判 `broken: sandbox_violation`（F-041），可疑候选不会被放行。它不回答「测量夹具本身有没有契约漏洞」。作者在研究日记中报告了一例后者：core_bench 把 imem/dmem Ready tie 成 1'b1，使「只在 ready 为低时作用」的停顿逻辑被常量折叠出时序网表——周期收益计入、面积时序成本为零（r9s1，fitness 695.16，作者报告，F-079）。这类缺口不在路径沙箱覆盖面内，属于 FPGA 测量契约与接受规则的边界（见[概念 07](/concepts/07-fpga-fitness.md)与[概念 16](/concepts/16-harness-reliability.md)）。
+沙箱回答的问题是「agent 有没有改考题」：契约文件、formal 检出、EDA 二进制都在指纹内，且整套机制 fail-closed——任何不一致一律判 `broken: sandbox_violation`（F-041），可疑候选不会被放行。它不回答「测量夹具本身有没有契约漏洞」。作者在研究日记中报告了一例后者：core_bench 把 imem/dmem Ready tie 成 1'b1，使「只在 ready 为低时作用」的停顿逻辑被常量折叠出时序网表——周期收益计入、面积时序成本为零（r9s1，fitness 695.16，作者报告，F-079）。这类缺口不在路径沙箱覆盖面内，属于 FPGA 测量契约与接受规则的边界（见[概念 07](07-fpga-fitness.md)与[概念 16](16-harness-reliability.md)）。
 
 ## 相关概念
 
-- [假设即数据：JSON Schema、五类 hypothesis 与 ID 账本](/concepts/01-hypothesis-schema.md)
-- [一轮编排：N 槽锦标赛、四个角色与门的短路顺序](/concepts/02-round-orchestration.md)
-- [FPGA 门：3-seed 中位数、fitness 公式与反常量折叠夹具](/concepts/07-fpga-fitness.md)
-- [harness 可靠性：故障方向、遥测与沙箱事故复盘](/concepts/16-harness-reliability.md)
+- [假设即数据：JSON Schema、五类 hypothesis 与 ID 账本](01-hypothesis-schema.md)
+- [一轮编排：N 槽锦标赛、四个角色与门的短路顺序](02-round-orchestration.md)
+- [FPGA 门：3-seed 中位数、fitness 公式与反常量折叠夹具](07-fpga-fitness.md)
+- [harness 可靠性：故障方向、遥测与沙箱事故复盘](16-harness-reliability.md)

@@ -18,7 +18,7 @@ sources:
 
 如果说《黄帝内经》立下"治未病"的命题，那么把它写成一套可操作的日常守则的，是唐代医家孙思邈。孙思邈卒于唐永淳元年（682 年），生年有 541 年与 581 年两说，多数学者持 581-682 之说。《备急千金要方》30 卷成书于唐永徽三年（652 年），书名取自"人命至重，有贵千金"——全书 232 门、载方论 5300 余首，是一部面向实践的大部头医书；卷一开篇即为"大医习业""大医精诚"，后者已成中医医德传统中的经典文本。
 
-![唐代白发长须的老医者背负药篓、手持药锄、腰悬葫芦，在山间采药。](/_static/bundles/yixue/yangsheng/yangsheng-classics-reading/images/sun-simiao-herbs.jpg)
+![唐代白发长须的老医者背负药篓、手持药锄、腰悬葫芦，在山间采药。](../../../../../_static/bundles/yixue/yangsheng/yangsheng-classics-reading/images/sun-simiao-herbs.jpg)
 
 ## 养性为什么在第 27 卷
 

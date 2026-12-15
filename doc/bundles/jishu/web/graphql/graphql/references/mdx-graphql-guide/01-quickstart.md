@@ -863,4 +863,4 @@ A: 确保部署平台支持 Next.js Route Handlers（Vercel/Netlify 开箱即用
 
 ---
 
-← 上一章：[概述与核心概念](00-overview.md) | [目录](README.md) | 下一章：[查询组件开发](02-query-components.md) →
+← 上一章：[概述与核心概念](00-overview.md) | [目录](../../../../../../../../README.md) | 下一章：[查询组件开发](02-query-components.md) →

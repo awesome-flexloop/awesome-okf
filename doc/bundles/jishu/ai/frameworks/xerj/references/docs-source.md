@@ -72,33 +72,33 @@ XERJ 的文档站不是独立维护的站点仓库——它由**同一个仓库�
 
 | 页面 | 本知识包由哪篇文档承接 |
 |---|---|
-| `index.html` | [00 整体架构](/concepts/00-overview.md)（定位与导航哲学） |
-| `quickstart.html` | [01 安装与快速上手](/concepts/01-getting-started.md) |
-| `install.html` | [01 安装与快速上手](/concepts/01-getting-started.md) |
-| `migration-from-es.html` | [04 从 Elasticsearch 迁移的评估路径](/examples/04-migration-from-elasticsearch.md) + [07 ES 兼容与基准诚实性](/concepts/07-es-compat-and-benchmarks.md) |
-| `cli.html` | [12 配置与环境变量](/concepts/12-config-and-environment.md) |
-| `config.html` | [12 配置与环境变量](/concepts/12-config-and-environment.md) |
-| `env.html` | [12 配置与环境变量](/concepts/12-config-and-environment.md) |
-| `api-native.html` | [12 配置与环境变量](/concepts/12-config-and-environment.md)（原生表面清单） |
-| `api-es-compat.html` | [04 检索路径与响应裁剪](/concepts/04-search-query-path.md) + [07](/concepts/07-es-compat-and-benchmarks.md) |
-| `queries.html` | [09 查询类型与聚合](/concepts/09-query-types-and-aggregations.md) |
-| `aggregations.html` | [09 查询类型与聚合](/concepts/09-query-types-and-aggregations.md) |
-| `analyzers.html` | [10 分析器与摄取管线](/concepts/10-analyzers-and-ingest.md) |
-| `vectors.html` | [05 向量、嵌入与混合检索](/concepts/05-vector-and-hybrid.md) |
-| `ingest.html` | [10 分析器与摄取管线](/concepts/10-analyzers-and-ingest.md) |
-| `storage.html` | [11 存储、压缩与集群现状](/concepts/11-storage-compression-clustering.md) |
-| `compression.html` | [11 存储、压缩与集群现状](/concepts/11-storage-compression-clustering.md) |
-| `clustering.html` | [11 存储、压缩与集群现状](/concepts/11-storage-compression-clustering.md) |
-| `metrics.html` | [13 生产运维与排障](/concepts/13-operations-and-troubleshooting.md) |
-| `security.html` | [12 配置与环境变量](/concepts/12-config-and-environment.md) |
-| `operations.html` | [13 生产运维与排障](/concepts/13-operations-and-troubleshooting.md) |
-| `backup-restore.html` | [13 生产运维与排障](/concepts/13-operations-and-troubleshooting.md) |
-| `upgrades.html` | [13 生产运维与排障](/concepts/13-operations-and-troubleshooting.md) |
-| `troubleshooting.html` | [13 生产运维与排障](/concepts/13-operations-and-troubleshooting.md) |
-| `playbooks/*.html` | [05 官方文档地图与选型](/examples/05-official-docs-map.md) |
-| `recipes/*.html` | [05 官方文档地图与选型](/examples/05-official-docs-map.md) |
-| `corpus-hub.html` | [08 参考编码与语料库](/concepts/08-reference-coding.md) |
-| `agents/*.html` | [03 MCP 智能体接口](/concepts/03-mcp-agent-surface.md) + [06 智能体记忆与第二大脑](/concepts/06-agent-memory-and-brain.md) |
+| `index.html` | [00 整体架构](../concepts/00-overview.md)（定位与导航哲学） |
+| `quickstart.html` | [01 安装与快速上手](../concepts/01-getting-started.md) |
+| `install.html` | [01 安装与快速上手](../concepts/01-getting-started.md) |
+| `migration-from-es.html` | [04 从 Elasticsearch 迁移的评估路径](../examples/04-migration-from-elasticsearch.md) + [07 ES 兼容与基准诚实性](../concepts/07-es-compat-and-benchmarks.md) |
+| `cli.html` | [12 配置与环境变量](../concepts/12-config-and-environment.md) |
+| `config.html` | [12 配置与环境变量](../concepts/12-config-and-environment.md) |
+| `env.html` | [12 配置与环境变量](../concepts/12-config-and-environment.md) |
+| `api-native.html` | [12 配置与环境变量](../concepts/12-config-and-environment.md)（原生表面清单） |
+| `api-es-compat.html` | [04 检索路径与响应裁剪](../concepts/04-search-query-path.md) + [07](../concepts/07-es-compat-and-benchmarks.md) |
+| `queries.html` | [09 查询类型与聚合](../concepts/09-query-types-and-aggregations.md) |
+| `aggregations.html` | [09 查询类型与聚合](../concepts/09-query-types-and-aggregations.md) |
+| `analyzers.html` | [10 分析器与摄取管线](../concepts/10-analyzers-and-ingest.md) |
+| `vectors.html` | [05 向量、嵌入与混合检索](../concepts/05-vector-and-hybrid.md) |
+| `ingest.html` | [10 分析器与摄取管线](../concepts/10-analyzers-and-ingest.md) |
+| `storage.html` | [11 存储、压缩与集群现状](../concepts/11-storage-compression-clustering.md) |
+| `compression.html` | [11 存储、压缩与集群现状](../concepts/11-storage-compression-clustering.md) |
+| `clustering.html` | [11 存储、压缩与集群现状](../concepts/11-storage-compression-clustering.md) |
+| `metrics.html` | [13 生产运维与排障](../concepts/13-operations-and-troubleshooting.md) |
+| `security.html` | [12 配置与环境变量](../concepts/12-config-and-environment.md) |
+| `operations.html` | [13 生产运维与排障](../concepts/13-operations-and-troubleshooting.md) |
+| `backup-restore.html` | [13 生产运维与排障](../concepts/13-operations-and-troubleshooting.md) |
+| `upgrades.html` | [13 生产运维与排障](../concepts/13-operations-and-troubleshooting.md) |
+| `troubleshooting.html` | [13 生产运维与排障](../concepts/13-operations-and-troubleshooting.md) |
+| `playbooks/*.html` | [05 官方文档地图与选型](../examples/05-official-docs-map.md) |
+| `recipes/*.html` | [05 官方文档地图与选型](../examples/05-official-docs-map.md) |
+| `corpus-hub.html` | [08 参考编码与语料库](../concepts/08-reference-coding.md) |
+| `agents/*.html` | [03 MCP 智能体接口](../concepts/03-mcp-agent-surface.md) + [06 智能体记忆与第二大脑](../concepts/06-agent-memory-and-brain.md) |
 
 ## 相关参考
 

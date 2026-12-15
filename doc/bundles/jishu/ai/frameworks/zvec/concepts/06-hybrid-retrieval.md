@@ -84,7 +84,7 @@ reranker = DefaultLocalReRanker(
 final = reranker.rerank([candidates], topn=10)  # 第二阶段：Cross-Encoder 精排
 ```
 
-多向量融合变体：稠密 + 稀疏两路 Embedding → `RrfReRanker` 融合，见[混合检索实战示例](/examples/01-hybrid-search.md)。
+多向量融合变体：稠密 + 稀疏两路 Embedding → `RrfReRanker` 融合，见[混合检索实战示例](../examples/01-hybrid-search.md)。
 
 ## 写后立即可见与迭代遍历
 
@@ -94,4 +94,4 @@ final = reranker.rerank([candidates], topn=10)  # 第二阶段：Cross-Encoder �
 
 - [全文检索与过滤](05-fts-and-filter.md)：fts 与 filter 的语法细节
 - [Embedding 与 Reranker](07-embedding-reranker.md)：四种 Reranker 全景
-- [混合检索实战](/examples/01-hybrid-search.md)：端到端代码
+- [混合检索实战](../examples/01-hybrid-search.md)：端到端代码

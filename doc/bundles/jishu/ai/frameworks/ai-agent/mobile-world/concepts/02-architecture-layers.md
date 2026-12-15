@@ -145,7 +145,7 @@ env.get_task_score() → traj_logger.log_score → env.tear_down_task() → agen
 
 ## 相关概念
 
-- [/concepts/01-quickstart-installation.md](/concepts/01-quickstart-installation.md)——env 子命令的容器启动实操
-- [/concepts/05-runtime-controller.md](/concepts/05-runtime-controller.md)——JSONAction 模型与 AndroidController（/step 分发的另一端）
-- [/concepts/03-agent-registry.md](/concepts/03-agent-registry.md)——predict 返回 JSONAction 的 Agent 契约
-- [/concepts/06-eval-server-mcp.md](/concepts/06-eval-server-mcp.md)——runner 之上的集群编排层
+- [/concepts/01-quickstart-installation.md](01-quickstart-installation.md)——env 子命令的容器启动实操
+- [/concepts/05-runtime-controller.md](05-runtime-controller.md)——JSONAction 模型与 AndroidController（/step 分发的另一端）
+- [/concepts/03-agent-registry.md](03-agent-registry.md)——predict 返回 JSONAction 的 Agent 契约
+- [/concepts/06-eval-server-mcp.md](06-eval-server-mcp.md)——runner 之上的集群编排层

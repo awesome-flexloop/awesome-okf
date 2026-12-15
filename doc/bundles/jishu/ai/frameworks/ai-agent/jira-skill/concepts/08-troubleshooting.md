@@ -94,7 +94,7 @@ jira-search.py query "project = PROJ AND statusCategory = Done AND resolution is
 
 ## 相关概念
 
-- [安装与配置](/concepts/02-installation.md)：环境文件与凭证设置
-- [jira-communication 技能](/concepts/04-jira-communication.md)：脚本运行方式与目录结构
-- [JQL 查询语言](/concepts/06-jql.md)：查询语法与字段引用
-- [最佳实践与反模式](/concepts/07-best-practices.md)：resolution 字段处理与 dry-run 规范
+- [安装与配置](02-installation.md)：环境文件与凭证设置
+- [jira-communication 技能](04-jira-communication.md)：脚本运行方式与目录结构
+- [JQL 查询语言](06-jql.md)：查询语法与字段引用
+- [最佳实践与反模式](07-best-practices.md)：resolution 字段处理与 dry-run 规范

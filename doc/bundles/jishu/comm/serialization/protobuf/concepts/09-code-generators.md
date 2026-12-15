@@ -13,7 +13,7 @@ sources:
     title: "protoc 编译器信源"
 ---
 
-protoc 的语言扩展能力统一收敛在 CodeGenerator 抽象接口上：内置语言生成器在 main.cc 进程内注册（见 [protoc 命令行与编译管线](/concepts/07-protoc-command-line.md)），外部插件通过 stdin/stdout 协议获得完全相同的输入与协商机制（见 [插件协议](/concepts/10-plugin-protocol.md)）——两者唯一的差异是"进程内注册"还是"协议化通信"。本篇先讲接口契约，再逐一过 9 个内置生成器的目录结构与特色组件，并给出 edition 支持矩阵。
+protoc 的语言扩展能力统一收敛在 CodeGenerator 抽象接口上：内置语言生成器在 main.cc 进程内注册（见 [protoc 命令行与编译管线](07-protoc-command-line.md)），外部插件通过 stdin/stdout 协议获得完全相同的输入与协商机制（见 [插件协议](10-plugin-protocol.md)）——两者唯一的差异是"进程内注册"还是"协议化通信"。本篇先讲接口契约，再逐一过 9 个内置生成器的目录结构与特色组件，并给出 edition 支持矩阵。
 
 ## CodeGenerator 接口契约
 
@@ -79,7 +79,7 @@ class PROTOC_EXPORT GeneratorContext {
 typedef GeneratorContext OutputDirectory;
 ```
 
-OpenForInsert 与插入点（insertion point）机制配合，允许生成器向既有文件的指定位置追加内容——插件协议的 CodeGeneratorResponse.File.insertion_point 字段即映射到这里（见 [插件协议](/concepts/10-plugin-protocol.md)）。
+OpenForInsert 与插入点（insertion point）机制配合，允许生成器向既有文件的指定位置追加内容——插件协议的 CodeGeneratorResponse.File.insertion_point 字段即映射到这里（见 [插件协议](10-plugin-protocol.md)）。
 
 ## C++ 生成器（cpp/）
 
@@ -139,15 +139,15 @@ Kotlin 生成器（F-CMP-090）：目录文件 generator.h、generator.cc、file
 | KotlinGenerator | FEATURE_PROTO3_OPTIONAL \| FEATURE_SUPPORTS_EDITIONS | EDITION_PROTO2 | EDITION_2026 |
 | RBSGenerator | FEATURE_PROTO3_OPTIONAL（仅此一项） | （无 override） | （无 override） |
 
-除 RBSGenerator 外，全部生成器声明 GetMaximumEdition() = EDITION_2026、GetMinimumEdition() = EDITION_PROTO2，与编译器自身的 ProtocMinimumEdition()/ProtocMaximumEdition() 边界一致。RBSGenerator 是唯一的降级实例：只声明 FEATURE_PROTO3_OPTIONAL、不支持 editions，也没有 edition 区间 override（虚方法返回默认值 EDITION_UNKNOWN）。协商矩阵真实生效——protoc 的 EnforceEditionsSupport 会按生成器声明拒绝越界 edition 文件（见 [protoc 命令行与编译管线](/concepts/07-protoc-command-line.md)与 [Editions 特性系统](/concepts/15-editions-feature-system.md)）。
+除 RBSGenerator 外，全部生成器声明 GetMaximumEdition() = EDITION_2026、GetMinimumEdition() = EDITION_PROTO2，与编译器自身的 ProtocMinimumEdition()/ProtocMaximumEdition() 边界一致。RBSGenerator 是唯一的降级实例：只声明 FEATURE_PROTO3_OPTIONAL、不支持 editions，也没有 edition 区间 override（虚方法返回默认值 EDITION_UNKNOWN）。协商矩阵真实生效——protoc 的 EnforceEditionsSupport 会按生成器声明拒绝越界 edition 文件（见 [protoc 命令行与编译管线](07-protoc-command-line.md)与 [Editions 特性系统](15-editions-feature-system.md)）。
 
 ## 生成器统一接口洞察
 
-内置生成器与外部插件的关系可以概括为"同构"：两者共用 CodeGenerator::Generate 抽象与同一份 CodeGeneratorRequest/Response 协议；差异仅在于内置生成器在 main.cc 进程内通过 RegisterGenerator 注册，而插件通过 stdin/stdout 序列化协议通信（CommandLineInterface 中 GenerateBuiltInOutput 与 GeneratePluginOutput 是平行方法）。hpb_generator 的 `Generator : protoc::CodeGenerator`、Lua 的 `LuaGenerator : protoc::CodeGenerator`、Python 独立插件 plugin_main.cc 包装 `PluginMain(argc, argv, &generator)`——三者都是"用插件身份实现内置等价能力"的实例，详见[插件协议](/concepts/10-plugin-protocol.md)。
+内置生成器与外部插件的关系可以概括为"同构"：两者共用 CodeGenerator::Generate 抽象与同一份 CodeGeneratorRequest/Response 协议；差异仅在于内置生成器在 main.cc 进程内通过 RegisterGenerator 注册，而插件通过 stdin/stdout 序列化协议通信（CommandLineInterface 中 GenerateBuiltInOutput 与 GeneratePluginOutput 是平行方法）。hpb_generator 的 `Generator : protoc::CodeGenerator`、Lua 的 `LuaGenerator : protoc::CodeGenerator`、Python 独立插件 plugin_main.cc 包装 `PluginMain(argc, argv, &generator)`——三者都是"用插件身份实现内置等价能力"的实例，详见[插件协议](10-plugin-protocol.md)。
 
 ## 相关概念
 
-- [protoc 命令行与编译管线](/concepts/07-protoc-command-line.md) —— 生成器的注册与调用方
-- [插件协议（plugin.proto）](/concepts/10-plugin-protocol.md) —— 外部插件的同构协议
-- [Editions 特性系统](/concepts/15-editions-feature-system.md) —— edition 协商矩阵的机制背景
-- [Descriptor 体系与运行时反射](/concepts/03-descriptors-and-reflection.md) —— 生成器的输入数据模型
+- [protoc 命令行与编译管线](07-protoc-command-line.md) —— 生成器的注册与调用方
+- [插件协议（plugin.proto）](10-plugin-protocol.md) —— 外部插件的同构协议
+- [Editions 特性系统](15-editions-feature-system.md) —— edition 协商矩阵的机制背景
+- [Descriptor 体系与运行时反射](03-descriptors-and-reflection.md) —— 生成器的输入数据模型

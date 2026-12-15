@@ -13,7 +13,7 @@ sources:
     title: "protobuf-ci 仓库 CI 动作信源"
 ---
 
-Bazel 构建在 protobuf-ci 中有两条顶层执行路径：bazel（在宿主机 runner 上直接运行 Bazel）与 bazel-docker（在 docker 容器内运行 Bazel）。两者的 action.yml 里 name 字段同为 'Docker Bazel Run'、description 同为 'Run a Bazel-based docker image for Protobuf CI testing'（源码原文如此）。二者都经由 internal/bazel-setup 完成 BAZEL_FLAGS 基线与远程缓存装配，末尾都以 repository cache 保存收束；核心差异在于容器路径需要 /workspace/ 前缀的凭据与缓存挂载。字段级细节见 [/references/protobuf-ci-actions.md](/references/protobuf-ci-actions.md)。
+Bazel 构建在 protobuf-ci 中有两条顶层执行路径：bazel（在宿主机 runner 上直接运行 Bazel）与 bazel-docker（在 docker 容器内运行 Bazel）。两者的 action.yml 里 name 字段同为 'Docker Bazel Run'、description 同为 'Run a Bazel-based docker image for Protobuf CI testing'（源码原文如此）。二者都经由 internal/bazel-setup 完成 BAZEL_FLAGS 基线与远程缓存装配，末尾都以 repository cache 保存收束；核心差异在于容器路径需要 /workspace/ 前缀的凭据与缓存挂载。字段级细节见 [/references/protobuf-ci-actions.md](../references/protobuf-ci-actions.md)。
 
 ## bazel：宿主机执行路径
 
@@ -72,7 +72,7 @@ bazelisk（Bazel 版本管理器）自身缓存路径按 OS 决定：Linux `~/.c
 --remote_cache=https://storage.googleapis.com/protobuf-bazel-cache/protobuf/gha/${{ inputs.bazel-cache }}
 ```
 
-非 pull_request_target 事件再追加 `--remote_upload_local_results`，注释原句 "External runs should never write to our caches."。即：共享 GCS 远程缓存对外部 fork PR 只读、禁写，防止不可信构建污染缓存——这与 docker-run 的 release 镜像拦截（见 [04 篇](/concepts/04-docker-checkout-bash-actions.md)）同属一套 fork PR 安全策略。
+非 pull_request_target 事件再追加 `--remote_upload_local_results`，注释原句 "External runs should never write to our caches."。即：共享 GCS 远程缓存对外部 fork PR 只读、禁写，防止不可信构建污染缓存——这与 docker-run 的 release 镜像拦截（见 [04 篇](04-docker-checkout-bash-actions.md)）同属一套 fork PR 安全策略。
 
 ## repository cache save/restore 配对
 
@@ -90,6 +90,6 @@ internal/repository-cache-save 无 inputs，注释原句 "this action will only 
 
 ## 相关概念
 
-- [/concepts/01-repo-positioning-and-structure.md](/concepts/01-repo-positioning-and-structure.md) — 仓库定位与结构：可复用 CI 动作集合
-- [/concepts/03-ccache-sccache-actions.md](/concepts/03-ccache-sccache-actions.md) — ccache 与 sccache 编译缓存动作
-- [/concepts/05-composer-cross-compile-actions.md](/concepts/05-composer-cross-compile-actions.md) — composer-setup 与 cross-compile-protoc 专项动作
+- [/concepts/01-repo-positioning-and-structure.md](01-repo-positioning-and-structure.md) — 仓库定位与结构：可复用 CI 动作集合
+- [/concepts/03-ccache-sccache-actions.md](03-ccache-sccache-actions.md) — ccache 与 sccache 编译缓存动作
+- [/concepts/05-composer-cross-compile-actions.md](05-composer-cross-compile-actions.md) — composer-setup 与 cross-compile-protoc 专项动作

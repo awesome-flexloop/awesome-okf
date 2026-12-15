@@ -49,7 +49,7 @@ sources:
 
 ### 问答组
 
-核心路由 `POST /api/local_doc_qa/local_doc_chat`，入参面见 [/concepts/01-quick-start.md](/concepts/01-quick-start.md) 与 [/concepts/02-rag-pipeline.md](/concepts/02-rag-pipeline.md)；流式帧格式 `data: {json}\n\n` + 末帧 `[DONE]`，非流式返回单条 JSON，问答结果经 `add_qalog` 落 MySQL QALog 表（F-qa-039）。约束：`kb_ids` ≤ 20 个、`top_k` ≤ 100、`only_need_search_results` 与 `streaming` 不能同时为 True（F-qa-038）。
+核心路由 `POST /api/local_doc_qa/local_doc_chat`，入参面见 [/concepts/01-quick-start.md](01-quick-start.md) 与 [/concepts/02-rag-pipeline.md](02-rag-pipeline.md)；流式帧格式 `data: {json}\n\n` + 末帧 `[DONE]`，非流式返回单条 JSON，问答结果经 `add_qalog` 落 MySQL QALog 表（F-qa-039）。约束：`kb_ids` ≤ 20 个、`top_k` ≤ 100、`only_need_search_results` 与 `streaming` 不能同时为 True（F-qa-038）。
 
 ## 文件状态机的运维语义
 
@@ -66,7 +66,7 @@ gray（入库排队）→ yellow（入库中）→ green（成功）/ red（失�
 
 ## 相关概念
 
-- [01 部署与最小问答闭环](/concepts/01-quick-start.md)
-- [02 LocalDocQA 问答编排链与硬编码阈值](/concepts/02-rag-pipeline.md)
-- [05 依赖服务化：五个本地推理/解析进程](/concepts/05-dependent-servers.md)
-- 示例：[最小问答闭环](/examples/minimal-qa-loop.md)、[API 流式问答调用](/examples/api-streaming-chat.md)
+- [01 部署与最小问答闭环](01-quick-start.md)
+- [02 LocalDocQA 问答编排链与硬编码阈值](02-rag-pipeline.md)
+- [05 依赖服务化：五个本地推理/解析进程](05-dependent-servers.md)
+- 示例：[最小问答闭环](../examples/minimal-qa-loop.md)、[API 流式问答调用](../examples/api-streaming-chat.md)

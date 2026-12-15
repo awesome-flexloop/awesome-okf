@@ -169,29 +169,29 @@ Engine::new() 扫描 data_dir/
 
 ES 8.x 线协议的实现面覆盖 indices、documents、bulk、search、aggregations、mappings、kNN、scroll、reindex 与 `_cat` 端点，Kibana 与官方客户端库可直接连接（F-152）。一个必须知道的边界：**scroll 是有界的前置快照而非逐 segment 游标**——精确总数超出快照窗口的查询被拒为 400 而非静默截断，任意大小的结果集应使用 `search_after`（F-153）。
 
-一致性门禁是**零失败**语义：通过与跳过的总数会随上游套件变化，判定应基于失败数而非固定总数（F-151）。基准方面，最新闭环对拍（对照 live Elasticsearch 8.13.4）得分 55 胜、26 平、4 负，含 1.72 倍摄入吞吐与 1.61 倍更小的磁盘占用（F-154）；四处失败全部集中在「高写入速率下运行的读 p99」这一格，并被完整写出而非略去（F-155）。详见 [07 ES 兼容与基准诚实性](/concepts/07-es-compat-and-benchmarks.md)。
+一致性门禁是**零失败**语义：通过与跳过的总数会随上游套件变化，判定应基于失败数而非固定总数（F-151）。基准方面，最新闭环对拍（对照 live Elasticsearch 8.13.4）得分 55 胜、26 平、4 负，含 1.72 倍摄入吞吐与 1.61 倍更小的磁盘占用（F-154）；四处失败全部集中在「高写入速率下运行的读 p99」这一格，并被完整写出而非略去（F-155）。详见 [07 ES 兼容与基准诚实性](07-es-compat-and-benchmarks.md)。
 
 ## 学习路径导览
 
 本 bundle 的 `concepts/` 按「入门 → 核心 → 进阶」分三段组织：
 
 - **00 整体架构**（本文）→ 建立「ES 兼容是传输层」的心智模型
-- [01 安装与快速上手](/concepts/01-getting-started.md) → 跑通第一个索引与查询闭环，理解信任边界
-- [02 autoindex 零配置流水线](/concepts/02-autoindex-pipeline.md) → 一个文件夹如何变成类型化索引
-- [03 MCP 智能体接口](/concepts/03-mcp-agent-surface.md) → 智能体如何接上它
-- [04 检索路径与响应裁剪](/concepts/04-search-query-path.md) → 查询怎么走、结果怎么裁
-- [05 向量、嵌入与混合检索](/concepts/05-vector-and-hybrid.md) → 向量从哪来、什么时候准
-- [06 智能体记忆与第二大脑](/concepts/06-agent-memory-and-brain.md) → 跨会话的连续性
-- [07 ES 兼容与基准诚实性](/concepts/07-es-compat-and-benchmarks.md) → 兼容到什么程度、哪里会输
-- [08 参考编码与语料库](/concepts/08-reference-coding.md) → 把别人的代码变成自己的语料
+- [01 安装与快速上手](01-getting-started.md) → 跑通第一个索引与查询闭环，理解信任边界
+- [02 autoindex 零配置流水线](02-autoindex-pipeline.md) → 一个文件夹如何变成类型化索引
+- [03 MCP 智能体接口](03-mcp-agent-surface.md) → 智能体如何接上它
+- [04 检索路径与响应裁剪](04-search-query-path.md) → 查询怎么走、结果怎么裁
+- [05 向量、嵌入与混合检索](05-vector-and-hybrid.md) → 向量从哪来、什么时候准
+- [06 智能体记忆与第二大脑](06-agent-memory-and-brain.md) → 跨会话的连续性
+- [07 ES 兼容与基准诚实性](07-es-compat-and-benchmarks.md) → 兼容到什么程度、哪里会输
+- [08 参考编码与语料库](08-reference-coding.md) → 把别人的代码变成自己的语料
 
 若目标仅是**让智能体接上本地检索**，读 00 → 01 → 03 → 04 即可；若要**评估能否替掉 Elasticsearch**，加读 02、07；若做**编码类智能体**，加读 05、08。
 
 ## 相关概念
 
-- [01 安装与快速上手](/concepts/01-getting-started.md)：信任边界、CLI 全景与认证
-- [02 autoindex 零配置流水线](/concepts/02-autoindex-pipeline.md)：摄取侧的完整机制
-- [03 MCP 智能体接口](/concepts/03-mcp-agent-surface.md)：智能体接入面
-- [07 ES 兼容与基准诚实性](/concepts/07-es-compat-and-benchmarks.md)：兼容边界与记分卡
-- 事实来源：[事实清单](/references/facts.md)
-- 架构剖析：[架构洞察](/references/insights.md)
+- [01 安装与快速上手](01-getting-started.md)：信任边界、CLI 全景与认证
+- [02 autoindex 零配置流水线](02-autoindex-pipeline.md)：摄取侧的完整机制
+- [03 MCP 智能体接口](03-mcp-agent-surface.md)：智能体接入面
+- [07 ES 兼容与基准诚实性](07-es-compat-and-benchmarks.md)：兼容边界与记分卡
+- 事实来源：[事实清单](../references/facts.md)
+- 架构剖析：[架构洞察](../references/insights.md)

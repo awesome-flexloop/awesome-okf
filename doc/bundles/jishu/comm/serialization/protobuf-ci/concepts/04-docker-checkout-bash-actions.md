@@ -13,7 +13,7 @@ sources:
     title: "protobuf-ci 仓库 CI 动作信源"
 ---
 
-非 Bazel 构建路径（CMake 等体系）的 CI 执行由三个顶层动作支撑：bash（直接运行 bash 脚本）、docker（在指定镜像内运行命令）、checkout（仓库检出）。它们的下层是 internal/ 基建：docker-run（统一的 docker 运行封装）、gcloud-auth（GCP 凭据链）与 setup-runner（runner 环境修复）。三者的共同特征是：即便走非 Bazel 路径，"陈旧文件再生成"检查仍借助 Bazel 完成。字段级细节见 [/references/protobuf-ci-actions.md](/references/protobuf-ci-actions.md)。
+非 Bazel 构建路径（CMake 等体系）的 CI 执行由三个顶层动作支撑：bash（直接运行 bash 脚本）、docker（在指定镜像内运行命令）、checkout（仓库检出）。它们的下层是 internal/ 基建：docker-run（统一的 docker 运行封装）、gcloud-auth（GCP 凭据链）与 setup-runner（runner 环境修复）。三者的共同特征是：即便走非 Bazel 路径，"陈旧文件再生成"检查仍借助 Bazel 完成。字段级细节见 [/references/protobuf-ci-actions.md](../references/protobuf-ci-actions.md)。
 
 ## bash 动作与 staleness 检查
 
@@ -47,7 +47,7 @@ git submodule update --force --init
 
 docker-run（name 'Run Docker'）的 inputs：image、command（required: true，"A raw docker command to run"）、run-flags、docker-cache（注释 "WARNING: loading from cache appears to be slower than pull!"）。
 
-安全步骤：pull_request_target 事件且 image 含 `us-docker.pkg.dev/protobuf-build/release-containers/` 时，经 actions/github-script#v8.0.0 执行 `core.setFailed('Pull requests from forks cannot use release Docker images.')`——fork PR 禁用 release 镜像，防止不可信代码以受信入口运行（与 [02 篇](/concepts/02-bazel-build-actions.md)的远程缓存禁写同属一套 fork PR 安全策略）。随后执行 `gcloud auth configure-docker -q us-docker.pkg.dev`。
+安全步骤：pull_request_target 事件且 image 含 `us-docker.pkg.dev/protobuf-build/release-containers/` 时，经 actions/github-script#v8.0.0 执行 `core.setFailed('Pull requests from forks cannot use release Docker images.')`——fork PR 禁用 release 镜像，防止不可信代码以受信入口运行（与 [02 篇](02-bazel-build-actions.md)的远程缓存禁写同属一套 fork PR 安全策略）。随后执行 `gcloud auth configure-docker -q us-docker.pkg.dev`。
 
 其余步骤：uses `docker/setup-qemu-action@96fe6ef7f33517b61c61be40b68a1882f3264fb8`（注释 # v4.2.0，continue-on-error: true，镜像 us-docker.pkg.dev/protobuf-build/containers/test/binfmt@sha256:10d6...）准备多架构模拟；docker-cache 给出时用 actions/cache（key: `${{ inputs.image }}`，path: ci/docker/）保存/加载 `docker image save --output ./ci/docker/{image}.tar`；否则经 nick-fields/retry#v4.0.0（timeout_minutes: 5、retry_wait_seconds: 60、max_attempts: 5）执行 `docker pull -q`。docker-cache 的注释表明镜像缓存加载反而比直接 pull 慢，故默认走 pull 路径。
 
@@ -59,6 +59,6 @@ setup-runner（name 'Setup CI Runner'，无 inputs）唯一步骤 "Fix Windows l
 
 ## 相关概念
 
-- [/concepts/01-repo-positioning-and-structure.md](/concepts/01-repo-positioning-and-structure.md) — 仓库定位与结构：可复用 CI 动作集合
-- [/concepts/02-bazel-build-actions.md](/concepts/02-bazel-build-actions.md) — bazel 与 bazel-docker 构建动作及远程缓存
-- [/concepts/03-ccache-sccache-actions.md](/concepts/03-ccache-sccache-actions.md) — ccache 与 sccache 编译缓存动作
+- [/concepts/01-repo-positioning-and-structure.md](01-repo-positioning-and-structure.md) — 仓库定位与结构：可复用 CI 动作集合
+- [/concepts/02-bazel-build-actions.md](02-bazel-build-actions.md) — bazel 与 bazel-docker 构建动作及远程缓存
+- [/concepts/03-ccache-sccache-actions.md](03-ccache-sccache-actions.md) — ccache 与 sccache 编译缓存动作

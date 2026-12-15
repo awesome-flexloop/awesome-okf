@@ -47,10 +47,10 @@ MCP 工具发现后会获得 namespace、description、输入与输出 schema；
 
 建议从会话生命周期篇定位 runner 的 `tool-call` 分支，再依次检查 `tool/runtime.ts`、MCP 执行路径、Permission 评估逻辑和 Plugin host。这样可以分辨接口声明、调度时机和副作用执行，而不会把多个层次折叠成“模型直接调用工具”。（F-089～F-097）
 
-上述覆盖来自代表性源码文件，不代表已审查全部工具、Provider、MCP server 或插件。包级覆盖等级和未深读边界见[workspace 覆盖矩阵](/spec/facts-2.0.32.md)；版本坐标及源码入口见[固定源码地图](/references/source-code-map-2.0.32.md)。
+上述覆盖来自代表性源码文件，不代表已审查全部工具、Provider、MCP server 或插件。包级覆盖等级和未深读边界见[workspace 覆盖矩阵](../spec/facts-2.0.32.md)；版本坐标及源码入口见[固定源码地图](../references/source-code-map-2.0.32.md)。
 
 ## 相关概念
 
-- [OpenCode Monorepo 包地图](/concepts/05-monorepo-package-map.md)
-- [会话执行生命周期](/concepts/06-session-execution-lifecycle.md)
-- [Protocol、Server、Client 与 SDK 边界](/concepts/08-protocol-server-client-sdk.md)
+- [OpenCode Monorepo 包地图](05-monorepo-package-map.md)
+- [会话执行生命周期](06-session-execution-lifecycle.md)
+- [Protocol、Server、Client 与 SDK 边界](08-protocol-server-client-sdk.md)

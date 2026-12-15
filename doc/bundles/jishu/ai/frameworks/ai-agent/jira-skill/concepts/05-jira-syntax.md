@@ -114,7 +114,7 @@ ${CLAUDE_SKILL_DIR}/scripts/validate-jira-syntax.sh path/to/content.txt
 
 ## 相关概念
 
-- [jira-communication 技能](/concepts/04-jira-communication.md)：API操作技能
-- [快速开始](/concepts/03-quickstart.md)：命令快速上手
-- [语法模板示例](/examples/syntax-templates.md)：模板实操示例
-- [官方文档信源](/references/official-docs.md)：Wiki Markup官方参考
+- [jira-communication 技能](04-jira-communication.md)：API操作技能
+- [快速开始](03-quickstart.md)：命令快速上手
+- [语法模板示例](../examples/syntax-templates.md)：模板实操示例
+- [官方文档信源](../references/official-docs.md)：Wiki Markup官方参考

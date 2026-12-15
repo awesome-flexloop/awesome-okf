@@ -243,8 +243,8 @@ print("验证通过")
 
 ## 延伸阅读
 
-- [TE 张量表达式](/concepts/15-te-tensor-expression.md)：TE 计算 DSL 的完整概念文档。
-- [TIRx 中间表示](/concepts/05-tirx-ir.md)：TIR 表达式与语句节点体系。
-- [调度原语](/concepts/08-schedule-primitives.md)：循环变换和缓存原语详解。
-- [Runtime Module 系统](/concepts/17-runtime-module.md)：Module、ffi::Function 和 DeviceAPI。
-- [Target 与代码生成](/concepts/04-target-codegen.md)：多后端编译机制。
+- [TE 张量表达式](../concepts/15-te-tensor-expression.md)：TE 计算 DSL 的完整概念文档。
+- [TIRx 中间表示](../concepts/05-tirx-ir.md)：TIR 表达式与语句节点体系。
+- [调度原语](../concepts/08-schedule-primitives.md)：循环变换和缓存原语详解。
+- [Runtime Module 系统](../concepts/17-runtime-module.md)：Module、ffi::Function 和 DeviceAPI。
+- [Target 与代码生成](../concepts/04-target-codegen.md)：多后端编译机制。

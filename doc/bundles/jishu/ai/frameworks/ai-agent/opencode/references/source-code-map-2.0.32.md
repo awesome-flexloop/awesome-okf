@@ -29,7 +29,7 @@ sources:
 
 ## Workspace 范围
 
-根 `package.json` 声明的 workspace glob 为 `packages/*`、`packages/plugins/*`、`services/*`、`packages/console/*`、`packages/stats/*`。本轮以固定 checkout 中符合 glob 的 manifest 作为 package 清点对象；39 个 manifest 的逐包角色线索、覆盖等级和限制见[版本化事实与覆盖矩阵](/spec/facts-2.0.32.md)。
+根 `package.json` 声明的 workspace glob 为 `packages/*`、`packages/plugins/*`、`services/*`、`packages/console/*`、`packages/stats/*`。本轮以固定 checkout 中符合 glob 的 manifest 作为 package 清点对象；39 个 manifest 的逐包角色线索、覆盖等级和限制见[版本化事实与覆盖矩阵](../spec/facts-2.0.32.md)。
 
 | 覆盖等级 | 数量 | 使用方式 |
 |---|---:|---|

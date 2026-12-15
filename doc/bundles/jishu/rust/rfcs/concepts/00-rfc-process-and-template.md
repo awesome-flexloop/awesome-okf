@@ -63,7 +63,7 @@ FCP（final comment period，最终评论期）是 RFC 决策的核心机制（F
 3. FCP 持续**十个日历日**（至少 5 个工作日），并在 This Week in Rust 等处公布
 4. FCP 期间出现实质性新论点可取消 FCP，使 RFC 回到开发模式
 
-FCP 结束后才进入合并或关闭。RFC 合并进仓库后的生命周期语义（active、修正案、postponed）详见 [RFC 生命周期与团队治理](/concepts/07-rfc-lifecycle-governance.md)。
+FCP 结束后才进入合并或关闭。RFC 合并进仓库后的生命周期语义（active、修正案、postponed）详见 [RFC 生命周期与团队治理](07-rfc-lifecycle-governance.md)。
 
 ## 模板：4 个元数据字段
 
@@ -93,7 +93,7 @@ FCP 结束后才进入合并或关闭。RFC 合并进仓库后的生命周期语
 
 ## 目录统计速览
 
-作为本知识包信源的完整统计（详见[信源登记](/references/rfcs-source-map.md)）：
+作为本知识包信源的完整统计（详见[信源登记](../references/rfcs-source-map.md)）：
 
 | 统计项 | 值 | 事实编号 |
 |--------|-----|---------|
@@ -106,7 +106,7 @@ FCP 结束后才进入合并或关闭。RFC 合并进仓库后的生命周期语
 
 ## 相关概念
 
-- [RFC 生命周期与团队治理](/concepts/07-rfc-lifecycle-governance.md) — RFC 合并后的生命周期（active/修正案/postponed）与三团队分流准则
-- [语言演进：表达式与模式](/concepts/01-lang-evolution-expr-pattern.md) — 以模板文体精读的第一批 RFC 实例
-- [类型系统演进](/concepts/02-type-system-evolution.md) — 精读数量最多的主题家族
-- [rust-lang/rfcs 信源登记](/references/rfcs-source-map.md) — 基线 commit、目录统计与 26 篇精读清单
+- [RFC 生命周期与团队治理](07-rfc-lifecycle-governance.md) — RFC 合并后的生命周期（active/修正案/postponed）与三团队分流准则
+- [语言演进：表达式与模式](01-lang-evolution-expr-pattern.md) — 以模板文体精读的第一批 RFC 实例
+- [类型系统演进](02-type-system-evolution.md) — 精读数量最多的主题家族
+- [rust-lang/rfcs 信源登记](../references/rfcs-source-map.md) — 基线 commit、目录统计与 26 篇精读清单

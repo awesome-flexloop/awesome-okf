@@ -83,5 +83,5 @@ README 微调流程给出 TSV 五列格式（F-c4t-064）：
 
 ## 相关概念
 
-- [01 条件化机制：prompt 掩码、说话人与风格嵌入](/concepts/01-conditioning.md)
-- [03 声学生成：flow matching 与 DiT 估计器](/concepts/03-flow-matching.md)
+- [01 条件化机制：prompt 掩码、说话人与风格嵌入](01-conditioning.md)
+- [03 声学生成：flow matching 与 DiT 估计器](03-flow-matching.md)

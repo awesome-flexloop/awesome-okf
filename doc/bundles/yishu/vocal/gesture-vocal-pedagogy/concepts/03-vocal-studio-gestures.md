@@ -33,7 +33,7 @@ stale_after: 2027-09-02
 - **使用时机**：长音、渐弱练习与长乐句训练。
 - **常见错误**：学生真的用力吹手指导致喉部发力；手势做成快速戳刺（提示成了"猛冲"）。
 
-![教师侧面双手环抱大球示意腰腹呼吸扩张](/_static/bundles/yishu/vocal/gesture-vocal-pedagogy/images/vocal-breath-ball.jpg)
+![教师侧面双手环抱大球示意腰腹呼吸扩张](../../../../../_static/bundles/yishu/vocal/gesture-vocal-pedagogy/images/vocal-breath-ball.jpg)
 
 > 图为氛围示意；抱球手势的动作要领与触感自检以本节文字描述为准。
 

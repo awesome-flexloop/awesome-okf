@@ -75,7 +75,7 @@ flowchart TB
 | 博文漏了什么 | [05](05-limitations-and-practice.md) 第二节 |
 | 论文没说清、源码能补什么 | [09](09-paper-source-mapping.md) 第四节 |
 | 我能不能在自己的 Agent 里用这套 | [02](02-memory-and-context.md) 末节 + [05](05-limitations-and-practice.md) 第四节 |
-| 代码在哪、怎么跑 | [08](08-reproduction-and-operations.md) + [examples](/examples/index.md) |
+| 代码在哪、怎么跑 | [08](08-reproduction-and-operations.md) + [examples](../examples/index.md) |
 | 引用这条结论必须带什么限定 | [10](10-paper-lineage.md) 第六节 |
 
 ```{toctree}

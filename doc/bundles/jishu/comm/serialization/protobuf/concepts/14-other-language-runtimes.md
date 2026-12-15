@@ -119,7 +119,7 @@ int main(int argc, char** argv)
 
 ## 相关概念
 
-- [/concepts/12-upb-and-rust-runtime.md](/concepts/12-upb-and-rust-runtime.md)——upb 内核与"双内核架构"的主证据文档，本篇 PHP/Ruby/Lua 三条绑定路线的内核源头
-- [/concepts/09-code-generators.md](/concepts/09-code-generators.md)——各语言 `--java_out`/`--csharp_out`/`--objc_out` 等生成 flag 背后的生成器体系
-- [/concepts/13-hpb.md](/concepts/13-hpb.md)——同属"绑定 × 内核"谱系的 C++ 多后端 API 层
-- [/examples/04-java-ruby-dart-tutorials.md](/examples/04-java-ruby-dart-tutorials.md)——本篇 Java 与 Ruby 运行时的入门教程实例
+- [/concepts/12-upb-and-rust-runtime.md](12-upb-and-rust-runtime.md)——upb 内核与"双内核架构"的主证据文档，本篇 PHP/Ruby/Lua 三条绑定路线的内核源头
+- [/concepts/09-code-generators.md](09-code-generators.md)——各语言 `--java_out`/`--csharp_out`/`--objc_out` 等生成 flag 背后的生成器体系
+- [/concepts/13-hpb.md](13-hpb.md)——同属"绑定 × 内核"谱系的 C++ 多后端 API 层
+- [/examples/04-java-ruby-dart-tutorials.md](../examples/04-java-ruby-dart-tutorials.md)——本篇 Java 与 Ruby 运行时的入门教程实例

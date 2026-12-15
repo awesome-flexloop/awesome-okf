@@ -83,7 +83,7 @@ credentials:
 
 ### 1. 双模式接入：MCP Server vs REST→Tool 转换
 
-Gateway 同时支持两种接入模式，企业可根据存量系统改造成本与性能要求按需选择。MCP 协议详细原理见知识库的 [MCP 协议深度解析](../../../01-agent-protocols-interfaces/agent-communication-protocols/README.md)。
+Gateway 同时支持两种接入模式，企业可根据存量系统改造成本与性能要求按需选择。MCP 协议详细原理见知识库的 [MCP 协议深度解析](../../../../../../../README.md)。
 
 | 对比维度 | MCP Server 模式 | REST→OpenAPI 转换模式 |
 |---|---|---|
@@ -143,7 +143,7 @@ tools:
 
 ### 1. 三种拓扑模式
 
-A2A（Agent to Agent）协议支持三种协作拓扑，可根据业务场景灵活组合。A2A 协议设计与规范见 [agent-communication-protocols wiki](../../../01-agent-protocols-interfaces/agent-communication-protocols/README.md)。
+A2A（Agent to Agent）协议支持三种协作拓扑，可根据业务场景灵活组合。A2A 协议设计与规范见 [agent-communication-protocols wiki](../../../../../../../README.md)。
 
 ```mermaid
 flowchart TB
@@ -307,4 +307,4 @@ flowchart TD
 
 | 上一章 | 返回目录 | 下一章 |
 |--------|---------|--------|
-| ← [06 场景](06-application-scenarios.md) | [README](README.md) | → [08 竞品对比](08-comparison-ecosystem.md) |
+| ← [06 场景](06-application-scenarios.md) | [README](../../../../../../../README.md) | → [08 竞品对比](08-comparison-ecosystem.md) |

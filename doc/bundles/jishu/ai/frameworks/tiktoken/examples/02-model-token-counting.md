@@ -176,6 +176,6 @@ print("batch counts:", counts)
 ## 延伸阅读
 
 - [基础编解码示例](01-encoding-decoding.md)：`get_encoding`、`encode`/`decode` 的底层细节。
-- [Registry 与 Model 映射](/concepts/05-registry-model.md)：`get_encoding` 惰性构造、`MODEL_PREFIX_TO_ENCODING` 前缀匹配设计。
-- [OpenAI 词汇表](/concepts/07-openai-vocabularies.md)：`o200k_base` / `cl100k_base` 词汇表差异与 `pat_str` 正则。
+- [Registry 与 Model 映射](../concepts/05-registry-model.md)：`get_encoding` 惰性构造、`MODEL_PREFIX_TO_ENCODING` 前缀匹配设计。
+- [OpenAI 词汇表](../concepts/07-openai-vocabularies.md)：`o200k_base` / `cl100k_base` 词汇表差异与 `pat_str` 正则。
 - [背景调研](../references/background-research.md)：token 计数与计费背景。

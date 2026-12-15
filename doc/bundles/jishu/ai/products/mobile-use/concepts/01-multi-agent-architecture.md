@@ -163,7 +163,7 @@ Summarizer 不使用 LLM，是纯规则节点。当 executor_messages 数量超�
 
 ## 相关概念
 
-- [图结构与状态管理](/concepts/06-graph-state.md)
-- [工具系统与执行节点](/concepts/03-tools-system.md)
-- [LLM 配置与可插拔体系](/concepts/04-llm-configuration.md)
-- [设备控制抽象层](/concepts/02-device-control.md)
+- [图结构与状态管理](06-graph-state.md)
+- [工具系统与执行节点](03-tools-system.md)
+- [LLM 配置与可插拔体系](04-llm-configuration.md)
+- [设备控制抽象层](02-device-control.md)

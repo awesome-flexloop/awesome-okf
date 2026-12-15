@@ -106,5 +106,5 @@ if __name__ == "__main__":
 
 ## 相关概念
 
-- [23 · Trogon](/concepts/23-trogon.md)
-- [00 · Textualize 生态总览](/concepts/00-ecosystem-overview.md)
+- [23 · Trogon](../concepts/23-trogon.md)
+- [00 · Textualize 生态总览](../concepts/00-ecosystem-overview.md)

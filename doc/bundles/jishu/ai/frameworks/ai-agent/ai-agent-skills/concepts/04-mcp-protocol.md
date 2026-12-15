@@ -213,7 +213,7 @@ awesun-mcp 的安全基于向日葵成熟的远控安全体系：
 
 ## 相关概念
 
-- [SKILL.md 标准与渐进式披露](/concepts/01-skill-md-standard.md)
-- [Awesun 远程控制 Skill 实战](/concepts/06-awesun-remote-control.md)
-- [Skill 脚本工具模式](/concepts/10-skill-tooling-scripts.md)
-- [AI Agent Skills 生态概览](/concepts/00-overview.md)
+- [SKILL.md 标准与渐进式披露](01-skill-md-standard.md)
+- [Awesun 远程控制 Skill 实战](06-awesun-remote-control.md)
+- [Skill 脚本工具模式](10-skill-tooling-scripts.md)
+- [AI Agent Skills 生态概览](00-overview.md)

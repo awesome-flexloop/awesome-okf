@@ -169,14 +169,14 @@ sources:
 
 ### 前置知识
 
-- [14 动词时态](/concepts/14-verb-tenses.md) — 完成时与进行时被动态的时态判断基础
+- [14 动词时态](14-verb-tenses.md) — 完成时与进行时被动态的时态判断基础
 
 ### 进阶拓展
 
-- [16 语气助动词](/concepts/16-modal-auxiliaries.md) — 动词体系的下一章，助动词与被动结构的配合
-- [27 简化从句](/concepts/27-reduced-clauses-introduction.md) — 被动态造成两从句主语相同后即可进行从句简化的总论
-- [30 副词从句简化](/concepts/30-reduced-adverb-clauses.md) — Told to wait outside 即被动副词从句简化的成果
+- [16 语气助动词](16-modal-auxiliaries.md) — 动词体系的下一章，助动词与被动结构的配合
+- [27 简化从句](27-reduced-clauses-introduction.md) — 被动态造成两从句主语相同后即可进行从句简化的总论
+- [30 副词从句简化](30-reduced-adverb-clauses.md) — Told to wait outside 即被动副词从句简化的成果
 
 ### 关联参考
 
-- [13 分词](/concepts/13-participles.md) — 「be + V-en 不一定是被动态」的过去分词语态辨析出处
+- [13 分词](13-participles.md) — 「be + V-en 不一定是被动态」的过去分词语态辨析出处

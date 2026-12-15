@@ -15,12 +15,12 @@ status: stable
 
 | 知识包 | 简介 |
 |--------|------|
-| [bcembedding](bcembedding/) | BCEmbedding——双语 Embedding/Reranker 模型库（Apache-2.0） |
-| [confucius4-tts](confucius4-tts/) | Confucius4-TTS——基于 LLM 的高保真 TTS（flow-matching + BigVGAN 声码器） |
-| [emotivoice](emotivoice/) | EmotiVoice——多音色情感控制 TTS（v0.3） |
-| [lobsterai](lobsterai/) | LobsterAI——Electron 桌面 AI Agent 应用（IM 网关 + MCP 运行时 + 技能系统） |
-| [qanything](qanything/) | QAnything——本地知识库问答 RAG 系统（v2.0.0） |
-| [scholarclaw](scholarclaw/) | ScholarClaw——学术搜索 Agent 服务（服务端 TS + shell 脚本） |
+| [bcembedding](bcembedding/index.md) | BCEmbedding——双语 Embedding/Reranker 模型库（Apache-2.0） |
+| [confucius4-tts](confucius4-tts/index.md) | Confucius4-TTS——基于 LLM 的高保真 TTS（flow-matching + BigVGAN 声码器） |
+| [emotivoice](emotivoice/index.md) | EmotiVoice——多音色情感控制 TTS（v0.3） |
+| [lobsterai](lobsterai/index.md) | LobsterAI——Electron 桌面 AI Agent 应用（IM 网关 + MCP 运行时 + 技能系统） |
+| [qanything](qanything/index.md) | QAnything——本地知识库问答 RAG 系统（v2.0.0） |
+| [scholarclaw](scholarclaw/index.md) | ScholarClaw——学术搜索 Agent 服务（服务端 TS + shell 脚本） |
 
 ## 关于本分组
 

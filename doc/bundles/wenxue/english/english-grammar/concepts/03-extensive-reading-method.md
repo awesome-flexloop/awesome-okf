@@ -170,13 +170,13 @@ Project Gutenberg 里的东西虽然比较旧，但是主题方面无所不包�
 
 ### 前置知识
 
-- [02 前言](/concepts/02-introduction.md) — 前言交代全书目标与结构，本章随后说明学习方法论
+- [02 前言](02-introduction.md) — 前言交代全书目标与结构，本章随后说明学习方法论
 
 ### 进阶拓展
 
-- [06 基本句型](/concepts/06-basic-sentence-patterns.md) — 语法句型分析是广读的两大工具之一
-- [27 简化从句](/concepts/27-reduced-clauses-introduction.md) — 「从简单句到复合句到简化从句」的写作架构是本书的终点
+- [06 基本句型](06-basic-sentence-patterns.md) — 语法句型分析是广读的两大工具之一
+- [27 简化从句](27-reduced-clauses-introduction.md) — 「从简单句到复合句到简化从句」的写作架构是本书的终点
 
 ### 关联参考
 
-- [01 序](/concepts/01-preface.md) — 作者学英语的亲身经历与本章理念相互呼应
+- [01 序](01-preface.md) — 作者学英语的亲身经历与本章理念相互呼应

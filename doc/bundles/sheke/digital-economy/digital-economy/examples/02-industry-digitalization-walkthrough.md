@@ -15,7 +15,7 @@ sources:
 
 # 一条数字化转型路径的走读
 
-> 本文是教学材料：文中的「某制造企业」为**教学假设**，不指向任何真实主体；所有官方数字均取自本束 [事实清单](/facts.md) 的 F 编号。凡属假设、外推处一律标注「教学假设」。
+> 本文是教学材料：文中的「某制造企业」为**教学假设**，不指向任何真实主体；所有官方数字均取自本束 [事实清单](../facts.md) 的 F 编号。凡属假设、外推处一律标注「教学假设」。
 
 ## 一、教学假设场景
 
@@ -54,7 +54,7 @@ sources:
 
 - 产业数字化对应国家统计局分类中的第 05 大类「数字化效率提升业」，指应用数字技术和数据资源为传统产业带来的产出增加和效率提升（F-017）；它**不进入「核心产业增加值」核算**（F-035）。
 - 信通院口径下 2023 年产业数字化占数字经济的 81.3%（F-067）——体量主要来自传统产业融合；而官方可精确核算、可公开发布的只有核心产业那一成（F-033、F-035）。
-- 因此，判断产业数字化投入时，**优先使用可分项的官方指标**（工业互联网平台 F-043、标识体系 F-044、智能制造示范工厂 F-047、跨境电商 F-053），而非总量估计（相关洞察见 [insights.md](/insights.md) I-6）。
+- 因此，判断产业数字化投入时，**优先使用可分项的官方指标**（工业互联网平台 F-043、标识体系 F-044、智能制造示范工厂 F-047、跨境电商 F-053），而非总量估计（相关洞察见 [insights.md](../insights.md) I-6）。
 
 ## 七、走读小结表
 
@@ -67,6 +67,6 @@ sources:
 
 ## 相关文档
 
-- 配套概念：[04 产业数字化](/concepts/04-industrial-digitalization.md)、[03 数字产业化](/concepts/03-digital-industrialization.md)
-- 事实出处：[facts.md](/facts.md)
-- 信源索引：[references/01-sources-and-authorities.md](/references/01-sources-and-authorities.md)
+- 配套概念：[04 产业数字化](../concepts/04-industrial-digitalization.md)、[03 数字产业化](../concepts/03-digital-industrialization.md)
+- 事实出处：[facts.md](../facts.md)
+- 信源索引：[references/01-sources-and-authorities.md](../references/01-sources-and-authorities.md)

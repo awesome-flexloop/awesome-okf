@@ -158,6 +158,6 @@ if __name__ == "__main__":
 
 ## 延伸阅读
 
-- [概览与快速开始](/concepts/00-overview.md)：依赖、安装与最小骨架的完整说明。
-- [连接生命周期](/concepts/01-connection-lifecycle.md)：`connected` 与 `authenticated` 之间的认证细节。
-- [流式回复示例](/examples/02-streaming-reply.md)：从单帧回声扩展到多阶段输出。
+- [概览与快速开始](../concepts/00-overview.md)：依赖、安装与最小骨架的完整说明。
+- [连接生命周期](../concepts/01-connection-lifecycle.md)：`connected` 与 `authenticated` 之间的认证细节。
+- [流式回复示例](02-streaming-reply.md)：从单帧回声扩展到多阶段输出。

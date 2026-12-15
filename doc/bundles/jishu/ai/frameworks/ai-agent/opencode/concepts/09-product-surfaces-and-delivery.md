@@ -48,10 +48,10 @@ OpenCode 并非单一 UI 入口。固定快照中可以分别定位 CLI 命令�
 
 排查一个用户入口问题时，先定位对应运行形态，再沿其入口追到 Core 或 API；验证构建问题时，对照 affected-package 与目标 job，而不是仅凭包名判断；核对发布问题时，区分版本生成、各产物构建和汇总发布阶段。这是一套基于已登记边界的定位顺序，并不替代项目针对具体变更的测试策略。
 
-本轮对 UI、Desktop 主进程、平台适配和 workflow 的覆盖是代表性读取，不是完整发布审计。包覆盖等级及遗漏范围见[事实清单矩阵](/spec/facts-2.0.32.md)，固定文件入口见[源码地图](/references/source-code-map-2.0.32.md)。
+本轮对 UI、Desktop 主进程、平台适配和 workflow 的覆盖是代表性读取，不是完整发布审计。包覆盖等级及遗漏范围见[事实清单矩阵](../spec/facts-2.0.32.md)，固定文件入口见[源码地图](../references/source-code-map-2.0.32.md)。
 
 ## 相关概念
 
-- [OpenCode Monorepo 包地图](/concepts/05-monorepo-package-map.md)
-- [Protocol、Server、Client 与 SDK 边界](/concepts/08-protocol-server-client-sdk.md)
-- [OpenCode 2.0.32 会话执行生命周期](/concepts/06-session-execution-lifecycle.md)
+- [OpenCode Monorepo 包地图](05-monorepo-package-map.md)
+- [Protocol、Server、Client 与 SDK 边界](08-protocol-server-client-sdk.md)
+- [OpenCode 2.0.32 会话执行生命周期](06-session-execution-lifecycle.md)

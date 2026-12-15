@@ -66,8 +66,8 @@ torchaudio.save("output.wav", audio.cpu(), sample_rate)
 ### generate 参数的四组语义
 
 - **采样组**（temperature/top_p/top_k/num_beams/repetition_penalty/max_length）：控制 T2S 自回归解码。其中 repetition_penalty=10.0 很高，说明语义 token 序列极易出现重复退化；
-- **扩散组**（n_timesteps/inference_cfg_rate）：控制 S2A 欧拉求解质量与条件引导强度，详见 [03 声学生成](/concepts/03-flow-matching.md)；
-- **分段组**（max_text_tokens_per_segment=80）：文本超过 80 token 即切段，各段独立合成后拼接，详见 [02 长度调节](/concepts/02-length-regulation.md)；
+- **扩散组**（n_timesteps/inference_cfg_rate）：控制 S2A 欧拉求解质量与条件引导强度，详见 [03 声学生成](../concepts/03-flow-matching.md)；
+- **分段组**（max_text_tokens_per_segment=80）：文本超过 80 token 即切段，各段独立合成后拼接，详见 [02 长度调节](../concepts/02-length-regulation.md)；
 - **拼接组**（cross_fade_duration/edge_fade_duration/edge_pad_duration）：段间过渡的淡化参数。
 
 ### raw 模式：拿到未拼接的分段结果
@@ -95,6 +95,6 @@ lang 取值对应 `LANGUAGE_TOKEN_MAP` 的 93 个键（含 zh/ja/ko/vi/th/id/ms/
 
 ## 相关概念
 
-- [00 仓库全景与推理链路总览](/concepts/00-overview.md)
-- [02 长度调节与时长启发式](/concepts/02-length-regulation.md)
-- [03 声学生成：flow matching 与 DiT 估计器](/concepts/03-flow-matching.md)
+- [00 仓库全景与推理链路总览](../concepts/00-overview.md)
+- [02 长度调节与时长启发式](../concepts/02-length-regulation.md)
+- [03 声学生成：flow matching 与 DiT 估计器](../concepts/03-flow-matching.md)

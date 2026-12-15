@@ -12,7 +12,7 @@ sources: [{ id: "textual-serve", resource: "/references/textual-serve.md", title
 
 # 卫星示例：3 行代码发布 TUI 到浏览器
 
-> 关联概念：[25-textual-serve](/concepts/25-textual-serve.md)、[19-textual-css-worker-driver](/concepts/19-textual-css-worker-driver.md)
+> 关联概念：[25-textual-serve](../concepts/25-textual-serve.md)、[19-textual-css-worker-driver](../concepts/19-textual-css-worker-driver.md)
 
 ## 概述
 
@@ -53,5 +53,5 @@ server.serve()
 
 ## 相关概念
 
-- [25-textual-serve](/concepts/25-textual-serve.md)
-- [19-textual-css-worker-driver](/concepts/19-textual-css-worker-driver.md)
+- [25-textual-serve](../concepts/25-textual-serve.md)
+- [19-textual-css-worker-driver](../concepts/19-textual-css-worker-driver.md)

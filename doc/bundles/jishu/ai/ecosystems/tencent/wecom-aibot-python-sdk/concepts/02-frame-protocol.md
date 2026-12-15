@@ -94,6 +94,6 @@ SDK 不定义帧类，`WsFrame` 与 `WsFrameHeaders` 都只是 `Dict[str, Any]` 
 
 ## 延伸阅读
 
-- [连接生命周期](/concepts/01-connection-lifecycle.md)：认证与心跳响应如何被前缀分支消费。
-- [流式回复与模板卡片](/concepts/03-streaming-and-card.md)：`req_id` 在串行队列与卡片更新中的复用。
-- [文件下载与解密](/concepts/04-file-download-decrypt.md)：`message.image` / `message.file` 载荷中的 URL 与 `aeskey`。
+- [连接生命周期](01-connection-lifecycle.md)：认证与心跳响应如何被前缀分支消费。
+- [流式回复与模板卡片](03-streaming-and-card.md)：`req_id` 在串行队列与卡片更新中的复用。
+- [文件下载与解密](04-file-download-decrypt.md)：`message.image` / `message.file` 载荷中的 URL 与 `aeskey`。

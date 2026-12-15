@@ -78,7 +78,7 @@ export async function handler() {
 
 ## 相关概念
 
-- [资源链接与 SDK 数据边界](/concepts/05-resource-linking.md)
-- [组件与 provider 边界](/concepts/03-components-and-providers.md)
-- [最小应用与组件](/examples/01-minimal-component-app.md)
-- [本地开发到部署示例](/examples/03-local-development-and-deployment.md)
+- [资源链接与 SDK 数据边界](../concepts/05-resource-linking.md)
+- [组件与 provider 边界](../concepts/03-components-and-providers.md)
+- [最小应用与组件](01-minimal-component-app.md)
+- [本地开发到部署示例](03-local-development-and-deployment.md)

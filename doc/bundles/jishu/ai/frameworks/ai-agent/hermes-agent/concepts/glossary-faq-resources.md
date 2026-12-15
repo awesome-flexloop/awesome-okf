@@ -67,6 +67,6 @@ response = agent.chat("Explain quantum computing briefly")
 
 ## 11.4 相关 Wiki 交叉引用
 
-- [Hermes Agent 集成指南](../hermes-agent-integration/README.md) — 如何把 SpecWeave 能力/知识库接入 Hermes（插件路径 + OKF 记忆层）
-- [Hermes OKF Wiki 教程](../../../01-agent-protocols-interfaces/okf-wiki/README.md) — OKF 开放知识格式，Hermes 记忆层常配合使用
+- [Hermes Agent 集成指南](../../../../../../../../README.md) — 如何把 SpecWeave 能力/知识库接入 Hermes（插件路径 + OKF 记忆层）
+- [Hermes OKF Wiki 教程](../../../../../../../../README.md) — OKF 开放知识格式，Hermes 记忆层常配合使用
 - 本 Wiki 其余章节：[00 总览](00-overview.md) · [01 核心特性](01-core-features.md) · [08 记忆系统](08-memory.md) · [09 扩展能力](09-extensions-cron-delegation.md) · [10 架构解析](10-architecture-source.md)

@@ -22,15 +22,15 @@ sources:
     title: kywc 源码信源登记与固定快照
 ---
 
-> **本篇在数据流中的位置**：插件是合成器进程**内部**的扩展面——`.so` 被 dlopen 进主二进制，经 `kywc_*` 回调触达内部状态，与 [15 libkywc](/concepts/15-libkywc-clients.md) 那条「进程外稳定 ABI」路线互为对照。上游篇 [10 特效框架](/concepts/10-effects-framework.md) 讲静态特效链，本篇回答「外部插件到底能做什么、加载规则是什么、仓内有谁真的用了它」。
+> **本篇在数据流中的位置**：插件是合成器进程**内部**的扩展面——`.so` 被 dlopen 进主二进制，经 `kywc_*` 回调触达内部状态，与 [15 libkywc](15-libkywc-clients.md) 那条「进程外稳定 ABI」路线互为对照。上游篇 [10 特效框架](10-effects-framework.md) 讲静态特效链，本篇回答「外部插件到底能做什么、加载规则是什么、仓内有谁真的用了它」。
 
 ## 三层扩展 ABI 中的插件层
 
 kywc 的扩展能力分布在三个稳定性不同的层面上（I-4 洞察）：
 
-1. **内置静态层**：[10](/concepts/10-effects-framework.md) 讲的 40 个特效 `.c` 全部以 `wlcom_sources += files(...)` 静态编入主程序，没有任何一个以 `.so` 形式安装（F-R4-005）；
+1. **内置静态层**：[10](10-effects-framework.md) 讲的 40 个特效 `.c` 全部以 `wlcom_sources += files(...)` 静态编入主程序，没有任何一个以 `.so` 形式安装（F-R4-005）；
 2. **外部插件层（本篇）**：dlopen 加载的 `.so`，ABI 硬编码 1.0，接口面很薄且高度偏向 security 用途；
-3. **进程外客户端层**：[15](/concepts/15-libkywc-clients.md) 的 libkywc 67 个稳定 API。
+3. **进程外客户端层**：[15](15-libkywc-clients.md) 的 libkywc 67 个稳定 API。
 
 理解本篇的第一结论是：插件机制真实存在、契约完整，但 src/ 主程序构建图内**唯一的 `shared_module` 是一个自认 "security demo" 的插件，而且不安装**（F-R4-016）；examples/meson.build:95 的 simple 插件示例同样是 shared_module 且 install:false。两处 `shared_module` 都不进发行安装，动效扩展的现实路径是改源码重编译，而不是丢一个 `.so` 进插件目录。
 
@@ -85,7 +85,7 @@ typedef enum {
 | protector | `security_set_protector_mode`、`security_set_protector_color(r,g,b,a)`、`security_set_protector_image(w,h,data)` | :191-195 |
 | seat | `get_default_seat(void)` | :197 |
 
-合计 **2 个数据字段 + 15 个函数指针**（F-R4-030）。另外 `struct kywc_plugin_hooks` 有 3 个入向钩子：`new_view`、`new_output`、`layout_damage`（F-R4-029，plugin.h:140-144）。插件还可直接调用主程序导出的 `kywc_*` 内联/函数 API（如 `kywc_key_binding_create`），这条符号通道由主程序的版本脚本保障，见 [15](/concepts/15-libkywc-clients.md) 与 F-R5-009/F-R5-010。
+合计 **2 个数据字段 + 15 个函数指针**（F-R4-030）。另外 `struct kywc_plugin_hooks` 有 3 个入向钩子：`new_view`、`new_output`、`layout_damage`（F-R4-029，plugin.h:140-144）。插件还可直接调用主程序导出的 `kywc_*` 内联/函数 API（如 `kywc_key_binding_create`），这条符号通道由主程序的版本脚本保障，见 [15](15-libkywc-clients.md) 与 F-R5-009/F-R5-010。
 
 > **差异块：接口表两处静态读码风险点（不做运行时判定）**
 >
@@ -167,7 +167,7 @@ typedef enum {
 
 ## 唯一的真实样本：security demo 插件
 
-[src/plugin/security/](https://gitee.com/openkylin/kylin-wayland-compositor/tree/4df656222427f3cd0101e41d828fb64805e66c15/src/plugin/security) 给出了插件契约的完整用法（安全语义细节见 [14](/concepts/14-security-portal.md)）：
+[src/plugin/security/](https://gitee.com/openkylin/kylin-wayland-compositor/tree/4df656222427f3cd0101e41d828fb64805e66c15/src/plugin/security) 给出了插件契约的完整用法（安全语义细节见 [14](14-security-portal.md)）：
 
 - 导出 `security_plugin_data`，name="security"、class="security"、description="security demo"、version 1.0.0、`ABI_VERSION(1,0)`、`KYWC_PLUGIN_FIXED`（F-R4-056，security.c:504-520）；
 - setup 里注册快捷键 "Alt+Shift+d:no"（描述 "Show security gui"），经 `kywc_plugin_get_interface(plugin)` 取接口、`set_hooks` 订阅 new_view、`security_add_global_filter` 限制自定义 global 仅对 gui 进程可见、创建 SOFT_DENY selection 仲裁，并 `wl_global_create` 注册第 35 个 XML 协议 `kywc_security_configuration_v1`（F-R4-057、F-R4-063，security.c:452-467、481-486）；
@@ -177,14 +177,14 @@ typedef enum {
 
 结合 I-4 的行动结论：
 
-1. **要加窗口/场景动效** → 进 src/effect 照 40 个范例加一个静态 `.c` 并挂到 meson，这是唯一有充分样例的路径（见 [10](/concepts/10-effects-framework.md) 与 [示例走读 01](/examples/01-effect-plugin-walkthrough.md)）；
-2. **要在进程外消费合成器能力（截图、流、窗口/工作区管理）** → link libkywc 或裸连协议，见 [12](/concepts/12-protocols.md)、[15](/concepts/15-libkywc-clients.md)；
-3. **确实要写外部 `.so`** → 以 examples/simple_plugin.c 为模板（导出 `<name>_plugin_data`、ABI_VERSION(1,0)、只依赖 include/kywc/ 头），但需自行解决「安装到 PLUGIN_DIR」这一仓内没有先例的部署环节，并接受接口面偏向 security、ABI 停在 1.0 的现实。[示例走读 01](/examples/01-effect-plugin-walkthrough.md) 对 simple_plugin 的注册过程有逐步拆解。
+1. **要加窗口/场景动效** → 进 src/effect 照 40 个范例加一个静态 `.c` 并挂到 meson，这是唯一有充分样例的路径（见 [10](10-effects-framework.md) 与 [示例走读 01](../examples/01-effect-plugin-walkthrough.md)）；
+2. **要在进程外消费合成器能力（截图、流、窗口/工作区管理）** → link libkywc 或裸连协议，见 [12](12-protocols.md)、[15](15-libkywc-clients.md)；
+3. **确实要写外部 `.so`** → 以 examples/simple_plugin.c 为模板（导出 `<name>_plugin_data`、ABI_VERSION(1,0)、只依赖 include/kywc/ 头），但需自行解决「安装到 PLUGIN_DIR」这一仓内没有先例的部署环节，并接受接口面偏向 security、ABI 停在 1.0 的现实。[示例走读 01](../examples/01-effect-plugin-walkthrough.md) 对 simple_plugin 的注册过程有逐步拆解。
 
 ## 相关概念
 
-- [10 特效框架：40 个静态特效与 effect 链](/concepts/10-effects-framework.md)
-- [14 安全模型与 xdg-desktop-portal-wlcom](/concepts/14-security-portal.md)
-- [15 libkywc 客户端库、示例生态与自带工具](/concepts/15-libkywc-clients.md)
-- [12 协议全景：34 个 XML 与编译期裁剪](/concepts/12-protocols.md)
-- [示例走读 01：插件与特效](/examples/01-effect-plugin-walkthrough.md)
+- [10 特效框架：40 个静态特效与 effect 链](10-effects-framework.md)
+- [14 安全模型与 xdg-desktop-portal-wlcom](14-security-portal.md)
+- [15 libkywc 客户端库、示例生态与自带工具](15-libkywc-clients.md)
+- [12 协议全景：34 个 XML 与编译期裁剪](12-protocols.md)
+- [示例走读 01：插件与特效](../examples/01-effect-plugin-walkthrough.md)

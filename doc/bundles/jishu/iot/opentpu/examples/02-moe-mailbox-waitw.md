@@ -84,7 +84,7 @@ fence 协议的正确性不能只靠「程序逻辑看起来对」：模拟器�
 
 ## 相关概念
 
-- [/concepts/12-stream-dstep-caps.md](/concepts/12-stream-dstep-caps.md)：WAITW 字段细节与 CAPS bit31 能力位
-- [/concepts/13-host-stack-serve-moe.md](/concepts/13-host-stack-serve-moe.md)：主机软件栈、常驻 decode 与 MoE offload 全貌
-- [/examples/01-bitexact-crosscheck.md](/examples/01-bitexact-crosscheck.md)：validate 的位级对拍方法（MoE 不在其模型面内）
-- [/references/facts.md](/references/facts.md)：F-023、F-071、F-098、F-105 事实条目
+- [/concepts/12-stream-dstep-caps.md](../concepts/12-stream-dstep-caps.md)：WAITW 字段细节与 CAPS bit31 能力位
+- [/concepts/13-host-stack-serve-moe.md](../concepts/13-host-stack-serve-moe.md)：主机软件栈、常驻 decode 与 MoE offload 全貌
+- [/examples/01-bitexact-crosscheck.md](01-bitexact-crosscheck.md)：validate 的位级对拍方法（MoE 不在其模型面内）
+- [/references/facts.md](../references/facts.md)：F-023、F-071、F-098、F-105 事实条目

@@ -52,7 +52,7 @@ main.cpp 注释自称「xorshift7 LFSR」（32 位状态、移位 13/17/5，低 
 ## 访存边界与 MMIO 计时括号
 
 - 访存限定 `[0x0, 0x100000)`（1 MiB，`MEM_SIZE = 1u << 20` 与 sticky 标志见 [main.cpp L24-L27](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/test/cosim/main.cpp#L24-L27)）加 UART/markers 窗口 `[0x10000000, 0x10000200)`（契约口径来自 [CLAUDE.md L17](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/CLAUDE.md#L17) 不变量 #6，F-062）：越界仿真器置 sticky `oob`，最终记录 `"oob":true`，eval 判失败，返回码 3；没跑到 EBREAK（撞 50M cycle 上限）返回码 2（亲验 [main.cpp L135-L141](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/test/cosim/main.cpp#L135-L141)、[L267-L283](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/test/cosim/main.cpp#L267-L283)）。
-- CoreMark 经 0x10000000 UART 输出 banner；`start_time/stop_time` 写 `0x10000100/0x10000104`，仿真器只记录这对 MMIO 括号内周期，排除初始化与打印 CRC 的时间（F-062，亲验 [L32-L37](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/test/cosim/main.cpp#L32-L37)、[L156-L161](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/test/cosim/main.cpp#L156-L161)）。这对括号与 FPGA 门共用同一口径，见 [07-fpga-fitness](/concepts/07-fpga-fitness.md)。
+- CoreMark 经 0x10000000 UART 输出 banner；`start_time/stop_time` 写 `0x10000100/0x10000104`，仿真器只记录这对 MMIO 括号内周期，排除初始化与打印 CRC 的时间（F-062，亲验 [L32-L37](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/test/cosim/main.cpp#L32-L37)、[L156-L161](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/test/cosim/main.cpp#L156-L161)）。这对括号与 FPGA 门共用同一口径，见 [07-fpga-fitness](07-fpga-fitness.md)。
 
 OOB 检查是从真实漏洞补出来的：越界访存过去静默回绕（sim 与 reference 以同样方式别名到 `dmem[addr & 0xFFFFC]`），有效地址 bug 在对拍中完全不可见；现在 imem 越界、dmem 读 UART（该窗口只写）、非窗口写越界分别置 sticky 标志，UART 读返回 0 且两侧语义一致（亲验 [main.cpp L121-L141](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/test/cosim/main.cpp#L121-L141)）。对拍器把 rc=3 翻译成带 `[oob_access detected during simulation]` 的失败（亲验 [run_cosim.py L13-L20](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/test/cosim/run_cosim.py#L13-L20)）。
 
@@ -60,18 +60,18 @@ OOB 检查是从真实漏洞补出来的：越界访存过去静默回绕（sim 
 
 ## 两段短路与 canonical 2K 程序
 
-[cosim.py L140-L171](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/tools/eval/cosim.py#L140-L171) 把 ELF 分两类短路（F-061）：① 除 coremark.elf 外的小 ELF（selftest 等）并行跑**全 trace 对拍**，任一失败立即返回；② coremark.elf 单独跑 CRC 校验门，仿真 timeout 600s（亲验 [cosim.py L80](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/tools/eval/cosim.py#L80)；小 ELF 120s）。`--bench` 模式下仿真器抑制逐条退休输出、只打印最后一条记录加完成标志 JSON（`ebreak`/`maxcycles_hit`/`oob`/`bench_bracketed`/`uart`），消费方必须先确认 `ebreak:true` 才信周期数（亲验 [main.cpp L252-L276](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/test/cosim/main.cpp#L252-L276)）。CoreMark 程序来自 `bench/programs/`：COREMARK_SIZE=2000、-O3、ITERATIONS=10 的 EEMBC canonical 2K 配置，配裸机 crt0.S（9 行）、link.ld（11 行）与 selftest.S（157 行），与 VexRiscv 等公开数同口径（F-063、F-064）；评测细节见 [08-coremark-measurement](/concepts/08-coremark-measurement.md)。
+[cosim.py L140-L171](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/tools/eval/cosim.py#L140-L171) 把 ELF 分两类短路（F-061）：① 除 coremark.elf 外的小 ELF（selftest 等）并行跑**全 trace 对拍**，任一失败立即返回；② coremark.elf 单独跑 CRC 校验门，仿真 timeout 600s（亲验 [cosim.py L80](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/tools/eval/cosim.py#L80)；小 ELF 120s）。`--bench` 模式下仿真器抑制逐条退休输出、只打印最后一条记录加完成标志 JSON（`ebreak`/`maxcycles_hit`/`oob`/`bench_bracketed`/`uart`），消费方必须先确认 `ebreak:true` 才信周期数（亲验 [main.cpp L252-L276](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/test/cosim/main.cpp#L252-L276)）。CoreMark 程序来自 `bench/programs/`：COREMARK_SIZE=2000、-O3、ITERATIONS=10 的 EEMBC canonical 2K 配置，配裸机 crt0.S（9 行）、link.ld（11 行）与 selftest.S（157 行），与 VexRiscv 等公开数同口径（F-063、F-064）；评测细节见 [08-coremark-measurement](08-coremark-measurement.md)。
 
 ## 战绩与边界
 
 v1 运行 9 个 broken 中 **5 个死于 cosim**：4 个 selftest.elf（r1s0/r3s0/r18s1/r22s1）+ 1 个 coremark.elf（r19s1）（F-065）。
 
-selftest.elf 由 157 行手写 selftest.S 汇出，是全 trace 对拍的主负载——它小、确定、覆盖常规指令路径，适合在分钟级失败里给出精确分歧点；r1s0 那版「把 DIV/REM 移出单周期 ALU 路径」就倒在 selftest 对拍，两小时后改写为多周期 Cold DIV/REM 才成为 +15.7% 突破胜场（F-064、F-101）。失败群像见 [示例 02 失败样本集](/examples/02-failure-gallery.md)。
+selftest.elf 由 157 行手写 selftest.S 汇出，是全 trace 对拍的主负载——它小、确定、覆盖常规指令路径，适合在分钟级失败里给出精确分歧点；r1s0 那版「把 DIV/REM 移出单周期 ALU 路径」就倒在 selftest 对拍，两小时后改写为多周期 Cold DIV/REM 才成为 +15.7% 突破胜场（F-064、F-101）。失败群像见 [示例 02 失败样本集](../examples/02-failure-gallery.md)。
 
-边界也写在代码里：ISS 是仓库随附的 318 行自研最小模型，docstring 明说「Mirrors the DUT's trap discipline」且改动需用户显式批准——它与 RTL 共享同一套 trap 假设，不是第三方独立黄金模型（F-058）；xorshift 只随机化 ready 反压时序，不随机化指令流（指令流来自固定 ELF，可用 `--seed` 换反压序列），因此它覆盖停顿交互、不覆盖随机指令序列。退休通道本身的焊死/顺序问题在进 cosim 前先由毫秒级 rvfi_lint 挡（F-066），见 [04-rvfi-nret-contract](/concepts/04-rvfi-nret-contract.md)；两层各管一段，不互相替代。
+边界也写在代码里：ISS 是仓库随附的 318 行自研最小模型，docstring 明说「Mirrors the DUT's trap discipline」且改动需用户显式批准——它与 RTL 共享同一套 trap 假设，不是第三方独立黄金模型（F-058）；xorshift 只随机化 ready 反压时序，不随机化指令流（指令流来自固定 ELF，可用 `--seed` 换反压序列），因此它覆盖停顿交互、不覆盖随机指令序列。退休通道本身的焊死/顺序问题在进 cosim 前先由毫秒级 rvfi_lint 挡（F-066），见 [04-rvfi-nret-contract](04-rvfi-nret-contract.md)；两层各管一段，不互相替代。
 
 ## 相关概念
 
-- [riscv-formal 分层：ALTOPS 替身、检查数三口径与空过分类](/concepts/05-formal-altops.md)
-- [FPGA 门：3-seed 中位数、fitness 公式与反常量折叠夹具](/concepts/07-fpga-fitness.md)
-- [CoreMark 评测口径](/concepts/08-coremark-measurement.md)
+- [riscv-formal 分层：ALTOPS 替身、检查数三口径与空过分类](05-formal-altops.md)
+- [FPGA 门：3-seed 中位数、fitness 公式与反常量折叠夹具](07-fpga-fitness.md)
+- [CoreMark 评测口径](08-coremark-measurement.md)

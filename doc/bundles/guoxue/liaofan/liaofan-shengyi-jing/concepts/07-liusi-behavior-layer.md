@@ -308,6 +308,6 @@ sources:
 
 ## 相关 Bundle
 
-- [《了凡四训》原文 Bundle](../yuan-liaofan-sijun/index.md) — 古典层原文，需对照阅读
+- [《了凡四训》原文 Bundle](../../yuan-liaofan-sijun/index.md) — 古典层原文，需对照阅读
 - [六想现代落地方法](06-liuxiang-modern-practice.md) — 六想认知层对照
 - [立命九法详解](09-li-ming-jiufa.md) — 立命实践框架

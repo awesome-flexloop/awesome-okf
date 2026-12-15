@@ -248,8 +248,8 @@ TuyaOpen 的组件化设计允许开发者根据硬件资源和产品需求选�
 
 ## 相关概念
 
-- [TuyaOpen IoT 框架概览](/concepts/00-overview.md)
-- [网络栈](/concepts/03-network-stack.md)
-- [安全与 KV 存储](/concepts/04-security-kv.md)
-- [构建系统](/concepts/06-build-system.md)
-- [AI 组件](/concepts/08-ai-components.md)
+- [TuyaOpen IoT 框架概览](00-overview.md)
+- [网络栈](03-network-stack.md)
+- [安全与 KV 存储](04-security-kv.md)
+- [构建系统](06-build-system.md)
+- [AI 组件](08-ai-components.md)

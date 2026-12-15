@@ -16,7 +16,7 @@ sources:
     title: kywc 源码信源登记与固定快照
 ---
 
-> **本篇在数据流中的位置**：后端 emit `new_output` 之后（见 [04 后端层](/concepts/04-backends.md)），本篇决定每个输出的开关、模式、缩放、位置、色彩与主从关系，并把结果组装成 `wlr_output_state` 提交；提交成功后 [06 场景图](/concepts/06-scene-graph.md) 的 scene_output 才开始逐帧合成。外部进程经五套输出协议影响本篇，协议 XML 本身在 [12 协议全景](/concepts/12-protocols.md)。
+> **本篇在数据流中的位置**：后端 emit `new_output` 之后（见 [04 后端层](04-backends.md)），本篇决定每个输出的开关、模式、缩放、位置、色彩与主从关系，并把结果组装成 `wlr_output_state` 提交；提交成功后 [06 场景图](06-scene-graph.md) 的 scene_output 才开始逐帧合成。外部进程经五套输出协议影响本篇，协议 XML 本身在 [12 协议全景](12-protocols.md)。
 
 ## 新输出接入：new_output → handle_new_output
 
@@ -86,7 +86,7 @@ sources:
 
 - **present**：清 scene_commit 标志，has_pending 时合并一次 configure（带 PROFILE_RENDER_COLLECT 打点）；
 - **frame**：有待配置则置 frame_pending 跳过本帧，否则 scene_output_commit，并用 CLOCK_MONOTONIC 取时 send_frame_done；
-- **commit**：scene_output->frame_damage 非空时 emit layout_damage，通知特效/插件层（插件 LAYOUT_DAMAGE hook 由此驱动，见 [11 插件系统](/concepts/11-plugin-system.md)）。
+- **commit**：scene_output->frame_damage 非空时 emit layout_damage，通知特效/插件层（插件 LAYOUT_DAMAGE hook 由此驱动，见 [11 插件系统](11-plugin-system.md)）。
 
 handle_request_state 只接受 WLR_OUTPUT_STATE_MODE（custom_mode 或具体 mode，F-R2-160），客户端不能绕过编排直接改其他字段。
 
@@ -105,7 +105,7 @@ handle_request_state 只接受 WLR_OUTPUT_STATE_MODE（custom_mode 或具体 mod
 - **INVERT 滤镜永不走硬件**（矩阵存在但 invert 被排除在硬件通道外，强制软件）；
 - OpenGL renderer 下 `wlr_output_get_color_capabilities` 直接报告三项全支持，否则才 probe CRTC 属性（output.c:885-908）。
 
-**`KYWC_SOFTWARE_COLOR`=1**（output.c:441）或硬件不支持时，色彩改由主平面 GL blit 实现——这正是 [05 篇](/concepts/05-rendering.md)多 GPU blit 表面 need_primary_blit 的触发条件之一。quirks 还可按显卡禁用 GAMMA/CTM 或强制 YUYV（QUIRKS_MASK_DISABLE_GAMMA/DISABLE_CTM/YUYV_MODE）。
+**`KYWC_SOFTWARE_COLOR`=1**（output.c:441）或硬件不支持时，色彩改由主平面 GL blit 实现——这正是 [05 篇](05-rendering.md)多 GPU blit 表面 need_primary_blit 的触发条件之一。quirks 还可按显卡禁用 GAMMA/CTM 或强制 YUYV（QUIRKS_MASK_DISABLE_GAMMA/DISABLE_CTM/YUYV_MODE）。
 
 ## 五套输出协议：全部汇入同一条 pending_state 链
 
@@ -120,7 +120,7 @@ handle_request_state 只接受 WLR_OUTPUT_STATE_MODE（custom_mode 或具体 mod
 | ukui-output | src/output/ukui_output.c | HAVE_UKUI_OUTPUT | UKUI 控制面板 |
 | ukui-output-config/background | ukui_output_config.c、ukui_background.c | HAVE_UKUI_OUTPUT_CONFIG / HAVE_UKUI_BACKGROUND | USD 配置下发与背景 |
 
-接线要点：无论请求从哪套协议进来，kywc 侧都只改 `output->pending_state` 并经 `output_manager_add_pending_state` 进入同一条 configure_outputs 编排链，再由上面的排序/提交逻辑统一落地——协议差异只体现在状态上报的序列化方式。各协议的 XML、版本号与 global 注册细节在 [12 协议全景](/concepts/12-protocols.md)（注意 I-1：XML 存在 ≠ 运行时 global 存在，HAVE_* 宏受 meson 裁剪）。
+接线要点：无论请求从哪套协议进来，kywc 侧都只改 `output->pending_state` 并经 `output_manager_add_pending_state` 进入同一条 configure_outputs 编排链，再由上面的排序/提交逻辑统一落地——协议差异只体现在状态上报的序列化方式。各协议的 XML、版本号与 global 注册细节在 [12 协议全景](12-protocols.md)（注意 I-1：XML 存在 ≠ 运行时 global 存在，HAVE_* 宏受 meson 裁剪）。
 
 另有 D-Bus 接口 `/com/kylin/Wlcom/Output`（com.kylin.Wlcom.Output，src/output/config.c:9-145，F-R2-170）提供 8 个 UNPRIVILEGED 方法：ListAllOutputs（仅 DRM 输出）、GetCapabilities、GetHardwareCursor、SetBrightness、SetColortemp、SetDirectScanout（直接写 scene_output->direct_scanout）、SetColorFilter、SetColorFeature。
 
@@ -143,10 +143,10 @@ handle_request_state 只接受 WLR_OUTPUT_STATE_MODE（custom_mode 或具体 mod
 
 ## 相关概念
 
-- 前导：[06 场景图与 surface](/concepts/06-scene-graph.md) — scene_output 与损伤环
-- 后继：[08 输入系统](/concepts/08-input.md) — 输出变化如何影响光标与触摸映射
-- [04 后端层](/concepts/04-backends.md) — 连接器扫描、page flip 与 GAMMA/CTM KMS 属性
-- [12 协议全景](/concepts/12-protocols.md) — 五套输出协议的 XML 与 HAVE_* 裁剪
-- [13 XWayland](/concepts/13-xwayland.md) — usable_area 与 workarea 的 X11 同步
+- 前导：[06 场景图与 surface](06-scene-graph.md) — scene_output 与损伤环
+- 后继：[08 输入系统](08-input.md) — 输出变化如何影响光标与触摸映射
+- [04 后端层](04-backends.md) — 连接器扫描、page flip 与 GAMMA/CTM KMS 属性
+- [12 协议全景](12-protocols.md) — 五套输出协议的 XML 与 HAVE_* 裁剪
+- [13 XWayland](13-xwayland.md) — usable_area 与 workarea 的 X11 同步
 - 源码锚点：[output.c](https://gitee.com/openkylin/kylin-wayland-compositor/blob/4df656222427f3cd0101e41d828fb64805e66c15/src/output/output.c#L826-L912)、[configure.c](https://gitee.com/openkylin/kylin-wayland-compositor/blob/4df656222427f3cd0101e41d828fb64805e66c15/src/output/configure.c#L405-L592)
-- 信源：[R2 图形事实清单](/references/facts-graphics.md)、[源码信源登记](/references/source-code-map.md)
+- 信源：[R2 图形事实清单](../references/facts-graphics.md)、[源码信源登记](../references/source-code-map.md)

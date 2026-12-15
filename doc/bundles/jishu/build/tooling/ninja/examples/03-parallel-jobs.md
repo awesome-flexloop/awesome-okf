@@ -395,7 +395,7 @@ Y
 - 用户输入 `Y` 后，配置完成，后续编译任务才开始
 - 没有 `pool = console`，`read ans` 会因为 stdin 不可用而失败或行为异常
 
-> **关于 `|` 语法**：`build a.o: compile a.c | config.status` 中的 `|` 表示 **order-only 依赖**——只保证 `config.status` 在 `a.o` 之前构建，但 `config.status` 的变化不会触发 `a.o` 重编译。这在 [增量构建与依赖追踪](04-incremental-deps.md#order-only-依赖) 中有详细讲解。
+> **关于 `|` 语法**：`build a.o: compile a.c | config.status` 中的 `|` 表示 **order-only 依赖**——只保证 `config.status` 在 `a.o` 之前构建，但 `config.status` 的变化不会触发 `a.o` 重编译。这在 [增量构建与依赖追踪](04-incremental-deps.md#order-only) 中有详细讲解。
 
 ---
 

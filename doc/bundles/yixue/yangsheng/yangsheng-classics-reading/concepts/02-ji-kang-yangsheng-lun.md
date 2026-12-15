@@ -18,7 +18,7 @@ sources:
 
 在中国养生文献里，有一篇文章篇幅极小、分量极重：嵇康的《养生论》。它被视为早期的系统养生专论，全文约两千字，收入《昭明文选》卷五十三，又见《全三国文》卷四十八。一次茶的工夫就能读完，却把养生的根本问题讲透了——这正是它值得精读的原因。
 
-![魏晋名士宽袍大袖，独坐竹林之中抚琴，清峻飘逸。](/_static/bundles/yixue/yangsheng/yangsheng-classics-reading/images/jikang-bamboo-grove.jpg)
+![魏晋名士宽袍大袖，独坐竹林之中抚琴，清峻飘逸。](../../../../../_static/bundles/yixue/yangsheng/yangsheng-classics-reading/images/jikang-bamboo-grove.jpg)
 
 ## 作者其人
 

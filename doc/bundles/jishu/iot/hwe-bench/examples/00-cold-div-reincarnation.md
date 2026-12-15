@@ -85,8 +85,8 @@ L17（[log.jsonl L17](https://github.com/FeSens/auto-arch-tournament/blob/4a137b
 
 同一个想法能在两小时后原样再来一遍，靠的是四条结构性安排，而不是模型记仇或记分：
 
-1. **每槽一个独立 worktree**。候选在隔离 worktree 里实现，失败只销毁该 worktree，主干不动；接受才允许 `git merge --ff-only`（F-035/F-038，见 [/concepts/03-worktree-sandbox.md](/concepts/03-worktree-sandbox.md)）。r1s0 的坏 RTL 没有任何机会留在树上。
-2. **失败不产生黑名单**。假设 ID 由编排器按轮预分配，rNsM 后缀只标识位置，历史 broken 不扣信用分、不禁止同主题（F-014/F-024，见 [/concepts/02-round-orchestration.md](/concepts/02-round-orchestration.md)）。
+1. **每槽一个独立 worktree**。候选在隔离 worktree 里实现，失败只销毁该 worktree，主干不动；接受才允许 `git merge --ff-only`（F-035/F-038，见 [/concepts/03-worktree-sandbox.md](../concepts/03-worktree-sandbox.md)）。r1s0 的坏 RTL 没有任何机会留在树上。
+2. **失败不产生黑名单**。假设 ID 由编排器按轮预分配，rNsM 后缀只标识位置，历史 broken 不扣信用分、不禁止同主题（F-014/F-024，见 [/concepts/02-round-orchestration.md](../concepts/02-round-orchestration.md)）。
 3. **锦标赛每轮发全新槽位**。K 个槽每轮重新 fan-out、类别轮转，搜索预算为「想法」反复买单，直到它被正确实现或被更好的候选挤出（F-014/F-018）。
 4. **门只裁决这次提交**。error 字段指向具体失败点 `selftest.elf`，裁决对象是 worktree 里的实现物；schema 里没有「除法器想法已失败」这种状态（F-082 三结果类）。
 
@@ -104,7 +104,7 @@ L17（[log.jsonl L17](https://github.com/FeSens/auto-arch-tournament/blob/4a137b
 // off the one-cycle ALU result path.
 ```
 
-同一文件内还保留 `RISCV_FORMAL_ALTOPS` 替身分支，让快速 formal 证明停顿/路由纪律而把真算术交给 cosim 与独立测试（F-050，见 [/concepts/05-formal-altops.md](/concepts/05-formal-altops.md)）。在 V1 bench 榜首 Opus rep1 的胜场链上，r1s1 第一条接受设计又是同一个除法器思路（作者报告 fitness 359.0、+26.9%，见 [/concepts/14-v1-leaderboard.md](/concepts/14-v1-leaderboard.md)），可作为本故事的跨运行回响。
+同一文件内还保留 `RISCV_FORMAL_ALTOPS` 替身分支，让快速 formal 证明停顿/路由纪律而把真算术交给 cosim 与独立测试（F-050，见 [/concepts/05-formal-altops.md](../concepts/05-formal-altops.md)）。在 V1 bench 榜首 Opus rep1 的胜场链上，r1s1 第一条接受设计又是同一个除法器思路（作者报告 fitness 359.0、+26.9%，见 [/concepts/14-v1-leaderboard.md](../concepts/14-v1-leaderboard.md)），可作为本故事的跨运行回响。
 
 ## 可迁移的教训
 
@@ -114,11 +114,11 @@ L17（[log.jsonl L17](https://github.com/FeSens/auto-arch-tournament/blob/4a137b
 
 ## 相关概念与示例
 
-- [/concepts/02-round-orchestration.md](/concepts/02-round-orchestration.md)：K 槽锦标赛、类别轮转与假设 ID 预分配
-- [/concepts/03-worktree-sandbox.md](/concepts/03-worktree-sandbox.md)：失败 worktree 销毁、快进合并与不污染主干
-- [/concepts/06-cosim-iss.md](/concepts/06-cosim-iss.md)：selftest 全 trace 对拍为什么能拦住 r1s0
-- [/concepts/07-fpga-fitness.md](/concepts/07-fpga-fitness.md)：3-seed 中位数与 fitness 公式
-- [/concepts/11-v1-evolution.md](/concepts/11-v1-evolution.md)：9 个真胜场的完整时间线与计数勘误
-- [/examples/01-opus-983-rep.md](/examples/01-opus-983-rep.md)：同一个冷除法器想法在 bench rep 的胜场链里再次出现——R1 首胜与 983.2 的完整账目
-- [/examples/02-failure-gallery.md](/examples/02-failure-gallery.md)：r1s0 的 cosim_failed 与沙箱、schema、−73.25% 等失败样本一起按拦截点分组陈列
-- [/examples/index.md](/examples/index.md)：HWE Bench 束示例索引与三篇的阅读路径
+- [/concepts/02-round-orchestration.md](../concepts/02-round-orchestration.md)：K 槽锦标赛、类别轮转与假设 ID 预分配
+- [/concepts/03-worktree-sandbox.md](../concepts/03-worktree-sandbox.md)：失败 worktree 销毁、快进合并与不污染主干
+- [/concepts/06-cosim-iss.md](../concepts/06-cosim-iss.md)：selftest 全 trace 对拍为什么能拦住 r1s0
+- [/concepts/07-fpga-fitness.md](../concepts/07-fpga-fitness.md)：3-seed 中位数与 fitness 公式
+- [/concepts/11-v1-evolution.md](../concepts/11-v1-evolution.md)：9 个真胜场的完整时间线与计数勘误
+- [/examples/01-opus-983-rep.md](01-opus-983-rep.md)：同一个冷除法器想法在 bench rep 的胜场链里再次出现——R1 首胜与 983.2 的完整账目
+- [/examples/02-failure-gallery.md](02-failure-gallery.md)：r1s0 的 cosim_failed 与沙箱、schema、−73.25% 等失败样本一起按拦截点分组陈列
+- [/examples/index.md](index.md)：HWE Bench 束示例索引与三篇的阅读路径

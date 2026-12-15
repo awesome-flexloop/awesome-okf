@@ -73,4 +73,4 @@ zvec.init(
 
 - [源码架构](01-architecture.md)：storage 子目录全景
 - [索引类型](03-index-types.md)：DiskANN 的 I/O 特性
-- [快速上手示例](/examples/00-quickstart-python.md)：optimize 的最小用法
+- [快速上手示例](../examples/00-quickstart-python.md)：optimize 的最小用法

@@ -12,7 +12,7 @@ sources: [{ id: "rich", resource: "/references/rich.md", title: "Rich 仓库信�
 
 # rich 示例：track 一行进度条与自定义列
 
-> 关联概念：[09-rich-progress](/concepts/09-rich-progress.md)
+> 关联概念：[09-rich-progress](../concepts/09-rich-progress.md)
 
 ## 概述
 
@@ -89,4 +89,4 @@ with Progress(
 
 ## 相关概念
 
-- [09-rich-progress](/concepts/09-rich-progress.md)
+- [09-rich-progress](../concepts/09-rich-progress.md)

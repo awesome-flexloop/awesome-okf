@@ -10,7 +10,7 @@ generated: { by: process:learning-to-okf-migration, at: 2026-09-02 }
 ---
 # 第15章：实战案例 - 学术论文与书籍
 
-本章通过学术论文写作案例，展示 MyST 在科研写作中的完整能力：数学公式、参考文献、交叉引用、多格式导出。配套模板见 [examples/paper-template.md](examples/paper-template.md)。
+本章通过学术论文写作案例，展示 MyST 在科研写作中的完整能力：数学公式、参考文献、交叉引用、多格式导出。配套模板见 [examples/paper-template.md](../examples/paper-template.md)。
 
 :::{tip}
 **学习目标**：完成本章后能够使用 MyST 撰写符合出版规范的学术论文，支持 PDF/LaTeX/Word 多格式导出。
@@ -299,7 +299,7 @@ myst build --pdf --config myst-anon.yml
 - **多格式**：`--pdf`（XeLaTeX+中文字体）、`--docx`、`--tex`（arXiv）
 - **投稿**：双盲匿名化，提交前 Checklist
 
-配套模板：[examples/paper-template.md](examples/paper-template.md)
+配套模板：[examples/paper-template.md](../examples/paper-template.md)
 
 ## 导航
-[« 上一章：技术文档写作](14-case-study-tech-docs.md) | [返回目录](README.md) | [下一章：常见问题解答 »](16-faq.md)
+[« 上一章：技术文档写作](14-case-study-tech-docs.md) | [返回目录](../../../../../../../README.md) | [下一章：常见问题解答 »](16-faq.md)

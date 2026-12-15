@@ -235,7 +235,7 @@ HTTP 模式通过 `okf serve` 启动 FastAPI 应用，提供 REST API 和 SSE �
 
 ## 相关概念
 
-- [OKF 知识包生态概览](/concepts/00-okf-overview.md)
-- [Bundle 数据模型与语义边](/concepts/01-bundle-data-model.md)
-- [桌面应用同进程架构与打包](/concepts/05-desktop-architecture.md)
-- [CLI 使用示例](/examples/cli-usage.md)
+- [OKF 知识包生态概览](00-okf-overview.md)
+- [Bundle 数据模型与语义边](01-bundle-data-model.md)
+- [桌面应用同进程架构与打包](05-desktop-architecture.md)
+- [CLI 使用示例](../examples/cli-usage.md)

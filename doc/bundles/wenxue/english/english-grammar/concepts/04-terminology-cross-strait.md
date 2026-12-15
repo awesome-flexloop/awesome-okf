@@ -82,12 +82,12 @@ sources:
 
 ### 前置知识
 
-- [02 前言](/concepts/02-introduction.md) — 了解本书背景后再查阅术语对照
+- [02 前言](02-introduction.md) — 了解本书背景后再查阅术语对照
 
 ### 进阶拓展
 
-- [05 正文目录](/concepts/05-chapter-toc.md) — 消除术语障碍后即可进入正文学习
+- [05 正文目录](05-chapter-toc.md) — 消除术语障碍后即可进入正文学习
 
 ### 关联参考
 
-- [03 引：广读学英语](/concepts/03-extensive-reading-method.md) — 学习方法论同样是进入正文前的准备
+- [03 引：广读学英语](03-extensive-reading-method.md) — 学习方法论同样是进入正文前的准备

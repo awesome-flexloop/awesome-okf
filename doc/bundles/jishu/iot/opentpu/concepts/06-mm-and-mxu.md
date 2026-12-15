@@ -82,7 +82,7 @@ drain 每周期从结果 FIFO 取队头行至多 E 个结果（遇 TMEM bank 冲
 
 ## 相关概念
 
-- [量化器：QACT/QST 与行尺度 Sa/da](/concepts/08-quantization-unit.md)
-- [权重格式族：int8/int4/FP4/NVFP4](/concepts/09-weight-formats.md)
-- [PAIR 列复用、RSC K-cache 与 DUP](/concepts/10-pair-rsc.md)
-- [事实登记表 F-001~F-123](/references/facts.md)
+- [量化器：QACT/QST 与行尺度 Sa/da](08-quantization-unit.md)
+- [权重格式族：int8/int4/FP4/NVFP4](09-weight-formats.md)
+- [PAIR 列复用、RSC K-cache 与 DUP](10-pair-rsc.md)
+- [事实登记表 F-001~F-123](../references/facts.md)

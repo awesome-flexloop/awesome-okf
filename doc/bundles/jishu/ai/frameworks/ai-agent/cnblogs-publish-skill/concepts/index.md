@@ -6,14 +6,14 @@
 
 | 文档 | 内容 |
 |---|---|
-| [00 项目概览](/concepts/00-overview.md) | 定位、仓库结构、三项设计原则与关键数字 |
-| [01 架构设计](/concepts/01-architecture.md) | 四模块分层、发布数据流、设计取舍 |
-| [02 安全模型](/concepts/02-security-model.md) | 凭据资产、三层控制、五条禁止事项 |
-| [03 首次配置](/concepts/03-credentials-setup.md) | setup 状态机、三平台对话框、失败处置 |
-| [04 发布流水线](/concepts/04-publishing-pipeline.md) | frontmatter、标题/分类、AI 声明、图片、输出契约 |
-| [05 可见性与审核](/concepts/05-visibility-and-review.md) | 默认非公开、审核语义、首页推荐、update 风险 |
-| [06 CLI 参考](/concepts/06-cli-reference.md) | 12 个命令、选项矩阵、6 个退出码 |
-| [07 跨平台与测试](/concepts/07-cross-platform-and-tests.md) | 四后端、50 项测试、真实主机边界 |
+| [00 项目概览](00-overview.md) | 定位、仓库结构、三项设计原则与关键数字 |
+| [01 架构设计](01-architecture.md) | 四模块分层、发布数据流、设计取舍 |
+| [02 安全模型](02-security-model.md) | 凭据资产、三层控制、五条禁止事项 |
+| [03 首次配置](03-credentials-setup.md) | setup 状态机、三平台对话框、失败处置 |
+| [04 发布流水线](04-publishing-pipeline.md) | frontmatter、标题/分类、AI 声明、图片、输出契约 |
+| [05 可见性与审核](05-visibility-and-review.md) | 默认非公开、审核语义、首页推荐、update 风险 |
+| [06 CLI 参考](06-cli-reference.md) | 12 个命令、选项矩阵、6 个退出码 |
+| [07 跨平台与测试](07-cross-platform-and-tests.md) | 四后端、50 项测试、真实主机边界 |
 
 ## 建议阅读顺序
 

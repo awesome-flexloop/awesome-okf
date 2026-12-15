@@ -95,6 +95,6 @@ Orca 不是孤例，同分组内已有多个"AI Agent 工具/工作流"束，分
 
 ## 延伸阅读
 
-- [00 Orca 是什么](/concepts/00-orca-overview.md)——定位、厂商与版本
-- [01 Agent 舰队与工作树编排机制](/concepts/01-fleet-worktree-mechanism.md)——并行、隔离、择优合并的机制细节
+- [00 Orca 是什么](00-orca-overview.md)——定位、厂商与版本
+- [01 Agent 舰队与工作树编排机制](01-fleet-worktree-mechanism.md)——并行、隔离、择优合并的机制细节
 - [核验报告](../references/verification.md)——星标、Agent 数量、账号口径的核验方法与勘误表

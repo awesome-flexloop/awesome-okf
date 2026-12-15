@@ -74,7 +74,7 @@ LongCat 1000 万（30 天）、智谱 2000 万（90 天）、百炼每模型 100
 
 ## 3. 免费层的四条共性约束（博文只讲了两条）
 
-1. **速率/并发限制是常态**：智谱免费档约 1 并发（429）、Groq 30 RPM、OpenRouter 20 RPM——博文的「额度焦虑」真实存在（F-022），但解法不是赌单点，而是多通道 + 故障切换（见 [/concepts/02-byok-unified-architecture.md](/concepts/02-byok-unified-architecture.md)）；
+1. **速率/并发限制是常态**：智谱免费档约 1 并发（429）、Groq 30 RPM、OpenRouter 20 RPM——博文的「额度焦虑」真实存在（F-022），但解法不是赌单点，而是多通道 + 故障切换（见 [/concepts/02-byok-unified-architecture.md](02-byok-unified-architecture.md)）；
 2. **新人礼包一次性、与实名主体绑定**：同一身份证不可重复领取（百炼规则），不可持续；
 3. **免费模型清单动态轮换**：OpenRouter :free、inurl /models 免费区都按月级变动；
 4. **免费端点可能记录提示词**：OpenRouter 官方文档明示，敏感代码/私域内容不宜走免费通道。

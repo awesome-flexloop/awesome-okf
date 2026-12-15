@@ -253,9 +253,9 @@ static void addBulkStringToReplyIOV(char *buf, size_t buf_len, ...) {
 
 ## 相关概念
 
-- [03 MCP 智能体接口](/concepts/03-mcp-agent-surface.md)：`xerj_code_search` 的工具契约
-- [04 检索路径与响应裁剪](/concepts/04-search-query-path.md)：`_passage` 与 `highlight` 的坑
-- [05 向量、嵌入与混合检索](/concepts/05-vector-and-hybrid.md)：hybrid 覆盖范围问题
-- [07 ES 兼容与基准诚实性](/concepts/07-es-compat-and-benchmarks.md)：基准方法学与记分卡
-- 事实来源：[事实清单](/references/facts.md)
-- 领域背景：[背景调研](/references/background-research.md)
+- [03 MCP 智能体接口](03-mcp-agent-surface.md)：`xerj_code_search` 的工具契约
+- [04 检索路径与响应裁剪](04-search-query-path.md)：`_passage` 与 `highlight` 的坑
+- [05 向量、嵌入与混合检索](05-vector-and-hybrid.md)：hybrid 覆盖范围问题
+- [07 ES 兼容与基准诚实性](07-es-compat-and-benchmarks.md)：基准方法学与记分卡
+- 事实来源：[事实清单](../references/facts.md)
+- 领域背景：[背景调研](../references/background-research.md)

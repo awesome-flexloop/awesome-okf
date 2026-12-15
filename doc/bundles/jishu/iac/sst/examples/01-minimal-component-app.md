@@ -71,7 +71,7 @@ npx sst deploy --stage dev
 
 ## 相关概念
 
-- [SST 应用模型与阅读边界](/concepts/00-application-model.md)
-- [配置、stage 与 state](/concepts/01-config-stage-state.md)
-- [组件与 provider 边界](/concepts/03-components-and-providers.md)
-- [本地开发到部署示例](/examples/03-local-development-and-deployment.md)
+- [SST 应用模型与阅读边界](../concepts/00-application-model.md)
+- [配置、stage 与 state](../concepts/01-config-stage-state.md)
+- [组件与 provider 边界](../concepts/03-components-and-providers.md)
+- [本地开发到部署示例](03-local-development-and-deployment.md)

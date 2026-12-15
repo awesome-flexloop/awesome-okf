@@ -173,6 +173,6 @@ POST /close
 
 ## 相关文档
 
-- [源码信源登记](/references/source-code-map.md)
-- [官方文档信源](/references/official-docs-source.md)
-- [项目总览](/concepts/00-project-overview.md)
+- [源码信源登记](source-code-map.md)
+- [官方文档信源](official-docs-source.md)
+- [项目总览](../concepts/00-project-overview.md)

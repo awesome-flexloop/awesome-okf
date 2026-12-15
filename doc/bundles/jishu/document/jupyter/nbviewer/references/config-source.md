@@ -112,7 +112,7 @@ secrets/
 └── ovh-kubeconfig.yaml   # OVH Kubernetes kubeconfig（加密）
 ```
 
-所有 `secrets/` 目录下的文件通过 [.gitattributes](#gitattributes加密模式) 的 `git-crypt` 过滤器自动加密。这些文件在仓库中存储为加密二进制，解密后才是明文 YAML。
+所有 `secrets/` 目录下的文件通过 [.gitattributes](#gitattributes-加密模式) 的 `git-crypt` 过滤器自动加密。这些文件在仓库中存储为加密二进制，解密后才是明文 YAML。
 
 ### deploy.sh 中的使用
 

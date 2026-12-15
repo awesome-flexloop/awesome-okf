@@ -78,15 +78,15 @@ flowchart TD
 
 ## 五、数据侧合规基础法律
 
-数据侧的基础法律框架包含（见 [facts.md 信源登记表](/facts.md)）：
+数据侧的基础法律框架包含（见 [facts.md 信源登记表](../facts.md)）：
 
 - 《中华人民共和国数据安全法》（2021-06-10 通过，S20）；
 - 《中华人民共和国网络安全法》（2016-11-07 通过，S21）；
 - 《个人信息出境标准合同办法》（网信办令第 13 号，2023-02-22，S22）。
 
-个人信息的收集与使用还须遵守「数据二十条」确定的授权规则：个人信息数据按**个人授权范围**采集使用，不得采取「一揽子授权」、强制同意等方式过度收集个人信息（F-016）。数据确权的三类授权机制见 [02 数据确权与三权分置](/concepts/02-data-rights.md)。
+个人信息的收集与使用还须遵守「数据二十条」确定的授权规则：个人信息数据按**个人授权范围**采集使用，不得采取「一揽子授权」、强制同意等方式过度收集个人信息（F-016）。数据确权的三类授权机制见 [02 数据确权与三权分置](02-data-rights.md)。
 
-**边界说明**：①本轮事实清单未登记《中华人民共和国个人信息保护法》的独立条款事实，故本篇不予引述其条文与日期，个人信息处理规则请以官方原文为准；②《数据出境安全评估办法》的施行日期本轮**未确证**，本篇**不写具体日期**（见 [facts.md 信源保真声明](/facts.md)）。
+**边界说明**：①本轮事实清单未登记《中华人民共和国个人信息保护法》的独立条款事实，故本篇不予引述其条文与日期，个人信息处理规则请以官方原文为准；②《数据出境安全评估办法》的施行日期本轮**未确证**，本篇**不写具体日期**（见 [facts.md 信源保真声明](../facts.md)）。
 
 ## 六、免责边界与阅读纪律
 
@@ -98,7 +98,7 @@ flowchart TD
 
 ## 相关文档
 
-- 上一篇：[08 RWA 与 DeFi](/concepts/08-rwa-and-defi.md)
-- 概念索引：[concepts/index.md](/concepts/index.md)
-- 事实出处：[facts.md](/facts.md)；结构性判断：[insights.md](/insights.md)
-- 信源索引：[references/01-sources-and-authorities.md](/references/01-sources-and-authorities.md)
+- 上一篇：[08 RWA 与 DeFi](08-rwa-and-defi.md)
+- 概念索引：[concepts/index.md](index.md)
+- 事实出处：[facts.md](../facts.md)；结构性判断：[insights.md](../insights.md)
+- 信源索引：[references/01-sources-and-authorities.md](../references/01-sources-and-authorities.md)

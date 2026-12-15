@@ -148,5 +148,5 @@ sources:
 
 ## 相关概念
 
-- [/concepts/00-cli-overview.md](/concepts/00-cli-overview.md) —— 整体形态与四服务划分
-- [/concepts/05-create-parameter-space.md](/concepts/05-create-parameter-space.md) —— 参数域与端点的对应
+- [/concepts/00-cli-overview.md](../concepts/00-cli-overview.md) —— 整体形态与四服务划分
+- [/concepts/05-create-parameter-space.md](../concepts/05-create-parameter-space.md) —— 参数域与端点的对应

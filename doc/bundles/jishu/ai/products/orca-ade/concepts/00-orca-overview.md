@@ -137,10 +137,10 @@ flowchart TD
     merge --> human
 ```
 
-图据官方仓库描述（F-064）与并行 worktree 机制（F-014~F-018）绘制（非官方原图）；机制细节见 [01 机制篇](/concepts/01-fleet-worktree-mechanism.md)。
+图据官方仓库描述（F-064）与并行 worktree 机制（F-014~F-018）绘制（非官方原图）；机制细节见 [01 机制篇](01-fleet-worktree-mechanism.md)。
 
 ## 延伸阅读
 
-- [01 Agent 舰队与工作树编排机制](/concepts/01-fleet-worktree-mechanism.md)——并行隔离、终端、Design Mode、远程与 CLI
-- [02 支持清单、成本真相与生态位](/concepts/02-ecosystem-and-fit.md)——官方三处口径差异、token 成本、适用判断与同分组生态位对比
+- [01 Agent 舰队与工作树编排机制](01-fleet-worktree-mechanism.md)——并行隔离、终端、Design Mode、远程与 CLI
+- [02 支持清单、成本真相与生态位](02-ecosystem-and-fit.md)——官方三处口径差异、token 成本、适用判断与同分组生态位对比
 - [核验报告](../references/verification.md)——E-1~E-7 勘误的完整来源记录

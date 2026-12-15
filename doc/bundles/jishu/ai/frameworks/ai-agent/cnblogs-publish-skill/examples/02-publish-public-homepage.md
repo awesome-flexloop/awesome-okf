@@ -97,6 +97,6 @@ python3 scripts/cnblogs.py update 123456 posts/debug-notes.md --publish --json
 
 ## 相关概念
 
-- [可见性与审核](/concepts/05-visibility-and-review.md)
-- [示例：发布非公开草稿](/examples/01-publish-draft.md)
-- [MetaWeblog 接口与博客园约定](/references/api-and-conventions.md)
+- [可见性与审核](../concepts/05-visibility-and-review.md)
+- [示例：发布非公开草稿](01-publish-draft.md)
+- [MetaWeblog 接口与博客园约定](../references/api-and-conventions.md)

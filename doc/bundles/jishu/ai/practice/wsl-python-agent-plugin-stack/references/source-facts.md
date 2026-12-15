@@ -58,5 +58,5 @@ stale_after: 2027-01-31
 
 ## 与相关束的信源分工
 
-- WSL 安装与 CLI 基础操作的信源与教程：[WSL 子系统中文教程](../../../systems/wsl/index.md)
+- WSL 安装与 CLI 基础操作的信源与教程：[WSL 子系统中文教程](../../../../systems/wsl/index.md)
 - Windows 原生执行隔离（MXC）信源：[microsoft-mxc-agent-containment 束信源层](../../microsoft-mxc-agent-containment/references/verification.md)

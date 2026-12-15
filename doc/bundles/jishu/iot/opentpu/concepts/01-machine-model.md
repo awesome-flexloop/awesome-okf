@@ -57,13 +57,13 @@ ACT RAM:  int8 激活值 [ACT_ROWS][ACT_BLOCKS][D]
           da[r][k][0..3]      每 D/4 子块一个 8-bit 偏移
 ```
 
-尺度不是外挂的元数据，而是驻在硬件里、由指令字段和累加器移位消费的一等数据。量化器如何计算 Sa/da、MM 如何使用它们，见 [08-quantization-unit](/concepts/08-quantization-unit.md) 与 [06-mm-and-mxu](/concepts/06-mm-and-mxu.md)。
+尺度不是外挂的元数据，而是驻在硬件里、由指令字段和累加器移位消费的一等数据。量化器如何计算 Sa/da、MM 如何使用它们，见 [08-quantization-unit](08-quantization-unit.md) 与 [06-mm-and-mxu](06-mm-and-mxu.md)。
 
 ## 顺序完成语义：唯一允许的「提前」是预取
 
 ISA 的执行模型是严格顺序的：**每条指令的全部写入都可见后，下一条才开始**（[isa.md L25-L26](https://github.com/FeSens/openTPU/blob/ffe997e9a8b8607b07b3d1bb3c1132db0faf044e/docs/isa.md#L25-L26)）。这是程序员可见的语义，也是模拟器的执行方式。
 
-硬件在此语义下只保留一个例外口子：**MXU 内部可以从 DRAM 预取流操作数**。sequencer 还维护一个 WIN=16 的内存足迹窗口，让不同单元在不破坏依赖的前提下填空冒泡——但它只做依赖跟踪，不做乱序重排，可见结果与顺序执行逐位相同。这是容易误读的一点：预取/窗口/replay 都不是隐藏缓存层。派发与窗口机制详见 [03-sequencer-and-chaining](/concepts/03-sequencer-and-chaining.md)。
+硬件在此语义下只保留一个例外口子：**MXU 内部可以从 DRAM 预取流操作数**。sequencer 还维护一个 WIN=16 的内存足迹窗口，让不同单元在不破坏依赖的前提下填空冒泡——但它只做依赖跟踪，不做乱序重排，可见结果与顺序执行逐位相同。这是容易误读的一点：预取/窗口/replay 都不是隐藏缓存层。派发与窗口机制详见 [03-sequencer-and-chaining](03-sequencer-and-chaining.md)。
 
 ## 16 个寄存器与运行参数
 
@@ -73,11 +73,11 @@ ISA 的执行模型是严格顺序的：**每条指令的全部写入都可见�
 - ISA 模拟器：`Machine(..., args)` 或 `load(programs, args)`；
 - RTL 模拟器：`+arg0=..+arg7=`；未写的参数为 0。
 
-所有地址都采取 **`R[x] + imm`** 形式，循环次数也可以是 `R[ra] + 立即数`。于是同一份程序能服务不同输入：主机算出实际地址/步长放进参数，设备上没有地址乘法。编译器把第 k 个不同的运行时量 `(var, c)` 放在 R15-k，地址寄存器从 R1 往上长（详见 [03](/concepts/03-sequencer-and-chaining.md)）。设备自己算出的值要回到寄存器（地址、循环计数、条件），唯一通道是 `RLD` 指令，见 [02-instruction-set](/concepts/02-instruction-set.md)。
+所有地址都采取 **`R[x] + imm`** 形式，循环次数也可以是 `R[ra] + 立即数`。于是同一份程序能服务不同输入：主机算出实际地址/步长放进参数，设备上没有地址乘法。编译器把第 k 个不同的运行时量 `(var, c)` 放在 R15-k，地址寄存器从 R1 往上长（详见 [03](03-sequencer-and-chaining.md)）。设备自己算出的值要回到寄存器（地址、循环计数、条件），唯一通道是 `RLD` 指令，见 [02-instruction-set](02-instruction-set.md)。
 
 ## 相关概念
 
-- [指令系统：17 条指令、8×32-bit 字编码与寄存器约定](/concepts/02-instruction-set.md)
-- [sequencer：顺序派发、WIN=16 足迹窗口与 HALT CHAIN 常驻程序](/concepts/03-sequencer-and-chaining.md)
-- [量化器：QACT/QST、行尺度 Sa/da 与 q8 公式](/concepts/08-quantization-unit.md)
-- [openTPU 事实登记表 F-001~F-123](/references/facts.md)
+- [指令系统：17 条指令、8×32-bit 字编码与寄存器约定](02-instruction-set.md)
+- [sequencer：顺序派发、WIN=16 足迹窗口与 HALT CHAIN 常驻程序](03-sequencer-and-chaining.md)
+- [量化器：QACT/QST、行尺度 Sa/da 与 q8 公式](08-quantization-unit.md)
+- [openTPU 事实登记表 F-001~F-123](../references/facts.md)

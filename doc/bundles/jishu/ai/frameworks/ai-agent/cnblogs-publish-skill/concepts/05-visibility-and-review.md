@@ -95,6 +95,6 @@ python3 scripts/cnblogs.py update <postid> post.md --publish --json
 
 ## 相关概念
 
-- [发布流水线](/concepts/04-publishing-pipeline.md)
-- [CLI 参考](/concepts/06-cli-reference.md)
-- [MetaWeblog 接口与博客园约定](/references/api-and-conventions.md)
+- [发布流水线](04-publishing-pipeline.md)
+- [CLI 参考](06-cli-reference.md)
+- [MetaWeblog 接口与博客园约定](../references/api-and-conventions.md)

@@ -294,6 +294,6 @@ allowed-tools:
 
 ## 相关概念
 
-- [SKILL.md 标准与渐进式披露](/concepts/01-skill-md-standard.md)
-- [Skill 脚本工具模式](/concepts/10-skill-tooling-scripts.md)
-- [插件架构](/concepts/05-plugin-architecture.md)
+- [SKILL.md 标准与渐进式披露](../concepts/01-skill-md-standard.md)
+- [Skill 脚本工具模式](../concepts/10-skill-tooling-scripts.md)
+- [插件架构](../concepts/05-plugin-architecture.md)

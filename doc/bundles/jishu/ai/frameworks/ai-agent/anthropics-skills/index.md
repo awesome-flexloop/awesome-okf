@@ -24,7 +24,7 @@ related:
 
 Anthropic Skills 是 Anthropic 官方发布的 Agent Skills 参考实现，定义了 SKILL.md 文件格式标准（6个YAML frontmatter字段、kebab-case命名、description触发机制、body<500行长度指南）、三级渐进式加载架构（Metadata→Body→Bundled Resources）、.skill分发包格式（ZIP/DEFLATED、自动验证、排除规则），以及内置的评估基准框架（双slave对比运行、A/B盲比、description自动优化循环、三环境适配）。包含19个内置Skill分类。
 
-> 📌 **配套 bundle**：本 bundle 聚焦**格式规范本身**；逐个 skill 的用途/结构/编写规范/可复用模式剖析见 [official-skills](../../ecosystems/anthropic/official-skills/index.md)。两者互补，不重复。
+> 📌 **配套 bundle**：本 bundle 聚焦**格式规范本身**；逐个 skill 的用途/结构/编写规范/可复用模式剖析见 [official-skills](../../../ecosystems/anthropic/official-skills/index.md)。两者互补，不重复。
 
 ## 🧩 概念导航（Concepts）
 

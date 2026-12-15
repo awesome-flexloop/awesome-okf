@@ -24,7 +24,7 @@ sources:
 # openTPU 事实登记表 F-001~F-123
 
 - 全部事实对固定提交 `ffe997e9a8b8607b07b3d1bb3c1132db0faf044e` 静态取证（读码 + 对固定 blob 的脚本计数），无推断性表述；性能数字均标注「作者报告」。
-- 链接为 pinned 行段；取证时间 2026-10-13。规模计数台账（C01-C32）见[源码地图](/references/source-code-map.md#规模计数台账对-ffe997e-脚本计数口径与-v-阶段复核见-verificationmd)。
+- 链接为 pinned 行段；取证时间 2026-10-13。规模计数台账（C01-C32）见[源码地图](source-code-map.md#规模计数台账对-ffe997e-脚本计数口径与-v-阶段复核见-verificationmd)。
 
 ## A. 项目定位与六层链（F-001~F-010）
 

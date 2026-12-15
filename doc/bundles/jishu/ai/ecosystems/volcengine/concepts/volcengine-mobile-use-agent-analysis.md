@@ -385,7 +385,7 @@ Jeddak AICC 是火山引擎的隐私计算解决方案，在 Mobile Use Agent �
 
 **模式**：Demo → MCP → 代码框架 → SDK
 
-**借鉴价值**：从体验到深度集成的渐进式披露，与本项目 [capabilities/](../../../../../.agents/capabilities/README.md) 的 L0/L1/L2 三层架构理念完全一致——L0 快速了解、L1 标准使用、L2 深度定制。
+**借鉴价值**：从体验到深度集成的渐进式披露，与本项目 [capabilities/](../../../../../../../README.md) 的 L0/L1/L2 三层架构理念完全一致——L0 快速了解、L1 标准使用、L2 深度定制。
 
 ---
 

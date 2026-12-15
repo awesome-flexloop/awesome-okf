@@ -26,7 +26,7 @@ sources:
 
 ## 1. 前置条件
 
-- 已持有至少 1 个免费模型厂商的 API Key（推荐从「限速不限量/免费档稳定」的厂商起步，如智谱 BigModel、Groq、百度千帆 ERNIE 免费模型，额度现状见 [/concepts/01-free-model-landscape.md](/concepts/01-free-model-landscape.md)）；
+- 已持有至少 1 个免费模型厂商的 API Key（推荐从「限速不限量/免费档稳定」的厂商起步，如智谱 BigModel、Groq、百度千帆 ERNIE 免费模型，额度现状见 [/concepts/01-free-model-landscape.md](../concepts/01-free-model-landscape.md)）；
 - 本机有 **Node.js 18+**（2026-09-28 教程明示；一键启动器 Windows 为 `byok-launch.bat`，macOS/Linux 为 `byok-launch.sh`，F-081）；
 - 客户端支持自定义 OpenAI 兼容端点（Cursor、OpenWebUI、WorkBuddy 等；WorkBuddy 是**第三方**客户端，非该产品组件，F-055）。
 
@@ -70,7 +70,7 @@ sources:
 - [ ] 统一令牌与恢复密语离线保存（密码管理器），二者任一泄露都可能使密钥库被离线恢复；
 - [ ] 不向其发送敏感代码、私域文档与隐私数据（免费通道/聚合层的数据策略不可控）；
 - [ ] 定期在各厂商控制台检查 Key 的用量日志，发现异常立即吊销；
-- [ ] 若不能接受闭源代理，改用开源等价方案自建（机制最接近的 MIT 开源对照是 OmniRoute，另有 LiteLLM、one-api/new-api 等 OpenAI 兼容网关），架构模式见 [/concepts/02-byok-unified-architecture.md](/concepts/02-byok-unified-architecture.md)。
+- [ ] 若不能接受闭源代理，改用开源等价方案自建（机制最接近的 MIT 开源对照是 OmniRoute，另有 LiteLLM、one-api/new-api 等 OpenAI 兼容网关），架构模式见 [/concepts/02-byok-unified-architecture.md](../concepts/02-byok-unified-architecture.md)。
 
 ## 6. G5 补充：限定自动路由池（环境变量）
 

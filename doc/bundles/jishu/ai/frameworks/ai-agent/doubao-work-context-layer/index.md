@@ -19,7 +19,7 @@ tags: ["豆包工作", "飞书", "Context Layer", "企业Agent", "Claude Tag", "
 > **原文**：[《我天，飞书就是豆包工作的完美Context Layer。》](https://mp.weixin.qq.com/s/ho00Y5QXxGLqqYkFoocNOw)
 > **P0核验**：6项声明中 4✅ 通过、1⚠️ 部分通过、1❌ 失败（详见 [verification.md](references/verification.md)）
 
-> **⚠️ 勘误提示**：博文称"字节、腾讯、阿里研发负责人都提到AI Coding效率提升十倍以上但团队吞吐仅提升30%"，经核验**无权威来源支持**，实际数据见 [verification.md](references/verification.md#f-013-效率数据核验)。Cat Wu引语为转述非逐字引用，"公司设计模板"细节未在原始访谈中找到。
+> **⚠️ 勘误提示**：博文称"字节、腾讯、阿里研发负责人都提到AI Coding效率提升十倍以上但团队吞吐仅提升30%"，经核验**无权威来源支持**，实际数据见 [verification.md](references/verification.md#f-013)。Cat Wu引语为转述非逐字引用，"公司设计模板"细节未在原始访谈中找到。
 
 ## 核心论点
 

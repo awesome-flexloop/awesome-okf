@@ -175,5 +175,5 @@ Module 属性掩码控制序列化行为：BINARY_SERIALIZABLE（0b001）、RUNN
 
 ## 相关概念
 
-- [Object/Node/ObjectRef 对象系统](/concepts/02-object-system.md)
-- [TVM 整体架构与编译流水线](/concepts/00-overview.md)
+- [Object/Node/ObjectRef 对象系统](02-object-system.md)
+- [TVM 整体架构与编译流水线](00-overview.md)

@@ -246,7 +246,7 @@ agency-agents 提供了中文本地化方案：
 
 ## 相关概念
 
-- [agency-agents 部门化人格体系](/concepts/02-agency-agents-division.md)
-- [Agent 人格文件格式与 frontmatter](/concepts/03-agent-persona-format.md)
-- [插件架构（plugin.json/hooks/commands）](/concepts/05-plugin-architecture.md)
-- [SKILL.md 标准与渐进式披露](/concepts/01-skill-md-standard.md)
+- [agency-agents 部门化人格体系](02-agency-agents-division.md)
+- [Agent 人格文件格式与 frontmatter](03-agent-persona-format.md)
+- [插件架构（plugin.json/hooks/commands）](05-plugin-architecture.md)
+- [SKILL.md 标准与渐进式披露](01-skill-md-standard.md)

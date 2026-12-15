@@ -118,7 +118,7 @@ protected async install(options: IInstallationCommandOptions): Promise<void> {
 
 ### _reloadPackagesInFS 实现
 
-[EmpackedXeusRemoteKernel._reloadPackagesInFS()](../references/kernel-impl-source.md#_reloadpackagesinfs-方法)：
+[EmpackedXeusRemoteKernel._reloadPackagesInFS()](../references/kernel-impl-source.md#reloadpackagesinfs)：
 
 1. 保存当前工作目录 `pwd = FS.cwd()`
 2. `FS.chdir('/')` 切换到根目录（避免触发自定义DriveFS操作）
@@ -165,7 +165,7 @@ interface ILock {
 
 ### 2. pip 仅支持纯Python包
 
-[pip安装会检查wheel内容](../references/conda-env-source.md#_install_pip_dependencies-函数)，拒绝包含编译二进制文件的包（仅检查以下后缀）：
+[pip安装会检查wheel内容](../references/conda-env-source.md#install-pip-dependencies)，拒绝包含编译二进制文件的包（仅检查以下后缀）：
 
 | 禁止的后缀 | 说明 |
 |-----------|------|
@@ -246,7 +246,7 @@ get emscriptenMajorVersion(): number {
 
 - [processMagics()](../references/kernel-base-source.md#魔法命令处理) - 魔法命令解析
 - [install()/uninstall()/listInstalledPackages()](../references/kernel-impl-source.md#动态包管理方法) - 包管理方法
-- [_reloadPackagesInFS()](../references/kernel-impl-source.md#_reloadpackagesinfs-方法) - 文件系统更新
+- [_reloadPackagesInFS()](../references/kernel-impl-source.md#reloadpackagesinfs) - 文件系统更新
 - [create_conda_environment()](../references/conda-env-source.md#create_conda_environment-函数) - 构建时环境创建
 - [collect_packages_to_pack()](../references/conda-env-source.md#collect_packages_to_pack-函数) - pip包验证
 

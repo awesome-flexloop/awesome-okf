@@ -403,5 +403,5 @@ rm -f objects/info/alternates  # 最后才移除 alternate 配置
 
 ---
 
-- [🏠 返回教程入口](README.md)
+- [🏠 返回教程入口](../../../../../../README.md)
 - [← 上一章：Git 仓库类型与核心概念](00-overview.md)

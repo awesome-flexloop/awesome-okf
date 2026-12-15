@@ -105,7 +105,7 @@ reset 纪律：快照加载、双后端停止、配置/回调文件清理**缺�
 
 ## 相关概念
 
-- [/concepts/05-runtime-controller.md](/concepts/05-runtime-controller.md)——initialize_task 依赖的 AndroidController（load_snapshot/home 等）与 app_helpers
-- [/concepts/03-agent-registry.md](/concepts/03-agent-registry.md)——ask_user 交互对端的 Agent 侧
-- [/concepts/06-eval-server-mcp.md](/concepts/06-eval-server-mcp.md)——task_tags（"agent-mcp"/"agent-user-interaction"）如何决定工具注入与任务筛选
-- [/examples/02-customize-avd-snapshot.md](/examples/02-customize-avd-snapshot.md)——init_state 快照的重制实操
+- [/concepts/05-runtime-controller.md](05-runtime-controller.md)——initialize_task 依赖的 AndroidController（load_snapshot/home 等）与 app_helpers
+- [/concepts/03-agent-registry.md](03-agent-registry.md)——ask_user 交互对端的 Agent 侧
+- [/concepts/06-eval-server-mcp.md](06-eval-server-mcp.md)——task_tags（"agent-mcp"/"agent-user-interaction"）如何决定工具注入与任务筛选
+- [/examples/02-customize-avd-snapshot.md](../examples/02-customize-avd-snapshot.md)——init_state 快照的重制实操

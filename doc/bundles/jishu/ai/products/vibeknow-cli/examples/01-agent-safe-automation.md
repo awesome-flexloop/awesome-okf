@@ -193,7 +193,7 @@ vibeknow kb prune --pattern "tmp-*" --yes            # 再删
 
 ## 延伸
 
-- [/concepts/10-ai-skill-contract.md](/concepts/10-ai-skill-contract.md) —— 这份脚本的规范来源
-- [/concepts/04-run-ledger-and-async.md](/concepts/04-run-ledger-and-async.md) —— 账本与异步语义
-- [/concepts/01-exit-code-contract.md](/concepts/01-exit-code-contract.md) —— 退出码完整语义
-- [/examples/02-style-reuse-and-maintenance.md](/examples/02-style-reuse-and-maintenance.md) —— 把风格固定下来，减少参数出错
+- [/concepts/10-ai-skill-contract.md](../concepts/10-ai-skill-contract.md) —— 这份脚本的规范来源
+- [/concepts/04-run-ledger-and-async.md](../concepts/04-run-ledger-and-async.md) —— 账本与异步语义
+- [/concepts/01-exit-code-contract.md](../concepts/01-exit-code-contract.md) —— 退出码完整语义
+- [/examples/02-style-reuse-and-maintenance.md](02-style-reuse-and-maintenance.md) —— 把风格固定下来，减少参数出错

@@ -111,7 +111,7 @@ status: stable
 
 1. **入门**：[Dolt 概述](concepts/00-dolt-overview.md) → [行级版本控制机制](concepts/01-dolt-versioning-mechanism.md) → [边界与选型建议](concepts/02-dolt-boundaries-trends.md)
 2. **进阶（源码阅读）**：[CLI 架构](concepts/03-dolt-cli-architecture.md) → [SQL API 层](concepts/04-sql-version-control-api.md) → [存储内核](concepts/05-storage-kernel-architecture.md) → [生态工作流](concepts/06-dolt-ecosystem-and-workflows.md)
-3. **实操参考**：[examples/](examples/) 四篇源码对照示例
+3. **实操参考**：[examples/](examples/index.md) 四篇源码对照示例
 4. **溯源**：阅读 [references/article-source.md](references/article-source.md) + [references/source.md](references/source.md) 核对全部 F 编号（F-001~F-192），查阅 [verification.md](references/verification.md) 了解核验细节
 
 ## 骨架判定说明

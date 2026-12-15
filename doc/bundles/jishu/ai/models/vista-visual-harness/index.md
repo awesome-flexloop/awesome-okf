@@ -48,7 +48,7 @@ MIT 团队（何恺明等）提出 **VISTA**——一个视觉原生的 Harness�
 | **跨基准** | GameWorld 成功率 40.0%→63.3%；AI GameStore 47.3→140.3；BabyVision 41.0%→63.2% [F-056][F-057][F-058] |
 | **消融证据** | 同一模型下 RHAE 阶梯 13.33 → 47.32 → 51.66 → 65.82 → 70.05 → 94.10 → 99.00 [F-065] |
 | **额外训练** | **无**——Harness "does not involve any trained model" [F-054] |
-| **开源** | `github.com/joshhhhhan/VISTA`，MIT License，**无 release tag**；固定 commit `c97c354f0a8948256545a3e8850a1848f8e5b8c1`（2026-10-04）[F-086]；104 文件 / 82 个 .py / 18,754 行 / 705 个函数 [F-087][F-089]；运行要求与最小命令见 [08 复现与运维](concepts/08-reproduction-and-operations.md) 与 [examples](/examples/index.md) [F-075] |
+| **开源** | `github.com/joshhhhhan/VISTA`，MIT License，**无 release tag**；固定 commit `c97c354f0a8948256545a3e8850a1848f8e5b8c1`（2026-10-04）[F-086]；104 文件 / 82 个 .py / 18,754 行 / 705 个函数 [F-087][F-089]；运行要求与最小命令见 [08 复现与运维](concepts/08-reproduction-and-operations.md) 与 [examples](examples/index.md) [F-075] |
 | **论文坐标** | arXiv:2610.02200，2026-10-01 提交，MIT，CC BY 4.0 [F-045] |
 | **实现层** | 九个工具：`play` + 八件套（inspect / read_pixels / history / read_guide / write_guide / read_working / write_working / save_compact_checkpoint）[F-095]；三组件与六步消融在源码各有落点 [F-123][F-125] |
 

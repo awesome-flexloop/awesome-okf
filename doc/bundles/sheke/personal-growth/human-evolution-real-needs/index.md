@@ -98,7 +98,7 @@ flowchart LR
 ## 快速开始
 
 - **总觉得内耗、动不起来**：读 [01](concepts/01-stage-emotion.md) + 做 [三行书写](examples/02-positive-reframing-practice.md)；先做 [淫慢/险躁 30 秒分型](concepts/08-ancient-jiezishu.md)（瘫 vs 乱，用药相反）。
-- **想变现但不知道别人要什么**：读 [02](concepts/02-stage-wealth.md)，注意 [乙方陷阱](concepts/02-stage-wealth.md#31-练的方向修正别把自己卖得更用力课程增补)；配合姊妹包 [真需求发现通识](../real-needs-discovery/index.md)。
+- **想变现但不知道别人要什么**：读 [02](concepts/02-stage-wealth.md)，注意 [乙方陷阱](concepts/02-stage-wealth.md#31-练的方向修正别把自己卖得更用力课程增补)；配合姊妹包 [真需求发现通识](../../marketing/real-needs-discovery/index.md)。
 - **会做不会卖、定位模糊**：读 [03](concepts/03-stage-value.md)。
 - **事业与自我感撕裂**：读 [04](concepts/04-stage-self.md) 的「真我 vs 合一」三层自测 + [07 底座](concepts/07-foundation-heyi.md)；若正准备放弃某件事，先做[放下≠放弃](concepts/04-stage-self.md#二点五增补放下-放弃真我不会被误认成可以丢弃的东西)自测。
 - **一个人干不动、想放大**：读 [05](concepts/05-stage-resources.md)，先分清你在「点」还是只有「线」。

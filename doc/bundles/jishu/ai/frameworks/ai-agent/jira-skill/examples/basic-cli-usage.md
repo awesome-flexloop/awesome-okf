@@ -22,7 +22,7 @@ sources:
 
 ## 前置条件
 
-- 已完成[安装与配置](/concepts/02-installation.md)
+- 已完成[安装与配置](../concepts/02-installation.md)
 - 凭证文件位于 `~/.env.jira`，或通过 `--env-file` 指定
 - 已运行 `uv run scripts/core/jira-validate.py` 验证连接
 
@@ -90,7 +90,7 @@ uv run scripts/workflow/jira-create.py issue PROJ "修复登录崩溃" \
 cat description.txt | uv run scripts/workflow/jira-create.py issue PROJ "新功能" --description -
 ```
 
-> **注意**：描述内容使用 Jira wiki markup 语法，而非 Markdown。参见 [jira-syntax 技能](/concepts/05-jira-syntax.md)。
+> **注意**：描述内容使用 Jira wiki markup 语法，而非 Markdown。参见 [jira-syntax 技能](../concepts/05-jira-syntax.md)。
 
 ## 添加评论
 
@@ -185,7 +185,7 @@ uv run scripts/workflow/jira-transition.py do PROJ-123 "Done" --dry-run
 
 ## 相关概念
 
-- [快速开始](/concepts/03-quickstart.md)：更多命令速查
-- [jira-communication 技能](/concepts/04-jira-communication.md)：技能机制详解
-- [最佳实践](/concepts/07-best-practices.md)：工程经验与反模式
-- [CLI API 参考](/references/api-reference.md)：完整命令和参数参考
+- [快速开始](../concepts/03-quickstart.md)：更多命令速查
+- [jira-communication 技能](../concepts/04-jira-communication.md)：技能机制详解
+- [最佳实践](../concepts/07-best-practices.md)：工程经验与反模式
+- [CLI API 参考](../references/api-reference.md)：完整命令和参数参考

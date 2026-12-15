@@ -65,7 +65,7 @@ okf_version: "0.2"
 
 如果你从未接触过河图洛书（零基础）：
 
-1. 先读[名实三层警示](#名实三层警示先读这一段)与[河图洛书是什么](concepts/00-what-is-hetu-luoshu.md)，建立"三个时代三种东西"的基本框架
+1. 先读[名实三层警示](#-名实三层警示先读这一段)与[河图洛书是什么](concepts/00-what-is-hetu-luoshu.md)，建立"三个时代三种东西"的基本框架
 2. 读[先秦两汉的记载](concepts/01-pre-qin-han-records.md)，知道经典里到底说了什么、没说什么
 3. 跟着[五阶段通读计划](examples/03-reading-plan.md)阶段 1～2，精读[《系辞上》天地之数章](examples/01-xici-reading.md)
 

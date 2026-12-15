@@ -49,7 +49,7 @@ mindmap
 | 团队规模 | <20人（初创） | 明略科技（成熟） | Anthropic（大厂） |
 | 融资阶段 | 天使轮 | 已盈利 | 未公开（OpenAI系） |
 
-> 与 Octo 的详细对比见 [Agent 平台散篇笔记](../agent-platform-notes/index.md)。
+> 与 Octo 的详细对比见 [Agent 平台散篇笔记](../../index.md)。
 
 ---
 

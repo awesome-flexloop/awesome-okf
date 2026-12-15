@@ -200,6 +200,6 @@ if __name__ == "__main__":
 
 ## 延伸阅读
 
-- [流式回复与模板卡片](/concepts/03-streaming-and-card.md)：六种回复形态、串行队列与 `update_template_card` 的 `req_id` 约束。
-- [文件下载与解密](/concepts/04-file-download-decrypt.md)：三层链路、两套文件名正则与私有填充约定。
+- [流式回复与模板卡片](../concepts/03-streaming-and-card.md)：六种回复形态、串行队列与 `update_template_card` 的 `req_id` 约束。
+- [文件下载与解密](../concepts/04-file-download-decrypt.md)：三层链路、两套文件名正则与私有填充约定。
 - [多阶段流式回复](02-streaming-reply.md)：先把流式时序跑通，再叠加卡片与附件。

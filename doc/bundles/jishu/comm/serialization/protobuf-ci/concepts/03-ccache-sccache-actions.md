@@ -13,7 +13,7 @@ sources:
     title: "protobuf-ci 仓库 CI 动作信源"
 ---
 
-非 Bazel（CMake）构建路径的编译产物缓存由两个顶层 action 负责：ccache 与 sccache。ccache（C/C++ 编译器缓存）使用 GitHub Actions 内置 cache 存储；sccache（Mozilla 出品的共享编译缓存，Rust 实现）使用 GCS（Google Cloud Storage）桶存储。二者体现了"平台内缓存 vs 远程共享缓存"的分工——前者随 GitHub 缓存配额修剪，后者按 key prefix 跨 job 持久共享。字段级细节登记于 [/references/protobuf-ci-actions.md](/references/protobuf-ci-actions.md)。
+非 Bazel（CMake）构建路径的编译产物缓存由两个顶层 action 负责：ccache 与 sccache。ccache（C/C++ 编译器缓存）使用 GitHub Actions 内置 cache 存储；sccache（Mozilla 出品的共享编译缓存，Rust 实现）使用 GCS（Google Cloud Storage）桶存储。二者体现了"平台内缓存 vs 远程共享缓存"的分工——前者随 GitHub 缓存配额修剪，后者按 key prefix 跨 job 持久共享。字段级细节登记于 [/references/protobuf-ci-actions.md](../references/protobuf-ci-actions.md)。
 
 ## ccache 的环境变量全家桶
 
@@ -87,6 +87,6 @@ SCCACHE_IGNORE_SERVER_IO_ERROR=1
 
 ## 相关概念
 
-- [/concepts/02-bazel-build-actions.md](/concepts/02-bazel-build-actions.md) — bazel 与 bazel-docker 构建动作及远程缓存
-- [/concepts/04-docker-checkout-bash-actions.md](/concepts/04-docker-checkout-bash-actions.md) — docker、checkout、bash 基础动作与 internal 基建
-- [/concepts/01-repo-positioning-and-structure.md](/concepts/01-repo-positioning-and-structure.md) — 仓库定位与结构：可复用 CI 动作集合
+- [/concepts/02-bazel-build-actions.md](02-bazel-build-actions.md) — bazel 与 bazel-docker 构建动作及远程缓存
+- [/concepts/04-docker-checkout-bash-actions.md](04-docker-checkout-bash-actions.md) — docker、checkout、bash 基础动作与 internal 基建
+- [/concepts/01-repo-positioning-and-structure.md](01-repo-positioning-and-structure.md) — 仓库定位与结构：可复用 CI 动作集合

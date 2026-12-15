@@ -117,7 +117,7 @@ xerj autoindex map --json      # 机器可读
 curl -s localhost:9200/autoindex-catalog/_search | jq '.hits.hits[]._source'
 ```
 
-MCP 侧的对应物是 `xerj_map` 工具（见 [03](/concepts/03-mcp-agent-surface.md)）。
+MCP 侧的对应物是 `xerj_map` 工具（见 [03](../concepts/03-mcp-agent-surface.md)）。
 
 > **为什么要看 map**：它给出的**真实字段名**是避免 400 的关键。XERJ 在 `ax-*` 索引上对未映射字段的严格模式会 400 并报出可检索字段（F-092）——但更好的做法是**先看 map 再写查询**。
 
@@ -175,7 +175,7 @@ xerj init          # 注册 .mcp.json + 写 10 行 skill
 
 ## 相关概念
 
-- [02 autoindex 零配置流水线](/concepts/02-autoindex-pipeline.md)：每一步的机制细节
-- [04 检索路径与响应裁剪](/concepts/04-search-query-path.md)：`_passage`、`_xerj.hints`、严格字段
-- [01 安装与快速上手](/concepts/01-getting-started.md)：节点启动与认证
+- [02 autoindex 零配置流水线](../concepts/02-autoindex-pipeline.md)：每一步的机制细节
+- [04 检索路径与响应裁剪](../concepts/04-search-query-path.md)：`_passage`、`_xerj.hints`、严格字段
+- [01 安装与快速上手](../concepts/01-getting-started.md)：节点启动与认证
 - [Examples 索引](index.md)：全部示例

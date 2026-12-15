@@ -230,4 +230,4 @@ Omni 模型（从零训练，图文统一，端到端）
 
 - 前置：[量化推理与服务部署](inference-deployment.md)
 - 安全对齐：[参数高效微调与人类对齐](finetuning-alignment.md)——RLHF 是安全对齐的核心技术
-- 示例代码：[C19 多模态代码](../examples/index.md#c19-图文多模态)、[C20 Omni 模型代码](../examples/index.md#c20-视觉问答)
+- 示例代码：[C19 多模态代码](../examples/index.md#c19)、[C20 Omni 模型代码](../examples/index.md#c20-视觉问答)

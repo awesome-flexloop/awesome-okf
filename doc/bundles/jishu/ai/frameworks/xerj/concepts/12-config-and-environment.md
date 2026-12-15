@@ -128,7 +128,7 @@ logging.format              logging.access_log
 
 | 键 | 默认 | 说明 |
 |---|---|---|
-| `wal_sync` | "batched" | `sync` / `batched` / `async`，见 [11 存储、压缩与集群现状](/concepts/11-storage-compression-clustering.md) |
+| `wal_sync` | "batched" | `sync` / `batched` / `async`，见 [11 存储、压缩与集群现状](11-storage-compression-clustering.md) |
 | `wal_batch_ms` | 100 | `batched` 下的 fsync 节奏（1～10000）；越低丢失窗口越小 |
 | `wal_max_size_mb` | 1024 | WAL 轮转阈值（MiB）；越大则轮转越少、崩溃恢复越久 |
 | `flush_size_mb` | 512 | 触发段 flush 的 memtable 缓冲大小（MiB） |
@@ -291,9 +291,9 @@ sudo journalctl -u xerj | grep -A4 'First-run'
 
 ## 相关概念
 
-- [12 配置与环境变量](/concepts/12-config-and-environment.md)：本文
-- [11 存储、压缩与集群现状](/concepts/11-storage-compression-clustering.md)：存储键与集群键的语义
-- [13 生产运维与排障](/concepts/13-operations-and-troubleshooting.md)：生产配置样例与热加载边界
-- [03 MCP 智能体接口](/concepts/03-mcp-agent-surface.md)：客户端侧的认证回退
-- 事实来源：[第二轮事实清单](/references/facts-docs.md)
-- 架构洞察：[第二轮洞察](/references/insights-docs.md)
+- [12 配置与环境变量](12-config-and-environment.md)：本文
+- [11 存储、压缩与集群现状](11-storage-compression-clustering.md)：存储键与集群键的语义
+- [13 生产运维与排障](13-operations-and-troubleshooting.md)：生产配置样例与热加载边界
+- [03 MCP 智能体接口](03-mcp-agent-surface.md)：客户端侧的认证回退
+- 事实来源：[第二轮事实清单](../references/facts-docs.md)
+- 架构洞察：[第二轮洞察](../references/insights-docs.md)

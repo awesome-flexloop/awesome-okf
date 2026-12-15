@@ -10,7 +10,7 @@ generated: { by: process:learning-to-okf-migration, at: 2026-09-02 }
 ---
 # 第14章：实战案例 - 技术文档写作
 
-本章通过 Python 开源库文档案例，带你走完技术文档从规划到部署的完整流程。配套模板见 [examples/tech-doc-template.md](examples/tech-doc-template.md)。
+本章通过 Python 开源库文档案例，带你走完技术文档从规划到部署的完整流程。配套模板见 [examples/tech-doc-template.md](../examples/tech-doc-template.md)。
 
 :::{tip}
 **学习目标**：完成本章后能够独立设计文档结构、编写 API 参考、管理版本信息、构建部署专业文档站点。
@@ -293,7 +293,7 @@ myst build --pdf        # 导出 PDF
 - substitution 统一版本号，`{tab-set}` 多平台，`{versionadded}` 标注
 - mystmd 构建，部署到 GitHub Pages 或 Read the Docs
 
-配套模板：[examples/tech-doc-template.md](examples/tech-doc-template.md)
+配套模板：[examples/tech-doc-template.md](../examples/tech-doc-template.md)
 
 ## 导航
-[« 上一章：mystmd 工具链](13-tooling-mystmd.md) | [返回目录](README.md) | [下一章：实战案例 - 学术论文与书籍 »](15-case-study-academic.md)
+[« 上一章：mystmd 工具链](13-tooling-mystmd.md) | [返回目录](../../../../../../../README.md) | [下一章：实战案例 - 学术论文与书籍 »](15-case-study-academic.md)

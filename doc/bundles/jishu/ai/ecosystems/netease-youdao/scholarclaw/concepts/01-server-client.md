@@ -18,11 +18,11 @@ sources:
 
 # TypeScript 客户端与 HTTP 路由
 
-`server/index.ts` 导出 `ScholarClawClient` 类与默认实例 `scholarClawClient`（F-sc-008）。它是全部后端 API 的**路由与参数契约的权威参照**——即使你不直接运行它（TS 侧不被构建，见 [/concepts/00-overview.md](/concepts/00-overview.md)），对接后端或核对 shell 脚本行为时都应以它为准。
+`server/index.ts` 导出 `ScholarClawClient` 类与默认实例 `scholarClawClient`（F-sc-008）。它是全部后端 API 的**路由与参数契约的权威参照**——即使你不直接运行它（TS 侧不被构建，见 [/concepts/00-overview.md](00-overview.md)），对接后端或核对 shell 脚本行为时都应以它为准。
 
 ## 统一 request 通道与唯一例外
 
-类内方法均通过统一请求方法发出 HTTP 调用，JSON 编码；唯一的例外是 `submitBlog()`：它使用 `URLSearchParams` 表单编码，不设置 JSON Content-Type，也不走统一 `request()` 通道（F-sc-008、F-sc-015）。与之对照，shell 侧 `blog_submit.sh` 用的是 curl `-F` multipart 表单（F-sc-035）——同一接口、两套编码，集成时需注意（详见 [/concepts/02-shell-toolchain.md](/concepts/02-shell-toolchain.md)）。
+类内方法均通过统一请求方法发出 HTTP 调用，JSON 编码；唯一的例外是 `submitBlog()`：它使用 `URLSearchParams` 表单编码，不设置 JSON Content-Type，也不走统一 `request()` 通道（F-sc-008、F-sc-015）。与之对照，shell 侧 `blog_submit.sh` 用的是 curl `-F` multipart 表单（F-sc-035）——同一接口、两套编码，集成时需注意（详见 [/concepts/02-shell-toolchain.md](02-shell-toolchain.md)）。
 
 ## 9 组路由与 20 个方法
 
@@ -66,10 +66,10 @@ sources:
 
 - 直接对接后端 API 时，以本客户端为路由与参数契约的权威参照，以 shell 脚本验证实际可用的最小参数集。
 - 该层未经构建验证（`main` 指向 `.ts` 源文件、无构建脚本），引用其类型时把它当"活文档"而非"已发布 SDK"（F-sc-057、F-sc-060）。
-- 博客任务状态字段同时存在数字 `id` 与字符串 `task_id`，轮询与取结果时注意 task_id 的取值（F-sc-026）；状态取值集合存在源码间不一致，见 [/concepts/04-evolution-inconsistency.md](/concepts/04-evolution-inconsistency.md)。
+- 博客任务状态字段同时存在数字 `id` 与字符串 `task_id`，轮询与取结果时注意 task_id 的取值（F-sc-026）；状态取值集合存在源码间不一致，见 [/concepts/04-evolution-inconsistency.md](04-evolution-inconsistency.md)。
 
 ## 相关概念
 
-- [/concepts/00-overview.md](/concepts/00-overview.md)
-- [/concepts/02-shell-toolchain.md](/concepts/02-shell-toolchain.md)
-- [/concepts/04-evolution-inconsistency.md](/concepts/04-evolution-inconsistency.md)
+- [/concepts/00-overview.md](00-overview.md)
+- [/concepts/02-shell-toolchain.md](02-shell-toolchain.md)
+- [/concepts/04-evolution-inconsistency.md](04-evolution-inconsistency.md)

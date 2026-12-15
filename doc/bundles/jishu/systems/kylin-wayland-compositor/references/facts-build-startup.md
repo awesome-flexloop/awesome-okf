@@ -16,10 +16,10 @@ sources:
     title: kywc 仓库自带文档登记
 ---
 
-> **发布说明（主会话 I 阶段）**：本文件为 R 阶段工作底稿原文发布，仅增加本 frontmatter 与说明段，事实正文与编号未改写。编号格式 F-Rx-NNN（x=簇号），全束 851 条事实中天然全局唯一；证据路径相对固定快照根（4df6562，见 [信源登记](/references/source-code-map.md)）。各节末「疑点与矛盾」为采集时发现的双源差异/疑似缺陷，上游未裁决前保留原文。
+> **发布说明（主会话 I 阶段）**：本文件为 R 阶段工作底稿原文发布，仅增加本 frontmatter 与说明段，事实正文与编号未改写。编号格式 F-Rx-NNN（x=簇号），全束 851 条事实中天然全局唯一；证据路径相对固定快照根（4df6562，见 [信源登记](source-code-map.md)）。各节末「疑点与矛盾」为采集时发现的双源差异/疑似缺陷，上游未裁决前保留原文。
 # R1 事实簇：构建/启动/配置/打包
 
-> 采集对象：kywc 仓库固定快照（远程地址见 [信源登记](/references/source-code-map.md)）（kywc / kylin-wlcom），固定提交 `4df656222427f3cd0101e41d828fb64805e66c15`（分支 openkylin/huanghe）。
+> 采集对象：kywc 仓库固定快照（远程地址见 [信源登记](source-code-map.md)）（kywc / kylin-wlcom），固定提交 `4df656222427f3cd0101e41d828fb64805e66c15`（分支 openkylin/huanghe）。
 > 采集模式：只读。未执行 checkout、未执行任何 git 写操作、未修改源仓库任何文件。
 > 证据路径均相对仓库根；行号取自本次磁盘原文。口径标注「脚本」者均在 PowerShell 7 实跑复核。
 

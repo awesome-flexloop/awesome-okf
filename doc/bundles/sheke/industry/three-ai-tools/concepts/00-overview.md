@@ -32,7 +32,7 @@ generated: { by: process:learning-to-okf-migration, at: 2026-09-02 }
 | [01](01-three-ai-tools.md) | 三个热门AI工具完整指南 | 三大工具详解：定位、核心功能、技术亮点、对比分析、技术趋势、内容评估与 FAQ |
 | [02](02-article-content.md) | 文章原文存档 | 微信公众号原文存档，保留原始叙述风格 |
 | [03](03-seven-concepts-report.md) | 七概念知识沉淀报告 | 基于 S→R→I→E→V→C 方法论的深度知识沉淀报告 |
-| [log](log.md) | 变更日志 | Wiki 迁移与内容变更记录 |
+| [log](../log.md) | 变更日志 | Wiki 迁移与内容变更记录 |
 
 ## 三大工具速览
 

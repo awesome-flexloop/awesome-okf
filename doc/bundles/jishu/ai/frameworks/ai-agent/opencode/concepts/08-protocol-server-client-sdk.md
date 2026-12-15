@@ -52,10 +52,10 @@ SDK 入口分别将 `./opencode` 与 `./tool` 导出为 `OpenCode`、`Tool` name
 
 ## 版本边界与核验入口
 
-API endpoint 名称和层次关系仅代表本轮固定快照中的源码。旧版 `concepts/03-session-tools.md` 属于 1.18.21 历史内容，不应与 2.0.32 的 API 定义拼接成一个无版本区分的契约。具体文件入口和事实编号映射见[固定源码地图](/references/source-code-map-2.0.32.md)及[版本化事实清单](/spec/facts-2.0.32.md)。
+API endpoint 名称和层次关系仅代表本轮固定快照中的源码。旧版 `concepts/03-session-tools.md` 属于 1.18.21 历史内容，不应与 2.0.32 的 API 定义拼接成一个无版本区分的契约。具体文件入口和事实编号映射见[固定源码地图](../references/source-code-map-2.0.32.md)及[版本化事实清单](../spec/facts-2.0.32.md)。
 
 ## 相关概念
 
-- [OpenCode Monorepo 包地图](/concepts/05-monorepo-package-map.md)
-- [会话执行生命周期](/concepts/06-session-execution-lifecycle.md)
-- [产品入口与工程交付](/concepts/09-product-surfaces-and-delivery.md)
+- [OpenCode Monorepo 包地图](05-monorepo-package-map.md)
+- [会话执行生命周期](06-session-execution-lifecycle.md)
+- [产品入口与工程交付](09-product-surfaces-and-delivery.md)

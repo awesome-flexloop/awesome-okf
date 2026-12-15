@@ -151,7 +151,7 @@ jira-issue.py --json get PROJ-123
 
 ## 相关概念
 
-- [架构设计](/concepts/01-architecture.md)：理解三层脚本体系
-- [jira-syntax 技能](/concepts/05-jira-syntax.md)：内容格式规范
-- [最佳实践](/concepts/07-best-practices.md)：意图动词使用建议
-- [CLI API 参考](/references/api-reference.md)：完整命令参考
+- [架构设计](01-architecture.md)：理解三层脚本体系
+- [jira-syntax 技能](05-jira-syntax.md)：内容格式规范
+- [最佳实践](07-best-practices.md)：意图动词使用建议
+- [CLI API 参考](../references/api-reference.md)：完整命令参考

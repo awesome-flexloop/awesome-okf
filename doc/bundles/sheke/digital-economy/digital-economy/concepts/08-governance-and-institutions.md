@@ -31,7 +31,7 @@ sources:
 - 讲「2522」框架、「数据资源体系」这类基础设施级布局，其文件依据是《数字中国建设整体布局规划》（F-055、F-079）。
 - 国家数据局《数字中国发展报告》系列与《数字中国建设整体布局规划》共同构成本包「治理与制度」一节的官方文件主干（F-081）。
 
-一个常见的层级错用是把「数字中国」的目标与「数字经济」的指标混谈，或用广义「数字中国」的范围去解释狭义的「数字经济核心产业」占比——两者的分子分母根本不同（[insights.md](/insights.md) 的 I-4）。
+一个常见的层级错用是把「数字中国」的目标与「数字经济」的指标混谈，或用广义「数字中国」的范围去解释狭义的「数字经济核心产业」占比——两者的分子分母根本不同（[insights.md](../insights.md) 的 I-4）。
 
 ## 报告与文件的互证
 
@@ -41,7 +41,7 @@ sources:
 - 《数字中国发展报告（2024 年）》（国家数据局）称 2024 年数字经济核心产业增加值占 GDP 比重达「10% 左右」（官方报告概述值，与统计局的精确值 10.5% 并列）（F-072）。
 - 《数字中国发展报告（2025 年）》显示 2025 年数字经济核心产业增加值占国内生产总值比重达到 10.5% 以上，核心产业销售收入同比增长 9.4%，全年数字产业实现收入 39.6 万亿元、同比增长 8.8%（F-071）。
 
-注意「数字产业实现收入 39.6 万亿元」（F-071）与「数字经济规模 59.2 万亿元」（F-065）不是同一指标：前者是数字产业收入口径，后者是研究机构广义规模口径，**不可相减或换算**（[facts.md](/facts.md) 勘误 1、[insights.md](/insights.md) 的 I-1）。
+注意「数字产业实现收入 39.6 万亿元」（F-071）与「数字经济规模 59.2 万亿元」（F-065）不是同一指标：前者是数字产业收入口径，后者是研究机构广义规模口径，**不可相减或换算**（[facts.md](../facts.md) 勘误 1、[insights.md](../insights.md) 的 I-1）。
 
 ## 制度坐标中与数据资产的交界
 
@@ -49,12 +49,12 @@ sources:
 
 ## 边界与提醒
 
-- 本包只梳理官方文件间的层级与目标关系，**不做政策评价**；文件文号、发布日期与播发时点均可回溯至 [references/01-sources-and-authorities.md](/references/01-sources-and-authorities.md) 的 S5、S6、S7、S8、S41。
+- 本包只梳理官方文件间的层级与目标关系，**不做政策评价**；文件文号、发布日期与播发时点均可回溯至 [references/01-sources-and-authorities.md](../references/01-sources-and-authorities.md) 的 S5、S6、S7、S8、S41。
 - 数字经济统计与测度属持续演进领域，国家统计局《数字经济增加值核算方法》（对应 33.1% 宽口径，F-070）本轮未检索到公开全文，其核算定义以官方后续发布为准（F-082）。
 - 制度文件更新频繁，引用时应核对最新版本与修正情况（例如《网络交易监督管理办法》2025 年已修正，F-059）。
 
 ## 相关文档
 
-- 上一篇：[07 规模与结构数据](/concepts/07-scale-and-structure.md)；下一篇：[09 争议与边界](/concepts/09-controversies-and-boundaries.md)
-- 事实出处：[facts.md](/facts.md)；结构性判断：[insights.md](/insights.md)
-- 信源索引：[references/01-sources-and-authorities.md](/references/01-sources-and-authorities.md)
+- 上一篇：[07 规模与结构数据](07-scale-and-structure.md)；下一篇：[09 争议与边界](09-controversies-and-boundaries.md)
+- 事实出处：[facts.md](../facts.md)；结构性判断：[insights.md](../insights.md)
+- 信源索引：[references/01-sources-and-authorities.md](../references/01-sources-and-authorities.md)

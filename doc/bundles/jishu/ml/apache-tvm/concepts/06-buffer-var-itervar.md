@@ -222,7 +222,7 @@ Var、IterVar 和 Buffer 在 TIRx 中形成紧密的协作关系：
 
 ## 相关概念
 
-- [TIRx 中间表示](/concepts/05-tirx-ir.md)
-- [SBlock 声明式调度](/concepts/07-sblock-schedule.md)
-- [调度原语](/concepts/08-schedule-primitives.md)
-- [Arith 整数分析器](/concepts/10-arith-analyzer.md)
+- [TIRx 中间表示](05-tirx-ir.md)
+- [SBlock 声明式调度](07-sblock-schedule.md)
+- [调度原语](08-schedule-primitives.md)
+- [Arith 整数分析器](10-arith-analyzer.md)

@@ -40,7 +40,7 @@ stale_after: 2027-09-02
 
 > 高度区位以**学生自己身体**为参照，各教学站点在胸/肩/脸区间略有出入，务必保证的是自下而上的**相对高低次序**与相邻音级的间距感（GV-14：低音近腰部、高音过头顶，手型指示音级、高度指示相对位置）。
 
-![七唱名手势沿垂直阶梯分布的合集示意](/_static/bundles/yishu/vocal/gesture-vocal-pedagogy/images/curwen-hand-signs-chart.jpg)
+![七唱名手势沿垂直阶梯分布的合集示意](../../../../../_static/bundles/yishu/vocal/gesture-vocal-pedagogy/images/curwen-hand-signs-chart.jpg)
 
 > 上图为 AI 生成的氛围示意图，手型与高度细节可能不精确；**精确规格以上方总表与第三节逐型详解为准**，照图模仿前请先核对文字。
 

@@ -301,4 +301,4 @@ docs/
 
 ## 导航
 
-[« 上一章：基础语法（上）](02-basic-syntax-part1.md) | [返回目录](README.md) | [下一章：高级功能：Directives 和 Roles »](04-advanced-directives-roles.md)
+[« 上一章：基础语法（上）](02-basic-syntax-part1.md) | [返回目录](../../../../../../../README.md) | [下一章：高级功能：Directives 和 Roles »](04-advanced-directives-roles.md)

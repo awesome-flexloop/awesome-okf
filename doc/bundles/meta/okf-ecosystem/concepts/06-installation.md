@@ -301,4 +301,4 @@ pip install 'okf-kit[chat]'
 
 ---
 
-- [← 上一章：概述](/index.md) | [下一章：CLI 命令参考](/references/02-cli-reference.md) →
+- [← 上一章：概述](/index.md) | [下一章：CLI 命令参考](../../okf-spec/okf-kit/references/02-cli-reference.md) →

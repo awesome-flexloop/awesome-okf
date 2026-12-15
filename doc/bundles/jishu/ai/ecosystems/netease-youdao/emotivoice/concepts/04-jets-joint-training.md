@@ -45,7 +45,7 @@ forward(self, inputs_ling, input_lengths, inputs_speaker,
         alpha=1.0, cut_flag=True)
 ```
 
-训练分支先用 `get_random_segments` 从目标 mel 上随机切出长度为 `segment_size`（config.yaml 中为 32，F-ev-030）的片段，再调 `self.generator(z_segments)` 生成对应波形段，结果写入 `outputs["wav_predictions"]`（F-ev-019）。推理分支则整句生成，`alpha=1.0` 写死（见 [00 整体架构与推理入口](/concepts/00-architecture.md)）。
+训练分支先用 `get_random_segments` 从目标 mel 上随机切出长度为 `segment_size`（config.yaml 中为 32，F-ev-030）的片段，再调 `self.generator(z_segments)` 生成对应波形段，结果写入 `outputs["wav_predictions"]`（F-ev-019）。推理分支则整句生成，`alpha=1.0` 写死（见 [00 整体架构与推理入口](00-architecture.md)）。
 
 ## 训练循环：DDP + 联合优化
 
@@ -75,7 +75,7 @@ StyleEncoder 冻结加载（strict=False，key[7:] 去前缀）
 
 三个细节值得注意：
 
-1. **风格编码器冻结**：StyleEncoder 不参与联合训练梯度（F-ev-031），风格嵌入在预处理阶段离线缓存（npy 缓存逻辑见 [05](/concepts/05-labels-dataset-mfa.md)），训练成本集中在生成器与判别器；
+1. **风格编码器冻结**：StyleEncoder 不参与联合训练梯度（F-ev-031），风格嵌入在预处理阶段离线缓存（npy 缓存逻辑见 [05](05-labels-dataset-mfa.md)），训练成本集中在生成器与判别器；
 2. **判别器复用预训练件**：`Discriminator` 直接来自 `models.hifigan.pretrained_discriminator`（F-ev-031），`models/hifigan/models.py` 注明改自 jik876/hifi-gan，定义 `ResBlock1`（dilation (1,3,5)，每组 3 个卷积）、`ResBlock2`（dilation (1,3)）、`Generator`、`discriminator_loss`、`generator_loss`、`feature_loss`（F-ev-023）；
 3. **超参**：优化器 lr 1.25e-5、betas [0.5, 0.9]，调度器 gamma 0.999875（F-ev-030）。
 
@@ -108,7 +108,7 @@ loss_gen + loss_fm + dec_mel_loss*45 + dur_loss*1
 
 ## 相关概念
 
-- [00 整体架构与推理入口](/concepts/00-architecture.md)
-- [03 PromptTTS 风格条件注入](/concepts/03-style-conditioning.md)
-- [05 标签体系、数据集与 MFA 对齐流水线](/concepts/05-labels-dataset-mfa.md)
-- [06 服务化部署](/concepts/06-serving-api.md)
+- [00 整体架构与推理入口](00-architecture.md)
+- [03 PromptTTS 风格条件注入](03-style-conditioning.md)
+- [05 标签体系、数据集与 MFA 对齐流水线](05-labels-dataset-mfa.md)
+- [06 服务化部署](06-serving-api.md)

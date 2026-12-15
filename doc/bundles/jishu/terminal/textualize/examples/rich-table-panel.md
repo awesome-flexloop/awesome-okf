@@ -11,7 +11,7 @@ sources: [{ id: "rich", resource: "/references/rich.md", title: "Rich 仓库信�
 ---
 # rich 示例：Table + Panel + box 组合排版
 
-> 概念入口：[Table 表格](/concepts/06-rich-table.md) · [Panel 与 Box 盒模型](/concepts/07-rich-panel-and-box.md)
+> 概念入口：[Table 表格](../concepts/06-rich-table.md) · [Panel 与 Box 盒模型](../concepts/07-rich-panel-and-box.md)
 
 ## 概述
 
@@ -113,7 +113,7 @@ print(Panel.fit("[green]Panel.fit 紧凑模式[/green]", box=box.ASCII, title="a
 
 ## 相关概念
 
-- Table 表格（Column/Row 数据模型与宽度计算）：[/concepts/06-rich-table.md](/concepts/06-rich-table.md)
-- Panel 与 Box（32 字符盒模型与 18 种边框）：[/concepts/07-rich-panel-and-box.md](/concepts/07-rich-panel-and-box.md)
-- Console 渲染入口：[/concepts/01-rich-console-and-protocol.md](/concepts/01-rich-console-and-protocol.md)
-- 信源登记：[/references/rich.md](/references/rich.md)
+- Table 表格（Column/Row 数据模型与宽度计算）：[/concepts/06-rich-table.md](../concepts/06-rich-table.md)
+- Panel 与 Box（32 字符盒模型与 18 种边框）：[/concepts/07-rich-panel-and-box.md](../concepts/07-rich-panel-and-box.md)
+- Console 渲染入口：[/concepts/01-rich-console-and-protocol.md](../concepts/01-rich-console-and-protocol.md)
+- 信源登记：[/references/rich.md](../references/rich.md)

@@ -242,7 +242,7 @@ Cortex 使用最强模型，其余节点使用 nano/mini 级模型，这种配�
 
 ## 相关概念
 
-- [多 Agent 协作架构](/concepts/01-multi-agent-architecture.md)
-- [SDK 双层 API 与生命周期](/concepts/05-sdk-layer.md)
-- [mobile-use 项目概览](/concepts/00-overview.md)
-- [CLI 命令使用示例](/examples/cli-usage.md)
+- [多 Agent 协作架构](01-multi-agent-architecture.md)
+- [SDK 双层 API 与生命周期](05-sdk-layer.md)
+- [mobile-use 项目概览](00-overview.md)
+- [CLI 命令使用示例](../examples/cli-usage.md)

@@ -19,7 +19,7 @@ sources:
 
 ## 追踪前准备
 
-先阅读[会话执行生命周期](/concepts/06-session-execution-lifecycle.md)，再打开[固定源码地图](/references/source-code-map-2.0.32.md)。源码地图列出了本示例所需的 Protocol、Server handler、Core Session、coordinator、runner、SQL 和 projector 文件；同一文件名应始终对应登记的固定 commit，避免无意间读到本地其他版本。
+先阅读[会话执行生命周期](../concepts/06-session-execution-lifecycle.md)，再打开[固定源码地图](../references/source-code-map-2.0.32.md)。源码地图列出了本示例所需的 Protocol、Server handler、Core Session、coordinator、runner、SQL 和 projector 文件；同一文件名应始终对应登记的固定 commit，避免无意间读到本地其他版本。
 
 ## 追踪步骤
 
@@ -60,10 +60,10 @@ sources:
 5. 是否把持久化描述限定在已检查的 SQL 表与 projector 事件上？
 6. 是否始终使用固定 commit，并对未覆盖分支保留“不作推断”的边界？
 
-完整的事实路径和固定文件链接见[OpenCode 2.0.32 事实清单](/spec/facts-2.0.32.md)与[源码地图](/references/source-code-map-2.0.32.md)。
+完整的事实路径和固定文件链接见[OpenCode 2.0.32 事实清单](../spec/facts-2.0.32.md)与[源码地图](../references/source-code-map-2.0.32.md)。
 
 ## 相关概念
 
-- [会话执行生命周期](/concepts/06-session-execution-lifecycle.md)
-- [模型、工具与扩展机制](/concepts/07-model-tool-extensibility.md)
-- [Protocol、Server、Client 与 SDK 边界](/concepts/08-protocol-server-client-sdk.md)
+- [会话执行生命周期](../concepts/06-session-execution-lifecycle.md)
+- [模型、工具与扩展机制](../concepts/07-model-tool-extensibility.md)
+- [Protocol、Server、Client 与 SDK 边界](../concepts/08-protocol-server-client-sdk.md)

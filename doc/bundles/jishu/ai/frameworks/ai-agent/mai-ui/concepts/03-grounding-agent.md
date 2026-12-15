@@ -16,7 +16,7 @@ sources:
     title: MAI-UI 信源登记
 ---
 
-`MAIGroundingAgent` 是 MAI-UI 双 Agent 中的"定位器"：给定一句指令（如 "click the email icon"）和一张截图，返回目标元素的坐标。它最特殊的的设计决策是**不继承 BaseAgent**——`class MAIGroundingAgent:` 无基类（F-019），因为定位是单轮无状态任务，没有轨迹可记，强行继承只会产生空实现。这与 [/concepts/02-base-agent-traj-memory.md](/concepts/02-base-agent-traj-memory.md) 中继承式导航 Agent 形成有意对照。
+`MAIGroundingAgent` 是 MAI-UI 双 Agent 中的"定位器"：给定一句指令（如 "click the email icon"）和一张截图，返回目标元素的坐标。它最特殊的的设计决策是**不继承 BaseAgent**——`class MAIGroundingAgent:` 无基类（F-019），因为定位是单轮无状态任务，没有轨迹可记，强行继承只会产生空实现。这与 [/concepts/02-base-agent-traj-memory.md](02-base-agent-traj-memory.md) 中继承式导航 Agent 形成有意对照。
 
 ## 构造：default_conf 与 OpenAI 客户端
 
@@ -43,7 +43,7 @@ grounding 专用 prompt（`MAI_MOBILE_SYS_PROMPT_GROUNDING`）要求模型输出
 # 返回 {"thinking": ..., "coordinate": [x_norm, y_norm]}
 ```
 
-归一化除数是模块级常量 `SCALE_FACTOR = 999`——answer 中的坐标除以 999 归一化到 [0,1]（F-017）。这个 999 不是笔误，与导航 Agent 的常量一致（F-023），但与评估管线的 1000 口径并存（见 [/concepts/05-prompt-action-space.md](/concepts/05-prompt-action-space.md) 的坐标口径对照表）。
+归一化除数是模块级常量 `SCALE_FACTOR = 999`——answer 中的坐标除以 999 归一化到 [0,1]（F-017）。这个 999 不是笔误，与导航 Agent 的常量一致（F-023），但与评估管线的 1000 口径并存（见 [/concepts/05-prompt-action-space.md](05-prompt-action-space.md) 的坐标口径对照表）。
 
 ## predict：签名、容错与采样参数
 
@@ -85,14 +85,14 @@ self.llm.chat.completions.create(
 | 场景 | 用谁 | 理由 |
 |---|---|---|
 | 单元素定位（图标/按钮/控件） | `MAIGroundingAgent` | 无状态、单图、seed 固定，最低成本路径 |
-| 多步任务（打开 App、连续操作） | `MAIUINaivigationAgent` | 需要 TrajMemory 轨迹积累（[/concepts/04-navigation-agent.md](/concepts/04-navigation-agent.md)） |
+| 多步任务（打开 App、连续操作） | `MAIUINaivigationAgent` | 需要 TrajMemory 轨迹积累（[/concepts/04-navigation-agent.md](04-navigation-agent.md)） |
 
-自定义无多轮需求的 Agent 可效仿"不继承"这一设计；复现示例直接看 [/examples/01-grounding-notebook.md](/examples/01-grounding-notebook.md)。
+自定义无多轮需求的 Agent 可效仿"不继承"这一设计；复现示例直接看 [/examples/01-grounding-notebook.md](../examples/01-grounding-notebook.md)。
 
 ## 相关概念
 
-- [/concepts/02-base-agent-traj-memory.md](/concepts/02-base-agent-traj-memory.md)：它选择不继承的基类长什么样
-- [/concepts/04-navigation-agent.md](/concepts/04-navigation-agent.md)：predict 签名对照（F-020 vs F-032）
-- [/concepts/05-prompt-action-space.md](/concepts/05-prompt-action-space.md)：grounding prompt 与坐标口径对照表
-- [/examples/01-grounding-notebook.md](/examples/01-grounding-notebook.md)：cookbook 复现步骤
+- [/concepts/02-base-agent-traj-memory.md](02-base-agent-traj-memory.md)：它选择不继承的基类长什么样
+- [/concepts/04-navigation-agent.md](04-navigation-agent.md)：predict 签名对照（F-020 vs F-032）
+- [/concepts/05-prompt-action-space.md](05-prompt-action-space.md)：grounding prompt 与坐标口径对照表
+- [/examples/01-grounding-notebook.md](../examples/01-grounding-notebook.md)：cookbook 复现步骤
 - [Qwen-UI-Agent 技术评测束](../../qwen-ui-agent/index.md)：grounding 失误问题的博客级讨论线索（见该束评测视角）

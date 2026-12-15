@@ -15,7 +15,7 @@ sources:
 
 # dh CLI 概述与安装
 
-> 本文档介绍 `dh` 命令行工具的产品定位、安装、构建与命令组全貌。对应 [F-001~F-006、F-011](/references/source.md)。
+> 本文档介绍 `dh` 命令行工具的产品定位、安装、构建与命令组全貌。对应 [F-001~F-006、F-011](../references/source.md)。
 
 `dh` 是 [DoltHub](https://www.dolthub.com) 的官方命令行接口（F-001），用于在命令行中操作 DoltHub 云平台上的数据库——包括认证、SQL 查询、表导入、分支/标签/Release 管理、Pull Request 协作等。它把"GitHub for Data"的体验从 Web 端延伸到了终端。
 
@@ -75,5 +75,5 @@ make build
 
 ## 相关概念
 
-* [dh CLI 架构与分层](/concepts/01-architecture.md)
-* [认证与凭据管理](/concepts/02-authentication.md)
+* [dh CLI 架构与分层](01-architecture.md)
+* [认证与凭据管理](02-authentication.md)

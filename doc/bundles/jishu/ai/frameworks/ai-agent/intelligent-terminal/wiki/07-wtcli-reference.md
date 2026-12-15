@@ -46,7 +46,7 @@ flowchart LR
     WTCLI -->|"stdout JSON"| Caller
 ```
 
-> **源码来源**：[`src/tools/wtcli/main.cpp:71-151 ConnectToTerminal()`](../../../../../external/libs/intelligent-terminal/src/tools/wtcli/main.cpp#L71-L151)、[`src/cascadia/WindowsTerminal/TerminalProtocolComServer.cpp` COM 服务器实现](../../../../../external/libs/intelligent-terminal/src/cascadia/WindowsTerminal/TerminalProtocolComServer.cpp)
+> **源码来源**：`src/tools/wtcli/main.cpp:71-151 ConnectToTerminal()`、`src/cascadia/WindowsTerminal/TerminalProtocolComServer.cpp` COM 服务器实现
 
 ### 7.1.2 wtcli 与 wta 的关系
 
@@ -60,13 +60,13 @@ flowchart LR
 | **输出格式** | `--json` 可选 | `--json` 可选（默认人类可读） |
 | **典型用途** | Agent 脚本直接调用、wta 底层通道 | 人类调试、Agent hooks 桥接 |
 
-wta 的 `CliChannel`（[`tools/wta/src/shell/wt_channel/cli_channel.rs`](../../../../../external/libs/intelligent-terminal/tools/wta/src/shell/wt_channel/cli_channel.rs)）是 wta 内部调用 wtcli 的抽象层，负责：
+wta 的 `CliChannel`（`tools/wta/src/shell/wt_channel/cli_channel.rs`）是 wta 内部调用 wtcli 的抽象层，负责：
 - 解析 wtcli JSON 输出
 - 将协议方法名（如 `list_windows`）映射到 wtcli 子命令参数
 - 管理 wtcli 子进程生命周期
 - 通过 `wtcli listen` 后台任务订阅事件
 
-> **来源**：[`tools/wta/AGENTS.md:22-35 CLI helpers 章节`](../../../../../external/libs/intelligent-terminal/tools/wta/AGENTS.md#L22-L35)、[`doc/wtcli-commands.md:1-11`](../../../../../external/libs/intelligent-terminal/doc/wtcli-commands.md#L1-L11)
+> **来源**：`tools/wta/AGENTS.md:22-35 CLI helpers 章节`、`doc/wtcli-commands.md:1-11`
 
 ### 7.1.3 全局标志
 
@@ -103,7 +103,7 @@ wtcli 命令按功能分为六大类，共 17 个子命令：
 | | `set-env` | `setenv` | （读取环境变量） | 输出各 shell 的环境变量设置语句 |
 | | `test-pipe` | — | `ListWindows()`+`GetCapabilities()` | 冒烟测试连接 |
 
-> **来源**：[`doc/wtcli-commands.md:26-44 命令表`](../../../../../external/libs/intelligent-terminal/doc/wtcli-commands.md#L26-L44)、[`tools/wta/AGENTS.md:145-157 CLI Helpers 表`](../../../../../external/libs/intelligent-terminal/tools/wta/AGENTS.md#L145-L157)
+> **来源**：`doc/wtcli-commands.md:26-44 命令表`、`tools/wta/AGENTS.md:145-157 CLI Helpers 表`
 
 ---
 
@@ -143,7 +143,7 @@ wtcli lsw
 - `is_focused`：是否为当前前台窗口
 - `tabs`：标签页数量（wta 封装时可能不包含）
 
-**源码来源**：[`src/tools/wtcli/main.cpp:294-304`](../../../../../external/libs/intelligent-terminal/src/tools/wtcli/main.cpp#L294-L304)、[`tools/wta/src/cli/wt.rs:11-15`](../../../../../external/libs/intelligent-terminal/tools/wta/src/cli/wt.rs#L11-L15)
+**源码来源**：`src/tools/wtcli/main.cpp:294-304`、`tools/wta/src/cli/wt.rs:11-15`
 
 ---
 
@@ -186,7 +186,7 @@ wtcli lst -w 1
 }
 ```
 
-**源码来源**：[`src/tools/wtcli/main.cpp`](../../../../../external/libs/intelligent-terminal/src/tools/wtcli/main.cpp)、[`tools/wta/src/cli/wt.rs:16-27`](../../../../../external/libs/intelligent-terminal/tools/wta/src/cli/wt.rs#L16-L27)
+**源码来源**：`src/tools/wtcli/main.cpp`、`tools/wta/src/cli/wt.rs:16-27`
 
 ---
 
@@ -240,7 +240,7 @@ wtcli lsp -t 2
 - `is_agent_pane`：是否为 wta-helper 代理窗格
 - `size.rows/columns`：窗格尺寸
 
-**源码来源**：[`src/tools/wtcli/main.cpp`](../../../../../external/libs/intelligent-terminal/src/tools/wtcli/main.cpp)、[`tools/wta/src/cli/wt.rs:28-45`](../../../../../external/libs/intelligent-terminal/tools/wta/src/cli/wt.rs#L28-L45)
+**源码来源**：`src/tools/wtcli/main.cpp`、`tools/wta/src/cli/wt.rs:28-45`
 
 ---
 
@@ -267,7 +267,7 @@ wtcli --json active-pane
 }
 ```
 
-**源码来源**：[`tools/wta/src/cli/wt.rs:128-132`](../../../../../external/libs/intelligent-terminal/tools/wta/src/cli/wt.rs#L128-L132)、[`tools/wta/src/cli/wt.rs:291-306 resolve_pane_id()`](../../../../../external/libs/intelligent-terminal/tools/wta/src/cli/wt.rs#L291-L306)
+**源码来源**：`tools/wta/src/cli/wt.rs:128-132`、`tools/wta/src/cli/wt.rs:291-306 resolve_pane_id()`
 
 ---
 
@@ -313,7 +313,7 @@ wtcli --json pane-status -t a1b2c3d4-e5f6-7890-abcd-ef1234567890
 
 **状态值**：`running`、`exited`
 
-**源码来源**：[`tools/wta/src/cli/wt.rs:133-141`](../../../../../external/libs/intelligent-terminal/tools/wta/src/cli/wt.rs#L133-L141)、[`tools/wta/src/cli/wt.rs:452-473 format_pane_status()`](../../../../../external/libs/intelligent-terminal/tools/wta/src/cli/wt.rs#L452-L473)
+**源码来源**：`tools/wta/src/cli/wt.rs:133-141`、`tools/wta/src/cli/wt.rs:452-473 format_pane_status()`
 
 ---
 
@@ -343,7 +343,7 @@ Summary:
   Windows: 1, Tabs: 2, Panes: 3
 ```
 
-**源码来源**：[`tools/wta/src/cli/wt.rs:171-280 run_info_mode()`](../../../../../external/libs/intelligent-terminal/tools/wta/src/cli/wt.rs#L171-L280)
+**源码来源**：`tools/wta/src/cli/wt.rs:171-280 run_info_mode()`
 
 ---
 
@@ -381,7 +381,7 @@ wtcli neww -c "cmd"
 }
 ```
 
-**源码来源**：[`tools/wta/src/cli/wt.rs:46-64`](../../../../../external/libs/intelligent-terminal/tools/wta/src/cli/wt.rs#L46-L64)、[`tools/wta/src/shell/wt_channel/cli_channel.rs:516-546 create_tab 映射`](../../../../../external/libs/intelligent-terminal/tools/wta/src/shell/wt_channel/cli_channel.rs#L516-L546)
+**源码来源**：`tools/wta/src/cli/wt.rs:46-64`、`tools/wta/src/shell/wt_channel/cli_channel.rs:516-546 create_tab 映射`
 
 ---
 
@@ -421,7 +421,7 @@ wtcli splitw -v -s 0.5
 
 > **注意**：wta 的 `spawn_wtcli_split_then_focus()` 会在 split-pane 成功后自动追加一次 `focus-pane` 调用，因为 COM `SplitPane` 默认保持焦点在原窗格（`background=true`）。
 
-**源码来源**：[`tools/wta/src/cli/wt.rs:65-94`](../../../../../external/libs/intelligent-terminal/tools/wta/src/cli/wt.rs#L65-L94)、[`tools/wta/src/shell/wt_channel/cli_channel.rs:201-344 split-then-focus`](../../../../../external/libs/intelligent-terminal/tools/wta/src/shell/wt_channel/cli_channel.rs#L201-L344)
+**源码来源**：`tools/wta/src/cli/wt.rs:65-94`、`tools/wta/src/shell/wt_channel/cli_channel.rs:201-344 split-then-focus`
 
 ---
 
@@ -449,7 +449,7 @@ wtcli killp -t b2c3d4e5-...
 Pane a1b2c3d4-e5f6-7890-abcd-ef1234567890 closed.
 ```
 
-**源码来源**：[`tools/wta/src/cli/wt.rs:117-127`](../../../../../external/libs/intelligent-terminal/tools/wta/src/cli/wt.rs#L117-L127)
+**源码来源**：`tools/wta/src/cli/wt.rs:117-127`
 
 ---
 
@@ -473,7 +473,7 @@ wtcli focusp -t b2c3d4e5-...
 
 **错误处理**：如果窗格 ID 不存在（COM 返回 `HRESULT_FROM_WIN32(ERROR_NOT_FOUND)` = `0x80070490`），wta 的 `spawn_wtcli_focus_pane_with_callback()` 会识别此错误并将对应会话行标记为 Ended。
 
-**源码来源**：[`tools/wta/src/shell/wt_channel/cli_channel.rs:82-162 spawn_wtcli_focus_pane*`](../../../../../external/libs/intelligent-terminal/tools/wta/src/shell/wt_channel/cli_channel.rs#L82-L162)
+**源码来源**：`tools/wta/src/shell/wt_channel/cli_channel.rs:82-162 spawn_wtcli_focus_pane*`
 
 ---
 
@@ -520,7 +520,7 @@ wtcli capturep --last-prompt
 wtcli capture-pane --last-prompt | grep "error"
 ```
 
-**源码来源**：[`tools/wta/src/cli/wt.rs:95-116`](../../../../../external/libs/intelligent-terminal/tools/wta/src/cli/wt.rs#L95-L116)、[`tools/wta/src/shell/wt_channel/cli_channel.rs:483-504 read_pane_output 映射`](../../../../../external/libs/intelligent-terminal/tools/wta/src/shell/wt_channel/cli_channel.rs#L483-L504)
+**源码来源**：`tools/wta/src/cli/wt.rs:95-116`、`tools/wta/src/shell/wt_channel/cli_channel.rs:483-504 read_pane_output 映射`
 
 ---
 
@@ -545,9 +545,9 @@ wtcli wait-for -t a1b2c3d4-... --interval 100 --timeout 300
 
 **返回值**：超时或进程退出时返回最终的 pane-status JSON。
 
-> **注意**：wta 有自己的 `wait-for` 子命令，它不直接调用 wtcli 的 wait-for，而是在 Rust 中循环调用 `wtcli pane-status` 轮询（参见 [`cli/wt.rs:497-532 run_wait_for()`](../../../../../external/libs/intelligent-terminal/tools/wta/src/cli/wt.rs#L497-L532)）。
+> **注意**：wta 有自己的 `wait-for` 子命令，它不直接调用 wtcli 的 wait-for，而是在 Rust 中循环调用 `wtcli pane-status` 轮询（参见 `cli/wt.rs:497-532 run_wait_for()`）。
 
-**源码来源**：[`doc/wtcli-commands.md:38 wait-for 条目`](../../../../../external/libs/intelligent-terminal/doc/wtcli-commands.md#L38)
+**源码来源**：`doc/wtcli-commands.md:38 wait-for 条目`
 
 ---
 
@@ -593,7 +593,7 @@ wtcli mon
 
 > **实现细节**：wta 的 `CliChannel::start_reader()` 在后台 tokio task 中 spawn `wtcli --json listen`，逐行解析 JSON 并通过 mpsc channel 分发。
 
-**源码来源**：[`tools/wta/src/cli/wt.rs:573-607 run_listen()`](../../../../../external/libs/intelligent-terminal/tools/wta/src/cli/wt.rs#L573-L607)、[`tools/wta/src/shell/wt_channel/cli_channel.rs:380-417 start_reader()`](../../../../../external/libs/intelligent-terminal/tools/wta/src/shell/wt_channel/cli_channel.rs#L380-L417)、[`src/tools/wtcli/main.cpp:32-67 EventSink`](../../../../../external/libs/intelligent-terminal/src/tools/wtcli/main.cpp#L32-L67)
+**源码来源**：`tools/wta/src/cli/wt.rs:573-607 run_listen()`、`tools/wta/src/shell/wt_channel/cli_channel.rs:380-417 start_reader()`、`src/tools/wtcli/main.cpp:32-67 EventSink`
 
 ---
 
@@ -617,7 +617,7 @@ wtcli se -e agent.status '{"status":"thinking"}'
 
 > **注意**：此命令目前未被仓库内代码调用，作为外部 Agent 的公共 CLI 表面保留（参见 `doc/specs/llm-agent-event-integration.md`）。
 
-**源码来源**：[`doc/wtcli-commands.md:40 send-event 条目`](../../../../../external/libs/intelligent-terminal/doc/wtcli-commands.md#L40)
+**源码来源**：`doc/wtcli-commands.md:40 send-event 条目`
 
 ---
 
@@ -632,7 +632,7 @@ wtcli publish '{"method":"autofix_state","params":{"state":"ready"}}'
 
 **参数**：位置参数，一个完整的 JSON 字符串。
 
-**源码来源**：[`doc/wtcli-commands.md:41 publish 条目`](../../../../../external/libs/intelligent-terminal/doc/wtcli-commands.md#L41)、[`tools/wta/src/app.rs publish_event_blocking()`](../../../../../external/libs/intelligent-terminal/tools/wta/src/app.rs)
+**源码来源**：`doc/wtcli-commands.md:41 publish 条目`、`tools/wta/src/app.rs publish_event_blocking()`
 
 ---
 
@@ -678,7 +678,7 @@ wtcli send_input -t a1b2c3d4-... C-c
 
 空文本（`--raw ""`）返回 `noop: true` 并短路，不实际 spawn wtcli 进程。
 
-**源码来源**：[`tools/wta/src/shell/wt_channel/cli_channel.rs:603-651 send_input 映射`](../../../../../external/libs/intelligent-terminal/tools/wta/src/shell/wt_channel/cli_channel.rs#L603-L651)
+**源码来源**：`tools/wta/src/shell/wt_channel/cli_channel.rs:603-651 send_input 映射`
 
 ---
 
@@ -712,7 +712,7 @@ JSON 模式：
 
 **错误情况**：如果未设置 `WT_COM_CLSID`（不在 Windows Terminal 窗格内运行），返回错误并退出码非 0。
 
-**源码来源**：[`tools/wta/src/cli/wt.rs:534-544 run_pipe_id()`](../../../../../external/libs/intelligent-terminal/tools/wta/src/cli/wt.rs#L534-L544)
+**源码来源**：`tools/wta/src/cli/wt.rs:534-544 run_pipe_id()`
 
 ---
 
@@ -746,7 +746,7 @@ wtcli set-env -s fish | source
 
 > **使用场景**：用于子 shell 未继承 `WT_COM_CLSID` 时的手动恢复。这不是安全边界——参见 `tools/wta/AGENTS.md:166-168`。
 
-**源码来源**：[`tools/wta/src/cli/wt.rs:546-571 run_set_env()`](../../../../../external/libs/intelligent-terminal/tools/wta/src/cli/wt.rs#L546-L571)
+**源码来源**：`tools/wta/src/cli/wt.rs:546-571 run_set_env()`
 
 ---
 
@@ -772,7 +772,7 @@ get_capabilities:
 { ... pretty-printed JSON ... }
 ```
 
-**源码来源**：[`tools/wta/src/cli/wt.rs:154-168 run_test_pipe()`](../../../../../external/libs/intelligent-terminal/tools/wta/src/cli/wt.rs#L154-L168)
+**源码来源**：`tools/wta/src/cli/wt.rs:154-168 run_test_pipe()`
 
 ---
 
@@ -800,7 +800,7 @@ wta resolve-command python --shell pwsh.exe --cwd C:\src
 
 **返回值**：`exists`、`not_found`、`indeterminate`、`unsupported` 之一。
 
-**源码来源**：[`tools/wta/src/cli/mod.rs:29-37`](../../../../../external/libs/intelligent-terminal/tools/wta/src/cli/mod.rs#L29-L37)、[`tools/wta/AGENTS.md:159-162`](../../../../../external/libs/intelligent-terminal/tools/wta/AGENTS.md#L159-L162)
+**源码来源**：`tools/wta/src/cli/mod.rs:29-37`、`tools/wta/AGENTS.md:159-162`
 
 ---
 
@@ -818,7 +818,7 @@ wta resolve-command python --shell pwsh.exe --cwd C:\src
 
 **支持的 CLI**：`copilot`、`claude`、`gemini`、`codex`、`opencode`、`all`（默认）。
 
-**源码来源**：[`tools/wta/src/cli/hooks.rs`](../../../../../external/libs/intelligent-terminal/tools/wta/src/cli/hooks.rs)、[`tools/wta/src/agent_hooks_installer.rs`](../../../../../external/libs/intelligent-terminal/tools/wta/src/agent_hooks_installer.rs)
+**源码来源**：`tools/wta/src/cli/hooks.rs`、`tools/wta/src/agent_hooks_installer.rs`
 
 ---
 
@@ -837,7 +837,7 @@ wta resolve-command python --shell pwsh.exe --cwd C:\src
 - `agent-pane`：仅 WTA 为 agent pane 创建的会话（Class A）
 - `all`：所有会话（默认）
 
-**源码来源**：[`tools/wta/src/cli/sessions.rs`](../../../../../external/libs/intelligent-terminal/tools/wta/src/cli/sessions.rs)
+**源码来源**：`tools/wta/src/cli/sessions.rs`
 
 ---
 
@@ -852,7 +852,7 @@ wta delegate --delegate-agent codex
 wta delegate  # 不带 prompt 时以交互模式打开
 ```
 
-**源码来源**：[`tools/wta/src/cli/delegate.rs`](../../../../../external/libs/intelligent-terminal/tools/wta/src/cli/delegate.rs)
+**源码来源**：`tools/wta/src/cli/delegate.rs`
 
 ---
 
@@ -868,7 +868,7 @@ wta delegate  # 不带 prompt 时以交互模式打开
 | `probe-wsl-sessions [--cli <name>]` | 扫描运行中的 WSL 发行版的会话 |
 | `probe-agent-sources --wsl-distro <name>` | 列出 WSL 发行版中安装的 ACP agent |
 
-**源码来源**：[`tools/wta/src/cli/probes.rs`](../../../../../external/libs/intelligent-terminal/tools/wta/src/cli/probes.rs)
+**源码来源**：`tools/wta/src/cli/probes.rs`
 
 ---
 
@@ -966,19 +966,19 @@ wta sessions list --origin all
 
 | 来源 | 内容 |
 |------|------|
-| [`doc/wtcli-commands.md`](../../../../../external/libs/intelligent-terminal/doc/wtcli-commands.md) | wtcli 官方命令参考（命令表、别名、wta 使用情况） |
-| [`tools/wta/AGENTS.md:141-162 CLI Helpers`](../../../../../external/libs/intelligent-terminal/tools/wta/AGENTS.md#L141-L162) | wta CLI helpers 概览表、resolve-command 说明 |
-| [`src/tools/wtcli/main.cpp`](../../../../../external/libs/intelligent-terminal/src/tools/wtcli/main.cpp) | wtcli C++ 实现（COM 连接、CLI11 命令定义、EventSink） |
-| [`src/cascadia/TerminalProtocol/TerminalProtocol.idl`](../../../../../external/libs/intelligent-terminal/src/cascadia/TerminalProtocol/TerminalProtocol.idl) | COM 接口 IDL 定义 |
-| [`tools/wta/src/cli/args.rs`](../../../../../external/libs/intelligent-terminal/tools/wta/src/cli/args.rs) | wta CLI 参数定义（clap derive） |
-| [`tools/wta/src/cli/wt.rs`](../../../../../external/libs/intelligent-terminal/tools/wta/src/cli/wt.rs) | wta CLI helper 中 wtcli 命令的 Rust 封装 |
-| [`tools/wta/src/shell/wt_channel/cli_channel.rs`](../../../../../external/libs/intelligent-terminal/tools/wta/src/shell/wt_channel/cli_channel.rs) | CliChannel：wta 到 wtcli 的桥接（方法映射、spawn wtcli、事件监听） |
-| [`tools/wta/src/cli/mod.rs`](../../../../../external/libs/intelligent-terminal/tools/wta/src/cli/mod.rs) | CLI 命令分发路由 |
+| `doc/wtcli-commands.md` | wtcli 官方命令参考（命令表、别名、wta 使用情况） |
+| `tools/wta/AGENTS.md:141-162 CLI Helpers` | wta CLI helpers 概览表、resolve-command 说明 |
+| `src/tools/wtcli/main.cpp` | wtcli C++ 实现（COM 连接、CLI11 命令定义、EventSink） |
+| `src/cascadia/TerminalProtocol/TerminalProtocol.idl` | COM 接口 IDL 定义 |
+| `tools/wta/src/cli/args.rs` | wta CLI 参数定义（clap derive） |
+| `tools/wta/src/cli/wt.rs` | wta CLI helper 中 wtcli 命令的 Rust 封装 |
+| `tools/wta/src/shell/wt_channel/cli_channel.rs` | CliChannel：wta 到 wtcli 的桥接（方法映射、spawn wtcli、事件监听） |
+| `tools/wta/src/cli/mod.rs` | CLI 命令分发路由 |
 
 ---
 
 ## 本章导航
 
 - [上一章：通信协议栈](06-protocols.md)
-- [返回目录](README.md)
+- [返回目录](../../../../../../../../README.md)
 - [下一章：wt-agent-hooks Shell 集成](08-agent-hooks.md)

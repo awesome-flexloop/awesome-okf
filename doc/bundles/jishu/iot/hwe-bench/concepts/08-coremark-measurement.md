@@ -23,7 +23,7 @@ sources:
 
 ## 是什么：CoreMark 在这里扮演两个角色
 
-在 HWE Bench 里，CoreMark 不只是一个跑分程序。它同时是：① cosim/FPGA 两门要跑的**被测负载**（coremark.elf 的 CRC 必须对，selftest 之外的第二道对拍短路，见 F-061）；② agent 每轮看到的**优化信号**——fitness 的最终形状就是 CoreMark iter/s（F-073）。正因为它既是裁判用的尺子又是选手能看到的靶子，仓库把它的配置、量纲与「不许针对留存集优化」的纪律全部固定下来，相关防作弊设计见 [07-fpga-fitness](/concepts/07-fpga-fitness.md)。
+在 HWE Bench 里，CoreMark 不只是一个跑分程序。它同时是：① cosim/FPGA 两门要跑的**被测负载**（coremark.elf 的 CRC 必须对，selftest 之外的第二道对拍短路，见 F-061）；② agent 每轮看到的**优化信号**——fitness 的最终形状就是 CoreMark iter/s（F-073）。正因为它既是裁判用的尺子又是选手能看到的靶子，仓库把它的配置、量纲与「不许针对留存集优化」的纪律全部固定下来，相关防作弊设计见 [07-fpga-fitness](07-fpga-fitness.md)。
 
 ## canonical 2K：为什么配置必须锁死
 
@@ -56,7 +56,7 @@ fitness = fmax_median × iter_per_cycle × 1,000,000   # F-073
 
 ## 22% 停顿：测量模型本身就是口径的一部分
 
-CoreMark 周期数不是在零等待总线上测的。仿真器用 xorshift7 在 imem+dmem 上注入约 **22% 随机反压**，明确对标 VexRiscv 回归模型的 iStall/dStall，flags 固定为 `["--bench", "--istall", "--dstall"]`（F-059、F-070）。fpga.py 注释给出对照（作者报告）：V0 在零等待幻想总线上是 "2.87 CM/MHz"，带上停顿是 "2.21"，后者才是诚实的微架构数（F-059）。因此引用任何 CoreMark/MHz 都必须带上「同停顿模型」这个前提——V2 进一步把停顿生成器纳入被计时电路，口径再次变化（F-124，见 [15-v2-holdout](/concepts/15-v2-holdout.md)）。
+CoreMark 周期数不是在零等待总线上测的。仿真器用 xorshift7 在 imem+dmem 上注入约 **22% 随机反压**，明确对标 VexRiscv 回归模型的 iStall/dStall，flags 固定为 `["--bench", "--istall", "--dstall"]`（F-059、F-070）。fpga.py 注释给出对照（作者报告）：V0 在零等待幻想总线上是 "2.87 CM/MHz"，带上停顿是 "2.21"，后者才是诚实的微架构数（F-059）。因此引用任何 CoreMark/MHz 都必须带上「同停顿模型」这个前提——V2 进一步把停顿生成器纳入被计时电路，口径再次变化（F-124，见 [15-v2-holdout](15-v2-holdout.md)）。
 
 ## holdout 五程序：reps、geomean 与 all_validated
 
@@ -80,11 +80,11 @@ E3 预注册把「非过拟合」写成一条可证伪规则（F-087）：中位
 
 - CoreMark 本身在 V2 中**保留为训练/优化信号**，但排名改用 5 个隐藏程序打分（F-124）；因此 V1 的 CoreMark 单程序排名与 V2 held-out 数字严禁直接比较（K-1）。
 - 本页所有 iter/s、CM/MHz、cycles 数字均为「作者报告」口径，来自固定提交的日志/期望文件，本束未重跑任何 EDA 或仿真。
-- 测量口径还可能被夹具漏洞击穿：ready tie 常量折叠问题（F-079）与严格接受规则如何配合，见 [09-accept-rule-outcomes](/concepts/09-accept-rule-outcomes.md)；cosim 侧的 CRC 短路细节见 [06-cosim-iss](/concepts/06-cosim-iss.md)。
+- 测量口径还可能被夹具漏洞击穿：ready tie 常量折叠问题（F-079）与严格接受规则如何配合，见 [09-accept-rule-outcomes](09-accept-rule-outcomes.md)；cosim 侧的 CRC 短路细节见 [06-cosim-iss](06-cosim-iss.md)。
 
 ## 相关概念
 
-- [FPGA 门：3-seed 中位数、fitness 公式与反常量折叠夹具](/concepts/07-fpga-fitness.md)
-- [cosim 对拍：Verilator C++ 仿真器与 Python RV32IM ISS](/concepts/06-cosim-iss.md)
-- [接受规则：严格大于、三结果类与搜索的单调形状](/concepts/09-accept-rule-outcomes.md)
-- [V2 演进：6×6 几何均值、holdout 主榜与三门正确性缺口](/concepts/15-v2-holdout.md)
+- [FPGA 门：3-seed 中位数、fitness 公式与反常量折叠夹具](07-fpga-fitness.md)
+- [cosim 对拍：Verilator C++ 仿真器与 Python RV32IM ISS](06-cosim-iss.md)
+- [接受规则：严格大于、三结果类与搜索的单调形状](09-accept-rule-outcomes.md)
+- [V2 演进：6×6 几何均值、holdout 主榜与三门正确性缺口](15-v2-holdout.md)

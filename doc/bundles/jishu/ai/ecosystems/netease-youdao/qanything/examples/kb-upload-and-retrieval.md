@@ -110,7 +110,7 @@ insert_files_server（轮询 MOD(id, INSERT_WORKERS)=worker_id 的 gray 记录�
 
 ## 相关概念
 
-- [03 父子切分与 Milvus/ES 混合检索](/concepts/03-retrieval.md)
-- [04 Milvus 分区多租户与三存储分层](/concepts/04-storage-multitenancy.md)
-- [05 依赖服务化：五个本地推理/解析进程](/concepts/05-dependent-servers.md)
-- 示例：[最小问答闭环](/examples/minimal-qa-loop.md)
+- [03 父子切分与 Milvus/ES 混合检索](../concepts/03-retrieval.md)
+- [04 Milvus 分区多租户与三存储分层](../concepts/04-storage-multitenancy.md)
+- [05 依赖服务化：五个本地推理/解析进程](../concepts/05-dependent-servers.md)
+- 示例：[最小问答闭环](minimal-qa-loop.md)

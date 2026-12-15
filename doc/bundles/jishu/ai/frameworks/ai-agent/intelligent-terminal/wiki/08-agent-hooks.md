@@ -31,7 +31,7 @@ wt-agent-hooks 在 WTA 架构中扮演**事件采集层**的角色：它不是�
 | **字节一致** | 所有 CLI 的 `send-event.ps1` 字节完全相同，单元测试强制校验 |
 | **无副作用** | 钩子脚本必须无条件退出码 0，禁止向 stdout/stderr 输出任何内容 |
 
-> **源码来源**：[`tools/wta/wt-agent-hooks/README.md:1-45`](../../../../../external/libs/intelligent-terminal/tools/wta/wt-agent-hooks/README.md#L1-L45)、[`tools/wta/src/agent_hooks_installer.rs:1-101 模块文档`](../../../../../external/libs/intelligent-terminal/tools/wta/src/agent_hooks_installer.rs#L1-L101)
+> **源码来源**：`tools/wta/wt-agent-hooks/README.md:1-45`、`tools/wta/src/agent_hooks_installer.rs:1-101 模块文档`
 
 ### 8.1.2 支持的 Agent CLI 列表
 
@@ -45,7 +45,7 @@ wt-agent-hooks 当前支持 5 种主流 Agent CLI，采用 per-CLI 独立子树�
 | **Codex CLI** | `codex plugin marketplace add` + `codex plugin add` | `codex/` | 10 events | 安装后需在 Codex 内运行 `/hooks` 信任插件 |
 | **OpenCode** | 直接文件复制（无插件市场） | `opencode/` | V1 plugin API | 使用托管标记防止覆盖用户同名插件 |
 
-> **来源**：[`tools/wta/src/agent_hooks_installer.rs:173-267 CliKind 枚举`](../../../../../external/libs/intelligent-terminal/tools/wta/src/agent_hooks_installer.rs#L173-L267)
+> **来源**：`tools/wta/src/agent_hooks_installer.rs:173-267 CliKind 枚举`
 
 ---
 
@@ -114,7 +114,7 @@ OpenCode 插件映射以下事件到 WTA 统一主题：`session.created/updated
 
 **安全机制**：复制前检查目标 JS 文件是否包含 `Managed by Intelligent Terminal: wt-agent-hooks` 标记，拒绝覆盖非托管的同名插件。
 
-> **来源**：[`tools/wta/wt-agent-hooks/README.md:96-124 Event vocabulary`](../../../../../external/libs/intelligent-terminal/tools/wta/wt-agent-hooks/README.md#L96-L124)
+> **来源**：`tools/wta/wt-agent-hooks/README.md:96-124 Event vocabulary`
 
 ---
 
@@ -200,7 +200,7 @@ wt-agent-hooks/
 - `-CliSource <name>`：**唯一可靠的 CLI 来源标识**（环境变量启发式不可靠，因为 Copilot 继承 Claude 的插件形状并设置 `CLAUDE_PLUGIN_ROOT`）
 - 位置参数 `agent.session.start`：事件类型
 
-> **源码来源**：[`tools/wta/wt-agent-hooks/claude/wt-agent-hooks/hooks/hooks.json`](../../../../../external/libs/intelligent-terminal/tools/wta/wt-agent-hooks/claude/wt-agent-hooks/hooks/hooks.json)
+> **源码来源**：`tools/wta/wt-agent-hooks/claude/wt-agent-hooks/hooks/hooks.json`
 
 ### 8.3.4 send-event.ps1（桥接脚本）
 
@@ -223,7 +223,7 @@ wt-agent-hooks/
 6. **异步分发**：通过 `UseShellExecute = $true` 启动 wtcli，使父 PowerShell 立即退出不等待 COM 往返
 7. **窗格绑定**：通过 `-p $env:WT_SESSION` 传递窗格 GUID，确保事件路由到正确窗格
 
-> **源码来源**：[`tools/wta/wt-agent-hooks/claude/wt-agent-hooks/hooks/send-event.ps1`](../../../../../external/libs/intelligent-terminal/tools/wta/wt-agent-hooks/claude/wt-agent-hooks/hooks/send-event.ps1)
+> **源码来源**：`tools/wta/wt-agent-hooks/claude/wt-agent-hooks/hooks/send-event.ps1`
 
 ---
 
@@ -253,7 +253,7 @@ Shell 发送: ESC]133;D;1 ST
 
 退出码存储在 `ScrollbarData.exitCode`，category 映射规则：0 = `Success`，非 0 = `Error`。
 
-> **来源**：[`terminal-acp-shell-integration.md:227-240 OSC 133;D 流水线`](../../../../../external/libs/intelligent-terminal/tools/wta/terminal-acp-shell-integration.md#L227-L240)
+> **来源**：`terminal-acp-shell-integration.md:227-240 OSC 133;D 流水线`
 
 ### 8.4.2 PowerShell Shell Integration 注入
 
@@ -276,7 +276,7 @@ OSC 133;D 携带的退出码是 Autofix 功能的核心触发信号。当 PowerS
 
 > **注意**：cmd.exe 无法发送 OSC 133;D（没有 post-command 钩子机制），因此 cmd.exe 中的命令错误无法被可靠检测，降级为文本启发式（高误报率）。
 
-> **来源**：[`terminal-acp-shell-integration.md:319-329 Shell 错误检测矩阵`](../../../../../external/libs/intelligent-terminal/tools/wta/terminal-acp-shell-integration.md#L319-L329)
+> **来源**：`terminal-acp-shell-integration.md:319-329 Shell 错误检测矩阵`
 
 ---
 
@@ -338,7 +338,7 @@ flowchart TD
     style Skip fill:#D3D3D3
 ```
 
-> **源码来源**：[`tools/wta/src/agent_hooks_installer.rs:418-569 bundle 模块`](../../../../../external/libs/intelligent-terminal/tools/wta/src/agent_hooks_installer.rs#L418-L569)
+> **源码来源**：`tools/wta/src/agent_hooks_installer.rs:418-569 bundle 模块`
 
 ### 8.5.3 Per-CLI 安装策略
 
@@ -359,7 +359,7 @@ flowchart TD
 - **幂等安全**：`<cli> plugin marketplace add` 对已存在条目静默 no-op；`<cli> plugin install` 也是 exit-0 幂等
 - **遗留清理**：每次启动都清理旧版本 wta 留下的 settings.json 直接编辑条目、`_direct/` 目录等
 
-> **来源**：[`tools/wta/wt-agent-hooks/README.md:199-202 Caveats`](../../../../../external/libs/intelligent-terminal/tools/wta/wt-agent-hooks/README.md#L199-L202)
+> **来源**：`tools/wta/wt-agent-hooks/README.md:199-202 Caveats`
 
 ---
 
@@ -426,7 +426,7 @@ sequenceDiagram
 3. **退出码 ≠ 0 是触发必要条件**：文本模式匹配仅作为低置信度补充，不单独触发 Autofix
 4. **cmd.exe 无支持**：cmd.exe 无法发出 OSC 133;D，Autofix 在 cmd.exe 中不自动触发
 
-> **来源**：[`terminal-acp-shell-integration.md:307-317 置信度模型`](../../../../../external/libs/intelligent-terminal/tools/wta/terminal-acp-shell-integration.md#L307-L317)、[`tools/wta/src/app/autofix.rs`](../../../../../external/libs/intelligent-terminal/tools/wta/src/app/autofix.rs)
+> **来源**：`terminal-acp-shell-integration.md:307-317 置信度模型`、`tools/wta/src/app/autofix.rs`
 
 ---
 
@@ -479,7 +479,7 @@ sequenceDiagram
 | 事件未到达 WTA | `wta-ensure-host.log`——搜索 `agent_event` |
 | `cli_source` 报告错误 | 检查已安装插件文件夹中的 `hooks.json`——每个命令必须以 `-CliSource <name>` 结尾 |
 
-> **来源**：[`tools/wta/wt-agent-hooks/README.md:167-177 Troubleshooting`](../../../../../external/libs/intelligent-terminal/tools/wta/wt-agent-hooks/README.md#L167-L177)、[`tools/wta/wt-agent-hooks/claude/wt-agent-hooks/hooks/send-event.ps1:50-96 日志写入逻辑`](../../../../../external/libs/intelligent-terminal/tools/wta/wt-agent-hooks/claude/wt-agent-hooks/hooks/send-event.ps1#L50-L96)
+> **来源**：`tools/wta/wt-agent-hooks/README.md:167-177 Troubleshooting`、`tools/wta/wt-agent-hooks/claude/wt-agent-hooks/hooks/send-event.ps1:50-96 日志写入逻辑`
 
 ---
 
@@ -487,18 +487,18 @@ sequenceDiagram
 
 | 来源 | 内容 |
 |------|------|
-| [`tools/wta/wt-agent-hooks/README.md`](../../../../../external/libs/intelligent-terminal/tools/wta/wt-agent-hooks/README.md) | wt-agent-hooks 官方文档（目录布局、事件词汇表、安装流程、排障） |
-| [`tools/wta/src/agent_hooks_installer.rs`](../../../../../external/libs/intelligent-terminal/tools/wta/src/agent_hooks_installer.rs) | Rust 自动安装器实现（bundle 解析、per-CLI 安装、状态查询、卸载） |
-| [`tools/wta/wt-agent-hooks/claude/wt-agent-hooks/hooks/hooks.json`](../../../../../external/libs/intelligent-terminal/tools/wta/wt-agent-hooks/claude/wt-agent-hooks/hooks/hooks.json) | Claude/Copilot 风格钩子定义示例 |
-| [`tools/wta/wt-agent-hooks/claude/wt-agent-hooks/hooks/send-event.ps1`](../../../../../external/libs/intelligent-terminal/tools/wta/wt-agent-hooks/claude/wt-agent-hooks/hooks/send-event.ps1) | PowerShell 桥接脚本（所有 CLI 共用） |
-| [`tools/wta/AGENTS.md:180-206 日志章节`](../../../../../external/libs/intelligent-terminal/tools/wta/AGENTS.md#L180-L206) | WTA 日志布局（hook-trace.log 位置说明） |
-| [`tools/wta/terminal-acp-shell-integration.md:223-290 OSC 133 章节`](../../../../../external/libs/intelligent-terminal/tools/wta/terminal-acp-shell-integration.md#L223-L290) | OSC 133;D 退出码内部实现流水线 |
-| [`tools/wta/src/app/autofix.rs`](../../../../../external/libs/intelligent-terminal/tools/wta/src/app/autofix.rs) | Autofix 模块实现（错误分析、修复建议生成） |
+| `tools/wta/wt-agent-hooks/README.md` | wt-agent-hooks 官方文档（目录布局、事件词汇表、安装流程、排障） |
+| `tools/wta/src/agent_hooks_installer.rs` | Rust 自动安装器实现（bundle 解析、per-CLI 安装、状态查询、卸载） |
+| `tools/wta/wt-agent-hooks/claude/wt-agent-hooks/hooks/hooks.json` | Claude/Copilot 风格钩子定义示例 |
+| `tools/wta/wt-agent-hooks/claude/wt-agent-hooks/hooks/send-event.ps1` | PowerShell 桥接脚本（所有 CLI 共用） |
+| `tools/wta/AGENTS.md:180-206 日志章节` | WTA 日志布局（hook-trace.log 位置说明） |
+| `tools/wta/terminal-acp-shell-integration.md:223-290 OSC 133 章节` | OSC 133;D 退出码内部实现流水线 |
+| `tools/wta/src/app/autofix.rs` | Autofix 模块实现（错误分析、修复建议生成） |
 
 ---
 
 ## 本章导航
 
 - [上一章：wtcli 命令参考](07-wtcli-reference.md)
-- [返回目录](README.md)
+- [返回目录](../../../../../../../../README.md)
 - [下一章：Autofix 自动修复](09-autofix.md)

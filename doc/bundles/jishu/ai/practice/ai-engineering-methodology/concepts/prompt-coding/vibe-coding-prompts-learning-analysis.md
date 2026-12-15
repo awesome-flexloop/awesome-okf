@@ -486,7 +486,7 @@ A:有。基于本次学习和后续多次践行验证（含反面案例+元方�
 
 ### SpecWeave 内部关联
 
-- 代码审查工作流:[.agents/workflows/](../../../../../.agents/workflows/README.md)
+- 代码审查工作流:[.agents/workflows/](../../../../../../../../README.md)
 - 可复用模式库:[patterns/](../../../../retrospective/patterns/index.md)
 - 复盘体系:[retrospective/](../../../../retrospective/index.md)
 - 开发规范:[development-standards.md](../../../../tech/references/development-standards.md)

@@ -140,4 +140,4 @@ MyST 生态经过多年发展，已经形成了覆盖不同使用场景的工具
 
 ## 导航
 
-[« 上一章：快速上手](00-quick-start.md) | [返回目录](README.md) | [下一章：基础语法（上） »](02-basic-syntax-part1.md)
+[« 上一章：快速上手](00-quick-start.md) | [返回目录](../../../../../../../README.md) | [下一章：基础语法（上） »](02-basic-syntax-part1.md)

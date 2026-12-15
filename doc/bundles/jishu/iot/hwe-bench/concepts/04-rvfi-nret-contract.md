@@ -64,17 +64,17 @@ formal/ 下为两种 nret 维护两套 wrapper（F-046）：
 
 ## 与 PREUNSAT 空过判定的关系
 
-NRET 契约会制造一类合法的「真空成立」：单发射假设把 `io_rvfi_valid_1` tie 0 后，ch1 检查的前提（valid_1=1）不可满足，SBY 报 `Status: PREUNSAT`（rc=16）；[run_all.sh L178-L195](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/formal/run_all.sh#L178-L195) 规定 `_ch1` 结尾的检查遇 PREUNSAT 仍计 PASS——属性在空集上成立是合法通过（F-052）。但 PASS+FAIL=0 时强制 FAIL 为 `no_checks_generated`，防 genchecks 崩溃只产出一个空过任务（F-053）。这套空过分类的完整口径见 [05-formal-altops](/concepts/05-formal-altops.md)。
+NRET 契约会制造一类合法的「真空成立」：单发射假设把 `io_rvfi_valid_1` tie 0 后，ch1 检查的前提（valid_1=1）不可满足，SBY 报 `Status: PREUNSAT`（rc=16）；[run_all.sh L178-L195](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/formal/run_all.sh#L178-L195) 规定 `_ch1` 结尾的检查遇 PREUNSAT 仍计 PASS——属性在空集上成立是合法通过（F-052）。但 PASS+FAIL=0 时强制 FAIL 为 `no_checks_generated`，防 genchecks 崩溃只产出一个空过任务（F-053）。这套空过分类的完整口径见 [05-formal-altops](05-formal-altops.md)。
 
 ## 边界与口径
 
 - 契约管的是**退休可见性**：端口宽度、老幼顺序、order 单调、X/Z 纪律；它不规定微架构怎么发射、怎么停顿、怎么做前递（F-021、F-045）。
-- 契约**不证明指令语义正确**：RVFI 忠实地吐出错误结果照样满足端口契约。算术与控制流正确性由 formal 各检查、cosim 逐字段对拍兜底（F-050），见 [05-formal-altops](/concepts/05-formal-altops.md) 与 [06-cosim-iss](/concepts/06-cosim-iss.md)。
+- 契约**不证明指令语义正确**：RVFI 忠实地吐出错误结果照样满足端口契约。算术与控制流正确性由 formal 各检查、cosim 逐字段对拍兜底（F-050），见 [05-formal-altops](05-formal-altops.md) 与 [06-cosim-iss](06-cosim-iss.md)。
 - lint 只挡「裸常量 tie ch0」这一种已知高发形状，不证明通道被真实驱动；后者由 formal 的 cover/insn 检查与 cosim 负责（F-053、F-066）。
 - 同一 nret 字段同时路由三处夹具：formal wrapper/checks、cosim 构建的 `-DNRET` 宏、FPGA 的 core_bench(_si).sv；三处必须一致，通道语义才跨层对齐（F-046、F-060）。
 
 ## 相关概念
 
-- [riscv-formal 分层：ALTOPS 替身、检查数三口径与空过分类](/concepts/05-formal-altops.md)
-- [cosim 对拍：Verilator C++ 仿真器与 Python RV32IM ISS](/concepts/06-cosim-iss.md)
-- [worktree 隔离与路径沙箱](/concepts/03-worktree-sandbox.md)
+- [riscv-formal 分层：ALTOPS 替身、检查数三口径与空过分类](05-formal-altops.md)
+- [cosim 对拍：Verilator C++ 仿真器与 Python RV32IM ISS](06-cosim-iss.md)
+- [worktree 隔离与路径沙箱](03-worktree-sandbox.md)

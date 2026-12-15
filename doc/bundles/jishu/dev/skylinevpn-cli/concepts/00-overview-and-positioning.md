@@ -87,6 +87,6 @@ flowchart TD
 
 ## 主题关联
 
-- 同组 [钉钉工作区 CLI](../dingtalk-workspace-cli/index.md)：另一个「CLI 面向人与 Agent」的产品，但那个仓库有源码，本仓只有发行工程——两者正好构成「源码可读 / 仅二进制可验」的对照。
+- 同组 [钉钉工作区 CLI](../../dingtalk-workspace-cli/index.md)：另一个「CLI 面向人与 Agent」的产品，但那个仓库有源码，本仓只有发行工程——两者正好构成「源码可读 / 仅二进制可验」的对照。
 - 上级 [dev](../index.md)：开发与协作工具组。
 - 相关方法：[verification.md](../references/verification.md) 中的对抗审查可视为「发布门禁设计」的反向检查表。

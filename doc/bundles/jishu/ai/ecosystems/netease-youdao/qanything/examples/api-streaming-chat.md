@@ -106,7 +106,7 @@ def chat_stream(question, kb_ids, history=None):
 
 ## 相关概念
 
-- [02 LocalDocQA 问答编排链与硬编码阈值](/concepts/02-rag-pipeline.md)
-- [06 API 层、Bot 配置与知识库运维](/concepts/06-api-ops.md)
-- [01 部署与最小问答闭环](/concepts/01-quick-start.md)
-- 示例：[最小问答闭环](/examples/minimal-qa-loop.md)
+- [02 LocalDocQA 问答编排链与硬编码阈值](../concepts/02-rag-pipeline.md)
+- [06 API 层、Bot 配置与知识库运维](../concepts/06-api-ops.md)
+- [01 部署与最小问答闭环](../concepts/01-quick-start.md)
+- 示例：[最小问答闭环](minimal-qa-loop.md)

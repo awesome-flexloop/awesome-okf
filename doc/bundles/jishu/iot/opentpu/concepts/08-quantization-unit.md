@@ -25,7 +25,7 @@ sources:
 
 在很多推理栈里，量化是部署前的一次性离线变换：脚本把权重换算成整数，运行时硬件只做整数乘加。openTPU 不是这样——量化器（quantizer）是与 DMA、MXU、VPU 并列的执行单元，QACT（0x21）与 QST（0x22）是 17 条指令中的两条 opcode（[isa.py L10-L17](https://github.com/FeSens/openTPU/blob/ffe997e9a8b8607b07b3d1bb3c1132db0faf044e/opentpu/isa.py#L10-L17)）。激活在「被使用的地方、被使用的时刻」量化：TMEM 里的 fp32 行进 QACT 变成 ACT RAM 中的 int8 行加尺度记录，随即被 MM 读走；QST 则把量化结果连同尺度直接写进 DRAM 字节（KV cache 就是这样产生的）。
 
-这样设计有两个直接后果。其一，尺度不是旁路元数据，而是机器状态的一部分：它占据 ACT RAM 的存储、是 MM epilogue 的移位与乘法输入（见 [06-mm-and-mxu.md](/concepts/06-mm-and-mxu.md)）。其二，RMSNorm 这类「先缩放再量化」的前处理可以折叠进量化器本身，省掉一整遍向量遍历（见下文 CSCALE/RSCALE）。量化的每一步舍入都写在 [docs/isa.md L135-L150](https://github.com/FeSens/openTPU/blob/ffe997e9a8b8607b07b3d1bb3c1132db0faf044e/docs/isa.md#L135-L150) 的契约里，fp32.py、isasim.py 与 RTL 必须写出同样的位。
+这样设计有两个直接后果。其一，尺度不是旁路元数据，而是机器状态的一部分：它占据 ACT RAM 的存储、是 MM epilogue 的移位与乘法输入（见 [06-mm-and-mxu.md](06-mm-and-mxu.md)）。其二，RMSNorm 这类「先缩放再量化」的前处理可以折叠进量化器本身，省掉一整遍向量遍历（见下文 CSCALE/RSCALE）。量化的每一步舍入都写在 [docs/isa.md L135-L150](https://github.com/FeSens/openTPU/blob/ffe997e9a8b8607b07b3d1bb3c1132db0faf044e/docs/isa.md#L135-L150) 的契约里，fp32.py、isasim.py 与 RTL 必须写出同样的位。
 
 ## ACT RAM 的尺度布局回顾
 
@@ -58,7 +58,7 @@ QACT 把 TMEM 行量化进 ACT RAM，构造器签名是 `qact(src, rows, ab, kb,
 - **ROW（bit0）**：所有子块 `d = 0`，整行只用 `Sa` 一个尺度；
 - **CSCALE（bit1）**：量化前每个元素先乘逐列尺度 `x = x * T[w4 + c]`；
 - **RSCALE（bit2）**：再乘逐行因子 `T[w5 + r]`。两者同时置位时 `x = (x * r) * c`，恰好是 RMSNorm 的 `x * r * gamma`——一次向量遍历被折叠进量化器，不再产生中间 tile；
-- **DUP（bit3）**：要求 `2*rows ≤ MCOLS`，把行 r 在同样的周期里复制到 ACT 行 r+rows，这是 MM PAIR 的操作数布局，详见 [10-pair-rsc.md](/concepts/10-pair-rsc.md)。
+- **DUP（bit3）**：要求 `2*rows ≤ MCOLS`，把行 r 在同样的周期里复制到 ACT 行 r+rows，这是 MM PAIR 的操作数布局，详见 [10-pair-rsc.md](10-pair-rsc.md)。
 
 ol 侧的入口是 `ol.quantize(x, rscale=..., cscale=...)`，编译器还会把「无名临时量上的列乘」peephole 成 CSCALE（[language.py L79-L90](https://github.com/FeSens/openTPU/blob/ffe997e9a8b8607b07b3d1bb3c1132db0faf044e/opentpu/language.py#L79-L90)）。
 
@@ -77,6 +77,6 @@ QST 把 TMEM 行量化后写入 DRAM（字节地址），构造器 `qst(src, dst
 
 ## 相关概念
 
-- [MM 指令与四列脉动 MXU](/concepts/06-mm-and-mxu.md)
-- [权重格式族：int8/int4/FP4/NVFP4](/concepts/09-weight-formats.md)
-- [PAIR 列复用、RSC K-cache 与 DUP](/concepts/10-pair-rsc.md)
+- [MM 指令与四列脉动 MXU](06-mm-and-mxu.md)
+- [权重格式族：int8/int4/FP4/NVFP4](09-weight-formats.md)
+- [PAIR 列复用、RSC K-cache 与 DUP](10-pair-rsc.md)

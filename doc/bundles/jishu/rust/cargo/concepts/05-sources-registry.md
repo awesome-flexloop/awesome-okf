@@ -108,11 +108,11 @@ SourceMap<'src>（多源容器）
 Package（送入 resolver 激活，见依赖解析篇）
 ```
 
-registry 认证（谁有权从 registry 下载/发布）由 credential 子系统承担，见[认证与 credential](/concepts/08-auth-credential.md)。
+registry 认证（谁有权从 registry 下载/发布）由 credential 子系统承担，见[认证与 credential](08-auth-credential.md)。
 
 ## 相关概念
 
-- [Workspace 与 Package 模型](/concepts/02-workspace-package-model.md) — SourceId 身份与 Package 的定义地
-- [依赖解析 resolver](/concepts/04-dependency-resolver.md) — 源查询的消费者
-- [认证与 credential](/concepts/08-auth-credential.md) — registry 访问的凭据侧
-- [util 基础设施](/concepts/09-util-infrastructure.md) — CanonicalUrl 与网络工具的支撑
+- [Workspace 与 Package 模型](02-workspace-package-model.md) — SourceId 身份与 Package 的定义地
+- [依赖解析 resolver](04-dependency-resolver.md) — 源查询的消费者
+- [认证与 credential](08-auth-credential.md) — registry 访问的凭据侧
+- [util 基础设施](09-util-infrastructure.md) — CanonicalUrl 与网络工具的支撑

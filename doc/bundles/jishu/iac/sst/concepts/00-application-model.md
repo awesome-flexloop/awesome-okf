@@ -43,14 +43,14 @@ SST 是一套以代码描述应用基础设施并提供开发、部署工作流�
 
 ## 建议学习顺序
 
-1. 阅读[配置、stage 与 state](/concepts/01-config-stage-state.md)，理解项目发现与环境区分。
-2. 阅读[CLI 到项目执行生命周期](/concepts/02-cli-project-lifecycle.md)，跟踪命令如何进入 stack 执行。
-3. 阅读[组件与 provider 边界](/concepts/03-components-and-providers.md)，区分资源抽象层。
-4. 再进入[资源链接](/concepts/05-resource-linking.md)和[Live/Mosaic](/concepts/06-live-mosaic-development.md)。
+1. 阅读[配置、stage 与 state](01-config-stage-state.md)，理解项目发现与环境区分。
+2. 阅读[CLI 到项目执行生命周期](02-cli-project-lifecycle.md)，跟踪命令如何进入 stack 执行。
+3. 阅读[组件与 provider 边界](03-components-and-providers.md)，区分资源抽象层。
+4. 再进入[资源链接](05-resource-linking.md)和[Live/Mosaic](06-live-mosaic-development.md)。
 
 ## 相关概念
 
-- [配置、stage 与 state](/concepts/01-config-stage-state.md)
-- [CLI 到项目执行生命周期](/concepts/02-cli-project-lifecycle.md)
-- [组件与 provider 边界](/concepts/03-components-and-providers.md)
-- [资源链接与 SDK 数据边界](/concepts/05-resource-linking.md)
+- [配置、stage 与 state](01-config-stage-state.md)
+- [CLI 到项目执行生命周期](02-cli-project-lifecycle.md)
+- [组件与 provider 边界](03-components-and-providers.md)
+- [资源链接与 SDK 数据边界](05-resource-linking.md)

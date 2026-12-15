@@ -16,12 +16,12 @@ okf_version: "0.2"
 
 | 你想… | 先读 |
 |---|---|
-| 知道这个 skill 能做什么 | [项目概览](/concepts/00-overview.md) |
-| 马上发一篇不公开的文章 | [示例 01](/examples/01-publish-draft.md) |
-| 判断"发布成功但首页没有" | [可见性与审核](/concepts/05-visibility-and-review.md) |
-| 审核凭据是否安全 | [安全模型](/concepts/02-security-model.md) |
-| 查命令与退出码 | [CLI 参考](/concepts/06-cli-reference.md) |
-| 复核源码版本 | [源码登记](/references/source-code.md) |
+| 知道这个 skill 能做什么 | [项目概览](concepts/00-overview.md) |
+| 马上发一篇不公开的文章 | [示例 01](examples/01-publish-draft.md) |
+| 判断"发布成功但首页没有" | [可见性与审核](concepts/05-visibility-and-review.md) |
+| 审核凭据是否安全 | [安全模型](concepts/02-security-model.md) |
+| 查命令与退出码 | [CLI 参考](concepts/06-cli-reference.md) |
+| 复核源码版本 | [源码登记](references/source-code.md) |
 
 ```{toctree}
 :hidden:

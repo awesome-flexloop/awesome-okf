@@ -15,7 +15,7 @@ sources:
 
 ## 引言
 
-在[通用概念Wiki](../interface-api-abi-protocol-wiki/00-overview.md)中，我们从通用软件开发角度建立了Interface→API→ABI→Protocol的四层抽象框架。但当你深入AI Agent开发时，会发现这四个概念在Agent生态中有非常具体且独特的表现形式：
+在[通用概念Wiki](00-overview.md)中，我们从通用软件开发角度建立了Interface→API→ABI→Protocol的四层抽象框架。但当你深入AI Agent开发时，会发现这四个概念在Agent生态中有非常具体且独特的表现形式：
 
 - 你在写MCP Tool的`inputSchema`时，这是在定义什么？——Interface
 - 你调用MCP Server的`tools/call`方法时，这是在使用什么？——API
@@ -56,8 +56,8 @@ flowchart TD
 
 | 已有资产 | 本教程与它的关系 |
 |---------|----------------|
-| [interface-api-abi-protocol-wiki](../interface-api-abi-protocol-wiki/00-overview.md) | 基础概念参考，本教程聚焦Agent特有实现，基础概念提供跳转链接 |
-| [agent-communication-protocols](../agent-communication-protocols/00-overview.md) | 协议详解参考，本教程不重复MCP/A2A完整规范，而是从四层抽象角度分析Protocol与Interface/API/ABI的关系 |
+| [interface-api-abi-protocol-wiki](00-overview.md) | 基础概念参考，本教程聚焦Agent特有实现，基础概念提供跳转链接 |
+| [agent-communication-protocols](00-overview.md) | 协议详解参考，本教程不重复MCP/A2A完整规范，而是从四层抽象角度分析Protocol与Interface/API/ABI的关系 |
 
 ## 阅读路径指南
 

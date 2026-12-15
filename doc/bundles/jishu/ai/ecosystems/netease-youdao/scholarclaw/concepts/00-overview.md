@@ -24,7 +24,7 @@ ScholarClaw 是有道出品的学术搜索 skill 包（版本 1.4.1，`package.j
 
 常见预期是"这类项目应该是个 SDK"，但 ScholarClaw 的真实形态是"skill 包"：
 
-- `SKILL.md` 是面向 LLM 的运行时契约（触发条件、SSE 事件、时序参数），而非 README 式说明（F-sc-043~F-sc-048，详见 [/concepts/03-skill-contract.md](/concepts/03-skill-contract.md)）；
+- `SKILL.md` 是面向 LLM 的运行时契约（触发条件、SSE 事件、时序参数），而非 README 式说明（F-sc-043~F-sc-048，详见 [/concepts/03-skill-contract.md](03-skill-contract.md)）；
 - shell 脚本是主交付物：`install.sh` 把脚本安装为 `sc-*` 系统别名，SKILL.md 教 LLM 调用的也是 shell 命令（F-sc-042）；
 - TypeScript 客户端（`server/index.ts`）是路由与类型的**权威参照**，但 `package.json` 的 `main` 直接指向 `.ts` 源文件、dependencies 为空——TS 侧不被构建运行（F-sc-057）。
 
@@ -38,7 +38,7 @@ ScholarClaw 是有道出品的学术搜索 skill 包（版本 1.4.1，`package.j
 | Shell 脚本 | `scripts/` 下 16 个 `.sh`（1 公共库 + 15 功能脚本） | 全部路由的 curl 直调 | 主交付物（F-sc-029） |
 | npm 命令别名 | `package.json` 14 个 npm scripts + `lobsterai` 元数据块 | 桥接进宿主工具的命令生态 | skillType=`api`、14 个 supportedCommands（F-sc-058、F-sc-059） |
 
-选型建议：LLM/智能体场景走 SKILL.md 契约调 shell 命令；需要类型安全的程序化调用可参考 TS 客户端，但需自行承担"该层未经构建验证"的风险。详见 [/concepts/01-server-client.md](/concepts/01-server-client.md) 与 [/concepts/02-shell-toolchain.md](/concepts/02-shell-toolchain.md)。
+选型建议：LLM/智能体场景走 SKILL.md 契约调 shell 命令；需要类型安全的程序化调用可参考 TS 客户端，但需自行承担"该层未经构建验证"的风险。详见 [/concepts/01-server-client.md](01-server-client.md) 与 [/concepts/02-shell-toolchain.md](02-shell-toolchain.md)。
 
 ## 三、配置体系
 
@@ -62,7 +62,7 @@ ScholarClaw 是有道出品的学术搜索 skill 包（版本 1.4.1，`package.j
 
 ### 关键常量
 
-搜索引擎常量 `SEARCH_ENGINES` 共 9 项：`ARXIV`、`PUBMED`、`GOOGLE`、`KUAKE`、`BOCHA`、`CACHE`、`NIPS`、`THECVF`、`MLR_PRESS`（F-sc-005）；搜索模式 `SEARCH_MODES` 为 `simple`、`ai`，排序选项 `SORT_OPTIONS` 为 `relevance`、`date`、`citation_count`（F-sc-006）；任务状态常量 `BLOG_STATUSES`/`BENCHMARK_STATUSES` 均为 `pending`、`running`、`completed`、`failed` 四值（F-sc-007）。注意引擎清单与状态枚举存在源码间不一致，见 [/concepts/04-evolution-inconsistency.md](/concepts/04-evolution-inconsistency.md)。
+搜索引擎常量 `SEARCH_ENGINES` 共 9 项：`ARXIV`、`PUBMED`、`GOOGLE`、`KUAKE`、`BOCHA`、`CACHE`、`NIPS`、`THECVF`、`MLR_PRESS`（F-sc-005）；搜索模式 `SEARCH_MODES` 为 `simple`、`ai`，排序选项 `SORT_OPTIONS` 为 `relevance`、`date`、`citation_count`（F-sc-006）；任务状态常量 `BLOG_STATUSES`/`BENCHMARK_STATUSES` 均为 `pending`、`running`、`completed`、`failed` 四值（F-sc-007）。注意引擎清单与状态枚举存在源码间不一致，见 [/concepts/04-evolution-inconsistency.md](04-evolution-inconsistency.md)。
 
 ## 四、安装、打包与运行时依赖
 
@@ -79,12 +79,12 @@ ScholarClaw 是有道出品的学术搜索 skill 包（版本 1.4.1，`package.j
 ## 学习路径建议
 
 1. 先读本篇建立全局视图；
-2. 再读 [/concepts/01-server-client.md](/concepts/01-server-client.md)（API 面权威参照）与 [/concepts/02-shell-toolchain.md](/concepts/02-shell-toolchain.md)（实际调用层）；
-3. 进阶读 [/concepts/03-skill-contract.md](/concepts/03-skill-contract.md)（LLM 时序契约）与 [/concepts/04-evolution-inconsistency.md](/concepts/04-evolution-inconsistency.md)（防御性集成思维）。
+2. 再读 [/concepts/01-server-client.md](01-server-client.md)（API 面权威参照）与 [/concepts/02-shell-toolchain.md](02-shell-toolchain.md)（实际调用层）；
+3. 进阶读 [/concepts/03-skill-contract.md](03-skill-contract.md)（LLM 时序契约）与 [/concepts/04-evolution-inconsistency.md](04-evolution-inconsistency.md)（防御性集成思维）。
 
 ## 相关概念
 
-- [/concepts/01-server-client.md](/concepts/01-server-client.md)
-- [/concepts/02-shell-toolchain.md](/concepts/02-shell-toolchain.md)
-- [/concepts/03-skill-contract.md](/concepts/03-skill-contract.md)
-- [/concepts/04-evolution-inconsistency.md](/concepts/04-evolution-inconsistency.md)
+- [/concepts/01-server-client.md](01-server-client.md)
+- [/concepts/02-shell-toolchain.md](02-shell-toolchain.md)
+- [/concepts/03-skill-contract.md](03-skill-contract.md)
+- [/concepts/04-evolution-inconsistency.md](04-evolution-inconsistency.md)

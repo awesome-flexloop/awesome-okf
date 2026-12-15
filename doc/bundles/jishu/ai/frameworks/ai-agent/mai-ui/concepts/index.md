@@ -23,7 +23,7 @@
 说明：03 可在 01 后提前阅读（grounding 无基类依赖，是最低成本的成功路径）
 ```
 
-每篇文档结尾均附"相关概念"章节，可按需跳读；所有事实引用（F-xxx）以 [/references/facts.md](/references/facts.md) 为唯一裁决依据。
+每篇文档结尾均附"相关概念"章节，可按需跳读；所有事实引用（F-xxx）以 [/references/facts.md](../references/facts.md) 为唯一裁决依据。
 
 ```{toctree}
 :hidden:

@@ -132,7 +132,7 @@ XERJ 侧头条指标的一键复现脚本在 `scripts/bench/`：摄入 docs/s、
 | 嵌入代理（`--embed-mode proxy` / `default_endpoint`） | 关闭 | **是** |
 | WAL tap（`PUT /_xerj/wal_tap`） | 关闭 | **是** |
 
-外加一个搜索期的 `rerank`（见 [05](/concepts/05-vector-and-hybrid.md)）。默认节点只联系自己人。
+外加一个搜索期的 `rerank`（见 [05](05-vector-and-hybrid.md)）。默认节点只联系自己人。
 
 ## 兼容性缺口怎么查
 
@@ -153,8 +153,8 @@ XERJ 侧头条指标的一键复现脚本在 `scripts/bench/`：摄入 docs/s、
 
 ## 相关概念
 
-- [00 整体架构](/concepts/00-overview.md)：兼容面在整体中的位置
-- [04 检索路径与响应裁剪](/concepts/04-search-query-path.md)：scroll 与 `search_after` 的边界
-- [05 向量、嵌入与混合检索](/concepts/05-vector-and-hybrid.md)：kNN 召回的诚实表述、`rerank` 外呼边界
-- [02 autoindex 零配置流水线](/concepts/02-autoindex-pipeline.md)：规模化边界
-- 事实来源：[事实清单](/references/facts.md)
+- [00 整体架构](00-overview.md)：兼容面在整体中的位置
+- [04 检索路径与响应裁剪](04-search-query-path.md)：scroll 与 `search_after` 的边界
+- [05 向量、嵌入与混合检索](05-vector-and-hybrid.md)：kNN 召回的诚实表述、`rerank` 外呼边界
+- [02 autoindex 零配置流水线](02-autoindex-pipeline.md)：规模化边界
+- 事实来源：[事实清单](../references/facts.md)

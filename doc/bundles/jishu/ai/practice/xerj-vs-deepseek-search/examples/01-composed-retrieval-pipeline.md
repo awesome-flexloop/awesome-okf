@@ -176,4 +176,4 @@ xerj autoindex ~/research --prefix research
 - [02 上下文成本与接口契约](../concepts/02-context-cost-and-contracts.md)：`_passage` 与三档摘要
 - [03 失败语义与可诊断性](../concepts/03-failure-semantics-and-boundaries.md)：404 五因与 429 语义差
 - [04 成本曲线与选型](../concepts/04-cost-model-and-selection.md)：决策树与成本账
-- 事实来源：[对比事实清单](/references/facts.md)
+- 事实来源：[对比事实清单](../references/facts.md)

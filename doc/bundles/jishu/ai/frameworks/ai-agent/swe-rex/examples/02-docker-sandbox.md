@@ -143,6 +143,6 @@ deployment = DockerDeployment(
 
 ## 相关文档
 
-- [部署矩阵](/concepts/04-deployments.md)
-- [会话模型](/concepts/02-session-model.md)
-- [远程服务器示例](/examples/03-remote-server.md)
+- [部署矩阵](../concepts/04-deployments.md)
+- [会话模型](../concepts/02-session-model.md)
+- [远程服务器示例](03-remote-server.md)

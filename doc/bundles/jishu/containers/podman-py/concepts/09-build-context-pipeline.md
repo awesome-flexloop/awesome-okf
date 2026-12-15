@@ -133,4 +133,4 @@ flowchart LR
 - [04 - 镜像管理与 Rich 进度条构建](04-images.md)：build() 调用签名、pull policy 与 Rich 进度条
 - [07 - Secret / Manifest / Registry](07-secrets-manifests-registry.md)：`manifest=` 参数与多架构清单
 - [08 - 事件与三套流协议](08-events-and-streams.md)：build 响应属于协议① NDJSON 行流
-- [信源登记：vendor 全量源码地图](/references/source-code-map.md)：images_build.py/tar_utils.py 行号索引
+- [信源登记：vendor 全量源码地图](../references/source-code-map.md)：images_build.py/tar_utils.py 行号索引

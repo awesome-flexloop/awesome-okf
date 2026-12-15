@@ -46,7 +46,7 @@ IMF 归纳稳定币具七项关键特征（如发行人为私人实体等），�
 | ESRB 报告（S52） | 时点数据 | 市场以美元锚定币为主导：Tether（USDT）约 **1700 亿美元**、占总值约 **57%**；USDC（Circle 发行）约 **710 亿美元**、占约 **24%**（F-060） |
 | 纽约联储（S51） | 时点数据 | Tether 与 USDC 合计占稳定币行业资产 **80% 以上**；两者储备构成差异显著——USDC 储备以现金和短期美国政府证券为主，Tether 储备中公司债、黄金、比特币、担保贷款及「其他投资」合计占相当比重（F-061） |
 
-**引用纪律**：稳定币规模与集中度信息属于商业信息，本篇只引用美联储、纽约联储、ESRB、BIS、IMF 等研究性描述，**不采信发行人营销页与自媒体**（见 [references 引用纪律](/references/01-sources-and-authorities.md)）。
+**引用纪律**：稳定币规模与集中度信息属于商业信息，本篇只引用美联储、纽约联储、ESRB、BIS、IMF 等研究性描述，**不采信发行人营销页与自媒体**（见 [references 引用纪律](../references/01-sources-and-authorities.md)）。
 
 ## 两个风险实证
 
@@ -71,7 +71,7 @@ IMF 归纳稳定币具七项关键特征（如发行人为私人实体等），�
 
 ## 中国境内口径（并列陈述）
 
-中国境内**无专门稳定币法规**，虚拟货币相关业务按「非法金融活动」处置（F-090）。即：香港、欧盟、美国分别通过发牌制、分类牌照与联邦立法建立稳定币监管框架；中国境内则将相关活动归入虚拟货币监管链条——**三种口径并行，适用主体与合规后果不同**（F-090）。完整的境内监管链条与四方对照表见 [09 风险与合规红线](/concepts/09-risks-and-redlines.md)。
+中国境内**无专门稳定币法规**，虚拟货币相关业务按「非法金融活动」处置（F-090）。即：香港、欧盟、美国分别通过发牌制、分类牌照与联邦立法建立稳定币监管框架；中国境内则将相关活动归入虚拟货币监管链条——**三种口径并行，适用主体与合规后果不同**（F-090）。完整的境内监管链条与四方对照表见 [09 风险与合规红线](09-risks-and-redlines.md)。
 
 ## 边界与争议
 
@@ -83,7 +83,7 @@ IMF 归纳稳定币具七项关键特征（如发行人为私人实体等），�
 
 ## 相关文档
 
-- 上一篇：[04 加密资产：定义、机制与规模](/concepts/04-crypto-assets-basics.md)
-- 下一篇：[06 数字人民币 e-CNY](/concepts/06-ecny-digital-yuan.md)
-- 事实出处：[facts.md](/facts.md)；结构性判断：[insights.md](/insights.md)
-- 信源索引：[references/01-sources-and-authorities.md](/references/01-sources-and-authorities.md)
+- 上一篇：[04 加密资产：定义、机制与规模](04-crypto-assets-basics.md)
+- 下一篇：[06 数字人民币 e-CNY](06-ecny-digital-yuan.md)
+- 事实出处：[facts.md](../facts.md)；结构性判断：[insights.md](../insights.md)
+- 信源索引：[references/01-sources-and-authorities.md](../references/01-sources-and-authorities.md)

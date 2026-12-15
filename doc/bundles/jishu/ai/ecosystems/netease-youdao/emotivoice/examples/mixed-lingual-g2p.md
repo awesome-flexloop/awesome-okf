@@ -18,7 +18,7 @@ sources:
 
 # 中英混读文本处理示例
 
-本例演练 `frontend.py` 的 `g2p_cn_en` 如何处理中英混合文本，覆盖命令行与 Python 调用两种形态。管线原理见 [01 中英混合前端与 g2p 管线](/concepts/01-g2p-pipeline.md)。
+本例演练 `frontend.py` 的 `g2p_cn_en` 如何处理中英混合文本，覆盖命令行与 Python 调用两种形态。管线原理见 [01 中英混合前端与 g2p 管线](../concepts/01-g2p-pipeline.md)。
 
 ## 形态一：命令行批量音素化
 
@@ -116,6 +116,6 @@ ni3 yao4 bu2 yao4 sp0 lai2 sp0 yi2 sp0 ge4 sp3 <sos/eos>
 
 ## 相关概念
 
-- [01 中英混合前端与 g2p 管线](/concepts/01-g2p-pipeline.md)
-- [02 符号表与文本清洗](/concepts/02-symbols-text-cleaning.md)
-- [联合推理完整流程示例](/examples/joint-inference-workflow.md)
+- [01 中英混合前端与 g2p 管线](../concepts/01-g2p-pipeline.md)
+- [02 符号表与文本清洗](../concepts/02-symbols-text-cleaning.md)
+- [联合推理完整流程示例](joint-inference-workflow.md)

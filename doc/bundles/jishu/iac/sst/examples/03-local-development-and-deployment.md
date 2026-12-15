@@ -18,7 +18,7 @@ sources:
 
 # 从本地开发到 stage 部署
 
-本例以 [最小应用与组件](/examples/01-minimal-component-app.md) 中的 `sst.config.ts` 为起点，串起本地开发、差异查看和指定 stage 部署。命令来自 2026-10-20 查阅的 SST 官方 CLI 文档（W-010、W-011）；固定源码则能证明 v4.17.2 中 `dev` 命令入口存在，以及 `Project.Run()` 对 `diff`、`deploy` 等命令的内部映射（F-002、F-010、F-011）。
+本例以 [最小应用与组件](01-minimal-component-app.md) 中的 `sst.config.ts` 为起点，串起本地开发、差异查看和指定 stage 部署。命令来自 2026-10-20 查阅的 SST 官方 CLI 文档（W-010、W-011）；固定源码则能证明 v4.17.2 中 `dev` 命令入口存在，以及 `Project.Run()` 对 `diff`、`deploy` 等命令的内部映射（F-002、F-010、F-011）。
 
 这些命令可能与云 provider 交互。所谓“本地开发”描述的是开发工作流入口，不等于完全离线、不会触及云端资源的模拟器。
 
@@ -65,7 +65,7 @@ npx sst deploy --stage production
 
 ## 相关概念
 
-- [配置、stage 与 state](/concepts/01-config-stage-state.md)
-- [CLI 到项目执行生命周期](/concepts/02-cli-project-lifecycle.md)
-- [Live 与 Mosaic 开发机制](/concepts/06-live-mosaic-development.md)
-- [最小应用与组件](/examples/01-minimal-component-app.md)
+- [配置、stage 与 state](../concepts/01-config-stage-state.md)
+- [CLI 到项目执行生命周期](../concepts/02-cli-project-lifecycle.md)
+- [Live 与 Mosaic 开发机制](../concepts/06-live-mosaic-development.md)
+- [最小应用与组件](01-minimal-component-app.md)

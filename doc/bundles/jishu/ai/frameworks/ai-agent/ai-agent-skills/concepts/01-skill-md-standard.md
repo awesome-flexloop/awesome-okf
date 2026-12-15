@@ -158,7 +158,7 @@ frontmatter 的 name 和 description 在 AI 启动时随技能列表一起加载
 
 ## 相关概念
 
-- [AI Agent Skills 生态概览](/concepts/00-overview.md)
-- [插件架构（plugin.json/hooks/commands）](/concepts/05-plugin-architecture.md)
-- [Skill 脚本工具模式](/concepts/10-skill-tooling-scripts.md)
-- [SKILL.md 编写示例](/examples/skill-authoring.md)
+- [AI Agent Skills 生态概览](00-overview.md)
+- [插件架构（plugin.json/hooks/commands）](05-plugin-architecture.md)
+- [Skill 脚本工具模式](10-skill-tooling-scripts.md)
+- [SKILL.md 编写示例](../examples/skill-authoring.md)

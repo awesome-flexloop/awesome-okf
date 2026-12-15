@@ -40,7 +40,7 @@ sources:
 
 ### ② 检索
 
-改写后的问题经 embedding 客户端向量化，进入检索阶段。默认向量检索 top_k 为 30（`VECTOR_SEARCH_TOP_K=30`），相似度分数阈值 0.3（`VECTOR_SEARCH_SCORE_THRESHOLD=0.3`）（F-qa-023）。检索返回的是 child 文档，parent 全文需从 MySQL 回填，两级切分机制详见 [/concepts/03-retrieval.md](/concepts/03-retrieval.md)。
+改写后的问题经 embedding 客户端向量化，进入检索阶段。默认向量检索 top_k 为 30（`VECTOR_SEARCH_TOP_K=30`），相似度分数阈值 0.3（`VECTOR_SEARCH_SCORE_THRESHOLD=0.3`）（F-qa-023）。检索返回的是 child 文档，parent 全文需从 MySQL 回填，两级切分机制详见 [/concepts/03-retrieval.md](03-retrieval.md)。
 
 ### ③ rerank 与硬编码阈值集群
 
@@ -83,6 +83,6 @@ LLM 调用经抽象层完成：`OpenAILLM` 构造函数参数为 `(model, max_to
 
 ## 相关概念
 
-- [00 QAnything 全景](/concepts/00-overview.md)
-- [03 父子切分与 Milvus/ES 混合检索](/concepts/03-retrieval.md)
-- [07 演进痕迹：死代码、失效导入与版本错位](/concepts/07-evolution-traces.md)
+- [00 QAnything 全景](00-overview.md)
+- [03 父子切分与 Milvus/ES 混合检索](03-retrieval.md)
+- [07 演进痕迹：死代码、失效导入与版本错位](07-evolution-traces.md)

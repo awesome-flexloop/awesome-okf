@@ -91,6 +91,6 @@ tiktoken 的价值不仅在于一个高性能 BPE 实现，更在于它随包一
 
 ## 相关概念
 
-- [/concepts/06-encoder-loading.md](/concepts/06-encoder-loading.md)：本词表文件的加载、缓存与哈希校验机制。
-- [/concepts/05-registry-model.md](/concepts/05-registry-model.md)：`ENCODING_CONSTRUCTORS` 如何被注册表发现与惰性调用。
-- [/concepts/02-encoding-api.md](/concepts/02-encoding-api.md)：构造 dict 最终喂入的 `Encoding` 对象初始化逻辑。
+- [/concepts/06-encoder-loading.md](06-encoder-loading.md)：本词表文件的加载、缓存与哈希校验机制。
+- [/concepts/05-registry-model.md](05-registry-model.md)：`ENCODING_CONSTRUCTORS` 如何被注册表发现与惰性调用。
+- [/concepts/02-encoding-api.md](02-encoding-api.md)：构造 dict 最终喂入的 `Encoding` 对象初始化逻辑。

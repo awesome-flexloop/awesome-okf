@@ -72,6 +72,6 @@ README 集成示例的版本要求（F-bc-031）：LangChain 为 `langchain==0.1
 
 ## 相关概念
 
-- [/concepts/02-reranker-model.md](/concepts/02-reranker-model.md) — rerank 接口语义与长文本机制
-- [/concepts/00-quickstart.md](/concepts/00-quickstart.md) — 安装与依赖约束
-- [/examples/langchain-rag-rerank.md](/examples/langchain-rag-rerank.md) — LangChain 集成演练
+- [/concepts/02-reranker-model.md](02-reranker-model.md) — rerank 接口语义与长文本机制
+- [/concepts/00-quickstart.md](00-quickstart.md) — 安装与依赖约束
+- [/examples/langchain-rag-rerank.md](../examples/langchain-rag-rerank.md) — LangChain 集成演练

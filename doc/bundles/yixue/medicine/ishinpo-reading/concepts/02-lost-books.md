@@ -56,7 +56,7 @@ sources:
 
 ### 叶德辉与《双梅景闇丛书》
 
-![清代学者书斋中从类书勾稽残卷散页](/_static/bundles/yixue/medicine/ishinpo-reading/images/qing-scholar-reconstructing-fragments.png)
+![清代学者书斋中从类书勾稽残卷散页](../../../../../_static/bundles/yixue/medicine/ishinpo-reading/images/qing-scholar-reconstructing-fragments.png)
 
 *AI 生成意境图，非历史图像，仅作阅读氛围辅助*
 

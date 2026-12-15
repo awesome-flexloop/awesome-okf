@@ -202,7 +202,7 @@ Content-Type: application/json
 
 ## 相关概念
 
-- [架构分层](/concepts/01-architecture.md)
-- [会话模型](/concepts/02-session-model.md)
-- [失败模式与测试](/concepts/07-failure-modes-and-tests.md)
-- [远程服务器示例](/examples/03-remote-server.md)
+- [架构分层](01-architecture.md)
+- [会话模型](02-session-model.md)
+- [失败模式与测试](07-failure-modes-and-tests.md)
+- [远程服务器示例](../examples/03-remote-server.md)

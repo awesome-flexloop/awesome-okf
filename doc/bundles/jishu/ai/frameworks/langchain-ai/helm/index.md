@@ -30,10 +30,10 @@ tags:
 
 | Chart | 版本 | appVersion | 定位 |
 |-------|------|------------|------|
-| [langgraph-cloud](references/chart-structure.md#chart-1langgraph-cloud) | 0.3.2 | 0.2.3 | LangGraph Cloud 全栈（API Server + Queue + PostgreSQL + Redis + MongoDB） |
-| [langgraph-dataplane](references/chart-structure.md#chart-2langgraph-dataplane) | 0.2.22 | 0.16.36 | LangGraph 数据平面（Listener + Operator + CRD + Redis） |
-| [langsmith](references/chart-structure.md#chart-3langsmith) | 0.17.0-rc.12 | 0.17.12rc1 | LangSmith 全栈（Backend + Frontend + ClickHouse + PG + Redis + Agent Features + Sandbox） |
-| [langsmith-auth-proxy](references/chart-structure.md#chart-4langsmith-auth-proxy) | 0.0.11 | 1.37.0 | Envoy 认证代理（JWT 验证 + ext_authz + ext_proc） |
+| [langgraph-cloud](references/chart-structure.md#chart-1-langgraph-cloud) | 0.3.2 | 0.2.3 | LangGraph Cloud 全栈（API Server + Queue + PostgreSQL + Redis + MongoDB） |
+| [langgraph-dataplane](references/chart-structure.md#chart-2-langgraph-dataplane) | 0.2.22 | 0.16.36 | LangGraph 数据平面（Listener + Operator + CRD + Redis） |
+| [langsmith](references/chart-structure.md#chart-3-langsmith) | 0.17.0-rc.12 | 0.17.12rc1 | LangSmith 全栈（Backend + Frontend + ClickHouse + PG + Redis + Agent Features + Sandbox） |
+| [langsmith-auth-proxy](references/chart-structure.md#chart-4-langsmith-auth-proxy) | 0.0.11 | 1.37.0 | Envoy 认证代理（JWT 验证 + ext_authz + ext_proc） |
 | [langsmith-observability](references/chart-structure.md#chart-5langsmith-observability已废弃) | 0.2.0 | 0.2.0 | 可观测性栈（**已废弃**，Prometheus/Grafana/Loki/Tempo） |
 
 ## 信源登记簿（references/）

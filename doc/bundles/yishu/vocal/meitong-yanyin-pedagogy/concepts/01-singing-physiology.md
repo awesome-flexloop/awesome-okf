@@ -21,7 +21,7 @@ sources:
 
 ## 一、呼吸：动力系统
 
-![横膈膜下面观：中央腱三叶、三个裂孔与肋缘附着](/_static/bundles/yishu/vocal/meitong-yanyin-pedagogy/images/anatomy-diaphragm.png)
+![横膈膜下面观：中央腱三叶、三个裂孔与肋缘附着](../../../../../_static/bundles/yishu/vocal/meitong-yanyin-pedagogy/images/anatomy-diaphragm.png)
 
 **图 1｜横膈膜与呼吸支撑**：横膈膜是分隔胸腔与腹腔的穹顶状肌肉（上图为下面观：中央腱三叶，下腔静脉、食管、主动脉各穿行一个裂孔，肌纤维放射至肋缘、剑突与腰椎）。吸气时横膈膜收缩下降、腰腹一周（尤其两侧与后腰）扩张；错误的胸式浅呼吸则耸肩抬胸、气止于胸腔。自检：手叉腰吸气，手指应被腰腹向外推开；发长音时腰腹对抗支撑保持到音尽，而非呼气瞬间塌掉。图源：Gray's Anatomy（1918）Plate 391，Public Domain，via Wikimedia Commons。
 
@@ -33,7 +33,7 @@ sources:
 
 ## 二、声带：振源与声区
 
-![喉镜下声门的开合：左为声带外展（吸气），右为声带内收（发声）](/_static/bundles/yishu/vocal/meitong-yanyin-pedagogy/images/anatomy-vocal-folds.jpg)
+![喉镜下声门的开合：左为声带外展（吸气），右为声带内收（发声）](../../../../../_static/bundles/yishu/vocal/meitong-yanyin-pedagogy/images/anatomy-vocal-folds.jpg)
 
 **图 2｜声带与声门的开合**：左为声带外展、声门打开（呼吸状态，声门呈三角形），右为声带内收、声门闭合（发声状态，声带在中线靠拢）——发声训练的核心是闭合与气息的匹配：闭合不足则漏气虚散，闭合过度（或喉外肌挤压）则紧卡刺耳。胸声（甲杓肌 TA 主导）时声带整体振动，厚、重、有力；头声（环甲肌 CT 主导）时声带边缘振动，薄、轻、灵活；咽音按林俊卿著述"居于发真声与发假声之间"，靠咽部形成的共鸣管道帮声带省力。图源：美国国家癌症研究所 SEER 培训教材，Public Domain，via Wikimedia Commons。
 
@@ -53,7 +53,7 @@ sources:
 
 ## 三、共鸣腔与"发音管"
 
-![头颈部正中矢状切面：鼻腔、腭、口腔、舌、咽腔、会厌、喉与食管](/_static/bundles/yishu/vocal/meitong-yanyin-pedagogy/images/anatomy-pharynx-sagittal.jpg)
+![头颈部正中矢状切面：鼻腔、腭、口腔、舌、咽腔、会厌、喉与食管](../../../../../_static/bundles/yishu/vocal/meitong-yanyin-pedagogy/images/anatomy-pharynx-sagittal.jpg)
 
 **图 3｜咽腔：声道最可塑的部分**：矢状切面可见鼻腔、腭、口腔、舌、咽腔（Pharynx，鼻咽/口咽/喉咽三段）、会厌、喉与食管的相对位置——声带产生的蜂鸣音经咽腔这根"管道"放大塑形。林俊卿体系的"发音管"、金铁霖的"U 通道"都是对这根管道的体感描述：声音沿口腔→咽腔→头腔走，胸口"支点"反向用力下拉，防止力量堆到喉咙；换声区 TA/CT 肌肉平衡渐变的图示见 [概念03](03-meitong-technique.md#hunshen-huansheng) 图 1。图源：美国国家癌症研究所 SEER 培训教材，Public Domain，via Wikimedia Commons。
 

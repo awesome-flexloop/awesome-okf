@@ -365,8 +365,8 @@ MetaSchedule 在 Relax 编译流水线中的集成点：
 
 ## 相关概念
 
-- [SBlock 声明式调度](/concepts/07-sblock-schedule.md)
-- [调度原语](/concepts/08-schedule-primitives.md)
-- [TIRx 中间表示](/concepts/05-tirx-ir.md)
-- [Pass 基础设施](/concepts/03-pass-infrastructure.md)
-- [Relax 变换 Pass](/concepts/14-relax-passes.md)
+- [SBlock 声明式调度](07-sblock-schedule.md)
+- [调度原语](08-schedule-primitives.md)
+- [TIRx 中间表示](05-tirx-ir.md)
+- [Pass 基础设施](03-pass-infrastructure.md)
+- [Relax 变换 Pass](14-relax-passes.md)

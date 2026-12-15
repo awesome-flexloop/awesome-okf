@@ -72,4 +72,4 @@ Octop 没有把 AI 局限在文本生成，而是集成了浏览器自动化、�
 ## 阅读下一篇
 
 - [04 · 安装与快速上手](04-install-and-run.md)——安装、初始化、启动与首用配置
-- [实操示例](../../examples/00-install-and-run.md)——可直接照做的安装启动流程
+- [实操示例](../examples/00-install-and-run.md)——可直接照做的安装启动流程

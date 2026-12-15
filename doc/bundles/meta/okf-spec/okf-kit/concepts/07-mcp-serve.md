@@ -475,4 +475,4 @@ with requests.post(
 
 ---
 
-- [← 上一章：Chat 对话系统](/concepts/06-chat-system.md) | [下一章：Registry 与可视化](/concepts/08-registry-visualize.md) →
+- [← 上一章：Chat 对话系统](06-chat-system.md) | [下一章：Registry 与可视化](08-registry-visualize.md) →

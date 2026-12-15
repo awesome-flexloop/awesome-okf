@@ -395,10 +395,10 @@ TuyaOpen-dev-skills 为每个开发阶段提供 AI 辅助：
 
 ## 相关概念
 
-- [TuyaOpen IoT 框架概览](/concepts/00-overview.md)
-- [构建系统](/concepts/06-build-system.md)
-- [BSP 板级支持](/concepts/09-board-support.md)
-- [外设驱动](/concepts/10-peripherals.md)
-- [AI 开发技能体系](/concepts/11-dev-skills.md)
-- [系统服务](/concepts/02-system-services.md)
-- [安全与 KV 存储](/concepts/04-security-kv.md)
+- [TuyaOpen IoT 框架概览](00-overview.md)
+- [构建系统](06-build-system.md)
+- [BSP 板级支持](09-board-support.md)
+- [外设驱动](10-peripherals.md)
+- [AI 开发技能体系](11-dev-skills.md)
+- [系统服务](02-system-services.md)
+- [安全与 KV 存储](04-security-kv.md)

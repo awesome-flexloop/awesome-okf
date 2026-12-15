@@ -112,6 +112,6 @@ event.prevent_default() # 置 _no_default_action，抑制该消息的"默认动�
 
 ## 相关概念
 
-- [16 · Textual DOM 与内置 Widget](/concepts/16-textual-dom-widget-builtin.md)
-- [17 · Textual 事件与按键绑定](/concepts/17-textual-events-bindings.md)
-- [14 · Textual 消息系统](/concepts/14-textual-message-system.md)
+- [16 · Textual DOM 与内置 Widget](../concepts/16-textual-dom-widget-builtin.md)
+- [17 · Textual 事件与按键绑定](../concepts/17-textual-events-bindings.md)
+- [14 · Textual 消息系统](../concepts/14-textual-message-system.md)

@@ -98,7 +98,7 @@ Payload 模式包装返回值便于未来扩展。
 
 ### N+1 与 DataLoader
 
-N+1 问题与 DataLoader 批处理模式的完整说明见[服务端工程](13-server-engineering.md#n1-问题与-dataloader)。关键要点：DataLoader 必须请求级创建、批处理结果顺序与 keys 一致、请求内缓存。
+N+1 问题与 DataLoader 批处理模式的完整说明见[服务端工程](13-server-engineering.md#n-1)。关键要点：DataLoader 必须请求级创建、批处理结果顺序与 keys 一致、请求内缓存。
 
 ### 查询深度限制与复杂度限制
 

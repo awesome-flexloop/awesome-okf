@@ -95,7 +95,7 @@ plugin-root/
 
 ## 相关概念
 
-- [SKILL.md 标准与渐进式披露](/concepts/01-skill-md-standard.md)
-- [agency-agents 部门化人格体系](/concepts/02-agency-agents-division.md)
-- [MCP 协议与工具集成](/concepts/04-mcp-protocol.md)
-- [插件架构](/concepts/05-plugin-architecture.md)
+- [SKILL.md 标准与渐进式披露](01-skill-md-standard.md)
+- [agency-agents 部门化人格体系](02-agency-agents-division.md)
+- [MCP 协议与工具集成](04-mcp-protocol.md)
+- [插件架构](05-plugin-architecture.md)

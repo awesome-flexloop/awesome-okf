@@ -51,8 +51,8 @@ python inference_am_vocoder_joint.py \
 16 kHz 波形（int16）
 ```
 
-- 前端负责把中英混合文本转成模型可读的特殊 token 序列，详见 [01 中英混合前端与 g2p 管线](/concepts/01-g2p-pipeline.md)；
-- `JETSGenerator` 在单个 `nn.Module` 中内联 `PromptTTS` 声学模型与 HiFiGAN 生成器，一次 forward 从音素直达波形（F-ev-018），详见 [04 JETS 联合训练与 HiFiGAN 声码器](/concepts/04-jets-joint-training.md)；
+- 前端负责把中英混合文本转成模型可读的特殊 token 序列，详见 [01 中英混合前端与 g2p 管线](01-g2p-pipeline.md)；
+- `JETSGenerator` 在单个 `nn.Module` 中内联 `PromptTTS` 声学模型与 HiFiGAN 生成器，一次 forward 从音素直达波形（F-ev-018），详见 [04 JETS 联合训练与 HiFiGAN 声码器](04-jets-joint-training.md)；
 - 推理输出经 `infer_output["wav_predictions"].squeeze() * MAX_WAV_VALUE`（即 32768.0，F-ev-022）转 `int16`，再由 `soundfile` 以 `config.sampling_rate`（16 000 Hz，F-ev-029）写出（F-ev-020）。注意采样率为 16 kHz，低于常见的 22.05/24 kHz 惯例。
 
 ## 测试文本格式
@@ -74,10 +74,10 @@ python inference_am_vocoder_joint.py \
 
 ## 推理时的模型装配
 
-主入口在 `main(args, config)` 中完成以下装配（可从推理命令的参数与 checkpoint 命名反推，细节见 [04](/concepts/04-jets-joint-training.md)）：
+主入口在 `main(args, config)` 中完成以下装配（可从推理命令的参数与 checkpoint 命名反推，细节见 [04](04-jets-joint-training.md)）：
 
 1. 从 `ckpt` 目录选出目标 checkpoint（如 `g_00140000`）；
-2. 构造 `StyleEncoder` 并加载风格编码器 checkpoint（F-ev-001 隐含的装配步骤，风格机制详见 [03 PromptTTS 风格条件注入](/concepts/03-style-conditioning.md)）；
+2. 构造 `StyleEncoder` 并加载风格编码器 checkpoint（F-ev-001 隐含的装配步骤，风格机制详见 [03 PromptTTS 风格条件注入](03-style-conditioning.md)）；
 3. 构造 `JETSGenerator` 并加载 `checkpoint['generator']` 权重（F-ev-020 的同构调用见 `inference_tts.py`）；
 4. 读入 `token2id` 与 `speaker2id` 映射，把音素序列与说话人名转为整数 id；
 5. 对每行文本计算风格嵌入与内容嵌入，调用生成器并写出波形。
@@ -95,7 +95,7 @@ generator(
 )
 ```
 
-注意 `alpha=1.0` 在推理中写死——速度控制并非模型内生能力，服务层的 `speed` 参数走的是外部后处理，详见 [06 服务化部署](/concepts/06-serving-api.md)。
+注意 `alpha=1.0` 在推理中写死——速度控制并非模型内生能力，服务层的 `speed` 参数走的是外部后处理，详见 [06 服务化部署](06-serving-api.md)。
 
 ## 批量推理入口 inference_tts.py
 
@@ -103,13 +103,13 @@ generator(
 
 ## 学习路径建议
 
-- 想理解音素序列如何生成 → [01 中英混合前端与 g2p 管线](/concepts/01-g2p-pipeline.md)
-- 想理解 prompt 如何影响情感 → [03 PromptTTS 风格条件注入](/concepts/03-style-conditioning.md)
-- 想动手跑一次推理 → [联合推理完整流程示例](/examples/joint-inference-workflow.md)
+- 想理解音素序列如何生成 → [01 中英混合前端与 g2p 管线](01-g2p-pipeline.md)
+- 想理解 prompt 如何影响情感 → [03 PromptTTS 风格条件注入](03-style-conditioning.md)
+- 想动手跑一次推理 → [联合推理完整流程示例](../examples/joint-inference-workflow.md)
 
 ## 相关概念
 
-- [01 中英混合前端与 g2p 管线](/concepts/01-g2p-pipeline.md)
-- [03 PromptTTS 风格条件注入](/concepts/03-style-conditioning.md)
-- [04 JETS 联合训练与 HiFiGAN 声码器](/concepts/04-jets-joint-training.md)
-- [06 服务化部署](/concepts/06-serving-api.md)
+- [01 中英混合前端与 g2p 管线](01-g2p-pipeline.md)
+- [03 PromptTTS 风格条件注入](03-style-conditioning.md)
+- [04 JETS 联合训练与 HiFiGAN 声码器](04-jets-joint-training.md)
+- [06 服务化部署](06-serving-api.md)

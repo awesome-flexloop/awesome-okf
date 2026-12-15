@@ -44,7 +44,7 @@ Motivation 六点（原文编号，F-rfcs-120）：
 
 Motivation 还盘点编译器中已有三种模拟 MIR 效果的结构（F-rfcs-121）：Adjustments（类型检查器计算、后续分析读取）、CFG（建于 AST 之上，仅是控制流近似）、`ExprUseVisitor`（向安全分析回调 borrow/move 等动作——文档评价 "effectively a kind of MIR, but it is not complete enough to do translation"，即一种 MIR 但不完整到可做翻译）。Detailed design 展开为 14 个小节（F-rfcs-122）：从 Overview of the MIR、Assignments/values/rvalues，经 Bounds checking、Overflow Checking、Matches、Drops，到 Phasing、Monomorphization（单态化）、Unchecked assertions。
 
-> MIR 的第 1 点动机中「非词法生命周期在当前表示下几乎不可实现」与 [异步与借用](/concepts/04-async-and-borrowing.md) 的 2094-nll 形成 RFC 间因果链：MIR（2015 提案）是 NLL（2017 提案）的实现前提。rustc 的现状可在 rust/rust 知识包的 MIR 与 HIR 篇中找到对应实现坐标（rustc_middle 的 Thir/Body/BasicBlockData 定义、rustc_hir 的 HIR 定义）。
+> MIR 的第 1 点动机中「非词法生命周期在当前表示下几乎不可实现」与 [异步与借用](04-async-and-borrowing.md) 的 2094-nll 形成 RFC 间因果链：MIR（2015 提案）是 NLL（2017 提案）的实现前提。rustc 的现状可在 rust/rust 知识包的 MIR 与 HIR 篇中找到对应实现坐标（rustc_middle 的 Thir/Body/BasicBlockData 定义、rustc_hir 的 HIR 定义）。
 
 ## 3192-dyno：基于类型的数据访问与「先批准后部分拒绝」
 
@@ -54,7 +54,7 @@ RFC 3192（Feature Name `provide_any`，Start Date 2021-11-04，Rust Issue rust#
 
 > "This RFC was previously approved, but part of it later **rejected**"
 
-`Provider` 接口被 libs team 会议拒绝；剩余部分为 `Demand` 类型（在 rust PR 113464 中重命名为 `Request`）；由于 `error_generic_member_access` 是当时唯一已知使用 `Demand`/`Request` 的特性，决定由该特性跟踪并将本 RFC 标记为 rejected for now。这是「接受 ≠ 定案」的活标本——见 [RFC 生命周期与团队治理](/concepts/07-rfc-lifecycle-governance.md)。
+`Provider` 接口被 libs team 会议拒绝；剩余部分为 `Demand` 类型（在 rust PR 113464 中重命名为 `Request`）；由于 `error_generic_member_access` 是当时唯一已知使用 `Demand`/`Request` 的特性，决定由该特性跟踪并将本 RFC 标记为 rejected for now。这是「接受 ≠ 定案」的活标本——见 [RFC 生命周期与团队治理](07-rfc-lifecycle-governance.md)。
 
 Notes 节补充谱系（F-rfcs-127）：主要动机是 `Error` trait 的 'generic member access'（此前由 RFC 2895 提议，本 RFC 以 Error 为驱动示例但明确不提议修改 Error）；概念验证实现在 nrc/provide-any；本工作改编自 mystor/dyno；早期迭代暴露的 type tags（类型标签）概念仍用于实现但**不再暴露于 API**——实现细节从 API 表面退隐的又一实例。
 
@@ -72,8 +72,8 @@ HIR RFC 的「初始仅为复制」与 MIR RFC 的「不含 match、ref 与 & �
 
 ## 相关概念
 
-- [RFC 流程与模板](/concepts/00-rfc-process-and-template.md) — 1191/1211 的「纯实现细节 RFC」展示了模板在编译器导向变体下的使用
-- [异步与借用](/concepts/04-async-and-borrowing.md) — NLL 以 MIR 为载体，两篇 RFC 构成因果链
-- [类型系统演进](/concepts/02-type-system-evolution.md) — MIR 的类型检查职责承接 where 子句与关联类型的求解
-- [RFC 生命周期与团队治理](/concepts/07-rfc-lifecycle-governance.md) — 3192 的「先批准后部分拒绝」是生命周期语义的活标本
-- [rust-lang/rfcs 信源登记](/references/rfcs-source-map.md) — 三篇 RFC 的文件路径与元数据
+- [RFC 流程与模板](00-rfc-process-and-template.md) — 1191/1211 的「纯实现细节 RFC」展示了模板在编译器导向变体下的使用
+- [异步与借用](04-async-and-borrowing.md) — NLL 以 MIR 为载体，两篇 RFC 构成因果链
+- [类型系统演进](02-type-system-evolution.md) — MIR 的类型检查职责承接 where 子句与关联类型的求解
+- [RFC 生命周期与团队治理](07-rfc-lifecycle-governance.md) — 3192 的「先批准后部分拒绝」是生命周期语义的活标本
+- [rust-lang/rfcs 信源登记](../references/rfcs-source-map.md) — 三篇 RFC 的文件路径与元数据

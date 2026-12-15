@@ -67,7 +67,7 @@ class Channel:
     def learn_feedback(self, feedback): ...          # 反馈层：消费结果更新内部状态
 ```
 
-新增变现通道只需继承 `Channel` 并实现四个钩子，注册后即可被自主循环调用——这是 [133 种方案](../../examples/00-catalog-summary.md) 落地的统一入口。
+新增变现通道只需继承 `Channel` 并实现四个钩子，注册后即可被自主循环调用——这是 [133 种方案](../examples/00-catalog-summary.md) 落地的统一入口。
 
 ## 4. 自进化机制
 

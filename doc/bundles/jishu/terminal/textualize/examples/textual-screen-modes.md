@@ -206,6 +206,6 @@ if __name__ == "__main__":
 
 ## 相关概念
 
-- [18 · Screen 栈：模式、焦点管理与屏幕切换](/concepts/18-textual-screen-stack.md)
-- [13 · App 入口：类变量契约、run 循环与 notify](/concepts/13-textual-app-entry.md)
-- [17 · 事件体系、按键绑定与 @on 装饰器](/concepts/17-textual-events-bindings.md)
+- [18 · Screen 栈：模式、焦点管理与屏幕切换](../concepts/18-textual-screen-stack.md)
+- [13 · App 入口：类变量契约、run 循环与 notify](../concepts/13-textual-app-entry.md)
+- [17 · 事件体系、按键绑定与 @on 装饰器](../concepts/17-textual-events-bindings.md)

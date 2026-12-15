@@ -148,7 +148,7 @@ const BUILTIN_ALIASES: [(&str, &str, &str); 6] = [
 | 测试 | cargo-test-support | "Testing framework for Cargo's testsuite."（F-cargo-122） |
 | 无 description | resolver-tests、build-rs-test-lib、semver-check、xtask-*（5 个） | —（F-cargo-122） |
 
-五个 xtask crate（xtask-build-man、xtask-bump-check、xtask-lint-docs、xtask-spellcheck、xtask-stale-label）对应仓库自身维护任务，经 `.cargo/config.toml` 的别名暴露（见[信源登记](/references/cargo-source-map.md)）。一个有趣的细节：crates/home 自身 version 为 `0.5.14`，而 workspace.dependencies 声明为 `0.5.12`（F-cargo-118）——子 crate 的独立发布版本与 workspace 依赖声明不同步是常态。
+五个 xtask crate（xtask-build-man、xtask-bump-check、xtask-lint-docs、xtask-spellcheck、xtask-stale-label）对应仓库自身维护任务，经 `.cargo/config.toml` 的别名暴露（见[信源登记](../references/cargo-source-map.md)）。一个有趣的细节：crates/home 自身 version 为 `0.5.14`，而 workspace.dependencies 声明为 `0.5.12`（F-cargo-118）——子 crate 的独立发布版本与 workspace 依赖声明不同步是常态。
 
 ### credential/ 5 个 crate（F-cargo-123）
 
@@ -160,11 +160,11 @@ const BUILTIN_ALIASES: [(&str, &str, &str); 6] = [
 | cargo-credential-macos-keychain | "A Cargo credential process that stores tokens in a macOS keychain." | 0.4.26 |
 | cargo-credential-wincred | "A Cargo credential process that stores tokens with Windows Credential Manager." | 0.4.26 |
 
-credential 家族的 JSON 协议与认证链路在[认证与 credential](/concepts/08-auth-credential.md)展开。
+credential 家族的 JSON 协议与认证链路在[认证与 credential](08-auth-credential.md)展开。
 
 ## 相关概念
 
-- [简介与架构总览](/concepts/00-intro-architecture-overview.md) — lib.rs 组件职责与八大模块地图
-- [Workspace 与 Package 模型](/concepts/02-workspace-package-model.md) — 命令执行后的数据模型层
-- [ops 命令实现](/concepts/06-ops-command-implementation.md) — 薄壳之下每个命令转发到的业务核心
-- [cargo new 源码路径追踪](/examples/cargo-new-source-trace.md) — 本篇决策树的一次完整实走
+- [简介与架构总览](00-intro-architecture-overview.md) — lib.rs 组件职责与八大模块地图
+- [Workspace 与 Package 模型](02-workspace-package-model.md) — 命令执行后的数据模型层
+- [ops 命令实现](06-ops-command-implementation.md) — 薄壳之下每个命令转发到的业务核心
+- [cargo new 源码路径追踪](../examples/cargo-new-source-trace.md) — 本篇决策树的一次完整实走

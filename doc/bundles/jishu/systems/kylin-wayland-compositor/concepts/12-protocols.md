@@ -25,7 +25,7 @@ sources:
     title: kywc 项目文档信源登记
 ---
 
-> **本篇在数据流中的位置**：协议 global 是合成器对客户端暴露能力的唯一通道——输入（[08](/concepts/08-input.md)）、输出（[07](/concepts/07-output-management.md)）、视图（[09](/concepts/09-view-workspace.md)）、截图录屏（[14](/concepts/14-security-portal.md)）各管理器都在此注册 global；进程外消费方（[15 libkywc](/concepts/15-libkywc-clients.md)）能 bind 什么完全由本篇的三态裁剪决定。
+> **本篇在数据流中的位置**：协议 global 是合成器对客户端暴露能力的唯一通道——输入（[08](08-input.md)）、输出（[07](07-output-management.md)）、视图（[09](09-view-workspace.md)）、截图录屏（[14](14-security-portal.md)）各管理器都在此注册 global；进程外消费方（[15 libkywc](15-libkywc-clients.md)）能 bind 什么完全由本篇的三态裁剪决定。
 
 ## 两套口径：PROTOCOLS.md 的 118 行 vs protocols/ 的 34 个 XML
 
@@ -114,7 +114,7 @@ PROTOCOLS.md 的分节行数（F-R5-008）：
 代码生成只给出 `wl_*_interface` 描述符，运行时是否真的出现 global 还需要一次显式注册，仓内有两类写法（F-R5-049、F-R5-050）：
 
 1. **手写 `wl_global_create` + 自有 bind**：自研协议全部如此，如 `wl_global_create(server->display, &kywc_capture_manager_v1_interface, 2, …, …_bind)`（src/effect/ky_capture.c:614）、ky_stream.c:213、src/security/ky_security.c:369、src/output/ky_output.c:659、src/view/ky_toplevel.c:812、ky_workspace.c:339、ukui_effect.c:710；wl_data_device_manager（src/input/data_device.c:1524）、wl_drm（src/render/wayland_drm.c:282）等上游协议也由合成器手写注册（F-R5-051）。
-2. **wlroots 助手内部注册**：合成器只调一个 create 函数，global 由 wlroots 创建，例如 `wlr_layer_shell_v1_create(display, 4)`（src/view/wlr_layer_shell.c:564）、`wlr_virtual_pointer_manager_v1_create` / `wlr_virtual_keyboard_manager_v1_create`（src/input/input.c:818、823）、`wlr_viewporter_create`、`wlr_fractional_scale_manager_v1_create`（src/server.c:284-285）等（F-R5-050）。注意 xwayland_shell_v1 不在其列：它虽由 xwayland.c:88 调用，实现与 global 注册却在 src/xwayland/shell.c:155-167，是合成器自有代码（见 [13](/concepts/13-xwayland.md)）。
+2. **wlroots 助手内部注册**：合成器只调一个 create 函数，global 由 wlroots 创建，例如 `wlr_layer_shell_v1_create(display, 4)`（src/view/wlr_layer_shell.c:564）、`wlr_virtual_pointer_manager_v1_create` / `wlr_virtual_keyboard_manager_v1_create`（src/input/input.c:818、823）、`wlr_viewporter_create`、`wlr_fractional_scale_manager_v1_create`（src/server.c:284-285）等（F-R5-050）。注意 xwayland_shell_v1 不在其列：它虽由 xwayland.c:88 调用，实现与 global 注册却在 src/xwayland/shell.c:155-167，是合成器自有代码（见 [13](13-xwayland.md)）。
 
 第二类解释了为什么 PROTOCOLS.md 里 `zwlr_foreign_toplevel_manager_v1(v3)`、`zwlr_output_manager_v1(v4)` 有运行时支持却在 protocols/ 和 meson 字典里找不到对应 XML——它们用的是 wlroots 安装头里自带的生成代码（F-R5-058）。
 
@@ -126,7 +126,7 @@ I-1 洞察的核心是一个逐层收窄的三态模型：
 |---|---|---|
 | ① XML 存在 | protocols/ 目录或 wayland-protocols 安装包 | 34 个 vendored XML 永远在树上 |
 | ② 编入二进制 | meson 44 个选项 → `HAVE_*` 宏 → 条件块是否加入 protocols 字典与源码编译 | have_ukui_background=false 时 ukui-background-v1 不生成代码、src/output/ukui_background.c 不编译 |
-| ③ 运行时 global 存在 | 注册点是否被执行（选项运行时门控、管理器创建顺序、global filter） | security 插件的 global 仅对其 gui client 可见（F-R4-063）；`-Dnoxwayland` 可在运行时关闭 XWayland（见 [13](/concepts/13-xwayland.md)） |
+| ③ 运行时 global 存在 | 注册点是否被执行（选项运行时门控、管理器创建顺序、global filter） | security 插件的 global 仅对其 gui client 可见（F-R4-063）；`-Dnoxwayland` 可在运行时关闭 XWayland（见 [13](13-xwayland.md)） |
 
 构建链路：meson_options.txt 共 **44 个选项**（boolean 37、feature 3、string 4，I-1 数量裁决），协议相关的 `kde_*/ukui_*/wlr_*` 等 30 余个 boolean 默认 true，feature 型（nls、libunwind、libxcb-errors）默认 auto（F-R5-142、meson_options.txt:1-60）；meson.build:177-210 把它们转成 `-DHAVE_KDE_BLUR=@0@` 这类 0/1 宏，各协议 .c 内再以 `#if HAVE_*` 包裹注册代码。发行构建由 debian/rules 固定默认值——当前仅显式追加 `-Dukui_theme=true --buildtype=debugoptimized`，其余取选项默认值（debian/rules override_dh_auto_configure）。
 
@@ -138,7 +138,7 @@ I-1 洞察的核心是一个逐层收窄的三态模型：
 
 ### 第 35 个 XML：security.xml 例外
 
-src/plugin/security/security.xml 描述 `kywc_security_configuration_v1`（v1，4 请求：destroy 与 set_protector_mode/color/image，F-R4-066、F-R4-067），它**不经过 protocols/meson.build**，而在 src/plugin/security/meson.build:5-24 单独跑 scanner 三件套；其 global 注册在插件 setup 内 security.c:466（F-R5-052）。许可方面，openKylin 自有的 13 个协议 XML（protocols/ 下 6 个 kywc-* + 7 个 ukui-*）均带 MulanPSL-2.0 SPDX 头，上游 wayland/wlr/kde/external 系 XML 为各自原许可；security.xml 是第 14 个 MulanPSL 协议文件，也是唯一位于 protocols/ 目录之外、不经 protocols/meson.build 的一个，PROTOCOLS.md 对它无记录（D-R5-149；早期事实「全树唯一 MulanPSL 协议文件」经复核更正）。语义见 [14](/concepts/14-security-portal.md)。
+src/plugin/security/security.xml 描述 `kywc_security_configuration_v1`（v1，4 请求：destroy 与 set_protector_mode/color/image，F-R4-066、F-R4-067），它**不经过 protocols/meson.build**，而在 src/plugin/security/meson.build:5-24 单独跑 scanner 三件套；其 global 注册在插件 setup 内 security.c:466（F-R5-052）。许可方面，openKylin 自有的 13 个协议 XML（protocols/ 下 6 个 kywc-* + 7 个 ukui-*）均带 MulanPSL-2.0 SPDX 头，上游 wayland/wlr/kde/external 系 XML 为各自原许可；security.xml 是第 14 个 MulanPSL 协议文件，也是唯一位于 protocols/ 目录之外、不经 protocols/meson.build 的一个，PROTOCOLS.md 对它无记录（D-R5-149；早期事实「全树唯一 MulanPSL 协议文件」经复核更正）。语义见 [14](14-security-portal.md)。
 
 ## PROTOCOLS.md 与代码的双源差异专表（D-R5-145~156）
 
@@ -151,9 +151,9 @@ src/plugin/security/security.xml 描述 `kywc_security_configuration_v1`（v1，
 | D-R5-147 | stream XML protocol 名笔误 | kywc-stream-v1.xml:2 写 `name="kywc_capture_v1"`，interface 名正确，basename 命名避免冲突 | 文档不涉及该字段 |
 | D-R5-148 | meson 键重复 | linux-dmabuf-v1 见于 :24 与 :163，同键同值 | 文档 unstable 表记 zwp_linux_dmabuf_v1=4，与 `wlr_linux_dmabuf_v1_create_with_renderer(…,4,…)`（renderer.c:88）一致 |
 | D-R5-149 | 第 35 个 XML 未入矩阵 | src/plugin/security/security.xml 独立生成、security.c:466 注册，MulanPSL-2.0 | 无记录 |
-| D-R5-150 | （portal 资产） | 与协议矩阵无直接关系，属打包差异，详见 [14](/concepts/14-security-portal.md) | — |
+| D-R5-150 | （portal 资产） | 与协议矩阵无直接关系，属打包差异，详见 [14](14-security-portal.md) | — |
 | D-R5-151 | Access 接口无 version | portal/access.c:234-239 vtable 无 version 属性，其余 4 个 impl 接口均有 | 文档不涉及 portal |
-| D-R5-152 | i18n 口径 | 主域 27 .po / LINGUAS 16；portal 域 19 .po / LINGUAS 1（见 [15](/concepts/15-libkywc-clients.md)） | — |
+| D-R5-152 | i18n 口径 | 主域 27 .po / LINGUAS 16；portal 域 19 .po / LINGUAS 1（见 [15](15-libkywc-clients.md)） | — |
 | D-R5-153 | external 节归类混杂 | text-input-unstable-v2.xml、virtual-keyboard-unstable-v1.xml 随仓 vendored，来源属 wayland unstable | :146-156 把 zwp_text_input_manager_v2、zwp_virtual_keyboard_manager_v1 放入 external 节 |
 | D-R5-154 | blur/plasma-shell 备注 "ukui" | 仓内并存 kde blur（blur.xml，kde_blur.c）与 ukui blur（ukui-blur-v1.xml，ukui_blur.c）两套协议 | :106 org_kde_kwin_blur_manager、:121 org_kde_plasma_shell 备注列填 "ukui"，无进一步说明 |
 | D-R5-155 | "no" 行保留版本号数字 | grep 不到对应 *_interface 注册点 | content_type(no,说明1)、session_lock(no,1) 等 6 行在标 no 的同时说明列仍填 1，表头未定义该列语义 |
@@ -165,13 +165,13 @@ src/plugin/security/security.xml 描述 `kywc_security_configuration_v1`（v1，
 
 1. **先查三态再写代码**：目标协议若挂在 `have_*` 下，读你所装发行版的构建配置（协议开关在 meson `summary` 的 Configuration 段输出，F-R1-033），不要因为 XML 在树上就假设可用；
 2. **registry 里按名查找并容忍缺失**：global 可能整族缺席（weston 10 项全 no）、可能被 global filter 按 client 过滤（security_configuration 即如此）；bind 前判 version、bind 后处理 missing global；
-3. **版本钳到自己测过的下限**：libkywc 的做法可直接借鉴——各 provider 统一 `version_to_bind = version <= 1 ? version : 1`，只有 capture 在 THUMBNAIL_EXT 能力下 bind 更高版本（F-R5-072，[15](/concepts/15-libkywc-clients.md)）；
+3. **版本钳到自己测过的下限**：libkywc 的做法可直接借鉴——各 provider 统一 `version_to_bind = version <= 1 ? version : 1`，只有 capture 在 THUMBNAIL_EXT 能力下 bind 更高版本（F-R5-072，[15](15-libkywc-clients.md)）；
 4. **以代码注册行为准、PROTOCOLS.md 为参考**：文档有 12 条已对账差异，涉及具体版本号/有无时回到 `wl_global_create` 与 wlr 助手调用点核实。
 
 ## 相关概念
 
-- [02 Wayland 与 wlroots 基础](/concepts/02-wayland-wlroots-basics.md)
-- [13 XWayland 兼容层](/concepts/13-xwayland.md)
-- [14 安全模型与 xdg-desktop-portal-wlcom](/concepts/14-security-portal.md)
-- [15 libkywc 客户端库、示例生态与自带工具](/concepts/15-libkywc-clients.md)
-- [07 输出管理](/concepts/07-output-management.md)
+- [02 Wayland 与 wlroots 基础](02-wayland-wlroots-basics.md)
+- [13 XWayland 兼容层](13-xwayland.md)
+- [14 安全模型与 xdg-desktop-portal-wlcom](14-security-portal.md)
+- [15 libkywc 客户端库、示例生态与自带工具](15-libkywc-clients.md)
+- [07 输出管理](07-output-management.md)

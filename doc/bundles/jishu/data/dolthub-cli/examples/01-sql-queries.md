@@ -60,5 +60,5 @@ dh sql --write --db OWNER/DATABASE --branch main --no-wait \
 
 ## 相关概念
 
-* [SQL 查询与表导入](/concepts/03-sql-and-import.md)
-* [表导入示例](/examples/02-table-import.md)
+* [SQL 查询与表导入](../concepts/03-sql-and-import.md)
+* [表导入示例](02-table-import.md)

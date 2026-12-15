@@ -16,7 +16,7 @@ sources:
 
 # wecom-aibot-python-sdk 四元组洞察
 
-本页把 [facts.md](/references/facts.md) 中 59 条零推测事实压缩为 6 条可行动的判断。每条按「陈述—证据—反常识—行动」四元组书写，证据只引用 F 编号，不重复抄录原文；若与源码冲突，以源码为准。
+本页把 [facts.md](facts.md) 中 59 条零推测事实压缩为 6 条可行动的判断。每条按「陈述—证据—反常识—行动」四元组书写，证据只引用 F 编号，不重复抄录原文；若与源码冲突，以源码为准。
 
 ## 洞察一：一条连接承载全部语义，`req_id` 前缀被当作协议判别键
 
@@ -94,10 +94,10 @@ sources:
 
 | 文档 | 回答的问题 | 依赖 | 被依赖 |
 |---|---|---|---|
-| [00-overview](/concepts/00-overview.md) | 它是什么、怎么装、最小骨架长什么样 | 无 | 全部 |
-| [01-connection-lifecycle](/concepts/01-connection-lifecycle.md) | 连接如何建立、认证、保活与重建 | 00 | 02、03、04 |
-| [02-frame-protocol](/concepts/02-frame-protocol.md) | 帧长什么样、`req_id` 如何路由、事件如何分发 | 01 | 03、04 |
-| [03-streaming-and-card](/concepts/03-streaming-and-card.md) | 流式回复与模板卡片的时序与队列约束 | 01、02 | 04 |
-| [04-file-download-decrypt](/concepts/04-file-download-decrypt.md) | 媒体如何下载、解密、命名 | 01、02 | 无 |
+| [00-overview](../concepts/00-overview.md) | 它是什么、怎么装、最小骨架长什么样 | 无 | 全部 |
+| [01-connection-lifecycle](../concepts/01-connection-lifecycle.md) | 连接如何建立、认证、保活与重建 | 00 | 02、03、04 |
+| [02-frame-protocol](../concepts/02-frame-protocol.md) | 帧长什么样、`req_id` 如何路由、事件如何分发 | 01 | 03、04 |
+| [03-streaming-and-card](../concepts/03-streaming-and-card.md) | 流式回复与模板卡片的时序与队列约束 | 01、02 | 04 |
+| [04-file-download-decrypt](../concepts/04-file-download-decrypt.md) | 媒体如何下载、解密、命名 | 01、02 | 无 |
 
-学习路径：先读 00 建立「机器人通道 SDK」的定位并跑通骨架；再用 01 理解「连接是一次性的、重连是新建连接」；随后用 02 掌握帧与事件分发，这是读 03、04 的前置；03 的串行队列是理解流式延迟的关键；04 可作为独立工具链单独查阅。示例文档 [examples/](/examples/index.md) 与 00、03、04 一一对应，可在读完概念后对照。
+学习路径：先读 00 建立「机器人通道 SDK」的定位并跑通骨架；再用 01 理解「连接是一次性的、重连是新建连接」；随后用 02 掌握帧与事件分发，这是读 03、04 的前置；03 的串行队列是理解流式延迟的关键；04 可作为独立工具链单独查阅。示例文档 [examples/](../examples/index.md) 与 00、03、04 一一对应，可在读完概念后对照。

@@ -201,9 +201,9 @@ sources:
 
 ## 相关概念
 
-- [00 整体架构](/concepts/00-overview.md)：`xerj-vector` 在整体中的位置
-- [03 MCP 智能体接口](/concepts/03-mcp-agent-surface.md)：语义/向量/混合三个工具
-- [04 检索路径与响应裁剪](/concepts/04-search-query-path.md)：`_passage` 与 `_source` 投影
-- [06 智能体记忆与第二大脑](/concepts/06-agent-memory-and-brain.md)：`/_memory` 的召回模式
-- [07 ES 兼容与基准诚实性](/concepts/07-es-compat-and-benchmarks.md)：基准口径与外呼边界
-- 事实来源：[事实清单](/references/facts.md)
+- [00 整体架构](00-overview.md)：`xerj-vector` 在整体中的位置
+- [03 MCP 智能体接口](03-mcp-agent-surface.md)：语义/向量/混合三个工具
+- [04 检索路径与响应裁剪](04-search-query-path.md)：`_passage` 与 `_source` 投影
+- [06 智能体记忆与第二大脑](06-agent-memory-and-brain.md)：`/_memory` 的召回模式
+- [07 ES 兼容与基准诚实性](07-es-compat-and-benchmarks.md)：基准口径与外呼边界
+- 事实来源：[事实清单](../references/facts.md)

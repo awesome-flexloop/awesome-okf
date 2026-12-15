@@ -86,8 +86,8 @@ Linux 包约 140 MB 主要来自 GTK + ICU + Python。spec 已通过 `excludes`�
 
 ## 6.4 延伸阅读
 
-1. 想理解 bundle 格式细节 → 读 [OKF 开放知识格式](../okf-wiki/README.md)
-2. 想理解 bundle 如何分发/注册 → 读 [OKF 生态基建知识](../okf-wiki/okf-ecosystem-wiki/README.md)
+1. 想理解 bundle 格式细节 → 读 [OKF 开放知识格式](../../../../../README.md)
+2. 想理解 bundle 如何分发/注册 → 读 [OKF 生态基建知识](../../../../../README.md)
 3. 想用命令行消费知识 → 参考 okf-kit 的 `okf get` / `okf chat` 命令
 4. 想二次开发桌面应用 → 重点研读 `shell/app.py` 与 `ui/src/api.js`，这两个文件承载了全部胶水逻辑
 
@@ -95,4 +95,4 @@ Linux 包约 140 MB 主要来自 GTK + ICU + Python。spec 已通过 `excludes`�
 
 | 上一章 | 目录 | 下一章 |
 |--------|------|--------|
-| [05 跨平台打包](05-packaging.md) | [README](README.md) | （已完成，是最后一章） |
+| [05 跨平台打包](05-packaging.md) | [README](../../../../../README.md) | （已完成，是最后一章） |

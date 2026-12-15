@@ -30,7 +30,7 @@ sources:
 
 # 研究史与解读立场
 
-![江户时代儒医围绕卷子校勘影写](/_static/bundles/yixue/medicine/ishinpo-reading/images/edo-igakkan-scholars-collating.png)
+![江户时代儒医围绕卷子校勘影写](../../../../../_static/bundles/yixue/medicine/ishinpo-reading/images/edo-igakkan-scholars-collating.png)
 
 *AI 生成意境图，非历史图像，仅作阅读氛围辅助*
 

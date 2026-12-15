@@ -482,7 +482,7 @@ reference_agent展示了如何基于OKF规范构建自动化知识生产Agent，
 
 | 上一章 | 目录 | 下一章 |
 |--------|------|--------|
-| [02 OKF开放知识格式规范深度解析](02-okf-specification.md) | [README](README.md) | [04 工具链与可视化](04-toolchain-and-visualization.md) |
+| [02 OKF开放知识格式规范深度解析](02-okf-specification.md) | [README](../../../../../README.md) | [04 工具链与可视化](04-toolchain-and-visualization.md) |
 
 
 ---

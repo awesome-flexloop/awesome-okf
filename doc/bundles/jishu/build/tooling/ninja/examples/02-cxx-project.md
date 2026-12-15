@@ -170,7 +170,7 @@ C/C++ 项目中，`.cpp` 文件通过 `#include` 引入头文件。如果只在 
 3. 将这些依赖信息存入 `.ninja_deps`
 4. 之后的构建中，Ninja 会检查所有隐式依赖的 mtime
 
-> 关于 deps 模式的深入说明参见 [依赖图模型](../concepts/03-dependency-graph.md#隐式依赖) 和 [增量构建](../concepts/06-incremental-build.md#deps-日志)。
+> 关于 deps 模式的深入说明参见 [依赖图模型](../concepts/03-dependency-graph.md#隐式依赖) 和 [增量构建](../concepts/06-incremental-build.md#deps)。
 
 #### 3.3 构建变量
 
@@ -334,7 +334,7 @@ build.ninja  main.cpp  util.cpp  util.h
 
 清理后所有 `.o`、`.d`、`main`、`.ninja_deps`、`.ninja_log` 都被删除。
 
-> `ninja -t clean` 子命令的更多用法见 [子命令实用指南](05-subcommand-usage.md#ninja--t-clean)。
+> `ninja -t clean` 子命令的更多用法见 [子命令实用指南](05-subcommand-usage.md#ninja-t-clean)。
 
 ---
 

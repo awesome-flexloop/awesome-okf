@@ -34,7 +34,7 @@ okf_version: "0.2"
 
 下图以画架、画笔与曼陀罗，意象化呈现美术治疗以主动艺术创作为核心的工作方式。
 
-![暖灰纸感编辑插画：木画架上立着暖色块面的半成品抽象画布，旁置颜料罐与画笔，桌面纸上展开一幅圆形曼陀罗纹样，画室角落有柔和窗光](/_static/bundles/yishu/liaoyu/art-therapy/images/art-therapy-easel-mandala.jpg)
+![暖灰纸感编辑插画：木画架上立着暖色块面的半成品抽象画布，旁置颜料罐与画笔，桌面纸上展开一幅圆形曼陀罗纹样，画室角落有柔和窗光](../../../../_static/bundles/yishu/liaoyu/art-therapy/images/art-therapy-easel-mandala.jpg)
 
 ## 📚 快速导航
 

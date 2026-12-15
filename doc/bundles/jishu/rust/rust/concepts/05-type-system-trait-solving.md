@@ -18,7 +18,7 @@ sources:
 
 一个反直觉事实先立于门前：**类型系统的大多数"所有权"其实不在某个 type crate，而在 rustc_middle**。它的 src/lib.rs 声明的 pub 模块覆盖了编译器全部中央数据：arena、dep_graph、diagnostics、hir、hooks、ich、infer、lint、metadata、middle、mir、mono、ptrauth、queries、query、thir、traits、ty、util、verify_ich。
 
-thir 与 mir 也在其中（详见 [MIR 与借用检查](/concepts/06-mir-borrow-checking.md)）——rustc_middle 是"类型 + MIR + query"三合一的宿主 crate。
+thir 与 mir 也在其中（详见 [MIR 与借用检查](06-mir-borrow-checking.md)）——rustc_middle 是"类型 + MIR + query"三合一的宿主 crate。
 
 ## TyCtxt 与上下文家族
 
@@ -45,7 +45,7 @@ rustc_middle/src/ty/context.rs 定义了类型语境的完整家族：
 `pub enum TyKind<I: Interner>` 定义于 rustc_type_ir/src/ty_kind.rs:147，是四处同名定义中的"类型内核"：
 
 1. rustc_ast/src/ast.rs:2518 —— 语法表示；
-2. rustc_hir/src/hir.rs:3562 —— 编译器 IR（[HIR](/concepts/04-hir-ast-lowering.md)）；
+2. rustc_hir/src/hir.rs:3562 —— 编译器 IR（[HIR](04-hir-ast-lowering.md)）；
 3. **rustc_type_ir/src/ty_kind.rs:147 —— 泛型于 Interner 的类型内核**；
 4. rustc_public/src/ty/tys.rs:319 —— 稳定外部接口。
 
@@ -79,11 +79,11 @@ trait 求解（把 `impl` 与约束匹配起来的过程）在当前代码库呈
 3. 然后 rustc_infer 的 InferCtxt——推断变量如何诞生与消亡；
 4. 最后对照 rustc_trait_selection 与 rustc_next_trait_solver 的模块表——同一问题域的两代答案。
 
-类型检查完成的程序随后进入 THIR/MIR 域（[MIR 与借用检查](/concepts/06-mir-borrow-checking.md)）。
+类型检查完成的程序随后进入 THIR/MIR 域（[MIR 与借用检查](06-mir-borrow-checking.md)）。
 
 ## 相关概念
 
-- [HIR 与 AST Lowering](/concepts/04-hir-ast-lowering.md) — hir_ty_lowering 把 HIR 类型送进本篇的 ty 层
-- [MIR 与借用检查](/concepts/06-mir-borrow-checking.md) — 类型化之后的中间表示与安全检查
-- [rustc 基础设施](/concepts/09-rustc-infrastructure.md) — TyCtxt 背后的 query 系统完整机制
-- [rustc 编译器信源登记](/references/rustc-source-map.md) — 类型系统各 crate 的关键坐标
+- [HIR 与 AST Lowering](04-hir-ast-lowering.md) — hir_ty_lowering 把 HIR 类型送进本篇的 ty 层
+- [MIR 与借用检查](06-mir-borrow-checking.md) — 类型化之后的中间表示与安全检查
+- [rustc 基础设施](09-rustc-infrastructure.md) — TyCtxt 背后的 query 系统完整机制
+- [rustc 编译器信源登记](../references/rustc-source-map.md) — 类型系统各 crate 的关键坐标

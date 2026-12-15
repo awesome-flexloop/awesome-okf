@@ -85,4 +85,4 @@ class MyDenseEmbedding(DenseEmbeddingFunction[TEXT]):
 
 - [混合检索](06-hybrid-retrieval.md)：融合 Reranker 的使用场景
 - [总览](00-overview.md)：产品矩阵
-- [混合检索实战](/examples/01-hybrid-search.md)
+- [混合检索实战](../examples/01-hybrid-search.md)

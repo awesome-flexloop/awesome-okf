@@ -171,7 +171,7 @@ KaTeX 支持所有 TeX 单位，用于 `\kern`、`\rule`、`\hspace` 等命令�
 - **相对单位**：`em`、`ex`、`mu`（数学单位，1mu = 1/18 em）
 - **绝对单位**：`pt`、`pc`、`in`、`cm`、`mm`、`bp`、`dd`、`cc`、`sp`
 
-绝对单位相对于默认 TeX 字号 10pt 缩放，例如 `\kern1cm` 等价于 `\kern2.845275em`。完整的单位换算说明见 [字体与单位](17-fonts-and-units.md#tex-单位与绝对长度)。
+绝对单位相对于默认 TeX 字号 10pt 缩放，例如 `\kern1cm` 等价于 `\kern2.845275em`。完整的单位换算说明见 [字体与单位](17-fonts-and-units.md#tex)。
 
 ## 源码对应关系
 

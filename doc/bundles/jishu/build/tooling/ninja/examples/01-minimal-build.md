@@ -210,7 +210,7 @@ $ ninja
 
 删除输出文件后，Ninja 发现输出不存在，会重新执行构建。
 
-> 在更复杂的项目中，通常会使用 `ninja -t clean` 子命令来清理，参见 [子命令实用指南](05-subcommand-usage.md#ninja--t-clean)。
+> 在更复杂的项目中，通常会使用 `ninja -t clean` 子命令来清理，参见 [子命令实用指南](05-subcommand-usage.md#ninja-t-clean)。
 
 ---
 

@@ -27,7 +27,7 @@ NFT 的技术底座是两项以太坊标准提案（EIP）：
 | ERC-721 | William Entriken 等，EIP 创建日期 **2018-01-24** | 非同质化代币标准 | F-073 |
 | ERC-1155 | Witek Radomski 等，创建日期 **2018-06-17** | 多代币标准，单一供应量时即可表达非同质化代币 | F-073 |
 
-标准的意义在于**规定了代币的唯一性与批量表达能力**，即技术层面可以把某个数字对象标记为唯一或限量。但「技术可做到」与「法律上可否交易」是两回事（见 [08 RWA 与 DeFi](/concepts/08-rwa-and-defi.md) 的三层区分）。
+标准的意义在于**规定了代币的唯一性与批量表达能力**，即技术层面可以把某个数字对象标记为唯一或限量。但「技术可做到」与「法律上可否交易」是两回事（见 [08 RWA 与 DeFi](08-rwa-and-defi.md) 的三层区分）。
 
 ## 为什么重要：境内依据的性质
 
@@ -57,7 +57,7 @@ NFT 的技术底座是两项以太坊标准提案（EIP）：
 - **《数字文创行业自律公约》**：2021-10，由国家版权交易中心联盟、中国美术学院、浙江省杭州互联网公证处等机构联合发布，内容是**抵制恶意炒作**；性质为**行业自律**。
 - **《关于防范以「元宇宙」名义进行非法集资的风险提示》**：2022-02，由中国银保监会发布；性质为**风险提示**。
 
-两项均为**媒体转引**，官方原文尚待补充核实（见 [facts.md 信源保真声明](/facts.md)）。此外，元宇宙风险提示在时间上承接着虚拟货币与代币融资的监管脉络（详见 [09 风险与合规红线](/concepts/09-risks-and-redlines.md)）。
+两项均为**媒体转引**，官方原文尚待补充核实（见 [facts.md 信源保真声明](../facts.md)）。此外，元宇宙风险提示在时间上承接着虚拟货币与代币融资的监管脉络（详见 [09 风险与合规红线](09-risks-and-redlines.md)）。
 
 ## 三类材料的层级对照
 
@@ -82,7 +82,7 @@ NFT 的技术底座是两项以太坊标准提案（EIP）：
 
 ## 相关文档
 
-- 上一篇：[06 数字人民币 e-CNY](/concepts/06-ecny-digital-yuan.md)
-- 下一篇：[08 RWA 与 DeFi](/concepts/08-rwa-and-defi.md)
-- 事实出处：[facts.md](/facts.md)；结构性判断：[insights.md](/insights.md)
-- 信源索引：[references/01-sources-and-authorities.md](/references/01-sources-and-authorities.md)
+- 上一篇：[06 数字人民币 e-CNY](06-ecny-digital-yuan.md)
+- 下一篇：[08 RWA 与 DeFi](08-rwa-and-defi.md)
+- 事实出处：[facts.md](../facts.md)；结构性判断：[insights.md](../insights.md)
+- 信源索引：[references/01-sources-and-authorities.md](../references/01-sources-and-authorities.md)

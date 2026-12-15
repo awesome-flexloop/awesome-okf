@@ -15,7 +15,7 @@ sources: [{ id: "textual", resource: "/references/textual.md", title: "Textual �
 
 Textual 的交互完全由「事件 + 消息派发 + 绑定」驱动。事件本体是 `Event(Message)` 及其庞大子类族（键盘 `Key`、鼠标 `MouseEvent`、生命周期事件、焦点事件、定时器 `Timer`）；按键绑定由冻结 dataclass `Binding` 与 `BindingsMap` 声明；处理器既可命名约定 `on_<handler_name>`，也可用 `@on` 装饰器显式注册并携带 CSS 选择器。本文串起这三套机制，并归拢约定与陷阱。
 
-开头延伸阅读：[/concepts/14-textual-message-system.md](/concepts/14-textual-message-system.md)（派发与 `__init_subclass__` 生成 handler_name）、[/concepts/16-textual-dom-widget-builtin.md](/concepts/16-textual-dom-widget-builtin.md)（内置组件如何声明 BINDINGS）。
+开头延伸阅读：[/concepts/14-textual-message-system.md](14-textual-message-system.md)（派发与 `__init_subclass__` 生成 handler_name）、[/concepts/16-textual-dom-widget-builtin.md](16-textual-dom-widget-builtin.md)（内置组件如何声明 BINDINGS）。
 
 ## 事件类体系
 
@@ -112,6 +112,6 @@ class MyApp(App):
 
 ## 相关概念
 
-- [/concepts/14-textual-message-system.md](/concepts/14-textual-message-system.md)：`Message`/`MessagePump` 与 `on_<handler_name>` 派发链
-- [/concepts/16-textual-dom-widget-builtin.md](/concepts/16-textual-dom-widget-builtin.md)：内置组件（Button/Input/DataTable/TextArea）各自的 BINDINGS 与消息
+- [/concepts/14-textual-message-system.md](14-textual-message-system.md)：`Message`/`MessagePump` 与 `on_<handler_name>` 派发链
+- [/concepts/16-textual-dom-widget-builtin.md](16-textual-dom-widget-builtin.md)：内置组件（Button/Input/DataTable/TextArea）各自的 BINDINGS 与消息
 - /references/textual.md —— Textual 仓库信源登记

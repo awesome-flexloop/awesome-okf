@@ -17,7 +17,7 @@ sources:
 
 养生是中国传统学问中最贴近日常生活的门类：它不讲玄理，讲的是怎么吃、怎么睡、怎么动、怎么安顿情绪。本 bundle 聚焦六部核心经典——从战国至秦汉成书的《黄帝内经》，到清代曹庭栋的《老老恒言》，时间跨度约两千年。读它们，至少有三重价值。
 
-![古代庭院中晨起舒展导引、食饮有节、起居有常的温暖日常生活场景。](/_static/bundles/yixue/yangsheng/yangsheng-classics-reading/images/yangsheng-daily-life.jpg)
+![古代庭院中晨起舒展导引、食饮有节、起居有常的温暖日常生活场景。](../../../../../_static/bundles/yixue/yangsheng/yangsheng-classics-reading/images/yangsheng-daily-life.jpg)
 
 ### 一、理论源头：今天仍在沿用的底层框架
 

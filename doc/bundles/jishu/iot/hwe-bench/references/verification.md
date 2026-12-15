@@ -99,8 +99,8 @@ C01-C20 由 V 子代理用 Python/枚举器独立复算，**台账=实测全部�
 
 ## 相关概念与示例
 
-- [FPGA 评测与 fitness 公式](/concepts/07-fpga-fitness.md)
-- [V2 holdout 与 Holm 校正](/concepts/15-v2-holdout.md)
+- [FPGA 评测与 fitness 公式](../concepts/07-fpga-fitness.md)
+- [V2 holdout 与 Holm 校正](../concepts/15-v2-holdout.md)
 - [源码地图与基线对账](source-code-map.md)
 - [事实登记表](facts.md)
 - [架构洞察四元组](insights.md)

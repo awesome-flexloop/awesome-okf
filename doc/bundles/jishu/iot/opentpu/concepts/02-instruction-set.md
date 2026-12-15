@@ -30,7 +30,7 @@ openTPU ISA v1 一共 **17 条指令**，opcode 常量在 [isa.py L8-L17](https:
 | 控制（8） | 0x00-0x07 | NOP、HALT、LI、ADDI、LOOP、BAR、RLD、WAITW |
 | 访存/状态（4） | 0x10-0x13 | LD、ST、DSTEP、STREAM |
 | 矩阵/量化（3） | 0x20-0x22 | MM、QACT、QST |
-| 向量（1） | 0x30 | VOP（20 个功能码，见 [07-vop-vpu](/concepts/07-vop-vpu.md)） |
+| 向量（1） | 0x30 | VOP（20 个功能码，见 [07-vop-vpu](07-vop-vpu.md)） |
 | 集合（1） | 0x40 | GATHER |
 
 ```python
@@ -71,8 +71,8 @@ _check(all(0 <= r < 16 for r in (self.ra, self.rb, self.rc, self.rd)),
 - **LI/ADDI**：`R[rd] = w1`、`R[rd] = R[ra] + w1`，寄存器侧仅有的整数运算；地址靠它们在循环外初始化。
 - **LOOP**：函数式硬件循环。body 是随后 `w1` 条指令，执行 `R[ra] + w2` 次，计数为 0 则跳过；**嵌套深度 4**（RTL 里就是 4 级循环栈）。约束：内层 body 不能与外层 body 在同一条指令上结束（[isa.md L166](https://github.com/FeSens/openTPU/blob/ffe997e9a8b8607b07b3d1bb3c1132db0faf044e/docs/isa.md#L166)）。
 - **BAR**：等待所有 slice 都到达同一条 BAR，是跨片栅栏（[isa.md L167](https://github.com/FeSens/openTPU/blob/ffe997e9a8b8607b07b3d1bb3c1132db0faf044e/docs/isa.md#L167)）。
-- **HALT**：停止本 slice；flag bit0 为 CHAIN 时不是结束而是**换程序继续跑**——排空窗口、落盘 store、从 DRAM 载入新程序，主机视角仍是一次 run。这是常驻 decode 程序的机制基础，细节集中在 [03-sequencer-and-chaining](/concepts/03-sequencer-and-chaining.md)。
-- **WAITW（0x07）**：让 DMA 轮询主机写入 DRAM 的一个字，掩码比较（EQ/NE/GE）成立后取走，支持间隔与超时，超时以 HALTED+ERROR+WAIT_TO（bit8）停下。MoE 专家流用它做 fence 与槽位标签，语义较长，见 [12-stream-dstep-caps](/concepts/12-stream-dstep-caps.md)。
+- **HALT**：停止本 slice；flag bit0 为 CHAIN 时不是结束而是**换程序继续跑**——排空窗口、落盘 store、从 DRAM 载入新程序，主机视角仍是一次 run。这是常驻 decode 程序的机制基础，细节集中在 [03-sequencer-and-chaining](03-sequencer-and-chaining.md)。
+- **WAITW（0x07）**：让 DMA 轮询主机写入 DRAM 的一个字，掩码比较（EQ/NE/GE）成立后取走，支持间隔与超时，超时以 HALTED+ERROR+WAIT_TO（bit8）停下。MoE 专家流用它做 fence 与槽位标签，语义较长，见 [12-stream-dstep-caps](12-stream-dstep-caps.md)。
 
 ## RLD：设备算出的值回到寄存器的唯一通道
 
@@ -89,14 +89,14 @@ RLD 在记分板上被当作一条单元指令派发，值未回来前暂停取�
 ## 访存、状态与集合指令
 
 - **LD/ST**：DRAM↔TMEM 的字搬运，字数与双方偏移都是立即数；字地址必须 4 字节对齐。
-- **DSTEP（0x12）/STREAM（0x13）**：由 DMA/stream engine 对**留在 DRAM 内的 fp32 状态**做递推步（如 Gated DeltaNet 的 head step），状态不进 TMEM；DSTEP 是 STREAM 取固定描述符 `isa.gdn_desc` 的特例，语义与 VOP 序列 RDOT,MUL,SUB,MUL,OUTER,RDOT 逐位一致。能力位与回退规则见 [12-stream-dstep-caps](/concepts/12-stream-dstep-caps.md)。
+- **DSTEP（0x12）/STREAM（0x13）**：由 DMA/stream engine 对**留在 DRAM 内的 fp32 状态**做递推步（如 Gated DeltaNet 的 head step），状态不进 TMEM；DSTEP 是 STREAM 取固定描述符 `isa.gdn_desc` 的特例，语义与 VOP 序列 RDOT,MUL,SUB,MUL,OUTER,RDOT 逐位一致。能力位与回退规则见 [12-stream-dstep-caps](12-stream-dstep-caps.md)。
 - **GATHER（0x40）**：all-gather。所有 slice 必须以**相同的 dst、rows、cols、drs、seg** 执行；每片把自己的分片写入**所有片**的 TMEM，源区间与目的区间不得重叠（[isa.md L498-L505](https://github.com/FeSens/openTPU/blob/ffe997e9a8b8607b07b3d1bb3c1132db0faf044e/docs/isa.md#L498-L505)）。
-- **MM/QACT/QST** 三条承载矩阵乘与量化，字段众多（WF 权重格式、PAIR、RSC、CSCALE 等），分别在 [06-mm-and-mxu](/concepts/06-mm-and-mxu.md) 与 [08-quantization-unit](/concepts/08-quantization-unit.md) 展开。
+- **MM/QACT/QST** 三条承载矩阵乘与量化，字段众多（WF 权重格式、PAIR、RSC、CSCALE 等），分别在 [06-mm-and-mxu](06-mm-and-mxu.md) 与 [08-quantization-unit](08-quantization-unit.md) 展开。
 
 ## 相关概念
 
-- [sequencer：顺序派发、WIN=16 足迹窗口与 HALT CHAIN 常驻程序](/concepts/03-sequencer-and-chaining.md)
-- [MM 指令与四列脉动 MXU：48-bit 精确累加、epilogue 与 replay](/concepts/06-mm-and-mxu.md)
-- [VOP 向量指令：20 个功能码、四种广播与归约/OUTER/ARGMAX](/concepts/07-vop-vpu.md)
-- [STREAM/DSTEP 状态引擎、WAITW 轮询与 CAPS 能力位](/concepts/12-stream-dstep-caps.md)
-- [openTPU 事实登记表 F-001~F-123](/references/facts.md)
+- [sequencer：顺序派发、WIN=16 足迹窗口与 HALT CHAIN 常驻程序](03-sequencer-and-chaining.md)
+- [MM 指令与四列脉动 MXU：48-bit 精确累加、epilogue 与 replay](06-mm-and-mxu.md)
+- [VOP 向量指令：20 个功能码、四种广播与归约/OUTER/ARGMAX](07-vop-vpu.md)
+- [STREAM/DSTEP 状态引擎、WAITW 轮询与 CAPS 能力位](12-stream-dstep-caps.md)
+- [openTPU 事实登记表 F-001~F-123](../references/facts.md)

@@ -42,7 +42,7 @@ print(tiktoken.__version__)  # 0.14.0（F-002）
 
 ## 双入口选择编码
 
-加载一个编码对象有两种方式，对应两个不同的业务入口（详见 [05 注册表与模型映射](/concepts/05-registry-model.md)）：
+加载一个编码对象有两种方式，对应两个不同的业务入口（详见 [05 注册表与模型映射](05-registry-model.md)）：
 
 1. **按编码名**：`tiktoken.get_encoding(name)`（F-048）。编码名是底层、更可控的权威入口，如 `cl100k_base`、`o200k_base`。
 2. **按模型名**：`tiktoken.encoding_for_model(model)`（F-055）。返回 `get_encoding(encoding_name_for_model(model))`，根据模型名自动解析对应的编码名，如 `gpt-4o` 会解析到 `o200k_base`。
@@ -106,8 +106,8 @@ print(tiktoken.list_encoding_names())
 
 ## 相关概念
 
-- [00 整体架构](/concepts/00-overview.md)：双层架构与公开 API 全貌
-- [02 Encoding 对象核心 API](/concepts/02-encoding-api.md)：`encode`/`decode` 的全部变体与属性
-- [05 注册表与模型映射](/concepts/05-registry-model.md)：`get_encoding`/`encoding_for_model` 背后的实现
-- 事实来源：[Python 事实清单](/references/facts-python.md)、[Rust 事实清单](/references/facts-rust.md)
-- 信源登记：[源码根目录](/references/source.md)
+- [00 整体架构](00-overview.md)：双层架构与公开 API 全貌
+- [02 Encoding 对象核心 API](02-encoding-api.md)：`encode`/`decode` 的全部变体与属性
+- [05 注册表与模型映射](05-registry-model.md)：`get_encoding`/`encoding_for_model` 背后的实现
+- 事实来源：[Python 事实清单](../references/facts-python.md)、[Rust 事实清单](../references/facts-rust.md)
+- 信源登记：[源码根目录](../references/source.md)

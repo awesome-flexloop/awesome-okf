@@ -11,7 +11,7 @@ sources: [{ id: "rich", resource: "/references/rich.md", title: "Rich 仓库信�
 ---
 # rich 示例：Console.print 与标记语言样式
 
-> 概念入口：[Console 与渲染协议](/concepts/01-rich-console-and-protocol.md) · [Text 对象与标记语言](/concepts/02-rich-text-and-markup.md)
+> 概念入口：[Console 与渲染协议](../concepts/01-rich-console-and-protocol.md) · [Text 对象与标记语言](../concepts/02-rich-text-and-markup.md)
 
 ## 概述
 
@@ -79,7 +79,7 @@ print("from_color color:", s2.color, "bgcolor:", s2.bgcolor)
 
 ## 相关概念
 
-- Console 与渲染协议（`print`/`markup`/`highlight` 默认值来源）：[/concepts/01-rich-console-and-protocol.md](/concepts/01-rich-console-and-protocol.md)
-- Text 对象与标记语言（`markup.render` / `Span` 区间）：[/concepts/02-rich-text-and-markup.md](/concepts/02-rich-text-and-markup.md)
-- Style 系统与位掩码存储：[/concepts/03-rich-style-system.md](/concepts/03-rich-style-system.md)
-- 信源登记：[/references/rich.md](/references/rich.md)
+- Console 与渲染协议（`print`/`markup`/`highlight` 默认值来源）：[/concepts/01-rich-console-and-protocol.md](../concepts/01-rich-console-and-protocol.md)
+- Text 对象与标记语言（`markup.render` / `Span` 区间）：[/concepts/02-rich-text-and-markup.md](../concepts/02-rich-text-and-markup.md)
+- Style 系统与位掩码存储：[/concepts/03-rich-style-system.md](../concepts/03-rich-style-system.md)
+- 信源登记：[/references/rich.md](../references/rich.md)

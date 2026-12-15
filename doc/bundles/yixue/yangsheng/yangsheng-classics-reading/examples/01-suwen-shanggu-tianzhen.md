@@ -21,7 +21,7 @@ sources:
 
 《上古天真论》位列《素问》今通行本二十四卷之首，是全书开卷第一篇。全篇以黄帝与岐伯问答展开，借"上古之人"与"今时之人"的对照，立起中医养生的总纲。以下选取三段核心原文逐段对照：先列原文（公共领域古籍文本，通行本文字），再给白话解读与养生实践要点。版本与年代依据均见 [facts.md](../facts.md)。
 
-![上古田园山水间茅屋炊烟，田间劳作与山间舒展肢体的顺时生活，天人合一。](/_static/bundles/yixue/yangsheng/yangsheng-classics-reading/images/shanggu-harmony-nature.jpg)
+![上古田园山水间茅屋炊烟，田间劳作与山间舒展肢体的顺时生活，天人合一。](../../../../../_static/bundles/yixue/yangsheng/yangsheng-classics-reading/images/shanggu-harmony-nature.jpg)
 
 ## 选段一：养生的总纲
 

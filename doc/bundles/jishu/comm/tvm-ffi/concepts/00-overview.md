@@ -334,4 +334,4 @@ TVM_FFI_REGISTER_GLOBAL("mymatmul.cuda")
 
 ---
 
-上一章 [README](README.md) | 下一章 → [01-architecture.md](01-architecture.md)
+上一章 [README](../../../../../../README.md) | 下一章 → [01-architecture.md](01-architecture.md)

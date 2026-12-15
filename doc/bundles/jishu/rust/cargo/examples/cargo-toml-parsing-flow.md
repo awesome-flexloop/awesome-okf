@@ -29,7 +29,7 @@ File Overview 的坐标定义：
 - `Cargo.toml` — 每个包的清单；workspace 根或成员均有一份
 - `Cargo.lock` — 解析产物（走 `ops::resolve_ws` 变体载入 `resolver::Resolve`，不在本篇管线内）
 - `target/` — 由 `compiler::layout` 抽象（构建输出）
-- `$CARGO_HOME/registry/` — `index/`、`cache/*/*.crate`、`src/*/*`（下载侧，见[Sources 与 registry](/concepts/05-sources-registry.md)）
+- `$CARGO_HOME/registry/` — `index/`、`cache/*/*.crate`、`src/*/*`（下载侧，见[Sources 与 registry](../concepts/05-sources-registry.md)）
 
 ## 第 1 站：解析入口（src/workspace/parser.rs，F-cargo-077/078）
 
@@ -73,7 +73,7 @@ pub fn new(manifest: Manifest, manifest_path: &Path) -> Package  // package.rs:1
 
 ## 对照站：.cargo/config.toml 的另一条管线（F-cargo-041/048）
 
-配置文件走完全不同的两层反序列化（详见[GlobalContext 配置系统](/concepts/03-global-context-config.md)）：
+配置文件走完全不同的两层反序列化（详见[GlobalContext 配置系统](../concepts/03-global-context-config.md)）：
 
 | 维度 | Cargo.toml | .cargo/config.toml |
 |------|-----------|---------------------|
@@ -113,7 +113,7 @@ resolver 激活输入（F-cargo-062）──► Resolve 图 ──► Cargo.lock
 
 ## 相关概念
 
-- [Workspace 与 Package 模型](/concepts/02-workspace-package-model.md) — 本篇产物类型的完整定义
-- [GlobalContext 配置系统](/concepts/03-global-context-config.md) — 对照站的配置管线
-- [依赖解析 resolver](/concepts/04-dependency-resolver.md) — Summary 的下游
-- [cargo new 源码路径追踪](/examples/cargo-new-source-trace.md) — 产出清单文件的命令侧走读
+- [Workspace 与 Package 模型](../concepts/02-workspace-package-model.md) — 本篇产物类型的完整定义
+- [GlobalContext 配置系统](../concepts/03-global-context-config.md) — 对照站的配置管线
+- [依赖解析 resolver](../concepts/04-dependency-resolver.md) — Summary 的下游
+- [cargo new 源码路径追踪](cargo-new-source-trace.md) — 产出清单文件的命令侧走读

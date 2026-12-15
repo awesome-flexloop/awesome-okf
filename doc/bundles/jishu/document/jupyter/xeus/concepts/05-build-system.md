@@ -299,10 +299,10 @@ mounts:
 
 ## 相关API
 
-- [XeusAddon.post_build()](../references/python-addon-source.md#post_build-主流程)
+- [XeusAddon.post_build()](../references/python-addon-source.md#post-build)
 - [create_conda_environment()](../references/conda-env-source.md#create_conda_environment-函数)
 - [install_pip_packages()](../references/conda-env-source.md#install_pip_packages-函数)
-- [pack_prefix()](../references/python-addon-source.md#pack_prefix)
+- [pack_prefix()](../references/python-addon-source.md#pack-prefix)
 
 ## 相关概念
 

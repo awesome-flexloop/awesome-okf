@@ -52,7 +52,7 @@ sources:
 
 ## 4. 落地：平台 compliance 实现
 
-在 [apps/agent-monetize](../../../../../apps/agent-monetize/README.md) 参考平台中：
+在 [apps/agent-monetize](../../../../../../../../apps/agent-monetize/README.md) 参考平台中：
 
 - `compliance/policies.py`：红区 6 项禁行清单硬拦截（决策前过滤）；
 - `adapters/`：真实适配器默认关闭，需显式配置 + 合规确认双条件；

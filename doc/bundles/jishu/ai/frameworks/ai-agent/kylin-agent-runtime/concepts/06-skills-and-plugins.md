@@ -38,7 +38,7 @@ sources:
 | skill_preprocessing.py | `preprocess_skill_content`（:123） | 技能内容预处理：模板变量替换 + inline shell（内联 shell）片段执行 |
 | skill_utils.py | `parse_frontmatter`（:52）、`skill_matches_platform`（:92）、`get_all_skills_dirs`（:273）、`discover_all_skill_config_vars`（:366） | SKILL.md frontmatter（前言元数据块）解析、平台条件匹配、目录汇总、配置变量发现与命名空间处理 |
 
-`parse_frontmatter` 把 SKILL.md 顶部的元数据块与正文分离，`skill_matches_platform` 按元数据中的平台条件过滤——不匹配当前平台的技能不进入候选集；`discover_all_skill_config_vars` 让技能声明的变量能被统一收集与命名空间化（F-088）。技能对模型暴露为 `skills_list`/`skill_view`/`skill_manage` 等工具（F-050，注册点见 skills_tool 的 2 个 register 与 skill_manager 的 1 个 register，F-060），因此技能系统本身也复用 [04-tool-system](/concepts/04-tool-system.md) 的注册表，不另设调用通道。
+`parse_frontmatter` 把 SKILL.md 顶部的元数据块与正文分离，`skill_matches_platform` 按元数据中的平台条件过滤——不匹配当前平台的技能不进入候选集；`discover_all_skill_config_vars` 让技能声明的变量能被统一收集与命名空间化（F-088）。技能对模型暴露为 `skills_list`/`skill_view`/`skill_manage` 等工具（F-050，注册点见 skills_tool 的 2 个 register 与 skill_manager 的 1 个 register，F-060），因此技能系统本身也复用 [04-tool-system](04-tool-system.md) 的注册表，不另设调用通道。
 
 ## curator：LLM 评审与自动状态流转
 
@@ -50,7 +50,7 @@ sources:
 
 使用计数与策展状态在文件层分离：`.usage.json` 记录技能使用情况（带 `.usage.json.lock` 锁文件支持并发写），`.curator_state` 记录策展状态机数据，二者都是 `skills/` 树根的普通状态文件而非数据库——这与策展器"直接治理文件树"的模型一致，备份时整树快照即可同时保住状态（F-098/F-087）。
 
-curator 是洞察 I-4 所述三条自进化回路中治理强度最高的一条：评审由 LLM 执行，但状态流转规则化、变更前必快照、可暂停可回滚，自动化不脱离治理（I-4）。策展所需的模型调用走辅助 LLM 面 `call_llm`，见 [05-model-providers](/concepts/05-model-providers.md)。
+curator 是洞察 I-4 所述三条自进化回路中治理强度最高的一条：评审由 LLM 执行，但状态流转规则化、变更前必快照、可暂停可回滚，自动化不脱离治理（I-4）。策展所需的模型调用走辅助 LLM 面 `call_llm`，见 [05-model-providers](05-model-providers.md)。
 
 ## 技能与插件的边界
 
@@ -95,7 +95,7 @@ curator 是洞察 I-4 所述三条自进化回路中治理强度最高的一条�
 - **记忆后端 8 个**（`plugins/memory/`）：byterover、hindsight、holographic、honcho、mem0、openviking、retaindb、supermemory；
 - **Web 搜索后端 8 个**（`plugins/web/`）：brave_free、ddgs、exa、firecrawl、parallel、searxng、tavily、xai，每个后端目录含 `plugin.yaml`、`provider.py`、`__init__.py` 三件套（F-097）。
 
-记忆后端插件如何接入内核的 `MemoryProvider` 抽象与 `MemoryManager` 编排，见 [07-memory-and-context](/concepts/07-memory-and-context.md)。
+记忆后端插件如何接入内核的 `MemoryProvider` 抽象与 `MemoryManager` 编排，见 [07-memory-and-context](07-memory-and-context.md)。
 
 ## 四类能力 Provider 与 registry
 
@@ -114,16 +114,16 @@ curator 是洞察 I-4 所述三条自进化回路中治理强度最高的一条�
 
 符号层保留 Hermes 血缘的同时，技能/插件面有两处明确的麒麟增量（I-3）：
 
-- **kylin-cua 技能**：`skills/kylin-cua/` 提供桌面 CUA 配套技能，`skills/kylin-cua/version` 单行为 `0.9.8`（F-016，本批复核内容一致），与 [04-tool-system](/concepts/04-tool-system.md) 中 computer_use 工具的 `CuaDriverBackend` 配套；
+- **kylin-cua 技能**：`skills/kylin-cua/` 提供桌面 CUA 配套技能，`skills/kylin-cua/version` 单行为 `0.9.8`（F-016，本批复核内容一致），与 [04-tool-system](04-tool-system.md) 中 computer_use 工具的 `CuaDriverBackend` 配套；
 - **ukui-direct-control 技能**：`skills/ukui-direct-control/SKILL.md` 面向 UKUI（openKylin 桌面环境）的直接控制（F-098）；
 - 插件 entry-points 组名沿用 `hermes_agent.plugins`、环境变量沿用 `HERMES_BUNDLED_PLUGINS`，以降低与上游持续合并的成本（F-094/I-3）。
 
-品牌分发与代码符号的分层策略总览见 [00-overview](/concepts/00-overview.md)。
+品牌分发与代码符号的分层策略总览见 [00-overview](00-overview.md)。
 
 ## 相关概念
 
-- [04-tool-system](/concepts/04-tool-system.md)：技能以 skills_list/skill_view/skill_manage 工具形态挂入同一注册表
-- [05-model-providers](/concepts/05-model-providers.md)：curator 评审经 call_llm/PluginLlm 调用模型
-- [07-memory-and-context](/concepts/07-memory-and-context.md)：8 个记忆后端如何接入 MemoryProvider 体系
-- [00-overview](/concepts/00-overview.md)：openKylin 与 Hermes 的血缘、差异与 SIG 归属
+- [04-tool-system](04-tool-system.md)：技能以 skills_list/skill_view/skill_manage 工具形态挂入同一注册表
+- [05-model-providers](05-model-providers.md)：curator 评审经 call_llm/PluginLlm 调用模型
+- [07-memory-and-context](07-memory-and-context.md)：8 个记忆后端如何接入 MemoryProvider 体系
+- [00-overview](00-overview.md)：openKylin 与 Hermes 的血缘、差异与 SIG 归属
 - [hermes-agent 上游束](../../hermes-agent/index.md)：技能/插件机制的上游形态

@@ -62,7 +62,7 @@ export HOME_ASSISTANT_TOKEN="..."
 export APIARIO_API_KEY="..."   # model provider 示例
 ```
 
-> **安全原则**：密钥不进仓库、不进 plugin.yaml、不进 `~/.hermes/config.yaml`，一律用环境变量。SpecWeave 的 [数据安全规则](../../../../../../.agents/rules/README.md) 同样适用。
+> **安全原则**：密钥不进仓库、不进 plugin.yaml、不进 `~/.hermes/config.yaml`，一律用环境变量。SpecWeave 的 [数据安全规则](../../../../../../../../README.md) 同样适用。
 
 ## 5.6 project 插件权限开启
 

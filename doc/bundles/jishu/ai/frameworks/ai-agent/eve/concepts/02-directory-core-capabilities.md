@@ -181,4 +181,4 @@ export default defineSandbox({
 
 | 上一章 | 返回目录 | 下一章 |
 |--------|---------|--------|
-| ← [01 产品介绍与核心概念](01-product-intro.md) | [README](README.md) | → [03 生产级能力详解](03-production-capabilities.md) |
+| ← [01 产品介绍与核心概念](01-product-intro.md) | [README](../../../../../../../../README.md) | → [03 生产级能力详解](03-production-capabilities.md) |

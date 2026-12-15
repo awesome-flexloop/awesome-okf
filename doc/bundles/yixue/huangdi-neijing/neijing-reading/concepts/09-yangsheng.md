@@ -95,7 +95,7 @@ flowchart TB
 
 春柳、夏荷、秋枫、冬雪，一轴长卷而四时之景毕具，可与上表四气调神之法相发。
 
-![一轴含春柳、夏荷、秋枫、冬雪四季物候的山水长卷](/_static/bundles/yixue/huangdi-neijing/images/four-seasons.jpg)
+![一轴含春柳、夏荷、秋枫、冬雪四季物候的山水长卷](../../../../../_static/bundles/yixue/huangdi-neijing/images/four-seasons.jpg)
 
 ## 五、治未病：养生篇的方法论终点
 

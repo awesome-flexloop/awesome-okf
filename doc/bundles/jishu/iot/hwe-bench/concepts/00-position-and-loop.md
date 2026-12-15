@@ -45,13 +45,13 @@ README 开篇给出的机制是：每轮 agent 提出一个微架构假设，在
   严格 > 现任冠军 ?  -- 是 --> ff-only 合并；否 --> 丢弃 worktree
 ```
 
-七门顺序为 verilator lint→yosys 综合→bench make→cosim build→riscv-formal→Verilator/Python ISS 协同仿真→3-seed FPGA 加 CoreMark（F-001）。门的内部机制分别见概念 04-08，一轮的完整编排见[概念 02](/concepts/02-round-orchestration.md)。
+七门顺序为 verilator lint→yosys 综合→bench make→cosim build→riscv-formal→Verilator/Python ISS 协同仿真→3-seed FPGA 加 CoreMark（F-001）。门的内部机制分别见概念 04-08，一轮的完整编排见[概念 02](02-round-orchestration.md)。
 
 ## 作者报告的头条结果（先标口径）
 
 README 报告了产出 `cores/v1/` 的那次运行（F-003，作者报告）：73 个假设、9h51m wall-clock；fitness 从 301 iter/s（2.23 CoreMark/MHz）增至 577 iter/s（2.91 CoreMark/MHz），fitness +92%，比 VexRiscv 公布的 2.30 CoreMark/MHz 高 +26%，同时 LUT 少 40%（F-003）。
 
-这些数字全部是作者报告口径：来自作者在 README 与 `cores/v1/experiments/log.jsonl` 留存的单次运行，本束未复跑任何 EDA。README 的胜场表列了「10 个接受的胜场」，其中 0.0h 行是基线哨兵，真实架构胜场为 9 个（F-004）；该表只有 Δt/iter/s/CM/MHz/Fmax/假设名列，**没有 LUT 列**，同名博客表才额外含 LUT4 列（F-004）。日志的机械复算见[概念 11](/concepts/11-v1-evolution.md)，此处先预告：log.jsonl 共 74 行，即 73 个真假设加 1 行基线哨兵（F-097）。
+这些数字全部是作者报告口径：来自作者在 README 与 `cores/v1/experiments/log.jsonl` 留存的单次运行，本束未复跑任何 EDA。README 的胜场表列了「10 个接受的胜场」，其中 0.0h 行是基线哨兵，真实架构胜场为 9 个（F-004）；该表只有 Δt/iter/s/CM/MHz/Fmax/假设名列，**没有 LUT 列**，同名博客表才额外含 LUT4 列（F-004）。日志的机械复算见[概念 11](11-v1-evolution.md)，此处先预告：log.jsonl 共 74 行，即 73 个真假设加 1 行基线哨兵（F-097）。
 
 ## 论点：循环是大路货，活下来的是验证器
 
@@ -73,7 +73,7 @@ README 的核心论点逐字是："the loop isn't the moat — the loop is commo
 
 ## 相关概念
 
-- [假设即数据：JSON Schema、五类 hypothesis 与 ID 账本](/concepts/01-hypothesis-schema.md)
-- [一轮编排：N 槽锦标赛、四个角色与门的短路顺序](/concepts/02-round-orchestration.md)
-- [FPGA 门：3-seed 中位数、fitness 公式与反常量折叠夹具](/concepts/07-fpga-fitness.md)
-- [HWE Bench 事实登记表 F-001~F-126](/references/facts.md)
+- [假设即数据：JSON Schema、五类 hypothesis 与 ID 账本](01-hypothesis-schema.md)
+- [一轮编排：N 槽锦标赛、四个角色与门的短路顺序](02-round-orchestration.md)
+- [FPGA 门：3-seed 中位数、fitness 公式与反常量折叠夹具](07-fpga-fitness.md)
+- [HWE Bench 事实登记表 F-001~F-126](../references/facts.md)

@@ -23,7 +23,7 @@ stale_after: 2027-09-02
 | 合练 | 10 分钟 | ①分排 2 遍：用柯尔文手型对音准；②起立合排：给 2/4 或 3/4 拍指挥图式，起拍“呼吸—提起—落下”，收拍“点—反弹—停”，左手给渐强渐弱与声部进入 | 分排时边唱边做手型；合排时双手自然下垂、眼看指挥，按预示拍整齐起收 | 分排柯尔文、合排指挥（[04 篇第六节](../concepts/04-conducting-basics.md)）；两环节严格分开，同一拍内不既换手型又走轨迹 |
 | 小结 | 5 分钟 | 抽 2–3 名学生“想手势唱”（不动手、脑中想手型再唱）；齐唱一遍全曲；布置回家 5 分钟练习 | 个别学生展示，其余学生听辨并指出对错；全体齐唱收尾 | 内化检验（[06 篇序列四](../concepts/06-teaching-sequence.md)）；不做新内容 |
 
-![儿童视唱集体课中老师与孩子们一起抬手做手势](/_static/bundles/yishu/vocal/gesture-vocal-pedagogy/images/child-class-gestures.jpg)
+![儿童视唱集体课中老师与孩子们一起抬手做手势](../../../../../_static/bundles/yishu/vocal/gesture-vocal-pedagogy/images/child-class-gestures.jpg)
 
 > 图为课堂氛围示意；课的流程、手势用法与安全约定以本文表格和步骤为准。
 

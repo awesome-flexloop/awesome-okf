@@ -196,4 +196,4 @@ flowchart TB
 
 ---
 
-← [上一章：CLI 完整命令参考](03-cli-reference.md) | [返回目录](README.md) | [下一章：文件系统互操作](05-filesystem-interop.md) →
+← [上一章：CLI 完整命令参考](03-cli-reference.md) | [返回目录](../../../../../../README.md) | [下一章：文件系统互操作](05-filesystem-interop.md) →

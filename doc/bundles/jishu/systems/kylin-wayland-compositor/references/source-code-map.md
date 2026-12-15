@@ -63,31 +63,31 @@ https://gitee.com/openkylin/kylin-wayland-compositor/blob/4df656222427f3cd0101e4
 
 | 目录/文件 | 角色 | 对应概念文档 |
 |---|---|---|
-| `src/main.c`、`src/server.c` | 进程入口与 server 装配（292/432 行） | [03 启动与总体架构](/concepts/03-startup-architecture.md) |
-| `src/backend/`（34 C/H） | wlroots 后端：drm/fbdev/session(logind)/libinput/eis | [04 后端层](/concepts/04-backends.md) |
-| `src/render/`（26） | renderer/allocator/EGL/pixman/pass/drm_syncobj | [05 渲染体系](/concepts/05-rendering.md) |
-| `src/scene/`（17） | 场景树、surface、xdg_shell、装饰与图形节点 | [06 场景图](/concepts/06-scene-graph.md) |
-| `src/output/`（13） | 输出发现/配置/热插拔/五套输出协议 | [07 输出管理](/concepts/07-output-management.md) |
-| `src/input/`（35） | seat/键盘/指针/触摸/平板/手势/IME/binding | [08 输入系统](/concepts/08-input.md) |
-| `src/view/`（42，含 tile/） | view 状态机、workspace、窗口菜单、各家 shell | [09 视图与工作区](/concepts/09-view-workspace.md) |
-| `src/widget/`（4）、`src/theme/`（5）、`src/util/`（24） | 菜单 widget、主题、基础设施（SPSC 队列等） | [08](/concepts/08-input.md)/[09](/concepts/09-view-workspace.md) |
-| `src/effect/`（41 C/H + 14 shader） | 特效框架与 40 个内置特效 | [10 特效框架](/concepts/10-effects-framework.md) |
-| `src/plugin/`（9 文件） | 动态插件加载器与唯一 security 示例插件 | [11 插件系统](/concepts/11-plugin-system.md) |
-| `src/security/`（6）、`src/config/`（9）、`src/painter/`（4） | 内置安全四层、配置适配、CPU 绘图 | [14 安全与门户](/concepts/14-security-portal.md)/[01 构建运行](/concepts/01-build-run.md)/[05 渲染](/concepts/05-rendering.md) |
-| `src/xwayland/`（16） | rootless XWayland 与 xwm | [13 XWayland](/concepts/13-xwayland.md) |
-| `protocols/`（34 XML） | 六族协议定义与 wayland-scanner 生成 | [12 协议全景](/concepts/12-protocols.md) |
-| `libkywc/`（17 C/H） | 进程外稳定客户端库（capture/stream/thumbnail/toplevel/workspace） | [15 libkywc 客户端生态](/concepts/15-libkywc-clients.md) |
-| `portal/`（14 C/H + data） | xdg-desktop-portal-wlcom（5 个 impl 接口） | [14 安全与门户](/concepts/14-security-portal.md) |
-| `examples/`（34 文件） | 插件示例、wlu 工具库、QML 缩略图 GUI、9 个独立示例 | [examples/](/examples/index.md) |
-| `data/`、`debian/`、`tools/`、`po/` | systemd/udev/桌面入口、5 个二进制包、wlcctrl/wldialog/放大镜、i18n | [01 构建运行](/concepts/01-build-run.md)/[15 客户端生态](/concepts/15-libkywc-clients.md) |
+| `src/main.c`、`src/server.c` | 进程入口与 server 装配（292/432 行） | [03 启动与总体架构](../concepts/03-startup-architecture.md) |
+| `src/backend/`（34 C/H） | wlroots 后端：drm/fbdev/session(logind)/libinput/eis | [04 后端层](../concepts/04-backends.md) |
+| `src/render/`（26） | renderer/allocator/EGL/pixman/pass/drm_syncobj | [05 渲染体系](../concepts/05-rendering.md) |
+| `src/scene/`（17） | 场景树、surface、xdg_shell、装饰与图形节点 | [06 场景图](../concepts/06-scene-graph.md) |
+| `src/output/`（13） | 输出发现/配置/热插拔/五套输出协议 | [07 输出管理](../concepts/07-output-management.md) |
+| `src/input/`（35） | seat/键盘/指针/触摸/平板/手势/IME/binding | [08 输入系统](../concepts/08-input.md) |
+| `src/view/`（42，含 tile/） | view 状态机、workspace、窗口菜单、各家 shell | [09 视图与工作区](../concepts/09-view-workspace.md) |
+| `src/widget/`（4）、`src/theme/`（5）、`src/util/`（24） | 菜单 widget、主题、基础设施（SPSC 队列等） | [08](../concepts/08-input.md)/[09](../concepts/09-view-workspace.md) |
+| `src/effect/`（41 C/H + 14 shader） | 特效框架与 40 个内置特效 | [10 特效框架](../concepts/10-effects-framework.md) |
+| `src/plugin/`（9 文件） | 动态插件加载器与唯一 security 示例插件 | [11 插件系统](../concepts/11-plugin-system.md) |
+| `src/security/`（6）、`src/config/`（9）、`src/painter/`（4） | 内置安全四层、配置适配、CPU 绘图 | [14 安全与门户](../concepts/14-security-portal.md)/[01 构建运行](../concepts/01-build-run.md)/[05 渲染](../concepts/05-rendering.md) |
+| `src/xwayland/`（16） | rootless XWayland 与 xwm | [13 XWayland](../concepts/13-xwayland.md) |
+| `protocols/`（34 XML） | 六族协议定义与 wayland-scanner 生成 | [12 协议全景](../concepts/12-protocols.md) |
+| `libkywc/`（17 C/H） | 进程外稳定客户端库（capture/stream/thumbnail/toplevel/workspace） | [15 libkywc 客户端生态](../concepts/15-libkywc-clients.md) |
+| `portal/`（14 C/H + data） | xdg-desktop-portal-wlcom（5 个 impl 接口） | [14 安全与门户](../concepts/14-security-portal.md) |
+| `examples/`（34 文件） | 插件示例、wlu 工具库、QML 缩略图 GUI、9 个独立示例 | [examples/](../examples/index.md) |
+| `data/`、`debian/`、`tools/`、`po/` | systemd/udev/桌面入口、5 个二进制包、wlcctrl/wldialog/放大镜、i18n | [01 构建运行](../concepts/01-build-run.md)/[15 客户端生态](../concepts/15-libkywc-clients.md) |
 
 ## 证据边界
 
 - 本束为**静态源码学习**：未在 openKylin/DRM 环境构建运行该提交、未执行其测试、未验证渲染效果与性能数字；README/docs/PROTOCOLS 的自陈能力一律按「项目文档口径」标注。
-- `wlr_*`、`libinput_*`、`xkb_*` 等为外部库符号，事实只记录 kywc 调用点；外部库行为以 wlroots 0.17 系列公开 API 为准，受 [架构洞察 I-2](/references/insights.md) 所述 openKylin 补丁后缀约束。
+- `wlr_*`、`libinput_*`、`xkb_*` 等为外部库符号，事实只记录 kywc 调用点；外部库行为以 wlroots 0.17 系列公开 API 为准，受 [架构洞察 I-2](insights.md) 所述 openKylin 补丁后缀约束。
 
 ## 相关概念
 
-- [项目文档信源登记](/references/project-docs.md)
-- [架构洞察与知识地图](/references/insights.md)
-- [项目全景与学习路径](/concepts/00-overview.md)
+- [项目文档信源登记](project-docs.md)
+- [架构洞察与知识地图](insights.md)
+- [项目全景与学习路径](../concepts/00-overview.md)

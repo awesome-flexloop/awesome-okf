@@ -15,7 +15,7 @@ sources:
 
 # 示例：网关服务化与 Cron 定时作业
 
-> 前置阅读：[08-gateway-and-cron](/concepts/08-gateway-and-cron.md)（GatewayRunner 生命周期、平台双轨制、会话存储与函数式调度的设计原理）。本篇只讲操作面。
+> 前置阅读：[08-gateway-and-cron](../concepts/08-gateway-and-cron.md)（GatewayRunner 生命周期、平台双轨制、会话存储与函数式调度的设计原理）。本篇只讲操作面。
 
 ## 一、用 systemd 用户服务管理网关（Linux）
 
@@ -143,6 +143,6 @@ job = create_job(
 
 ## 相关概念
 
-- [08-gateway-and-cron](/concepts/08-gateway-and-cron.md)：设计原理——GatewayRunner、会话三件套、22/21/32 平台口径。
-- [示例 01：安装、初始化与首次运行](/examples/01-install-setup-first-run.md)：安装与 setup 前置步骤。
-- [09-acp-mcp-protocols](/concepts/09-acp-mcp-protocols.md)：MCP 可读取网关会话与审批事件。
+- [08-gateway-and-cron](../concepts/08-gateway-and-cron.md)：设计原理——GatewayRunner、会话三件套、22/21/32 平台口径。
+- [示例 01：安装、初始化与首次运行](01-install-setup-first-run.md)：安装与 setup 前置步骤。
+- [09-acp-mcp-protocols](../concepts/09-acp-mcp-protocols.md)：MCP 可读取网关会话与审批事件。

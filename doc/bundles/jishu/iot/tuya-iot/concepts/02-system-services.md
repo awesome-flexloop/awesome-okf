@@ -329,8 +329,8 @@ TAL 文件系统提供 POSIX 风格的文件和目录操作：
 
 ## 相关概念
 
-- [TAL 抽象层架构](/concepts/01-tal-architecture.md)
-- [网络栈](/concepts/03-network-stack.md)
-- [安全与 KV 存储](/concepts/04-security-kv.md)
-- [构建系统](/concepts/06-build-system.md)
-- [TuyaOpen 固件快速入门](/examples/firmware-quickstart.md)
+- [TAL 抽象层架构](01-tal-architecture.md)
+- [网络栈](03-network-stack.md)
+- [安全与 KV 存储](04-security-kv.md)
+- [构建系统](06-build-system.md)
+- [TuyaOpen 固件快速入门](../examples/firmware-quickstart.md)

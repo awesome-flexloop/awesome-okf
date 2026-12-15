@@ -257,6 +257,6 @@ skill-update / new-skill → project-rule → personal-rule
 
 ## 相关概念
 
-- [插件架构（plugin.json/hooks/commands）](/concepts/05-plugin-architecture.md)
-- [Skill 脚本工具模式](/concepts/10-skill-tooling-scripts.md)
-- [多工具兼容与集成模式](/concepts/11-integration-patterns.md)
+- [插件架构（plugin.json/hooks/commands）](05-plugin-architecture.md)
+- [Skill 脚本工具模式](10-skill-tooling-scripts.md)
+- [多工具兼容与集成模式](11-integration-patterns.md)

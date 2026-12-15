@@ -15,7 +15,7 @@ sources:
 
 # dolt-mcp 部署与配置
 
-> 本文覆盖 dolt-mcp 的启动参数、环境变量与部署形态。对应 [F-020~F-035、F-080~F-085](/references/source.md)。
+> 本文覆盖 dolt-mcp 的启动参数、环境变量与部署形态。对应 [F-020~F-035、F-080~F-085](../references/source.md)。
 
 ## 两种传输模式
 
@@ -194,7 +194,7 @@ Docker 官方 compose 示例同时起 dolt-mcp-server 与 dolt-sql-server，并�
 
 ## 相关概念
 
-* [架构分层](/concepts/01-architecture.md)
-* [工具全景](/concepts/03-tools-overview.md)
-* [DoltLite 内嵌模式](/concepts/06-doltlite-mode.md)
+* [架构分层](01-architecture.md)
+* [工具全景](03-tools-overview.md)
+* [DoltLite 内嵌模式](06-doltlite-mode.md)
 * 实操见 [examples/00-query-and-exec](../examples/00-query-and-exec.md)

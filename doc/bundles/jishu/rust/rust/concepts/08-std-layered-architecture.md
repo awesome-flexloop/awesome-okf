@@ -88,7 +88,7 @@ std 内部对平台的处理呈三层：
 
 ## 相关概念
 
-- [简介与仓库导航](/concepts/00-intro-repo-navigation.md) — library workspace 在仓库三层地图中的位置
-- [rustdoc 与工具链](/concepts/10-rustdoc-toolchain.md) — std 文档由 rustdoc-js-std 等套件守护
-- [std 模块结构剖析](/examples/std-module-anatomy.md) — 沿本篇架构做逐模块走读
-- [标准库信源登记](/references/std-source-map.md) — 全部 23 目录与关键文件坐标
+- [简介与仓库导航](00-intro-repo-navigation.md) — library workspace 在仓库三层地图中的位置
+- [rustdoc 与工具链](10-rustdoc-toolchain.md) — std 文档由 rustdoc-js-std 等套件守护
+- [std 模块结构剖析](../examples/std-module-anatomy.md) — 沿本篇架构做逐模块走读
+- [标准库信源登记](../references/std-source-map.md) — 全部 23 目录与关键文件坐标

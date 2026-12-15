@@ -50,7 +50,7 @@ AbsTaskReranking.evaluate = evaluate
 - **Retrieval**：13 个 `AbsTaskRetrieval` 子类，六个领域（Books、Finance、Law、Others、Paper、Wiki）中英双向 + Qas En2Zh，`main_score='ndcg_at_3'`（F-bc-033）；
 - **Reranking**：4 个 `AbsTaskReranking` 子类（T2/MMarco × Zh2En/En2Zh），`main_score='map'`（F-bc-034）。
 
-任务族详情见 [/concepts/03-query-instruction.md](/concepts/03-query-instruction.md)。
+任务族详情见 [/concepts/03-query-instruction.md](03-query-instruction.md)。
 
 ## YDDRESModel：MTEB 检索任务适配层
 
@@ -64,7 +64,7 @@ AbsTaskReranking.evaluate = evaluate
 
 ## 评测入口与版本
 
-README 声明 MTEB 评测要求 `mteb==1.1.1`（F-bc-031）。`BCEmbedding/evaluation/` 下的 `eval_mteb`、`eval_rag` 为评测入口脚本，R 阶段仅登记其存在、未逐行采集（详见 [/references/facts.md](/references/facts.md)「存疑与说明」）。RAG 评测要求 `transformers==4.36.0` 与 `llama-index==0.9.22`（F-bc-031）。
+README 声明 MTEB 评测要求 `mteb==1.1.1`（F-bc-031）。`BCEmbedding/evaluation/` 下的 `eval_mteb`、`eval_rag` 为评测入口脚本，R 阶段仅登记其存在、未逐行采集（详见 [/references/facts.md](../references/facts.md)「存疑与说明」）。RAG 评测要求 `transformers==4.36.0` 与 `llama-index==0.9.22`（F-bc-031）。
 
 ## 注意事项
 
@@ -75,5 +75,5 @@ README 声明 MTEB 评测要求 `mteb==1.1.1`（F-bc-031）。`BCEmbedding/evalu
 
 ## 相关概念
 
-- [/concepts/03-query-instruction.md](/concepts/03-query-instruction.md) — 任务族与指令字典
-- [/concepts/01-embedding-model.md](/concepts/01-embedding-model.md) — encode 数据流（YDDRESModel 的底层）
+- [/concepts/03-query-instruction.md](03-query-instruction.md) — 任务族与指令字典
+- [/concepts/01-embedding-model.md](01-embedding-model.md) — encode 数据流（YDDRESModel 的底层）

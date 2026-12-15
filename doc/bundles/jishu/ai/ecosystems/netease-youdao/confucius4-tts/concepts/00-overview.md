@@ -43,7 +43,7 @@ setup.py 要求 Python `>=3.10`，并对 transformers 施加窄版本约束 `>=4
             mel → 22050 Hz 波形
 ```
 
-段内调用链在 `_synth_segment` 中清晰可见：`t2s_model.generate(..., return_latent=True)` → `s2a_model.inference(...)` → `bigvgan(mel)`，输出再经 cross_fade 与 edge_fade 拼接（F-c4t-010）。三段构件各司其职、可独立替换——T2S 是纯文本生成问题，S2A 是固定条件的回归问题，声码器是确定性上采样——段间契约仅为语义 token 序列与 mel 帧序列。详见 [03 flow matching 与 DiT 估计器](/concepts/03-flow-matching.md) 与 [04 声码器与 BigVGAN 集成](/concepts/04-bigvgan-vocoder.md)。
+段内调用链在 `_synth_segment` 中清晰可见：`t2s_model.generate(..., return_latent=True)` → `s2a_model.inference(...)` → `bigvgan(mel)`，输出再经 cross_fade 与 edge_fade 拼接（F-c4t-010）。三段构件各司其职、可独立替换——T2S 是纯文本生成问题，S2A 是固定条件的回归问题，声码器是确定性上采样——段间契约仅为语义 token 序列与 mel 帧序列。详见 [03 flow matching 与 DiT 估计器](03-flow-matching.md) 与 [04 声码器与 BigVGAN 集成](04-bigvgan-vocoder.md)。
 
 ## 推理入口：ConfuciusTTS（HF 后端）
 
@@ -87,13 +87,13 @@ inference_config.yaml 分四段（F-c4t-060~062）：
 
 ## 四条使用路径
 
-README 用法段落同时给出四条入口（F-c4t-063）：example.py（HF 后端非流式，F-c4t-011）、vLLM 示例（异步 + 流式）、webui.py（Gradio，默认 7860 端口）、server.py（FastAPI，默认 8000 端口，含 /api/tts 与 /api/tts/stream）。双后端的分治关系详见 [05 vLLM 加速路径与服务化](/concepts/05-vllm-serving.md)。
+README 用法段落同时给出四条入口（F-c4t-063）：example.py（HF 后端非流式，F-c4t-011）、vLLM 示例（异步 + 流式）、webui.py（Gradio，默认 7860 端口）、server.py（FastAPI，默认 8000 端口，含 /api/tts 与 /api/tts/stream）。双后端的分治关系详见 [05 vLLM 加速路径与服务化](05-vllm-serving.md)。
 
 ## 相关概念
 
-- [01 条件化机制：prompt 掩码、说话人与风格嵌入](/concepts/01-conditioning.md)
-- [02 长度调节与时长启发式](/concepts/02-length-regulation.md)
-- [03 声学生成：flow matching 与 DiT 估计器](/concepts/03-flow-matching.md)
-- [04 声码器与 BigVGAN 集成](/concepts/04-bigvgan-vocoder.md)
-- [05 vLLM 加速路径与服务化](/concepts/05-vllm-serving.md)
-- [06 两阶段训练与微调体系](/concepts/06-training.md)
+- [01 条件化机制：prompt 掩码、说话人与风格嵌入](01-conditioning.md)
+- [02 长度调节与时长启发式](02-length-regulation.md)
+- [03 声学生成：flow matching 与 DiT 估计器](03-flow-matching.md)
+- [04 声码器与 BigVGAN 集成](04-bigvgan-vocoder.md)
+- [05 vLLM 加速路径与服务化](05-vllm-serving.md)
+- [06 两阶段训练与微调体系](06-training.md)

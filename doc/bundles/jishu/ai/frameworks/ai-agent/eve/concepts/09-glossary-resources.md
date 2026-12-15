@@ -77,11 +77,11 @@ generated: { by: process:learning-to-okf-migration, at: 2026-09-02 }
 
 - 上级索引：[`../README.md`](../../README.md)（03-agent-platforms-tools 生态调研）
 - 同类 Agent 框架/平台 Wiki：
-  - [`../orca-wiki/README.md`](../orca-wiki/README.md)（Orca 多代理编排器）
-  - [`../../01-domestic-platforms/volcengine-agentkit-wiki/README.md`](../../01-domestic-platforms/volcengine-agentkit-wiki/README.md)（火山引擎 AgentKit 企业级 AI Agent 基础设施）
+  - [`../orca-wiki/README.md`](../../../../../../../../README.md)（Orca 多代理编排器）
+  - [`../../01-domestic-platforms/volcengine-agentkit-wiki/README.md`](../../../../../../../../README.md)（火山引擎 AgentKit 企业级 AI Agent 基础设施）
 
 ---
 
 | 上一章 | 返回目录 |
 |--------|---------|
-| ← [08 FAQ 与适用范围](08-faq.md) | [README](README.md) |
+| ← [08 FAQ 与适用范围](08-faq.md) | [README](../../../../../../../../README.md) |

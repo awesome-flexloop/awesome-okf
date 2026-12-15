@@ -168,7 +168,7 @@ server.run_in_session(request: Action)         server.py:137
 
 ## 相关概念
 
-- [架构分层](/concepts/01-architecture.md)
-- [会话模型](/concepts/02-session-model.md)
-- [配置与扩展](/concepts/06-configuration-and-extension.md)
-- [源码信源登记](/references/source-code-map.md)
+- [架构分层](01-architecture.md)
+- [会话模型](02-session-model.md)
+- [配置与扩展](06-configuration-and-extension.md)
+- [源码信源登记](../references/source-code-map.md)

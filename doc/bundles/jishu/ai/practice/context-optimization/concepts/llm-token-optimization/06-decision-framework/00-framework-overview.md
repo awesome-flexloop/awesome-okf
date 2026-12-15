@@ -44,14 +44,14 @@ sources:
 **典型案例参考**：GitHub Copilot、Cursor（46.9%MCP场景节省）
 
 ### 📚 场景3：RAG知识库系统开发者
-**起点**：[01-decision-tree.md RAG知识库场景](01-decision-tree.md#rag知识库场景)
+**起点**：[01-decision-tree.md RAG知识库场景](01-decision-tree.md#rag)
 **核心模式**：渐进式优化模式 + 按需加载模式
 **必做Checklist**：P0全部 + P1全部
 **预期收益**：分块阶段~90%，检索阶段70-85%
 **典型案例参考**：Yellow.ai W-RAC（分块成本降低一个数量级）
 
 ### 🤖 场景4：Agent/智能体框架开发者
-**起点**：[01-decision-tree.md Agent智能体场景](01-decision-tree.md#agent智能体场景)
+**起点**：[01-decision-tree.md Agent智能体场景](01-decision-tree.md#agent)
 **核心模式**：渐进式优化模式 + 分层缓存模式 + 质量-成本动态平衡模式
 **必做Checklist**：全部P0 + P1 + P2长期优化
 **预期收益**：70-87%成本降低

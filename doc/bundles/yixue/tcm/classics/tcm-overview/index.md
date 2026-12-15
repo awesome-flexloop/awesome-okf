@@ -22,7 +22,7 @@ okf_version: "0.2"
 
 *下图为典籍总览束意象：*
 
-![典籍总览束封面：书案上并排陈列的四部素面典籍](/_static/bundles/yixue/tcm/classics/tcm-overview/images/tcm-overview-cover.jpg)
+![典籍总览束封面：书案上并排陈列的四部素面典籍](../../../../../_static/bundles/yixue/tcm/classics/tcm-overview/images/tcm-overview-cover.jpg)
 
 ## 📚 快速导航
 

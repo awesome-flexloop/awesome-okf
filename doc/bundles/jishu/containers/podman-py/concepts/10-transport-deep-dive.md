@@ -74,7 +74,7 @@ flowchart TD
 
 - [tlsconfig.py](https://github.com/containers/podman-py/blob/v5.8.0/podman/tlsconfig.py) 的 `TLSConfig` docstring 直白写明 **"Provided for compatibility, currently ignored."**：`__init__(*args, **kwargs)` 空实现，文档列出 client_cert/ca_cert/verify/ssl_version/assert_hostname 等 docker-py 风格参数但不生效；`configure_client` 是 no-op，源码 TODO 注明未来或并入 SSHAdapter。
 - 真正影响加密的只有每请求的 `verify`（透传 requests，且参与 scheme 选择）。生产环境对 TCP/TLS 端点的证书需求不能依赖 TLSConfig 对象表达。
-- SSH 传输的主机密钥校验、身份文件（`identity`）与隧道轮询机制在 [01 连接配置](01-connection.md) 与 [api-source 信源](/references/api-source.md) S-1~S-8 已完整登记，本文不重复。
+- SSH 传输的主机密钥校验、身份文件（`identity`）与隧道轮询机制在 [01 连接配置](01-connection.md) 与 [api-source 信源](../references/api-source.md) S-1~S-8 已完整登记，本文不重复。
 
 ## 10.4 libpod / 兼容双前缀
 
@@ -160,4 +160,4 @@ APIClient 构造后持有两个路径前缀：
 - [02 - 资源管理器架构](02-managers.md)：Manager 如何拿到 APIClient（`.api` 窄化）
 - [05 - 高级资源、异常体系与工程治理](05-advanced.md)：8 类异常继承全景
 - [08 - 事件与三套流协议](08-events-and-streams.md)：UDS 裸连接劫持为何止于 SSH 边界
-- [信源登记：vendor 全量源码地图](/references/source-code-map.md)
+- [信源登记：vendor 全量源码地图](../references/source-code-map.md)

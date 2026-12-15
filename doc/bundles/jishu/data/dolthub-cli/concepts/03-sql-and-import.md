@@ -15,7 +15,7 @@ sources:
 
 # SQL 查询与表导入
 
-> 本文档拆解 `dh sql`（读/写查询）与 `dh table import`（分片上传 + 异步导入）两条核心数据链路。对应 [F-047~F-057](/references/source.md)。
+> 本文档拆解 `dh sql`（读/写查询）与 `dh table import`（分片上传 + 异步导入）两条核心数据链路。对应 [F-047~F-057](../references/source.md)。
 
 `dh` 的两条"数据主链路"体现了 DoltHub 云 API 的设计哲学：**读同步、写异步、重操作分片上传**。
 
@@ -69,5 +69,5 @@ dh sql --write --db OWNER/DATABASE --branch main \
 
 ## 相关概念
 
-* [结构化输出与异步操作](/concepts/05-output-and-operations.md)
-* [仓库协作操作](/concepts/04-repository-operations.md)
+* [结构化输出与异步操作](05-output-and-operations.md)
+* [仓库协作操作](04-repository-operations.md)

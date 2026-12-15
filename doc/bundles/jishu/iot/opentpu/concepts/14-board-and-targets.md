@@ -23,7 +23,7 @@ sources:
 
 ## 一张真实的 PCIe 卡与四个构建目标
 
-openTPU 不是只在模拟器里跑的设计：生产目标是浪潮 **YPCB-00338** 卡，位流经 Vivado 生成、JTAG 烧录，主机经 XDMA PCIe 驱动。同时仓库用一份 `targets/*.toml` 体系把同一份 RTL 对四个目标构建：在产的 ypcb-00338、bring-up 中的 bcu1525，以及两个 NanGate45 ASIC 点（后者见 [ASIC 路径](/concepts/15-asic-nangate45.md)）。本篇只做静态源码与文档阅读，未构建位流、未使用 FPGA。
+openTPU 不是只在模拟器里跑的设计：生产目标是浪潮 **YPCB-00338** 卡，位流经 Vivado 生成、JTAG 烧录，主机经 XDMA PCIe 驱动。同时仓库用一份 `targets/*.toml` 体系把同一份 RTL 对四个目标构建：在产的 ypcb-00338、bring-up 中的 bcu1525，以及两个 NanGate45 ASIC 点（后者见 [ASIC 路径](15-asic-nangate45.md)）。本篇只做静态源码与文档阅读，未构建位流、未使用 FPGA。
 
 ## YPCB-00338：规格全表
 
@@ -78,8 +78,8 @@ openTPU 不是只在模拟器里跑的设计：生产目标是浪潮 **YPCB-0033
 
 ## 相关概念
 
-- [ASIC 路径：NanGate45 + OpenROAD 流程与 PPA 数字](/concepts/15-asic-nangate45.md)
-- [位精确验证体系：validate 四行表、KL 判据与 78 文件测试金字塔](/concepts/16-verification-system.md)
-- [sequencer：顺序派发、WIN=16 足迹窗口与 HALT CHAIN 常驻程序](/concepts/03-sequencer-and-chaining.md)
-- [主机软件栈：chat/serve、卡上批量与 MoE 专家流 offload](/concepts/13-host-stack-serve-moe.md)
-- [openTPU 事实登记表 F-001~F-123](/references/facts.md)
+- [ASIC 路径：NanGate45 + OpenROAD 流程与 PPA 数字](15-asic-nangate45.md)
+- [位精确验证体系：validate 四行表、KL 判据与 78 文件测试金字塔](16-verification-system.md)
+- [sequencer：顺序派发、WIN=16 足迹窗口与 HALT CHAIN 常驻程序](03-sequencer-and-chaining.md)
+- [主机软件栈：chat/serve、卡上批量与 MoE 专家流 offload](13-host-stack-serve-moe.md)
+- [openTPU 事实登记表 F-001~F-123](../references/facts.md)

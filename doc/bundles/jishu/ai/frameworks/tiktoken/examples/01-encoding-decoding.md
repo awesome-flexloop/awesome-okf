@@ -165,5 +165,5 @@ print("全部断言通过")
 ## 延伸阅读
 
 - [模型映射与 token 计数示例](02-model-token-counting.md)：`encoding_for_model` / `encoding_name_for_model` 与 token 计数实践。
-- [Registry 与 Model 映射](/concepts/05-registry-model.md)：`get_encoding` 惰性构造、`MODEL_TO_ENCODING` 前缀匹配机制。
-- [OpenAI 词汇表](/concepts/07-openai-vocabularies.md)：`o200k_base`、`cl100k_base` 等词汇表的构造与 `pat_str` 正则。
+- [Registry 与 Model 映射](../concepts/05-registry-model.md)：`get_encoding` 惰性构造、`MODEL_TO_ENCODING` 前缀匹配机制。
+- [OpenAI 词汇表](../concepts/07-openai-vocabularies.md)：`o200k_base`、`cl100k_base` 等词汇表的构造与 `pat_str` 正则。

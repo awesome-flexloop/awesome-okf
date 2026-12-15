@@ -135,6 +135,6 @@ Agent Skills 将软件开发生命周期划分为 **Define（定义）→ Plan�
 
 ## 相关概念
 
-- [/concepts/01-progressive-disclosure.md](/concepts/01-progressive-disclosure.md) —— 开放标准的加载机制（本案例技能库所遵循的格式基础）
-- [/concepts/10-google-engineering-culture.md](/concepts/10-google-engineering-culture.md) —— 案例中引用的 Google 工程文化术语详解
-- [/references/osmani-extended-resources.md](/references/osmani-extended-resources.md) —— 案例相关的延伸学习资源
+- [/concepts/01-progressive-disclosure.md](01-progressive-disclosure.md) —— 开放标准的加载机制（本案例技能库所遵循的格式基础）
+- [/concepts/10-google-engineering-culture.md](10-google-engineering-culture.md) —— 案例中引用的 Google 工程文化术语详解
+- [/references/osmani-extended-resources.md](../references/osmani-extended-resources.md) —— 案例相关的延伸学习资源

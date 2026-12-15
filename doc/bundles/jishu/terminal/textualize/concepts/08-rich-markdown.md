@@ -128,4 +128,4 @@ for token in tokens:
 - 元素对象栈与 StyleStack 的进出栈语义复用：[/concepts/03-rich-style-system.md](03-rich-style-system.md)
 - 代码块与行内代码的高亮依托高亮器体系：[/concepts/04-rich-highlighters.md](04-rich-highlighters.md)
 - Console 如何消费 `__rich_console__` 渲染结果：[/concepts/01-rich-console-and-protocol.md](01-rich-console-and-protocol.md)
-- 信源登记：[/references/rich.md](/references/rich.md)
+- 信源登记：[/references/rich.md](../references/rich.md)

@@ -164,4 +164,4 @@ LLaMA-Factory 是一站式大模型微调框架，支持：
 
 - 前置：[大模型架构深入](llm-architecture.md)
 - 部署：[量化推理与服务部署](inference-deployment.md)——量化是 QLoRA 和推理部署的共同技术
-- 示例代码：[C11 LoRA 微调代码](../examples/index.md#c11-参数高效微调)
+- 示例代码：[C11 LoRA 微调代码](../examples/index.md#c11)

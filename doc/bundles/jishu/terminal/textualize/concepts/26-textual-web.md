@@ -14,7 +14,7 @@ sources: [{ id: "textual-web", resource: "/references/textual-web.md", title: "T
 
 ## 概述
 
-如果说 `textual-serve` 是「本地自托管」的 Web 化（[/concepts/25-textual-serve.md](/concepts/25-textual-serve.md)），`textual-web` 则是把 Textual 应用与终端**发布到托管网关**的客户端侧：通过 `ganglion_client` 连接远端 gateway（ganglion），用 `msgpack` 帧 + 一套由模板生成的 `Packet` 类型声明应用、协商会话、搬运终端数据，并对 `TEXTUAL_DRIVER` 注入的 `WebDriver` 子进程做会话管理。仓库本地实际还包含 `session_manager`/`app_session`/`terminal_session` 三条会话分支与 pydantic 配置模型（F-SW-17）。本文沿「Driver 抽象 → 环境变量注入 → 包协议 → 托管发布」链路，与本地版 Serve 遥相呼应。
+如果说 `textual-serve` 是「本地自托管」的 Web 化（[/concepts/25-textual-serve.md](25-textual-serve.md)），`textual-web` 则是把 Textual 应用与终端**发布到托管网关**的客户端侧：通过 `ganglion_client` 连接远端 gateway（ganglion），用 `msgpack` 帧 + 一套由模板生成的 `Packet` 类型声明应用、协商会话、搬运终端数据，并对 `TEXTUAL_DRIVER` 注入的 `WebDriver` 子进程做会话管理。仓库本地实际还包含 `session_manager`/`app_session`/`terminal_session` 三条会话分支与 pydantic 配置模型（F-SW-17）。本文沿「Driver 抽象 → 环境变量注入 → 包协议 → 托管发布」链路，与本地版 Serve 遥相呼应。
 
 ## Driver 抽象层接入（TEXTUAL_DRIVER）
 
@@ -75,7 +75,7 @@ TEXTUAL_DRIVER=textual.drivers.web_driver:WebDriver
 
 ## 相关概念
 
-- [/concepts/19-textual-css-worker-driver.md](/concepts/19-textual-css-worker-driver.md) — `Driver` 抽象层与 `WebDriver`、`TEXTUAL_DRIVER` 钩子的出处（F-T-105..108）
-- [/concepts/25-textual-serve.md](/concepts/25-textual-serve.md) — 本地自托管版：同用 WebDriver/握手，但无网关、直连 WebSocket
-- [/concepts/00-ecosystem-overview.md](/concepts/00-ecosystem-overview.md) — Textualize 生态全景与 Web 托管定位
-- [/references/textual-web.md](/references/textual-web.md) — textual-web 仓库信源登记
+- [/concepts/19-textual-css-worker-driver.md](19-textual-css-worker-driver.md) — `Driver` 抽象层与 `WebDriver`、`TEXTUAL_DRIVER` 钩子的出处（F-T-105..108）
+- [/concepts/25-textual-serve.md](25-textual-serve.md) — 本地自托管版：同用 WebDriver/握手，但无网关、直连 WebSocket
+- [/concepts/00-ecosystem-overview.md](00-ecosystem-overview.md) — Textualize 生态全景与 Web 托管定位
+- [/references/textual-web.md](../references/textual-web.md) — textual-web 仓库信源登记

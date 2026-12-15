@@ -48,7 +48,7 @@ MXU 有两点特殊（[otpu_seq.sv L14-L17](https://github.com/FeSens/openTPU/bl
 
 ## 参数寄存器：从 R15 往下长，release 归还
 
-run 启动时 R8-R15 装主机参数 ARG0-ARG7（见 [01-machine-model](/concepts/01-machine-model.md)）。编译器的分配规则在 [compiler.py L111-L114](https://github.com/FeSens/openTPU/blob/ffe997e9a8b8607b07b3d1bb3c1132db0faf044e/opentpu/compiler.py#L111-L114)：
+run 启动时 R8-R15 装主机参数 ARG0-ARG7（见 [01-machine-model](01-machine-model.md)）。编译器的分配规则在 [compiler.py L111-L114](https://github.com/FeSens/openTPU/blob/ffe997e9a8b8607b07b3d1bb3c1132db0faf044e/opentpu/compiler.py#L111-L114)：
 
 ```python
 def arg_reg(k: int) -> int:
@@ -74,7 +74,7 @@ RTL 侧，HALT CHAIN 把 R[ra]（程序地址）与 R[rb]（指令数）随 halt
 
 HALT CHAIN 让 decode 可以是一份**一次编译、常驻卡上**的程序：decode 按 attention bucket 推进，一个 bucket 的程序 CHAIN 到下一个 bucket 的程序。以 LFM2/Qwen3 的常驻 decode 为例（[README L120-L125](https://github.com/FeSens/openTPU/blob/ffe997e9a8b8607b07b3d1bb3c1132db0faf044e/README.md#L120-L125)，作者报告）：程序从寄存器读 position，自找 embedding/RoPE 行，**logits 在卡仍在运行时流式回传**；主机每 token 只增加 **0.17-0.30 ms**（omarchy；opentpu 主机为 0.45-1.3 ms）。
 
-主机开销能压到这么低，靠的是三件事的合流：参数经 R8-R15 传入而不必重发程序、CHAIN 换段不产生 run 间往返、WAITW/mailbox 协议让主机只在专家缺失等少数时刻介入（见 [13-host-stack-serve-moe](/concepts/13-host-stack-serve-moe.md)）。
+主机开销能压到这么低，靠的是三件事的合流：参数经 R8-R15 传入而不必重发程序、CHAIN 换段不产生 run 间往返、WAITW/mailbox 协议让主机只在专家缺失等少数时刻介入（见 [13-host-stack-serve-moe](13-host-stack-serve-moe.md)）。
 
 ## 演进注记：WIN=32 → WIN=16
 
@@ -82,7 +82,7 @@ HALT CHAIN 让 decode 可以是一份**一次编译、常驻卡上**的程序：
 
 ## 相关概念
 
-- [指令系统：17 条指令、8×32-bit 字编码与寄存器约定](/concepts/02-instruction-set.md)
-- [主机软件栈：chat/serve、卡上批量与 MoE 专家流 offload](/concepts/13-host-stack-serve-moe.md)
-- [机器模型：slice、三层存储与顺序完成语义](/concepts/01-machine-model.md)
-- [openTPU 事实登记表 F-001~F-123](/references/facts.md)
+- [指令系统：17 条指令、8×32-bit 字编码与寄存器约定](02-instruction-set.md)
+- [主机软件栈：chat/serve、卡上批量与 MoE 专家流 offload](13-host-stack-serve-moe.md)
+- [机器模型：slice、三层存储与顺序完成语义](01-machine-model.md)
+- [openTPU 事实登记表 F-001~F-123](../references/facts.md)

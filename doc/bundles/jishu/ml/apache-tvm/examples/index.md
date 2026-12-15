@@ -29,10 +29,10 @@
 
 阅读示例前建议先了解以下概念文档：
 
-- [架构总览](/concepts/00-overview.md)：TVM 四层栈架构。
-- [TE 张量表达式](/concepts/15-te-tensor-expression.md)：TE DSL 的设计与用法。
-- [TIRx 中间表示](/concepts/05-tirx-ir.md)：TIR 的节点体系。
-- [Runtime Module 系统](/concepts/17-runtime-module.md)：Module 与 `ffi::Function` 调用约定。
+- [架构总览](../concepts/00-overview.md)：TVM 四层栈架构。
+- [TE 张量表达式](../concepts/15-te-tensor-expression.md)：TE DSL 的设计与用法。
+- [TIRx 中间表示](../concepts/05-tirx-ir.md)：TIR 的节点体系。
+- [Runtime Module 系统](../concepts/17-runtime-module.md)：Module 与 `ffi::Function` 调用约定。
 
 ## 运行环境
 

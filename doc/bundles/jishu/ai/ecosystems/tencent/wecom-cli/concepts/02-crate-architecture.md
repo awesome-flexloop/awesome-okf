@@ -86,7 +86,7 @@ schema 的获取集中在 `wecom::registry`，TTL 固定为 60 秒，内存缓�
 
 ## 七、延伸阅读
 
-- 命令如何走到这里：[/concepts/01-command-model.md](/concepts/01-command-model.md)
-- 鉴权与 Client 的交互：[/concepts/03-auth-session.md](/concepts/03-auth-session.md)
-- 传输层的协议细节：[/concepts/04-transport-resilience.md](/concepts/04-transport-resilience.md)
-- 沙箱如何介入文件参数：[/concepts/05-sandbox-security.md](/concepts/05-sandbox-security.md)
+- 命令如何走到这里：[/concepts/01-command-model.md](01-command-model.md)
+- 鉴权与 Client 的交互：[/concepts/03-auth-session.md](03-auth-session.md)
+- 传输层的协议细节：[/concepts/04-transport-resilience.md](04-transport-resilience.md)
+- 沙箱如何介入文件参数：[/concepts/05-sandbox-security.md](05-sandbox-security.md)

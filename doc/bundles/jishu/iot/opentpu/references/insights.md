@@ -61,4 +61,4 @@ sources:
 
 - [事实登记表 F-001~F-123](facts.md)
 - [源码地图与基线对账](source-code-map.md)
-- [位精确验证体系](/concepts/16-verification-system.md)
+- [位精确验证体系](../concepts/16-verification-system.md)

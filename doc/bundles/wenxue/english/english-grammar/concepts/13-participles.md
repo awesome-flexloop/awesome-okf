@@ -188,12 +188,12 @@ This is a <u>good</u> book.（这是一本好书。）
 
 ### 进阶拓展
 
-- [14 动词时态](/concepts/14-verb-tenses.md) — 本章「be为动词+分词为补语」的简化诠释法使时态体系大幅简化，下一章完整展开
-- [15 语态](/concepts/15-voice.md) — 过去分词的「被动」语态暗示与被动态句型的系统分析
-- [27 简化从句](/concepts/27-reduced-clauses-introduction.md) — 分词短语以简化从句诠释的总论框架（本章「这是后话」的伏笔）
-- [28 关系从句简化](/concepts/28-reduced-relative-clauses.md) — V-ing/V-en 作定语的本质是关系从句省略 which is/that is 的简化残留
-- [30 副词从句简化](/concepts/30-reduced-adverb-clauses.md) — 分词构句的完整体系，即副词从句简化为分词短语
+- [14 动词时态](14-verb-tenses.md) — 本章「be为动词+分词为补语」的简化诠释法使时态体系大幅简化，下一章完整展开
+- [15 语态](15-voice.md) — 过去分词的「被动」语态暗示与被动态句型的系统分析
+- [27 简化从句](27-reduced-clauses-introduction.md) — 分词短语以简化从句诠释的总论框架（本章「这是后话」的伏笔）
+- [28 关系从句简化](28-reduced-relative-clauses.md) — V-ing/V-en 作定语的本质是关系从句省略 which is/that is 的简化残留
+- [30 副词从句简化](30-reduced-adverb-clauses.md) — 分词构句的完整体系，即副词从句简化为分词短语
 
 ### 关联参考
 
-- [22 名词从句](/concepts/22-noun-clauses.md) — 本章 that 从句例句（I found that my wallet was stolen）的结构背景
+- [22 名词从句](22-noun-clauses.md) — 本章 that 从句例句（I found that my wallet was stolen）的结构背景

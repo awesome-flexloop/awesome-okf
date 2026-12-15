@@ -52,7 +52,7 @@ sources:
 
 博文补充的动机描述——"以前做同样的事需手动开多个终端、自建 worktree、人工记窗口与任务对应关系"——属**博文作者观点（F-019，P2 单源）**，不作为事实引用。
 
-机制层原理（隔离 → 对比 → 择一合并）见 [概念 01](/concepts/01-fleet-worktree-mechanism.md)；适用人群与成本判断见 [概念 02](/concepts/02-ecosystem-and-fit.md)。
+机制层原理（隔离 → 对比 → 择一合并）见 [概念 01](../concepts/01-fleet-worktree-mechanism.md)；适用人群与成本判断见 [概念 02](../concepts/02-ecosystem-and-fit.md)。
 
 ## 2. 配套交互（同一条链路用到的能力）
 

@@ -79,7 +79,7 @@ EvoX 在 **563道逻辑题测试** 中表现如下 [F-006](../references/article
 
 ## 5. 与既有 Agent 平台的对比线索
 
-EvoX 与同属"多 Agent 协作"赛道的**明略科技 Octo 平台** [octo-platform](../agent-platform-notes/concepts/octo-platform.md) 形成对照：
+EvoX 与同属"多 Agent 协作"赛道的**明略科技 Octo 平台** [octo-platform](../../concepts/octo-platform.md) 形成对照：
 
 | 维度 | EvoX | Octo（明略科技） |
 |------|------|----------------|

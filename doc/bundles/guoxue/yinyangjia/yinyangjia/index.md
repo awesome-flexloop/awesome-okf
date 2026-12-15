@@ -62,7 +62,7 @@ okf_version: "0.2"
 
 如果你从未接触过阴阳家（零基础）：
 
-1. 先读[存佚现实警示](#存佚现实警示先读这一段)与[阴阳家是什么](concepts/00-what-is-yinyangjia.md)，接受"这个学派没有原著可读"的前提
+1. 先读[存佚现实警示](#-存佚现实警示先读这一段)与[阴阳家是什么](concepts/00-what-is-yinyangjia.md)，接受"这个学派没有原著可读"的前提
 2. 读[书志著录与亡佚概况](concepts/01-bibliography-and-survival.md)与[邹衍生平与学说](concepts/02-zou-yan.md)，建立书志与人物基线
 3. 跟着[阴阳家文献通读计划](examples/02-reading-plan.md)阶段 1～2，精读[《吕氏春秋·应同》逐句精读](examples/01-yingtong-reading.md)
 

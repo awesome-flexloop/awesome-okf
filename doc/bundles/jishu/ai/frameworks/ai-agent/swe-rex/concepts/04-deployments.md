@@ -183,8 +183,8 @@ await deployment.start()  # 只创建 RemoteRuntime，不启动新环境
 
 ## 相关概念
 
-- [架构分层](/concepts/01-architecture.md)
-- [运行时与执行语义](/concepts/05-runtimes-and-execution.md)
-- [配置与扩展](/concepts/06-configuration-and-extension.md)
-- [Docker 沙箱示例](/examples/02-docker-sandbox.md)
-- [并行部署示例](/examples/05-parallel-deployments.md)
+- [架构分层](01-architecture.md)
+- [运行时与执行语义](05-runtimes-and-execution.md)
+- [配置与扩展](06-configuration-and-extension.md)
+- [Docker 沙箱示例](../examples/02-docker-sandbox.md)
+- [并行部署示例](../examples/05-parallel-deployments.md)

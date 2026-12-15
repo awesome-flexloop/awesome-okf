@@ -249,7 +249,7 @@ await client.connect()
 
 ## 相关概念
 
-- [AI 开发技能体系](/concepts/11-dev-skills.md)
-- [Home Assistant 集成](/concepts/13-ha-integration.md)
-- [IoT 开发完整工作流](/concepts/14-iot-workflow.md)
-- [TuyaOpen IoT 框架概览](/concepts/00-overview.md)
+- [AI 开发技能体系](11-dev-skills.md)
+- [Home Assistant 集成](13-ha-integration.md)
+- [IoT 开发完整工作流](14-iot-workflow.md)
+- [TuyaOpen IoT 框架概览](00-overview.md)

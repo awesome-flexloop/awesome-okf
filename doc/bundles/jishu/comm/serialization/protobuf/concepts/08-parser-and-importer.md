@@ -13,7 +13,7 @@ sources:
     title: "protoc 编译器信源"
 ---
 
-在 protoc 编译管线（见 [protoc 命令行与编译管线](/concepts/07-protoc-command-line.md)）中，命令行层之下是源码解析层：Parser 把 `.proto` 文本解析进 FileDescriptorProto 中间表示，Importer 体系负责把磁盘上的源文件按虚拟路径（virtual path）映射组织并喂入 DescriptorPool。本篇覆盖 Parser 的语言构件解析方法族、LocationRecorder 源位置记录，以及 SourceTree/DiskSourceTree 的路径映射与 MultiFileErrorCollector 错误收集。
+在 protoc 编译管线（见 [protoc 命令行与编译管线](07-protoc-command-line.md)）中，命令行层之下是源码解析层：Parser 把 `.proto` 文本解析进 FileDescriptorProto 中间表示，Importer 体系负责把磁盘上的源文件按虚拟路径（virtual path）映射组织并喂入 DescriptorPool。本篇覆盖 Parser 的语言构件解析方法族、LocationRecorder 源位置记录，以及 SourceTree/DiskSourceTree 的路径映射与 MultiFileErrorCollector 错误收集。
 
 ## Parser 类
 
@@ -23,7 +23,7 @@ sources:
 bool Parse(io::Tokenizer* input, FileDescriptorProto* file);
 ```
 
-输入是词法流（Tokenizer），输出直接填充 FileDescriptorProto——解析产物就是 descriptor 体系的中间表示（见 [Descriptor 体系与运行时反射](/concepts/03-descriptors-and-reflection.md)）。
+输入是词法流（Tokenizer），输出直接填充 FileDescriptorProto——解析产物就是 descriptor 体系的中间表示（见 [Descriptor 体系与运行时反射](03-descriptors-and-reflection.md)）。
 
 Parser 的公有控制方法（F-CMP-023）：
 
@@ -46,7 +46,7 @@ bool DefaultToOptionalFields() const {
 }
 ```
 
-私有成员含 `Edition edition_ = Edition::EDITION_UNKNOWN;` 与 `bool limit_group_nesting_ = true;`。proto3 与 editions 语法下字段默认 optional（singular），proto2 则要求显式标注 label——这是 Editions 特性系统把语法版本降维为 feature 预设在解析器侧的直接体现（见 [Editions 特性系统](/concepts/15-editions-feature-system.md)）。
+私有成员含 `Edition edition_ = Edition::EDITION_UNKNOWN;` 与 `bool limit_group_nesting_ = true;`。proto3 与 editions 语法下字段默认 optional（singular），proto2 则要求显式标注 label——这是 Editions 特性系统把语法版本降维为 feature 预设在解析器侧的直接体现（见 [Editions 特性系统](15-editions-feature-system.md)）。
 
 ## 语言构件解析方法族
 
@@ -70,13 +70,13 @@ struct MapField {
 };
 ```
 
-由 `void GenerateMapEntry(const MapField&, FieldDescriptorProto*, RepeatedPtrField<DescriptorProto>* messages);` 展开为 MapEntry 嵌套消息——map 在 FileDescriptorProto 层不存在特殊表达，而是合成 entry 消息（运行时语义见 [容器、扩展与未知字段](/concepts/05-containers-extensions-unknown-fields.md)）。
+由 `void GenerateMapEntry(const MapField&, FieldDescriptorProto*, RepeatedPtrField<DescriptorProto>* messages);` 展开为 MapEntry 嵌套消息——map 在 FileDescriptorProto 层不存在特殊表达，而是合成 entry 消息（运行时语义见 [容器、扩展与未知字段](05-containers-extensions-unknown-fields.md)）。
 
 ## 源位置记录：LocationRecorder 与 SourceLocationTable
 
 Parser 私有嵌套类 `class PROTOBUF_EXPORT LocationRecorder`（F-CMP-024）承担源位置（source location）记录：构造函数 5 个重载（`LocationRecorder(Parser*)`、`LocationRecorder(const LocationRecorder&)`、`LocationRecorder(const LocationRecorder&, int path1)`、`LocationRecorder(const LocationRecorder&, int path1, int path2)`、`LocationRecorder(const LocationRecorder&, int path1, SourceCodeInfo*)`）；方法 `void AddPath(int path_component)`、`void StartAt(const io::Tokenizer::Token&)`、`void StartAt(const LocationRecorder&)`、`void EndAt(const io::Tokenizer::Token&)`、`void RecordLegacyLocation(const Message*, DescriptorPool::ErrorCollector::ErrorLocation)`、`void RecordLegacyImportLocation(const Message*, const std::string&)`、`int CurrentPathSize() const`、`void AttachComments(std::string*, std::string*, std::vector<std::string>*) const`。
 
-路径分量（path component）即 FileDescriptorProto 字段编号序列，最终落入 SourceCodeInfo——`--include_source_info` flag 输出的源位置信息即来源于此（见 [protoc 命令行与编译管线](/concepts/07-protoc-command-line.md)）。
+路径分量（path component）即 FileDescriptorProto 字段编号序列，最终落入 SourceCodeInfo——`--include_source_info` flag 输出的源位置信息即来源于此（见 [protoc 命令行与编译管线](07-protoc-command-line.md)）。
 
 轻量级查询由 `class PROTOBUF_EXPORT SourceLocationTable`（F-CMP-028）提供：
 
@@ -129,7 +129,7 @@ void AddExtensionDeclarationsFile(absl::string_view proto_file_name,
                                   absl::string_view declarations_file_name);
 ```
 
-override `bool FindFileByName(absl::string_view, FileDescriptorProto*)`、`bool FindFileContainingSymbol(absl::string_view, FileDescriptorProto*)`、`bool FindFileContainingExtension(absl::string_view, int, FileDescriptorProto*)`——实现 DescriptorDatabase 抽象，亦支持以 fallback database 形式串联（DescriptorDatabase 家族详见 [Descriptor 体系与运行时反射](/concepts/03-descriptors-and-reflection.md)）。私有嵌套类 ValidationErrorCollector（F-CMP-030）override `void RecordError(absl::string_view filename, absl::string_view element_name, const Message* descriptor, ErrorLocation location, absl::string_view message)` 与 `void RecordWarning(...)`，把 DescriptorPool 校验错误重定向到文件级错误收集器。
+override `bool FindFileByName(absl::string_view, FileDescriptorProto*)`、`bool FindFileContainingSymbol(absl::string_view, FileDescriptorProto*)`、`bool FindFileContainingExtension(absl::string_view, int, FileDescriptorProto*)`——实现 DescriptorDatabase 抽象，亦支持以 fallback database 形式串联（DescriptorDatabase 家族详见 [Descriptor 体系与运行时反射](03-descriptors-and-reflection.md)）。私有嵌套类 ValidationErrorCollector（F-CMP-030）override `void RecordError(absl::string_view filename, absl::string_view element_name, const Message* descriptor, ErrorLocation location, absl::string_view message)` 与 `void RecordWarning(...)`，把 DescriptorPool 校验错误重定向到文件级错误收集器。
 
 `class PROTOC_EXPORT Importer`（无基类）封装整个导入流程（F-CMP-031）：
 
@@ -154,6 +154,6 @@ RecordError 为纯虚、RecordWarning 带空默认实现——实现者最少只
 
 ## 相关概念
 
-- [protoc 命令行与编译管线](/concepts/07-protoc-command-line.md) —— 编译管线的命令行层
-- [Descriptor 体系与运行时反射](/concepts/03-descriptors-and-reflection.md) —— 解析产物的消费侧
-- [代码生成器体系与各语言实现](/concepts/09-code-generators.md) —— 解析之后的代码生成阶段
+- [protoc 命令行与编译管线](07-protoc-command-line.md) —— 编译管线的命令行层
+- [Descriptor 体系与运行时反射](03-descriptors-and-reflection.md) —— 解析产物的消费侧
+- [代码生成器体系与各语言实现](09-code-generators.md) —— 解析之后的代码生成阶段

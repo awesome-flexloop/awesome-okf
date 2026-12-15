@@ -105,6 +105,6 @@ else:
 
 ## 相关概念
 
-- [13-textual-app-entry.md](/concepts/13-textual-app-entry.md) — App 生命周期与应用层入口
-- [15-textual-reactive.md](/concepts/15-textual-reactive.md) — 消息派发后驱动的响应式更新链路
-- [17-textual-events-bindings.md](/concepts/17-textual-events-bindings.md) — 具体事件类型与按键绑定
+- [13-textual-app-entry.md](13-textual-app-entry.md) — App 生命周期与应用层入口
+- [15-textual-reactive.md](15-textual-reactive.md) — 消息派发后驱动的响应式更新链路
+- [17-textual-events-bindings.md](17-textual-events-bindings.md) — 具体事件类型与按键绑定

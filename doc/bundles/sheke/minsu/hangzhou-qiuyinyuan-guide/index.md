@@ -26,7 +26,7 @@ sources:
 
 本知识包（bundle）是面向专程求姻缘者、顺路游客与民俗兴趣者的杭州姻缘民俗场景**实地指南**，基于 Web 公开信源调研整理（信源逐条登记于 [事实清单](facts.md)，编号 F-001 至 F-078，文末附 P0 双源核验表）。一句话定位：**杭州姻缘民俗场景的实地参拜指南——月老民俗源流打底、寺院线与民俗点双线并进、礼仪与理性心态收束**。全束按"源流→寺院→民俗场景→礼仪心态"主线组织（详见下文[快速导航](#-快速导航)与读者路径图）。
 
-![杭州求姻缘地点指南封面装饰图：西湖山水背景下的法喜寺黄墙、月老祠红绸与三生石元素拼合，暖金色调，扁平插画风格](/_static/bundles/sheke/minsu/images/hangzhou-qiuyinyuan-guide-cover.jpg)
+![杭州求姻缘地点指南封面装饰图：西湖山水背景下的法喜寺黄墙、月老祠红绸与三生石元素拼合，暖金色调，扁平插画风格](../../../../_static/bundles/sheke/minsu/images/hangzhou-qiuyinyuan-guide-cover.jpg)
 
 > ⚠️ **使用红线先行**：① 门票、开放时间、预约规则等时效性口径采集于 2026-10，出行前一律以官方最新公告为准（复核入口见 [示例03 信息复核清单](examples/03-preparation-checklist-and-pitfalls.md)）；② 凡"灵验/最灵"类说法仅作网络热门说法的客观记录，不作真实性断言（见 [概念07](concepts/07-etiquette-and-rational-mindset.md)）；③ 相亲角相关内容不含可识别个人信息，到场不拍摄、不传播他人资料（见 [概念06](concepts/06-wansong-academy-matchmaking-corner.md)）。
 

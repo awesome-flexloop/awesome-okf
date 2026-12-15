@@ -56,7 +56,7 @@ POST /v1/audio/speech
 - `speed≠1.0` 时调用 `pyrubberband.time_stretch` 对已合成波形做时域拉伸（F-ev-035）；
 - WAV 经 `soundfile` 写入 BytesIO，非 wav 的 `response_format` 再经 `pydub.AudioSegment` 转码，最终以 `Response(content=..., media_type=f"audio/{response_format}")` 返回（F-ev-035）。
 
-时域拉伸会引入相位失真与音质损耗。实践建议：**音质敏感场景显式保持 `speed=1.0`**；需要调节奏优先在文本侧增减标点/停顿标记（sp1-sp4 家族，见 [01 中英混合前端与 g2p 管线](/concepts/01-g2p-pipeline.md)），而非依赖 time_stretch。
+时域拉伸会引入相位失真与音质损耗。实践建议：**音质敏感场景显式保持 `speed=1.0`**；需要调节奏优先在文本侧增减标点/停顿标记（sp1-sp4 家族，见 [01 中英混合前端与 g2p 管线](01-g2p-pipeline.md)），而非依赖 time_stretch。
 
 ## demo_page.py：Streamlit 交互页
 
@@ -78,10 +78,10 @@ POST /v1/audio/speech
 1. 服务进程启动即完成全部模型加载（模块级 `get_models()`，F-ev-033），首请求无冷启动；
 2. checkpoint 由 `scan_checkpoint` 自动选择最新（F-ev-033），升级模型只需替换 ckpt 目录文件；
 3. `voice` 取值须在 `data/youdao/text/speaker2` 的 2014 个音色名之内（F-ev-027），默认 `'8051'`（F-ev-034）；
-4. 调用演练见 [OpenAI 兼容 API 调用示例](/examples/openai-compatible-api.md)。
+4. 调用演练见 [OpenAI 兼容 API 调用示例](../examples/openai-compatible-api.md)。
 
 ## 相关概念
 
-- [00 整体架构与推理入口](/concepts/00-architecture.md)
-- [01 中英混合前端与 g2p 管线](/concepts/01-g2p-pipeline.md)
-- [04 JETS 联合训练与 HiFiGAN 声码器](/concepts/04-jets-joint-training.md)
+- [00 整体架构与推理入口](00-architecture.md)
+- [01 中英混合前端与 g2p 管线](01-g2p-pipeline.md)
+- [04 JETS 联合训练与 HiFiGAN 声码器](04-jets-joint-training.md)

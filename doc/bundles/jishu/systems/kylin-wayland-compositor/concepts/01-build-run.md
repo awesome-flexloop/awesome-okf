@@ -19,7 +19,7 @@ sources:
     title: kywc 源码信源登记与固定快照
 ---
 
-> **本篇在数据流中的位置**：本篇位于「硬件/会话→后端」主线之前，解决「这套代码如何变成可运行的 kylin-wlcom、又如何被 openKylin 会话拉起」的问题。前置阅读 [00 全景](/concepts/00-overview.md)；构建选项中涉及的协议机制在 [02](/concepts/02-wayland-wlroots-basics.md) 展开，会话拉起后的进程内行为在 [03](/concepts/03-startup-architecture.md) 展开。
+> **本篇在数据流中的位置**：本篇位于「硬件/会话→后端」主线之前，解决「这套代码如何变成可运行的 kylin-wlcom、又如何被 openKylin 会话拉起」的问题。前置阅读 [00 全景](00-overview.md)；构建选项中涉及的协议机制在 [02](02-wayland-wlroots-basics.md) 展开，会话拉起后的进程内行为在 [03](03-startup-architecture.md) 展开。
 
 ## 依赖清单与版本约束
 
@@ -27,7 +27,7 @@ sources:
 
 | 依赖 | 版本约束 | 用途 |
 |---|---|---|
-| wlroots | `>=0.17.0,<0.18.0` | 合成器底座（unstable API，见 [02](/concepts/02-wayland-wlroots-basics.md)） |
+| wlroots | `>=0.17.0,<0.18.0` | 合成器底座（unstable API，见 [02](02-wayland-wlroots-basics.md)） |
 | wayland-server | `>=1.23.0` | Wayland 服务端库（`wl_*` 符号） |
 | wayland-protocols | `>=1.36` | 上游协议 XML 集合 |
 | libinput | `>=1.19` | 输入设备事件（`libinput_*` 符号） |
@@ -56,7 +56,7 @@ add_project_arguments('-DWLR_USE_UNSTABLE', language: 'c')
 
 另有两类可选项：libunwind 为 feature(auto)，经 `HAVE_LIBUNWIND` 条件编译，缺失时回退 glibc `backtrace()`（F-R1-010）；tracy 是默认关闭的 profiler 选项，限定 0.11 系列（F-R1-011）。Xwayland 子构建固定探测 9 个 xcb 库（F-R1-013）。
 
-> ⚠️ 上游差异（D-R1-02）：README 运行时依赖清单列有 libseat，但根 meson 未声明该 dependency，且 wlroots 以 `session=disabled` 构建；会话由 kywc 自有的 src/backend/session/（仅 logind 一种实现）承担，详见 [04 后端层](/concepts/04-backends.md)。README 同时未列 libdisplay-info、libpipewire、libunwind（F-R1-017）。
+> ⚠️ 上游差异（D-R1-02）：README 运行时依赖清单列有 libseat，但根 meson 未声明该 dependency，且 wlroots 以 `session=disabled` 构建；会话由 kywc 自有的 src/backend/session/（仅 logind 一种实现）承担，详见 [04 后端层](04-backends.md)。README 同时未列 libdisplay-info、libpipewire、libunwind（F-R1-017）。
 
 ## 构建三步（本次未执行）
 
@@ -92,7 +92,7 @@ meson_options.txt 共 44 个选项，脚本复核分布（F-R1-018~020）：
 
 裁剪链为三层：**meson 选项 → `-DHAVE_*` 0/1 编译宏 → 源码 `#if HAVE_*` 门控**。每个协议/功能选项都映射为一个 HAVE 宏，共 32 个（F-R1-021，meson.build:177-210），xwayland 单独产出 `-DHAVE_XWAYLAND`（F-R1-014）。此外还有编译期探测型宏：libinput 三个符号探测、`HAVE_EVENTFD`、`HAVE_LINUX_SYNC_FILE`（F-R1-027、F-R1-028）；nls 的实际可用性由是否找到 msgfmt 决定，独立于 nls 选项值（F-R1-025）。
 
-发行构建再固定一层：Debian rules 强制 `-Dukui_theme=true --buildtype=debugoptimized`（上游默认 ukui_theme=false，F-R1-024）。这意味着「protocols/ 里有 XML」不等于「运行时有该 global」，详见 [02](/concepts/02-wayland-wlroots-basics.md) 与 [12 协议全景](/concepts/12-protocols.md)。
+发行构建再固定一层：Debian rules 强制 `-Dukui_theme=true --buildtype=debugoptimized`（上游默认 ukui_theme=false，F-R1-024）。这意味着「protocols/ 里有 XML」不等于「运行时有该 global」，详见 [02](02-wayland-wlroots-basics.md) 与 [12 协议全景](12-protocols.md)。
 
 ## 命令行接口：5 个长选项与短串 hdD:s:vV
 
@@ -117,15 +117,15 @@ meson_options.txt 共 44 个选项，脚本复核分布（F-R1-018~020）：
 - 单文件上限 1 MiB，超限按时间戳轮转重命名（F-R1-108）。
 - 六档级别 DEBUG/INFO/WARN/ERROR/FATAL/SILENT，可用环境变量 `KYWC_LOG_LEVEL` 设置，非法值回退原级别（F-R1-112）。
 - 默认限速 interval=5000ms、burst=10，按线程独立计数，被抑制条数定期汇报；`-Dlognoratelimit` 关闭（F-R1-111）。
-- 运行时还可经 com.kylin.Wlcom D-Bus 调级别/限速（见 [03](/concepts/03-startup-architecture.md)，F-R1-113）。
+- 运行时还可经 com.kylin.Wlcom D-Bus 调级别/限速（见 [03](03-startup-architecture.md)，F-R1-113）。
 
 ## 环境变量：ENV.md 21 条与源码 24 个去重名
 
 项目文档 docs/ENV.md 登记 21 个条目：15 个 `KYWC_*`、2 个 XCURSOR、4 个应用侧变量（F-R1-115）；而源码中共有 24 个去重变量名、27 个 getenv 调用点——合成器本体消费 17 个 `KYWC_*` 加 7 个标准变量（F-R1-114）。按用途分组（完整变量名与行号以 F-R1-114/F-R1-115 为准，此处不全贴）：
 
 - **日志**：`KYWC_LOG_LEVEL`；
-- **显示/后端**：`KYWC_BACKEND`（仅识别精确值 `fbdev`，F-R1-119）、`KYWC_FB_DEVICES`、`KYWC_DRM_DEVICES`、`KYWC_DRM_NO_ATOMIC`、`KYWC_DRM_NO_MODIFIERS`、`KYWC_SOFTWARE_COLOR`、`KYWC_OUTPUT_FILL_WALLPAPER`——在 [04 后端层](/concepts/04-backends.md) 与 [07 输出管理](/concepts/07-output-management.md) 展开；
-- **渲染**：`KYWC_RENDERER`（gl/gles2/pixman/vulkan）、`KYWC_EGL_NO_MODIFIERS`、`KYWC_RENDERER_ALLOW_SOFTWARE`、`KYWC_ENABLE_TIMELINE`——在 [05 渲染](/concepts/05-rendering.md) 展开；
+- **显示/后端**：`KYWC_BACKEND`（仅识别精确值 `fbdev`，F-R1-119）、`KYWC_FB_DEVICES`、`KYWC_DRM_DEVICES`、`KYWC_DRM_NO_ATOMIC`、`KYWC_DRM_NO_MODIFIERS`、`KYWC_SOFTWARE_COLOR`、`KYWC_OUTPUT_FILL_WALLPAPER`——在 [04 后端层](04-backends.md) 与 [07 输出管理](07-output-management.md) 展开；
+- **渲染**：`KYWC_RENDERER`（gl/gles2/pixman/vulkan）、`KYWC_EGL_NO_MODIFIERS`、`KYWC_RENDERER_ALLOW_SOFTWARE`、`KYWC_ENABLE_TIMELINE`——在 [05 渲染](05-rendering.md) 展开；
 - **输出**：`KYWC_DISABLE_DIRECT_SCANOUT`、`KYWC_USE_LAYOUT_MANAGER`；
 - **应用侧 4 个**：DRI_PRIME、__VK_LAYER_NV_optimus、__NV_PRIME_RENDER_OFFLOAD、__GLX_VENDOR_LIBRARY_NAME，ENV.md 自述供 vkcube/glxgears 等应用使用，合成器源码不读取（F-R1-116）；
 - **其他**：XCURSOR_THEME、XCURSOR_SIZE、`KYWC_FORCE_QUIRKS`（十进制 quirks 位，如 2 强制软件鼠标）。
@@ -157,11 +157,11 @@ wayland-sessions/kylin-wlcom.desktop
 - wrapper 清环境有精确规则：仅当本进程 getenv 为空且名字命中 DISPLAY/XAUTHORITY/WAYLAND_DISPLAY/WAYLAND_SOCKET 或 `XDG_` 前缀时，通过 User Manager 的 UnsetEnvironment 下发删除（F-R1-121）；
 - target 仅两行 Requires/BindsTo service（F-R1-125）；service 的 ExecStart 为 `kylin-wlcom -s ukui-session`（F-R1-124）。
 
-`-s ukui-session` 使合成器在事件循环首次 idle 时 fork/execvp 会话进程，并默认与之「同生共死」（binding_session，详见 [03](/concepts/03-startup-architecture.md)）。另含一条 udev 规则把 graphics 子系统节点设为 video 组 0666（F-R1-126）。
+`-s ukui-session` 使合成器在事件循环首次 idle 时 fork/execvp 会话进程，并默认与之「同生共死」（binding_session，详见 [03](03-startup-architecture.md)）。另含一条 udev 规则把 graphics 子系统节点设为 video 组 0666（F-R1-126）。
 
 ## Debian 打包：5 个二进制包与 3 个子工具
 
-debian/control 定义 5 个二进制包（F-R1-133）：主包 kylin-wayland-compositor、-client（libkywc 的 so/头/pkgconfig）、-tools、-examples、xdg-desktop-portal-wlcom（详见 [14](/concepts/14-security-portal.md)、[15](/concepts/15-libkywc-clients.md)）。主包 install 清单含 kylin-wlcom、wrapper、两个 man page，以及两个 Qt 工具 kylin-magnifier 与 wldialog（F-R1-136）。
+debian/control 定义 5 个二进制包（F-R1-133）：主包 kylin-wayland-compositor、-client（libkywc 的 so/头/pkgconfig）、-tools、-examples、xdg-desktop-portal-wlcom（详见 [14](14-security-portal.md)、[15](15-libkywc-clients.md)）。主包 install 清单含 kylin-wlcom、wrapper、两个 man page，以及两个 Qt 工具 kylin-magnifier 与 wldialog（F-R1-136）。
 
 tools/ 目录构建 3 个子工具（F-R1-141），此处各一句话：
 
@@ -169,12 +169,12 @@ tools/ 目录构建 3 个子工具（F-R1-141），此处各一句话：
 - **wldialog**：Qt5/QML 对话框工具，经 socket fd 收发 JSON（DialogSocket 协议 1.0），由合成器 view/killer.c 以 `spawn_dialog("wldialog")` 拉起（F-R1-146、F-R1-148）；
 - **kylin-magnifier**：Qt5 Widgets/DBus 放大镜，暴露 org.ukui.Magnifier 接口（F-R1-149、F-R1-150）。
 
-三者的深入使用与 libkywc 编程面统一在 [15 客户端面](/concepts/15-libkywc-clients.md) 讲解。
+三者的深入使用与 libkywc 编程面统一在 [15 客户端面](15-libkywc-clients.md) 讲解。
 
 ## 相关概念
 
-- 前导：[00 kywc 全景](/concepts/00-overview.md)
-- 后继：[02 Wayland 与 wlroots 基础](/concepts/02-wayland-wlroots-basics.md) — HAVE_* 宏裁剪的协议如何经 scanner 生成并注册
-- [03 启动序列与 server 总体架构](/concepts/03-startup-architecture.md) — `-s` 会话拉起与 server 生命周期
-- [04 后端层](/concepts/04-backends.md) — KYWC_BACKEND/KYWC_DRM_DEVICES 等显示侧环境变量
-- 信源：[项目文档登记](/references/project-docs.md)、[源码信源登记](/references/source-code-map.md)、[R1 事实清单](/references/facts-build-startup.md)
+- 前导：[00 kywc 全景](00-overview.md)
+- 后继：[02 Wayland 与 wlroots 基础](02-wayland-wlroots-basics.md) — HAVE_* 宏裁剪的协议如何经 scanner 生成并注册
+- [03 启动序列与 server 总体架构](03-startup-architecture.md) — `-s` 会话拉起与 server 生命周期
+- [04 后端层](04-backends.md) — KYWC_BACKEND/KYWC_DRM_DEVICES 等显示侧环境变量
+- 信源：[项目文档登记](../references/project-docs.md)、[源码信源登记](../references/source-code-map.md)、[R1 事实清单](../references/facts-build-startup.md)

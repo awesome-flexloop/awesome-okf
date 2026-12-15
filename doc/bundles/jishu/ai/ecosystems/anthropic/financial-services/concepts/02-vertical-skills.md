@@ -256,7 +256,7 @@ S&P Global 合作开发的垂直插件，基于 S&P Capital IQ 数据提供 tear
 | **例子** | Excel打开时自动审计模型（audit-xls） | 用户输入 `/comps` 开始可比公司分析 |
 | **类比** | 自动激活的专业知识 | 工具栏上的快捷按钮 |
 
-> 🔗 详细区别详见 [/official-skills/concepts/00-overview.md#skills-与其他扩展机制的关系](../../official-skills/concepts/00-overview.md#skills-与其他扩展机制的关系)
+> 🔗 详细区别详见 [/official-skills/concepts/00-overview.md#skills-与其他扩展机制的关系](../../official-skills/concepts/00-overview.md#skills)
 
 ## 相关概念
 

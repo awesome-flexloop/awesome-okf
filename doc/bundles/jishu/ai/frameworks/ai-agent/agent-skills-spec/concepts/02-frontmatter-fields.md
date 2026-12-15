@@ -56,7 +56,7 @@ skills-ref 校验器的实现序列（F-059）：先做空/非 str/strip 后为�
 - 应包含帮助智能体识别相关任务的具体关键词。
 - 规范差例："Helps with PDFs."（过于模糊）；好例："Extracts text and tables from PDF files... Use when working with PDF documents or when the user mentions PDFs, forms, or document extraction."（F-007）。
 
-description 是渐进式披露第一层唯一的内容，触发优化的完整方法论见 [/concepts/05-description-optimization.md](/concepts/05-description-optimization.md)。
+description 是渐进式披露第一层唯一的内容，触发优化的完整方法论见 [/concepts/05-description-optimization.md](05-description-optimization.md)。
 
 ## 三个低频字段
 
@@ -78,14 +78,14 @@ allowed-tools: Bash(git:*) Bash(jq:*) Read
 
 ## 校验的两种严格度
 
-同一份 frontmatter，在两个场景下会遇到不同严格度（这是有意设计的两极，详见 [/concepts/07-skills-ref-reference-implementation.md](/concepts/07-skills-ref-reference-implementation.md)）：
+同一份 frontmatter，在两个场景下会遇到不同严格度（这是有意设计的两极，详见 [/concepts/07-skills-ref-reference-implementation.md](07-skills-ref-reference-implementation.md)）：
 
 - **严格校验（CI 门禁）**：`skills-ref validate` 拒绝一切白名单外字段、强制 name 与目录名 NFKC 一致（F-059 ~ F-061）。
 - **宽松校验（客户端加载）**：name 不匹配/超长 → 警告但加载；仅 description 缺失或 YAML 完全不可解析 → 跳过（F-047）。
 
 ## 相关概念
 
-- [/concepts/00-skill-anatomy.md](/concepts/00-skill-anatomy.md) —— 字段所在的文件骨架
-- [/concepts/05-description-optimization.md](/concepts/05-description-optimization.md) —— description 字段的深度优化
-- [/concepts/07-skills-ref-reference-implementation.md](/concepts/07-skills-ref-reference-implementation.md) —— 校验器完整 API 与错误消息
-- [/references/spec-sources.md](/references/spec-sources.md) —— 字段表的原始信源
+- [/concepts/00-skill-anatomy.md](00-skill-anatomy.md) —— 字段所在的文件骨架
+- [/concepts/05-description-optimization.md](05-description-optimization.md) —— description 字段的深度优化
+- [/concepts/07-skills-ref-reference-implementation.md](07-skills-ref-reference-implementation.md) —— 校验器完整 API 与错误消息
+- [/references/spec-sources.md](../references/spec-sources.md) —— 字段表的原始信源

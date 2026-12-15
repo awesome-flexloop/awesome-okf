@@ -33,7 +33,7 @@ sources:
 | 核心钩子 | 「月付 550 → 0 元」「省 90%」 | 「同事年度账单省 5000 块」（F-109） |
 | 外链 | 主站/教程/模型清单 + 立即体验 CTA | 正文 6 个 URL 全为产品自有/导流短链（4 条 `inurl.link/<厂商名>` + 注册页 + 官网），**无一条第三方信源**（F-116） |
 
-两篇由同一匿名小产品的同账号相隔 42 小时发布，叙事互补（A 偏「个人账单+配置故事」，B 偏「架构原理解释+四家模型清单」），故 2026-09-28 合并为同一知识束；第二文 F-001~F-035 经逐条去重，14 条与信源 A 重复不另立编号、21 条独有原文归并登记为 **F-106~F-122**，完整映射见 [/references/article-source.md](/references/article-source.md) H 区。
+两篇由同一匿名小产品的同账号相隔 42 小时发布，叙事互补（A 偏「个人账单+配置故事」，B 偏「架构原理解释+四家模型清单」），故 2026-09-28 合并为同一知识束；第二文 F-001~F-035 经逐条去重，14 条与信源 A 重复不另立编号、21 条独有原文归并登记为 **F-106~F-122**，完整映射见 [/references/article-source.md](../references/article-source.md) H 区。
 
 ## 2. 为什么两篇都判定为推广软文
 
@@ -95,7 +95,7 @@ flowchart LR
 
 ### 5.1 2026-09-28 二次复核摘要（站点直证，F-071~F-087）
 
-> 用户指令驱动的提前复核（curl 直打公开页面/接口，未注册未下载），完整报告见 [/references/verification.md](/references/verification.md) §7。
+> 用户指令驱动的提前复核（curl 直打公开页面/接口，未注册未下载），完整报告见 [/references/verification.md](../references/verification.md) §7。
 
 - **核心勘误全部仍成立**：定价三档与免费档 3 密钥上限原样（F-072）、DeepSeek 仍归付费区（F-076）、5 个博文模型 id 仍在目录（F-074）、浏览器侧 PBKDF2/AES-GCM/双 escrow 加密链未变（F-075）。
 - **站点目录继续传播已勘误口径**（F-079 ❌）：Agnes「百万级上下文」、百度「每月 100 万」、LongCat-2.0「1M/送千万」三处文案 12 天未修正；免费目录另有旧代/已废弃模型（F-080）——**站点目录不是免费政策的可信事实源**。
@@ -105,7 +105,7 @@ flowchart LR
 
 ### 5.2 2026-09-28 三次复核补注（G5：/app 功能全景，F-088~F-105）
 
-> 用户指定对 `/app`、`/#why`、`/models#paid`、`/guide` 四目标深度学习（curl 直打，**未注册、未下载、未运行代理**）。以下全部是**前端渲染文本与内联 JS 暴露出的"界面提供"证据**，证明功能入口与文案存在，不代表后端行为已经实测；完整裁决见 [/references/verification.md](/references/verification.md) §8。
+> 用户指定对 `/app`、`/#why`、`/models#paid`、`/guide` 四目标深度学习（curl 直打，**未注册、未下载、未运行代理**）。以下全部是**前端渲染文本与内联 JS 暴露出的"界面提供"证据**，证明功能入口与文案存在，不代表后端行为已经实测；完整裁决见 [/references/verification.md](../references/verification.md) §8。
 
 - **零迭代基线**：当日 catalog 与 G4 为**字节级同一文件**（428,592 字节，SHA-256 `3F689C…BD0F1`，F-088）——结构计数（46 商/133 模型/10 家隐藏/caps 12 键无音视频）、定价、turnstile、短链、track.js 全部持续；三处已勘误口径三审未改（F-092 ❌）。
 - **/app 控制台七区（界面显示）**：①仪表盘（模型调用量排行、每 4 秒采样的实时请求活动、厂商用量、每 Key 延迟，数据来自本机代理 :3003，F-094）；②厂商密钥库（内置厂商+自定义厂商）；③模型源同步；④设置（令牌/改密+「路由与压缩」面板）；⑤套餐；⑥邀请好友；⑦🛡️系统管理。
@@ -124,7 +124,7 @@ flowchart LR
 
 ## 7. 为什么本束是 flagged
 
-核验共覆盖两篇软文的全部技术声明（完整清单见 [/references/verification.md](/references/verification.md)），其中六项核心勘误直接打击两篇主结论：
+核验共覆盖两篇软文的全部技术声明（完整清单见 [/references/verification.md](../references/verification.md)），其中六项核心勘误直接打击两篇主结论：
 
 1. **E1（信源 A 核心）**：「17 家 Key + 0 元」与产品自身价格表冲突——免费档只能录 3 家（F-070 ❌）；
 2. **E2（信源 A）**：自动路由的免费后端 deepseek 实际收费，产品自己也把它归在付费区（F-064 ❌）；
@@ -137,7 +137,7 @@ flowchart LR
 
 ## 延伸阅读
 
-- [免费模型额度事实与官方现状](/concepts/01-free-model-landscape.md)
-- [BYOK 统一令牌与本地代理架构](/concepts/02-byok-unified-architecture.md)
-- [成本叙事、分层策略与决策边界](/concepts/03-cost-strategy-boundaries.md)
+- [免费模型额度事实与官方现状](01-free-model-landscape.md)
+- [BYOK 统一令牌与本地代理架构](02-byok-unified-architecture.md)
+- [成本叙事、分层策略与决策边界](03-cost-strategy-boundaries.md)
 - 同主题互链：[2026免费大模型API汇总（40家平台）](../../../learning/free-llm-api-roundup/index.md)（同为 flagged，免费额度时效性对照）、[EchoBird 模型枢纽桌面工具](../../echobird/index.md)（同形态产品）、[DeepSeek-V4 免费方案与 API 定价](../../../ecosystems/deepseek-pricing/index.md)、[Agnes AI 大模型生态](../../../ecosystems/agnes-ai/index.md)

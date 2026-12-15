@@ -90,4 +90,4 @@ SWE-QA-Bench（11 仓库 20 任务 × 3 次）：回答质量 **+1.50pp**、输�
 
 - [总览](00-overview.md)：产品矩阵全景
 - [量化](04-quantization.md)：zg 底层依赖的检索内核
-- [zg CLI 实战](/examples/02-zvec-grep-cli.md)
+- [zg CLI 实战](../examples/02-zvec-grep-cli.md)

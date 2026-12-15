@@ -149,7 +149,7 @@ vibeknow video download 42 --session-id sess_xxx --dest out.mp4 --overwrite
 
 ## 延伸
 
-- [/concepts/01-exit-code-contract.md](/concepts/01-exit-code-contract.md) —— 八个退出码的完整语义
-- [/concepts/02-paid-action-gate.md](/concepts/02-paid-action-gate.md) —— 授权门的四级解析
-- [/concepts/05-create-parameter-space.md](/concepts/05-create-parameter-space.md) —— 参数组合的合法范围
-- [/examples/01-agent-safe-automation.md](/examples/01-agent-safe-automation.md) —— 把上面这套写成不会重复计费的脚本
+- [/concepts/01-exit-code-contract.md](../concepts/01-exit-code-contract.md) —— 八个退出码的完整语义
+- [/concepts/02-paid-action-gate.md](../concepts/02-paid-action-gate.md) —— 授权门的四级解析
+- [/concepts/05-create-parameter-space.md](../concepts/05-create-parameter-space.md) —— 参数组合的合法范围
+- [/examples/01-agent-safe-automation.md](01-agent-safe-automation.md) —— 把上面这套写成不会重复计费的脚本

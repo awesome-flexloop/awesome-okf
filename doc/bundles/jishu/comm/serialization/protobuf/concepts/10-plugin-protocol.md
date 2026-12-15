@@ -16,7 +16,7 @@ sources:
     title: "protobuf 多语言运行时信源"
 ---
 
-protoc 的语言扩展能力对第三方完全开放：任何程序只要实现"从 stdin 读入 CodeGeneratorRequest、向 stdout 写出 CodeGeneratorResponse"这一协议，就能以插件（plugin）身份获得与内置生成器完全相同的输入与协商机制。协议本身定义在 plugin.proto 中——用 protobuf 描述 protobuf 的又一实例（见 [Descriptor 体系与运行时反射](/concepts/03-descriptors-and-reflection.md)）。本篇逐字段解析协议载荷、插件进程骨架与两个完整的插件实例。
+protoc 的语言扩展能力对第三方完全开放：任何程序只要实现"从 stdin 读入 CodeGeneratorRequest、向 stdout 写出 CodeGeneratorResponse"这一协议，就能以插件（plugin）身份获得与内置生成器完全相同的输入与协商机制。协议本身定义在 plugin.proto 中——用 protobuf 描述 protobuf 的又一实例（见 [Descriptor 体系与运行时反射](03-descriptors-and-reflection.md)）。本篇逐字段解析协议载荷、插件进程骨架与两个完整的插件实例。
 
 ## plugin.proto 文件头
 
@@ -59,7 +59,7 @@ optional int32 patch = 3;
 optional string suffix = 4;
 ```
 
-插件与内置生成器在此同构：protoc 侧由 `CreateCodeGeneratorRequest` 组装同一份请求（见 [protoc 命令行与编译管线](/concepts/07-protoc-command-line.md)）。
+插件与内置生成器在此同构：protoc 侧由 `CreateCodeGeneratorRequest` 组装同一份请求（见 [protoc 命令行与编译管线](07-protoc-command-line.md)）。
 
 ## CodeGeneratorResponse：响应字段表
 
@@ -73,7 +73,7 @@ optional int32 maximum_edition = 4;
 repeated File file = 15;
 ```
 
-嵌套 `enum Feature { FEATURE_NONE = 0; FEATURE_PROTO3_OPTIONAL = 1; FEATURE_SUPPORTS_EDITIONS = 2; }`——与 CodeGenerator::Feature 枚举 "must be kept in sync"（见 [代码生成器体系](/concepts/09-code-generators.md)）。能力协商字段 supported_features/minimum_edition/maximum_edition 让插件声明与内置生成器等价的能力矩阵。
+嵌套 `enum Feature { FEATURE_NONE = 0; FEATURE_PROTO3_OPTIONAL = 1; FEATURE_SUPPORTS_EDITIONS = 2; }`——与 CodeGenerator::Feature 枚举 "must be kept in sync"（见 [代码生成器体系](09-code-generators.md)）。能力协商字段 supported_features/minimum_edition/maximum_edition 让插件声明与内置生成器等价的能力矩阵。
 
 每个输出文件由 CodeGeneratorResponse.File 描述（F-CMP-051 逐字段照录）：
 
@@ -111,7 +111,7 @@ bool GenerateCode(const CodeGeneratorRequest& request, const CodeGenerator& gene
 
 插件可执行文件命名规则（F-CMP-008）：exe_name_prefix + flag 名去掉 "_out"，如前缀 "protoc-" 加 `--foo_out` 对应程序 "protoc-gen-foo"。
 
-`--plugin` flag 显式指定路径（F-CMP-016）：按第一个 `=` 拆分为 plugin_name 与 path；无 `=` 时取路径 basename 作为 plugin_name；结果写入 `plugins_[plugin_name] = path;`。插件在命令行层面与内置生成器同构——OutputDirective 对插件 generator 为 NULL，但两者拿到完全相同的 FileDescriptorProto 输入与 feature 协商机制（见 [protoc 命令行与编译管线](/concepts/07-protoc-command-line.md)）。
+`--plugin` flag 显式指定路径（F-CMP-016）：按第一个 `=` 拆分为 plugin_name 与 path；无 `=` 时取路径 basename 作为 plugin_name；结果写入 `plugins_[plugin_name] = path;`。插件在命令行层面与内置生成器同构——OutputDirective 对插件 generator 为 NULL，但两者拿到完全相同的 FileDescriptorProto 输入与 feature 协商机制（见 [protoc 命令行与编译管线](07-protoc-command-line.md)）。
 
 ## 以插件身份实现的实例
 
@@ -131,7 +131,7 @@ int main(int argc, char *argv[]) {
 
 ### hpb_generator
 
-hpb_generator/ 目录（F-RT-065）含 generator.h/.cc、protoc-gen-hpb.cc、context.h、gen_accessors.h/.cc、gen_enums.h/.cc、gen_extensions.h/.cc、gen_messages.h/.cc、gen_repeated_fields.h/.cc、gen_utils.h/.cc、keywords.h/.cc、names.h/.cc 与 tests/。generator.h 在 `namespace google::protobuf::hpb_generator` 下声明 `class Generator : public protoc::CodeGenerator`（`namespace protoc = ::google::protobuf::compiler`，F-RT-066）；context.h 定义 `struct Options` 与 `class Context final`（F-RT-067）。generator.cc 使用 `GeneratedCodeInfo` 与 `io::AnnotationProtoCollector<GeneratedCodeInfo>` 处理注解（F-RT-068）——即 CodeGeneratorResponse.File.generated_code_info 字段的生产侧。tests/ 含 basic_test_editions.proto、test_model.proto、test_extension.proto 等测试 proto 与 multibackend_test.cc、extension_test.cc、repeated_test.cc、metadata_test.cc、test_generated.cc 等测试源文件（F-RT-069）。hpb 运行时本体见 [hpb：C++ 多后端 API 层与 hpb_generator](/concepts/13-hpb.md)。
+hpb_generator/ 目录（F-RT-065）含 generator.h/.cc、protoc-gen-hpb.cc、context.h、gen_accessors.h/.cc、gen_enums.h/.cc、gen_extensions.h/.cc、gen_messages.h/.cc、gen_repeated_fields.h/.cc、gen_utils.h/.cc、keywords.h/.cc、names.h/.cc 与 tests/。generator.h 在 `namespace google::protobuf::hpb_generator` 下声明 `class Generator : public protoc::CodeGenerator`（`namespace protoc = ::google::protobuf::compiler`，F-RT-066）；context.h 定义 `struct Options` 与 `class Context final`（F-RT-067）。generator.cc 使用 `GeneratedCodeInfo` 与 `io::AnnotationProtoCollector<GeneratedCodeInfo>` 处理注解（F-RT-068）——即 CodeGeneratorResponse.File.generated_code_info 字段的生产侧。tests/ 含 basic_test_editions.proto、test_model.proto、test_extension.proto 等测试 proto 与 multibackend_test.cc、extension_test.cc、repeated_test.cc、metadata_test.cc、test_generated.cc 等测试源文件（F-RT-069）。hpb 运行时本体见 [hpb：C++ 多后端 API 层与 hpb_generator](13-hpb.md)。
 
 ### Lua upbc
 
@@ -139,7 +139,7 @@ lua/upbc.cc 声明 `namespace protoc = ::google::protobuf::compiler;`、`namespa
 
 ## 相关概念
 
-- [代码生成器体系与各语言实现](/concepts/09-code-generators.md) —— 与插件同构的内置生成器接口
-- [protoc 命令行与编译管线](/concepts/07-protoc-command-line.md) —— 插件的发现与调用方
-- [hpb：C++ 多后端 API 层与 hpb_generator](/concepts/13-hpb.md) —— 插件实例的运行时侧
-- [Descriptor 体系与运行时反射](/concepts/03-descriptors-and-reflection.md) —— 协议载荷的数据模型
+- [代码生成器体系与各语言实现](09-code-generators.md) —— 与插件同构的内置生成器接口
+- [protoc 命令行与编译管线](07-protoc-command-line.md) —— 插件的发现与调用方
+- [hpb：C++ 多后端 API 层与 hpb_generator](13-hpb.md) —— 插件实例的运行时侧
+- [Descriptor 体系与运行时反射](03-descriptors-and-reflection.md) —— 协议载荷的数据模型

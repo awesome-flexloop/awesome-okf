@@ -87,8 +87,8 @@ sources:
 
 ## 相关概念
 
-- [/concepts/03-grounding-agent.md](/concepts/03-grounding-agent.md)：GROUNDING 模板的使用者
-- [/concepts/04-navigation-agent.md](/concepts/04-navigation-agent.md)：三个导航模板的切换逻辑与解析函数
-- [/concepts/06-evaluation-pipeline.md](/concepts/06-evaluation-pipeline.md)：评估端 1000 口径的完整上下文
-- [/examples/01-grounding-notebook.md](/examples/01-grounding-notebook.md)：answer 坐标如何换算回绝对像素
+- [/concepts/03-grounding-agent.md](03-grounding-agent.md)：GROUNDING 模板的使用者
+- [/concepts/04-navigation-agent.md](04-navigation-agent.md)：三个导航模板的切换逻辑与解析函数
+- [/concepts/06-evaluation-pipeline.md](06-evaluation-pipeline.md)：评估端 1000 口径的完整上下文
+- [/examples/01-grounding-notebook.md](../examples/01-grounding-notebook.md)：answer 坐标如何换算回绝对像素
 - [MobileWorld 评测环境束](../../mobile-world/index.md)：动作常量映射与 App 生态对齐

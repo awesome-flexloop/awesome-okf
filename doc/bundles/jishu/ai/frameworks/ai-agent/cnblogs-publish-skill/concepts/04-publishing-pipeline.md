@@ -152,6 +152,6 @@ newPost(blogid, username, token, post, publish=not draft)
 
 ## 相关概念
 
-- [可见性与审核](/concepts/05-visibility-and-review.md)
-- [CLI 参考](/concepts/06-cli-reference.md)
-- [MetaWeblog 接口与博客园约定](/references/api-and-conventions.md)
+- [可见性与审核](05-visibility-and-review.md)
+- [CLI 参考](06-cli-reference.md)
+- [MetaWeblog 接口与博客园约定](../references/api-and-conventions.md)

@@ -39,7 +39,7 @@ xeus 内核的生命周期分为5个阶段：
 
 触发时机：JupyterLab启动时，`@jupyterlite/xeus-extension:kernel` 插件autoStart。
 
-执行流程（[kernelPlugin](../references/extension-source.md#kernelplugin内核注册)）：
+执行流程（[kernelPlugin](../references/extension-source.md#kernelplugin)）：
 
 1. 等待 `IServiceManager.ready`
 2. Fetch `{baseUrl}xeus/kernels.json` 获取可用内核列表
@@ -55,7 +55,7 @@ xeus 内核的生命周期分为5个阶段：
 
 触发时机：用户在Notebook中选择xeus内核，JupyterLab调用create工厂。
 
-执行流程（[WebWorkerKernel](../references/kernel-impl-source.md#webworkerkernel-类) 构造函数 → [WebWorkerKernelBase](../references/kernel-base-source.md#webworkerkernelbase-类)）：
+执行流程（[WebWorkerKernel](../references/kernel-impl-source.md#webworkerkernel) 构造函数 → [WebWorkerKernelBase](../references/kernel-base-source.md#webworkerkernelbase)）：
 
 ```typescript
 constructor(options: WebWorkerKernelBase.IOptions) {
@@ -121,9 +121,9 @@ await this.remoteKernel.initialize({
 ```typescript
 this.initializeLogger(options);
 ```
-创建 [XeusWorkerLogger](../references/kernel-base-source.md#xeusworkerloggerbase-类) 实例，通过BroadcastChannel发送日志。
+创建 [XeusWorkerLogger](../references/kernel-base-source.md#xeusworkerloggerbase) 实例，通过BroadcastChannel发送日志。
 
-### 3.2 WASM模块加载（[EmpackedXeusRemoteKernel.initializeModule()](../references/kernel-impl-source.md#initializemodule-实现)）
+### 3.2 WASM模块加载（[EmpackedXeusRemoteKernel.initializeModule()](../references/kernel-impl-source.md#initializemodule)）
 
 1. 构造URL：
    - `binaryJS = baseUrl + kernelSpec.argv[0]`（内核JS入口，如`xeus/kernels/xpython/xpython.js`）
@@ -159,7 +159,7 @@ await waitRunDependencies(this.Module);
 
 ## 阶段4：文件系统初始化 + 解释器引导
 
-### 4.1 初始化文件系统（[initializeFileSystem()](../references/kernel-impl-source.md#initializefilesystem-实现)）
+### 4.1 初始化文件系统（[initializeFileSystem()](../references/kernel-impl-source.md#initializefilesystem)）
 
 1. Fetch `empack_env_meta.json`（环境元数据：prefix、packages列表、channels等）
 2. `_pkgRootUrl = baseUrl + 'xeus/{envName}/kernel_packages'`
@@ -170,7 +170,7 @@ await waitRunDependencies(this.Module);
    - 返回 `paths/pythonVersion/sharedLibs`
 5. 保存 `_sharedLibs`、`_paths`、`_pythonVersion`
 
-### 4.2 初始化解释器（[initializeInterpreter()](../references/kernel-impl-source.md#initializeinterpreter-实现)）
+### 4.2 初始化解释器（[initializeInterpreter()](../references/kernel-impl-source.md#initializeinterpreter)）
 
 对于xeus-python：
 1. 检查 `_pythonVersion` 是否存在
@@ -224,7 +224,7 @@ this.xkernel.start();
 
 ### 5.3 切换工作目录
 
-[WebWorkerKernelBase.initFileSystem()](../references/kernel-base-source.md#webworkerkernelbase-类)：
+[WebWorkerKernelBase.initFileSystem()](../references/kernel-base-source.md#webworkerkernelbase)：
 
 ```typescript
 const tryCd = async (path: string) => {

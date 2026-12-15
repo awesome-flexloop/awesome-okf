@@ -681,16 +681,16 @@ The Dominican Republic「多明尼加共和国」是国名，乍看之下是专�
 
 ### 前置知识
 
-- [06 基本句型](/concepts/06-basic-sentence-patterns.md) — 五种基本句型与 S/V/O/C 标注体系，名词短语的句法功能基础
+- [06 基本句型](06-basic-sentence-patterns.md) — 五种基本句型与 S/V/O/C 标注体系，名词短语的句法功能基础
 
 ### 进阶拓展
 
-- [09 形容词](/concepts/09-adjectives.md) — 名词短语中间形容词位置的完整规则（顺序原则、后位修饰、复合形容词）
-- [10 副词](/concepts/10-adverbs.md) — 加强语气与程度副词修饰名词短语中形容词的用法
-- [12 比较句法](/concepts/12-comparative-patterns.md) — 最高级与定冠词关系的深入讨论
-- [18 动名词](/concepts/18-gerunds.md) — 动名词作为不可数名词的详细规则
+- [09 形容词](09-adjectives.md) — 名词短语中间形容词位置的完整规则（顺序原则、后位修饰、复合形容词）
+- [10 副词](10-adverbs.md) — 加强语气与程度副词修饰名词短语中形容词的用法
+- [12 比较句法](12-comparative-patterns.md) — 最高级与定冠词关系的深入讨论
+- [18 动名词](18-gerunds.md) — 动名词作为不可数名词的详细规则
 
 ### 关联参考
 
-- [04 两岸术语对照](/concepts/04-terminology-cross-strait.md#noun-phrase) — 「名词短语/名词片语」「限定词」术语对照
-- [03 引：广读学英语](/concepts/03-extensive-reading-method.md) — 冠词与限定词的正确使用依赖广读培养语感
+- [04 两岸术语对照](04-terminology-cross-strait.md#noun-phrase) — 「名词短语/名词片语」「限定词」术语对照
+- [03 引：广读学英语](03-extensive-reading-method.md) — 冠词与限定词的正确使用依赖广读培养语感

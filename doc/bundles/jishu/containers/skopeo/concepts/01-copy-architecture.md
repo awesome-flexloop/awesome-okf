@@ -145,4 +145,4 @@ skopeo copy \
 
 ## 相关概念
 - [/concepts/00-introduction.md](00-introduction.md) — skopeo 整体架构与传输协议总览
-- [/concepts/02-sync-architecture.md](concepts/02-sync-architecture.md) — sync 批量同步与 copy 的关系（sync 内部复用 copy.Image）
+- [/concepts/02-sync-architecture.md](02-sync-architecture.md) — sync 批量同步与 copy 的关系（sync 内部复用 copy.Image）

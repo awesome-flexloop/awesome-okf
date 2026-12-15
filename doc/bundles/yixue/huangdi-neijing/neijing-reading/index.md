@@ -26,7 +26,7 @@ okf_version: "0.2"
 
 岐黄问答，医道由此开卷。下图为宋代院体工笔意境图，拟黄帝与岐伯对坐论医之场，仅作读图引导。
 
-![黄帝与岐伯对坐问答于古松下石台，木案上置竹简帛书，远山流烟的宋代院体工笔意境图](/_static/bundles/yixue/huangdi-neijing/images/hero-qibo.jpg)
+![黄帝与岐伯对坐问答于古松下石台，木案上置竹简帛书，远山流烟的宋代院体工笔意境图](../../../../_static/bundles/yixue/huangdi-neijing/images/hero-qibo.jpg)
 
 ## 📚 快速导航
 

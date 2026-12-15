@@ -111,4 +111,4 @@ generated: { by: process:learning-to-okf-migration, at: 2026-09-02 }
 
 | 上一章 | 返回目录 | 下一章 |
 |--------|---------|--------|
-| ← [05 快速上手指南](05-quickstart.md) | [README](README.md) | → [07 工程化理念与趋势洞察](07-engineering-philosophy-trends.md) |
+| ← [05 快速上手指南](05-quickstart.md) | [README](../../../../../../../../README.md) | → [07 工程化理念与趋势洞察](07-engineering-philosophy-trends.md) |

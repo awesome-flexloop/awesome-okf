@@ -82,6 +82,6 @@ sources:
 
 ## 延伸阅读
 
-- [帧协议与事件分发](/concepts/02-frame-protocol.md)：`message.image` / `message.file` 载荷如何到达处理器。
-- [连接生命周期](/concepts/01-connection-lifecycle.md)：下载使用的证书上下文与连接层配置。
-- [事件回调与文件示例](/examples/03-template-card-and-file-download.md)：下载、解密、落盘的完整演示。
+- [帧协议与事件分发](02-frame-protocol.md)：`message.image` / `message.file` 载荷如何到达处理器。
+- [连接生命周期](01-connection-lifecycle.md)：下载使用的证书上下文与连接层配置。
+- [事件回调与文件示例](../examples/03-template-card-and-file-download.md)：下载、解密、落盘的完整演示。

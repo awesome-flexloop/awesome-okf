@@ -503,4 +503,4 @@ cli.sync()
 
 ---
 
-- [← 上一章：OKF 格式与 Bundle 结构](/concepts/03-okf-format.md) | [下一章：增量同步机制](/concepts/05-sync-mechanism.md) →
+- [← 上一章：OKF 格式与 Bundle 结构](03-okf-format.md) | [下一章：增量同步机制](05-sync-mechanism.md) →

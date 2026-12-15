@@ -74,8 +74,8 @@ sources:
 ## 主题关联
 
 - [LoopX 长程 Agent 控制面](../loopx/index.md)：Agent 长周期治理（quota/门禁/证据）——与本文"质量门/上下文工程"同属"把工程约束落到 Agent 生命周期"的路线，可对照。
-- [AI 工程方法论](../practice/ai-engineering-methodology/index.md)：Agent 评测与 Harness——本文质量门是该方法论的端到端研发实例化。
-- [上下文优化 Context Optimization](../practice/context-optimization/index.md)：本文"上下文质量决定输出质量"是上下文工程在研发侧的运用。
+- [AI 工程方法论](../../practice/ai-engineering-methodology/index.md)：Agent 评测与 Harness——本文质量门是该方法论的端到端研发实例化。
+- [上下文优化 Context Optimization](../../practice/context-optimization/index.md)：本文"上下文质量决定输出质量"是上下文工程在研发侧的运用。
 
 ## 已知边界
 

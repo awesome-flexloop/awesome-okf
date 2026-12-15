@@ -22,7 +22,7 @@ sources:
 
 # AI Skill 运行契约：三条硬约束与四个流水线阶段
 
-> **事实编号**：F-101~F-104（完整清单见 [/references/source-facts.md](/references/source-facts.md)）
+> **事实编号**：F-101~F-104（完整清单见 [/references/source-facts.md](../references/source-facts.md)）
 
 
 CLI 仓库自带 `skills/` 目录，把「怎么用它」写成 Agent 能读懂的运行契约。这是理解整个 CLI 设计意图的最佳入口——**CLI 的很多约束不是为人写的，是为 Agent 写的。**
@@ -133,7 +133,7 @@ outline  →  tts  →  render  →  publish
 
 ## 相关概念
 
-- [/concepts/03-output-and-events.md](/concepts/03-output-and-events.md) —— stdout / stderr 分工
-- [/concepts/08-preview-artifacts.md](/concepts/08-preview-artifacts.md) —— `resource_ready` 事件与本地路径
-- [/concepts/02-paid-action-gate.md](/concepts/02-paid-action-gate.md) —— 为什么不能自己加 `--yes`
-- [/concepts/01-exit-code-contract.md](/concepts/01-exit-code-contract.md) —— 退出码 6 的三态判定
+- [/concepts/03-output-and-events.md](03-output-and-events.md) —— stdout / stderr 分工
+- [/concepts/08-preview-artifacts.md](08-preview-artifacts.md) —— `resource_ready` 事件与本地路径
+- [/concepts/02-paid-action-gate.md](02-paid-action-gate.md) —— 为什么不能自己加 `--yes`
+- [/concepts/01-exit-code-contract.md](01-exit-code-contract.md) —— 退出码 6 的三态判定

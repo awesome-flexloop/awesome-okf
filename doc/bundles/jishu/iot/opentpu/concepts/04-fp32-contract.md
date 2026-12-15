@@ -102,7 +102,7 @@ MM_PARTIALS  = 4       # MM：K 块间交错部分和，再折叠（MM 本身是
 
 ## 相关概念
 
-- [fp32 数值契约（下）：四个近似函数的固定序列与 ulp 边界](/concepts/05-elementary-functions.md)
-- [VOP 向量指令：20 个功能码与 VPU](/concepts/07-vop-vpu.md)
-- [位精确验证体系：validate 与测试金字塔](/concepts/16-verification-system.md)
-- [事实登记表 F-001~F-123](/references/facts.md)
+- [fp32 数值契约（下）：四个近似函数的固定序列与 ulp 边界](05-elementary-functions.md)
+- [VOP 向量指令：20 个功能码与 VPU](07-vop-vpu.md)
+- [位精确验证体系：validate 与测试金字塔](16-verification-system.md)
+- [事实登记表 F-001~F-123](../references/facts.md)

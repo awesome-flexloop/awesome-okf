@@ -136,7 +136,7 @@ build 阶段也有质量启发式：短页面（<200 字符）比例超过 30% �
 
 ## 相关概念
 
-- [Bundle 数据模型与语义边](/concepts/01-bundle-data-model.md)
-- [网站爬取与 Bundle 构建流水线](/concepts/02-crawl-build-pipeline.md)
-- [MCP/Chat/HTTP 三模服务架构](/concepts/04-service-modes.md)
-- [CLI 使用示例](/examples/cli-usage.md)
+- [Bundle 数据模型与语义边](01-bundle-data-model.md)
+- [网站爬取与 Bundle 构建流水线](02-crawl-build-pipeline.md)
+- [MCP/Chat/HTTP 三模服务架构](04-service-modes.md)
+- [CLI 使用示例](../examples/cli-usage.md)

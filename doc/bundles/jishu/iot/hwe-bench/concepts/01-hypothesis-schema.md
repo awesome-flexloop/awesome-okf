@@ -48,13 +48,13 @@ K 槽并行时，ID 不由各槽自取，而是编排器在每轮开始前统一
 
 ## 五类枚举：schema 给五类，v1 实跑只用三类
 
-category 是五值枚举：`micro_opt` / `structural` / `extension` / `predictor` / `memory`（F-025）。但 v1 的 73 个假设实际只落在三类上：structural 25 个、micro_opt 24 个、predictor 24 个；memory 与 extension 一次都没有被使用（F-099）。每轮各槽的类别提示由编排器按槽位轮转给出（机制见[概念 02](/concepts/02-round-orchestration.md)）。
+category 是五值枚举：`micro_opt` / `structural` / `extension` / `predictor` / `memory`（F-025）。但 v1 的 73 个假设实际只落在三类上：structural 25 个、micro_opt 24 个、predictor 24 个；memory 与 extension 一次都没有被使用（F-099）。每轮各槽的类别提示由编排器按槽位轮转给出（机制见[概念 02](02-round-orchestration.md)）。
 
 ## integer 纪律：1.5 在生成任何代码之前就被拒
 
 expected_impact 必填 `fitness_delta_pct` 与 `confidence`，后者取 `low`/`medium`/`high`；其中 `fitness_delta_pct` 在 schema 中声明为 **integer**（F-026）。这不是格式洁癖：v1 实有一例 r6s2 把它填成 1.5，结果在任何 RTL 生成之前就被 schema 拒绝，成为 9 个 broken 中唯一的 schema_error（F-102，log.jsonl L19）。
 
-容错规范化对此刻意不松手：规范化函数只修 YAML 杂符与路径前缀，docstring 明确写着「deliberately do NOT coerce `expected_impact`」——这类失败是基准应当记录的真实模型行为，不能被糊过去（[hypothesis.py L345-L405](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/tools/agents/hypothesis.py#L345-L405)，F-028；亲验）。该失败实例见 [/examples/02-failure-gallery.md](/examples/02-failure-gallery.md)。
+容错规范化对此刻意不松手：规范化函数只修 YAML 杂符与路径前缀，docstring 明确写着「deliberately do NOT coerce `expected_impact`」——这类失败是基准应当记录的真实模型行为，不能被糊过去（[hypothesis.py L345-L405](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/tools/agents/hypothesis.py#L345-L405)，F-028；亲验）。该失败实例见 [/examples/02-failure-gallery.md](../examples/02-failure-gallery.md)。
 
 ## changes[].file：写进 schema 的文件级白名单
 
@@ -63,7 +63,7 @@ changes 数组 `minItems=1`，每项必填 file 与 description；file 必须匹
 1. 假设在**提案阶段**就得声明要动哪些文件，不能先改后说；
 2. 声明得出的路径只能是 `rtl/` 下任意文件，或 `test/test_*.py` cocotb 测试——schema 字段描述直接写明其他路径会被运行时沙箱拒绝（F-027）。
 
-模型若把路径写成长形式 `cores/<target>/rtl/foo.sv`，规范化函数会剥掉 `cores/<target>/` 前缀使其合法（同 F-028 亲验段）；但无论 schema 还是规范化，都不会放行 rtl/ 与测试之外的路径。这道白名单在运行时还有第二道强制执行，见[概念 03](/concepts/03-worktree-sandbox.md)。
+模型若把路径写成长形式 `cores/<target>/rtl/foo.sv`，规范化函数会剥掉 `cores/<target>/` 前缀使其合法（同 F-028 亲验段）；但无论 schema 还是规范化，都不会放行 rtl/ 与测试之外的路径。这道白名单在运行时还有第二道强制执行，见[概念 03](03-worktree-sandbox.md)。
 
 ## hypothesis 角色：1200s、YAML 容错与一次重试
 
@@ -75,10 +75,10 @@ schema 的对面是 hypothesis 角色（hypothesis.py，567 行）：产出 YAML
 
 把假设做成机器可验的数据，第一道门就前移到了跑代码之前：形状不合格的假设零 EDA 成本出局，且失败原因结构化、可在日志中分类计数（F-102 的 1 例 schema_error 与假设生成失败因此可区分）。
 
-但 schema 只校验**形状**，不校验想法质量：v1 的 51 个 regression 全部 schema 合法、全门通过，只是 fitness 没有严格超过冠军（F-099）；甚至 -73.25% 的最差回归也带着合法假设过门（F-104）。想法好不好，由验证器与接受规则回答，不由 schema 回答——接受规则见[概念 09](/concepts/09-accept-rule-outcomes.md)。
+但 schema 只校验**形状**，不校验想法质量：v1 的 51 个 regression 全部 schema 合法、全门通过，只是 fitness 没有严格超过冠军（F-099）；甚至 -73.25% 的最差回归也带着合法假设过门（F-104）。想法好不好，由验证器与接受规则回答，不由 schema 回答——接受规则见[概念 09](09-accept-rule-outcomes.md)。
 
 ## 相关概念
 
-- [一轮编排：N 槽锦标赛、四个角色与门的短路顺序](/concepts/02-round-orchestration.md)
-- [隔离与信任边界：git worktree、路径白名单与契约指纹](/concepts/03-worktree-sandbox.md)
-- [接受规则：严格大于、三结果类与搜索的单调形状](/concepts/09-accept-rule-outcomes.md)
+- [一轮编排：N 槽锦标赛、四个角色与门的短路顺序](02-round-orchestration.md)
+- [隔离与信任边界：git worktree、路径白名单与契约指纹](03-worktree-sandbox.md)
+- [接受规则：严格大于、三结果类与搜索的单调形状](09-accept-rule-outcomes.md)

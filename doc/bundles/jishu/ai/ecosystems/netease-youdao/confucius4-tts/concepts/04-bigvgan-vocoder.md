@@ -63,10 +63,10 @@ BigVGAN.from_pretrained(paths["vocoder_path"], use_cuda_kernel=False)
 
 ## 在推理链路中的位置
 
-`_synth_segment` 内的调用链末端即 `bigvgan(mel)`（F-c4t-010）：S2A 输出的段级 mel 直接送入声码器得到段级波形，再交给 cross_fade/edge_fade 拼接。注意声码器在两条推理路径（HF 后端与 vLLM 路径）中完全一致——vLLM 只加速 T2S 段，S2A 与声码器均走原生 PyTorch，详见 [05 vLLM 加速路径与服务化](/concepts/05-vllm-serving.md)。
+`_synth_segment` 内的调用链末端即 `bigvgan(mel)`（F-c4t-010）：S2A 输出的段级 mel 直接送入声码器得到段级波形，再交给 cross_fade/edge_fade 拼接。注意声码器在两条推理路径（HF 后端与 vLLM 路径）中完全一致——vLLM 只加速 T2S 段，S2A 与声码器均走原生 PyTorch，详见 [05 vLLM 加速路径与服务化](05-vllm-serving.md)。
 
 ## 相关概念
 
-- [00 仓库全景与推理链路总览](/concepts/00-overview.md)
-- [03 声学生成：flow matching 与 DiT 估计器](/concepts/03-flow-matching.md)
-- [05 vLLM 加速路径与服务化](/concepts/05-vllm-serving.md)
+- [00 仓库全景与推理链路总览](00-overview.md)
+- [03 声学生成：flow matching 与 DiT 估计器](03-flow-matching.md)
+- [05 vLLM 加速路径与服务化](05-vllm-serving.md)

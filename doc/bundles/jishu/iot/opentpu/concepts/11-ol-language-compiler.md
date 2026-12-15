@@ -34,12 +34,12 @@ ol（`import opentpu.language as ol`）是写内核的 Python 内嵌 DSL，定�
 - **集合**：`all_gather / all_reduce`；
 - **控制**：`range / static_range / release / jit`；
 - **KV**：`kv_append`；
-- **状态引擎**：`deltanet_step / state_step / has_dstep / has_stream`（见 [12-stream-dstep-caps.md](/concepts/12-stream-dstep-caps.md)）；
+- **状态引擎**：`deltanet_step / state_step / has_dstep / has_stream`（见 [12-stream-dstep-caps.md](12-stream-dstep-caps.md)）；
 - 外加类型 `Tensor / QTensor / KVDesc / Tile / CompileError`。
 
 ## dot：acc、out 与 acc_scale
 
-`ol.dot(a, w, acc=None, out=None, rowmax=False, acc_scale=None)` 的签名即 MM 的能力表（[language.py L105-L117](https://github.com/FeSens/openTPU/blob/ffe997e9a8b8607b07b3d1bb3c1132db0faf044e/opentpu/language.py#L105-L117)）：`a[M,K] @ w[N,K]^T`，块尺度 int8 操作数、fp32 累加；`a` 可以是 TMEM tile（即时量化）或 `ol.quantize` 的驻留结果。`acc=y` 原位累加（MM ACC），`out=y` 覆写指定 tile（软件流水的双缓冲之一）；`ol.max(dot(...), axis=1)` 由 MXU epilogue 的 RMAX 免费得到；`acc_scale=alpha` 则先把累加器逐行乘 alpha 再加新积——flash-attention 的重缩放步，落在 MM ASCALE 上。配套的 `ol.quantize(a*v[None,:], rscale=..., cscale=...)` 把列尺度、RMSNorm 的 `x*r*gamma` 折叠进 QACT（详见 [08-quantization-unit.md](/concepts/08-quantization-unit.md)）。
+`ol.dot(a, w, acc=None, out=None, rowmax=False, acc_scale=None)` 的签名即 MM 的能力表（[language.py L105-L117](https://github.com/FeSens/openTPU/blob/ffe997e9a8b8607b07b3d1bb3c1132db0faf044e/opentpu/language.py#L105-L117)）：`a[M,K] @ w[N,K]^T`，块尺度 int8 操作数、fp32 累加；`a` 可以是 TMEM tile（即时量化）或 `ol.quantize` 的驻留结果。`acc=y` 原位累加（MM ACC），`out=y` 覆写指定 tile（软件流水的双缓冲之一）；`ol.max(dot(...), axis=1)` 由 MXU epilogue 的 RMAX 免费得到；`acc_scale=alpha` 则先把累加器逐行乘 alpha 再加新积——flash-attention 的重缩放步，落在 MM ASCALE 上。配套的 `ol.quantize(a*v[None,:], rscale=..., cscale=...)` 把列尺度、RMSNorm 的 `x*r*gamma` 折叠进 QACT（详见 [08-quantization-unit.md](08-quantization-unit.md)）。
 
 ## 硬件循环与 static_range
 
@@ -65,12 +65,12 @@ ol 区分两种循环（[language.py L330-L351](https://github.com/FeSens/openTP
 
 ## @ol.jit、trace_fit 与参数寄存器
 
-`@ol.jit` 就是 `compiler.jit`，返回 `Kernel`（[compiler.py L1884-L1929](https://github.com/FeSens/openTPU/blob/ffe997e9a8b8607b07b3d1bb3c1132db0faf044e/opentpu/compiler.py#L1884-L1929)）；`Kernel.trace(cfg, sid, bound)` 执行一次 Python 函数体收集指令，`trace_fit` 先按 next-fit 安置 TMEM，报「TMEM exhausted」再以 best-fit 重试，产物是 `Builder`，最终装进 `Compiled`（每 slice 程序、store 记录与 DRAM 布局）。运行时参数的寄存器分配有固定方向：第 k 个不同 `(var, c)` 占 `R15-k`，地址寄存器从 R1 向上增长，`ol.release` 归还，只有将不够时才复用/搬运（`arg_reg(k) = 15 - k`，[compiler.py L111-L114](https://github.com/FeSens/openTPU/blob/ffe997e9a8b8607b07b3d1bb3c1132db0faf044e/opentpu/compiler.py#L111-L114)；与 ISA 的 R8-R15=ARG 约定见 [03-sequencer-and-chaining.md](/concepts/03-sequencer-and-chaining.md)）。指令编码本身见 [02-instruction-set.md](/concepts/02-instruction-set.md)。本篇为静态阅读：未运行测试、未构建位流、未使用 FPGA。
+`@ol.jit` 就是 `compiler.jit`，返回 `Kernel`（[compiler.py L1884-L1929](https://github.com/FeSens/openTPU/blob/ffe997e9a8b8607b07b3d1bb3c1132db0faf044e/opentpu/compiler.py#L1884-L1929)）；`Kernel.trace(cfg, sid, bound)` 执行一次 Python 函数体收集指令，`trace_fit` 先按 next-fit 安置 TMEM，报「TMEM exhausted」再以 best-fit 重试，产物是 `Builder`，最终装进 `Compiled`（每 slice 程序、store 记录与 DRAM 布局）。运行时参数的寄存器分配有固定方向：第 k 个不同 `(var, c)` 占 `R15-k`，地址寄存器从 R1 向上增长，`ol.release` 归还，只有将不够时才复用/搬运（`arg_reg(k) = 15 - k`，[compiler.py L111-L114](https://github.com/FeSens/openTPU/blob/ffe997e9a8b8607b07b3d1bb3c1132db0faf044e/opentpu/compiler.py#L111-L114)；与 ISA 的 R8-R15=ARG 约定见 [03-sequencer-and-chaining.md](03-sequencer-and-chaining.md)）。指令编码本身见 [02-instruction-set.md](02-instruction-set.md)。本篇为静态阅读：未运行测试、未构建位流、未使用 FPGA。
 
 ## 相关概念
 
-- [指令系统：17 条指令与寄存器约定](/concepts/02-instruction-set.md)
-- [sequencer：顺序派发与 HALT CHAIN](/concepts/03-sequencer-and-chaining.md)
-- [STREAM/DSTEP 状态引擎与 CAPS 能力位](/concepts/12-stream-dstep-caps.md)
-- [示例：一次矩阵乘穿过六层](/examples/00-matmul-through-six-layers.md)
-- [示例：三种 backend 的位级对拍](/examples/01-bitexact-crosscheck.md)
+- [指令系统：17 条指令与寄存器约定](02-instruction-set.md)
+- [sequencer：顺序派发与 HALT CHAIN](03-sequencer-and-chaining.md)
+- [STREAM/DSTEP 状态引擎与 CAPS 能力位](12-stream-dstep-caps.md)
+- [示例：一次矩阵乘穿过六层](../examples/00-matmul-through-six-layers.md)
+- [示例：三种 backend 的位级对拍](../examples/01-bitexact-crosscheck.md)

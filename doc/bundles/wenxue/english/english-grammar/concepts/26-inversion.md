@@ -260,16 +260,16 @@ Be 动词后面的地方副词 there 扮演主语补足语的角色。如果把�
 
 ### 前置知识
 
-- [17 语气](/concepts/17-moods.md) — 假设语气副词从句省略 if 后的助动词前移倒装（Had I been there / Were I a millionaire）
-- [20 对等连词](/concepts/20-coordinate-conjunctions.md) — So do I、neither will I 类倒装建立在对等结构与谓语省略的基础上
-- [21 复合句](/concepts/21-compound-sentences.md) — 句子三层次认知框架：倒装是进入简化从句前的最后一种特殊句型
+- [17 语气](17-moods.md) — 假设语气副词从句省略 if 后的助动词前移倒装（Had I been there / Were I a millionaire）
+- [20 对等连词](20-coordinate-conjunctions.md) — So do I、neither will I 类倒装建立在对等结构与谓语省略的基础上
+- [21 复合句](21-compound-sentences.md) — 句子三层次认知框架：倒装是进入简化从句前的最后一种特殊句型
 
 ### 进阶拓展
 
-- [27 简化从句](/concepts/27-reduced-clauses-introduction.md) — 本章之后的下一站：简化从句总论，高级句型的核心省略原则
+- [27 简化从句](27-reduced-clauses-introduction.md) — 本章之后的下一站：简化从句总论，高级句型的核心省略原则
 
 ### 关联参考
 
-- [22 名词从句](/concepts/22-noun-clauses.md) — 引用句（直接/间接引句）作宾语从句移到句首构成倒装的构造来源
-- [24 关系从句](/concepts/24-relative-clauses.md) — 类似 there is/are 构造的关系从句倒装（in which roam the deadly pirana）
-- [12 比较句法](/concepts/12-comparative-patterns.md) — 比较级副词从句中 than does his wife 的倒装与歧义消解
+- [22 名词从句](22-noun-clauses.md) — 引用句（直接/间接引句）作宾语从句移到句首构成倒装的构造来源
+- [24 关系从句](24-relative-clauses.md) — 类似 there is/are 构造的关系从句倒装（in which roam the deadly pirana）
+- [12 比较句法](12-comparative-patterns.md) — 比较级副词从句中 than does his wife 的倒装与歧义消解

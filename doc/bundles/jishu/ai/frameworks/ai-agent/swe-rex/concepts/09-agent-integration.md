@@ -197,8 +197,8 @@ README 第25行说明 SWE-ReX 来自 SWE-agent 与 enigma 的实践（F-095）�
 
 ## 相关概念
 
-- [项目总览](/concepts/00-project-overview.md)
-- [会话模型](/concepts/02-session-model.md)
-- [运行时与执行语义](/concepts/05-runtimes-and-execution.md)
-- [Agent 循环示例](/examples/04-agent-loop.md)
-- [并行部署示例](/examples/05-parallel-deployments.md)
+- [项目总览](00-project-overview.md)
+- [会话模型](02-session-model.md)
+- [运行时与执行语义](05-runtimes-and-execution.md)
+- [Agent 循环示例](../examples/04-agent-loop.md)
+- [并行部署示例](../examples/05-parallel-deployments.md)

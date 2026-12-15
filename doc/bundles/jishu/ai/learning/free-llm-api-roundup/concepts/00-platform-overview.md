@@ -6,7 +6,7 @@ description: "2026年免费大模型API平台的全球全景概览——40家平
 
 # 2026免费大模型API全景：平台盘点与关键发现
 
-> ⚠️ **时效警示**：本文基于2026-06-17知乎文章，部分平台政策已发生变化（详见[references/verification.md](references/verification.md)）。各平台免费额度请以官方最新公告为准。
+> ⚠️ **时效警示**：本文基于2026-06-17知乎文章，部分平台政策已发生变化（详见[references/verification.md](../references/verification.md)）。各平台免费额度请以官方最新公告为准。
 
 ## 1. 平台总览
 
@@ -117,10 +117,10 @@ OpenAI Free Tier 的 $5 赠金已于2023年底取消。目前仅剩 GPT-3.5 Turb
 
 ## 4. 内容导航
 
-- [国内平台详解（23家）](concepts/01-domestic-platforms.md)
-- [国际平台详解（17家）](concepts/02-international-platforms.md)
-- [选型指南](concepts/03-selection-guide.md)
-- [参考与附件](references/index.md)
+- [国内平台详解（23家）](01-domestic-platforms.md)
+- [国际平台详解（17家）](02-international-platforms.md)
+- [选型指南](03-selection-guide.md)
+- [参考与附件](../references/index.md)
 
 ```{toctree}
 :maxdepth: 2

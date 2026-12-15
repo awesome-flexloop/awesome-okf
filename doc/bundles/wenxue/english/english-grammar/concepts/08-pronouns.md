@@ -98,14 +98,14 @@ Although the new regulations allow them to do <u>it</u>, high school graduates s
 
 ### 前置知识
 
-- [07 名词短语](/concepts/07-noun-phrases.md) — 代名词替代的对象是名词短语，先行词概念建立在名词短语之上
+- [07 名词短语](07-noun-phrases.md) — 代名词替代的对象是名词短语，先行词概念建立在名词短语之上
 
 ### 进阶拓展
 
-- [24 关系从句](/concepts/24-relative-clauses.md) — 关系代词同时连接先行词与从句，是代名词概念的延伸
-- [25 主谓一致](/concepts/25-subject-verb-agreement.md) — 人称与单复数一致原则在主谓一致中的系统运用
+- [24 关系从句](24-relative-clauses.md) — 关系代词同时连接先行词与从句，是代名词概念的延伸
+- [25 主谓一致](25-subject-verb-agreement.md) — 人称与单复数一致原则在主谓一致中的系统运用
 
 ### 关联参考
 
-- [04 两岸术语对照](/concepts/04-terminology-cross-strait.md#pronoun) — 「代名词/代词」「所有格代名词/物主代词」术语对照
-- [03 引：广读学英语](/concepts/03-extensive-reading-method.md) — 代名词使用错误需透过广读培养敏感度
+- [04 两岸术语对照](04-terminology-cross-strait.md#pronoun) — 「代名词/代词」「所有格代名词/物主代词」术语对照
+- [03 引：广读学英语](03-extensive-reading-method.md) — 代名词使用错误需透过广读培养敏感度

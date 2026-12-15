@@ -142,5 +142,5 @@ sources:
 
 - [《了凡生意经》全书概述](00-overview.md) — 五讲结构总览
 - [改过三心三法详解](10-gai-guo-sanxin.md) — 三心三法的深度阐释
-- [《改过之法》原文精读](../yuan-liaofan-sijun/concepts/02-gai-guo.md) — 古典层原文完整呈现
+- [《改过之法》原文精读](../../yuan-liaofan-sijun/concepts/02-gai-guo.md) — 古典层原文完整呈现
 - [立命九法详解](09-li-ming-jiufa.md) — 立命与改过的关联方法论

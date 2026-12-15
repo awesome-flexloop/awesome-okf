@@ -22,7 +22,7 @@ sources:
 
 # 付费授权门：把「展示条款」与「授予同意」拆成两段
 
-> **事实编号**：F-024~F-032（完整清单见 [/references/source-facts.md](/references/source-facts.md)）
+> **事实编号**：F-024~F-032（完整清单见 [/references/source-facts.md](../references/source-facts.md)）
 
 
 需要花钱的动作在 VibeKnow CLI 里不原地弹提示。它先停下来，把「要花什么钱、作用于哪一次运行」渲染出来交还给调用方；调用方把一个与该条款绑定的令牌带回来，动作才继续。
@@ -133,7 +133,7 @@ vk video edit 42 --session-id <sid> --scene 3 --script "换一种说法，更短
 
 ## 相关概念
 
-- [/concepts/01-exit-code-contract.md](/concepts/01-exit-code-contract.md) —— 退出码契约全貌
-- [/concepts/04-run-ledger-and-async.md](/concepts/04-run-ledger-and-async.md) —— 账本与异步的交互
-- [/concepts/10-ai-skill-contract.md](/concepts/10-ai-skill-contract.md) —— 随仓 Skill 的运行契约
-- [/examples/01-agent-safe-automation.md](/examples/01-agent-safe-automation.md) —— exit 8 的回交范式
+- [/concepts/01-exit-code-contract.md](01-exit-code-contract.md) —— 退出码契约全貌
+- [/concepts/04-run-ledger-and-async.md](04-run-ledger-and-async.md) —— 账本与异步的交互
+- [/concepts/10-ai-skill-contract.md](10-ai-skill-contract.md) —— 随仓 Skill 的运行契约
+- [/examples/01-agent-safe-automation.md](../examples/01-agent-safe-automation.md) —— exit 8 的回交范式

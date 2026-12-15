@@ -88,6 +88,6 @@ zg index --drop --yes        # 显式删除（破坏性）
 
 ## 相关概念
 
-- [Agent 集成](/concepts/09-agent-integration.md)：检索路由与 MCP 工具面
-- [总览](/concepts/00-overview.md)：zvec 与 zvec-grep 的产品分工
-- [Embedding 与 Reranker](/concepts/07-embedding-reranker.md)
+- [Agent 集成](../concepts/09-agent-integration.md)：检索路由与 MCP 工具面
+- [总览](../concepts/00-overview.md)：zvec 与 zvec-grep 的产品分工
+- [Embedding 与 Reranker](../concepts/07-embedding-reranker.md)

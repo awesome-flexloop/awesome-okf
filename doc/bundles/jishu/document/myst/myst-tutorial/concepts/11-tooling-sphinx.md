@@ -237,4 +237,4 @@ make html SPHINXOPTS="-W"        # 警告视为错误
 
 ## 导航
 
-[« 上一章：图片与表格](10-components-figures.md) | [返回目录](README.md) | [下一章：Jupyter Book 集成 »](12-tooling-jupyter-book.md)
+[« 上一章：图片与表格](10-components-figures.md) | [返回目录](../../../../../../../README.md) | [下一章：Jupyter Book 集成 »](12-tooling-jupyter-book.md)

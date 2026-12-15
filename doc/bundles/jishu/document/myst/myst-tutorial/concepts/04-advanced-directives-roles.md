@@ -292,4 +292,4 @@ Directives 和 Roles 是 MyST 的两大扩展支柱：
 
 ## 导航
 
-[« 上一章：基础语法（下）](03-basic-syntax-part2.md) | [返回目录](README.md) | [下一章：交叉引用 »](05-advanced-cross-references.md)
+[« 上一章：基础语法（下）](03-basic-syntax-part2.md) | [返回目录](../../../../../../../README.md) | [下一章：交叉引用 »](05-advanced-cross-references.md)

@@ -77,7 +77,7 @@ sources:
 - 成功：stdout 单个 JSON（`--json`）或人类可读文本；无 `--json` 时不打印 JSON。
 - 失败：`--json` 时 stdout 为 `{"ok": false, "error": "...", "code": N}`；否则错误写到 stderr。
 - 所有输出都已脱敏；不要期待在错误里看到原始令牌、用户名或端点。
-- 发布/更新成功至少包含 `postid` 与 `url`；可见性字段见[可见性与审核](/concepts/05-visibility-and-review.md)。
+- 发布/更新成功至少包含 `postid` 与 `url`；可见性字段见[可见性与审核](05-visibility-and-review.md)。
 
 ## 6.6 典型调用
 
@@ -109,6 +109,6 @@ Windows 上把 `python3` 换成 `python` 或 `py -3`。
 
 ## 相关概念
 
-- [发布流水线](/concepts/04-publishing-pipeline.md)
-- [示例：发布非公开草稿](/examples/01-publish-draft.md)
-- [示例：维护文章与图片](/examples/03-manage-posts-and-images.md)
+- [发布流水线](04-publishing-pipeline.md)
+- [示例：发布非公开草稿](../examples/01-publish-draft.md)
+- [示例：维护文章与图片](../examples/03-manage-posts-and-images.md)

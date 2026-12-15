@@ -116,7 +116,7 @@ if __name__ == "__main__":
 
 ## 延伸阅读
 
-- [连接生命周期](/concepts/01-connection-lifecycle.md)：认证、心跳与重连的真实时序。
-- [帧协议与事件分发](/concepts/02-frame-protocol.md)：`req_id` 如何决定一帧的命运。
-- [流式回复与模板卡片](/concepts/03-streaming-and-card.md)：为什么每次 `reply_stream` 都要等回执。
-- [文件下载与解密](/concepts/04-file-download-decrypt.md)：媒体链路的补零与私有去填充。
+- [连接生命周期](01-connection-lifecycle.md)：认证、心跳与重连的真实时序。
+- [帧协议与事件分发](02-frame-protocol.md)：`req_id` 如何决定一帧的命运。
+- [流式回复与模板卡片](03-streaming-and-card.md)：为什么每次 `reply_stream` 都要等回执。
+- [文件下载与解密](04-file-download-decrypt.md)：媒体链路的补零与私有去填充。

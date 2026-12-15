@@ -117,4 +117,4 @@ DeepSeek 的 429 意思是「超了 QPS 限额，等一下」；XERJ 的 429 意
 - [04 成本曲线与选型](04-cost-model-and-selection.md)：失败语义如何影响选型
 - [XERJ 07 ES 兼容与基准诚实性](../../../frameworks/xerj/concepts/07-es-compat-and-benchmarks.md)：诚实边界与记分卡
 - [DeepSeek 03 错误处理](../../../ecosystems/deepseek-search-fetch/concepts/03-error-handling.md)：托管侧完整错误面
-- 事实来源：[对比事实清单](/references/facts.md)
+- 事实来源：[对比事实清单](../references/facts.md)

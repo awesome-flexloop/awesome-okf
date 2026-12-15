@@ -227,6 +227,6 @@ ui-locator 通常与 awesun-skill（远程控制）配合使用：
 
 ## 相关概念
 
-- [Awesun 远程控制 Skill 实战](/concepts/06-awesun-remote-control.md)
-- [SKILL.md 标准与渐进式披露](/concepts/01-skill-md-standard.md)
-- [Skill 脚本工具模式](/concepts/10-skill-tooling-scripts.md)
+- [Awesun 远程控制 Skill 实战](06-awesun-remote-control.md)
+- [SKILL.md 标准与渐进式披露](01-skill-md-standard.md)
+- [Skill 脚本工具模式](10-skill-tooling-scripts.md)

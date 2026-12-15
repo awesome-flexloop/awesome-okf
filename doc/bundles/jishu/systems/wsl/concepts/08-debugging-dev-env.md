@@ -319,4 +319,4 @@ cat ~/.ssh/id_ed25519.pub  # 添加到 GitHub/GitLab
 
 ---
 
-← [上一章：网络、配置与systemd](07-network-config-systemd.md) | [返回目录](README.md) | [下一章：最佳实践与FAQ](09-best-practices-faq.md) →
+← [上一章：网络、配置与systemd](07-network-config-systemd.md) | [返回目录](../../../../../../README.md) | [下一章：最佳实践与FAQ](09-best-practices-faq.md) →

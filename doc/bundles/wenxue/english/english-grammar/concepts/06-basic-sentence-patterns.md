@@ -308,16 +308,16 @@ The man fed the cat canned food.（此人喂猫吃罐头。）
 
 ### 前置知识
 
-- [05 正文目录](/concepts/05-chapter-toc.md) — 全书章节总览，进入正文学习的第一站
+- [05 正文目录](05-chapter-toc.md) — 全书章节总览，进入正文学习的第一站
 
 ### 进阶拓展
 
-- [07 名词短语](/concepts/07-noun-phrases.md) — 主语和宾语都必须以名词短语形态出现，限定词+形容词+名词三部分构造
-- [09 形容词](/concepts/09-adjectives.md) — 补语位置形容词（predicative）的深入讨论
-- [10 副词](/concepts/10-adverbs.md) — 时间副词、地点副词与介副词同样可以担任补语
+- [07 名词短语](07-noun-phrases.md) — 主语和宾语都必须以名词短语形态出现，限定词+形容词+名词三部分构造
+- [09 形容词](09-adjectives.md) — 补语位置形容词（predicative）的深入讨论
+- [10 副词](10-adverbs.md) — 时间副词、地点副词与介副词同样可以担任补语
 
 ### 关联参考
 
-- [04 两岸术语对照](/concepts/04-terminology-cross-strait.md#linking-verb) — 「系动词/连缀动词」术语对照
-- [04 两岸术语对照](/concepts/04-terminology-cross-strait.md#dative-verb) — 「授予动词/授与动词」术语对照
-- [03 引：广读学英语](/concepts/03-extensive-reading-method.md) — 判断动词及物与否须透过广读大量接触
+- [04 两岸术语对照](04-terminology-cross-strait.md#linking-verb) — 「系动词/连缀动词」术语对照
+- [04 两岸术语对照](04-terminology-cross-strait.md#dative-verb) — 「授予动词/授与动词」术语对照
+- [03 引：广读学英语](03-extensive-reading-method.md) — 判断动词及物与否须透过广读大量接触

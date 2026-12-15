@@ -58,8 +58,8 @@ Total TypeScript 订阅者约 6 万（F-010）、skills.sh 收录超 1000 个 Sk
 
 ## 主题关联
 
-- [agent-industry-research](../../agent-industry-research/index.md)：AI Agent 行业研究，涵盖 Agent 技术栈全景（与本 bundle 形成"行业→项目"视角互补）
-- [free-llm-api-roundup](../../free-llm-api-roundup/index.md)：LLM API 聚合资源盘点（与本 bundle 的"多模型支持"话题相关）
+- [agent-industry-research](../../practice/agent-industry-research/index.md)：AI Agent 行业研究，涵盖 Agent 技术栈全景（与本 bundle 形成"行业→项目"视角互补）
+- [free-llm-api-roundup](../free-llm-api-roundup/index.md)：LLM API 聚合资源盘点（与本 bundle 的"多模型支持"话题相关）
 
 ## 已知边界
 

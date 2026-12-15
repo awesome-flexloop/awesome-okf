@@ -22,7 +22,7 @@ sources:
 
 # video set：改 work 只需读-改-写，但会让已渲染 MP4 失效
 
-> **事实编号**：F-073~F-080（完整清单见 [/references/source-facts.md](/references/source-facts.md)）
+> **事实编号**：F-073~F-080（完整清单见 [/references/source-facts.md](../references/source-facts.md)）
 
 
 `vk video set` 改的是「已经生成的视频」——换 BGM、开关字幕、调整字幕样式、改标题。这类修改不需要流水线重跑，因此**免费且立即生效**。但它有一个必须知道的后果：涉及 work 的改动会让已渲染的 MP4 失效。
@@ -106,7 +106,7 @@ CLI 因此在 JSON 载荷里带 `export_invalidated` 布尔量；为真时还附
 
 ## 相关概念
 
-- [/concepts/03-output-and-events.md](/concepts/03-output-and-events.md) —— `applied` 与 `next_actions` 载荷
-- [/concepts/01-exit-code-contract.md](/concepts/01-exit-code-contract.md) —— 退出码 2 与 5 的分界
-- [/concepts/04-run-ledger-and-async.md](/concepts/04-run-ledger-and-async.md) —— task_id 与 session_id 的寻址
-- [/references/flag-inventory.md](/references/flag-inventory.md) —— 旗标全清单
+- [/concepts/03-output-and-events.md](03-output-and-events.md) —— `applied` 与 `next_actions` 载荷
+- [/concepts/01-exit-code-contract.md](01-exit-code-contract.md) —— 退出码 2 与 5 的分界
+- [/concepts/04-run-ledger-and-async.md](04-run-ledger-and-async.md) —— task_id 与 session_id 的寻址
+- [/references/flag-inventory.md](../references/flag-inventory.md) —— 旗标全清单

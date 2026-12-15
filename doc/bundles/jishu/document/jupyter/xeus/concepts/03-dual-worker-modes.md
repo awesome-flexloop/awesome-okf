@@ -30,7 +30,7 @@ xeus 的 C++ 内核通过 Emscripten 编译后，文件系统操作（`FS.read`/
 
 ## 模式选择逻辑
 
-在 [WebWorkerKernel.initWorker()](../references/kernel-impl-source.md#initworker-实现) 中：
+在 [WebWorkerKernel.initWorker()](../references/kernel-impl-source.md#initworker) 中：
 
 ```typescript
 initWorker(options: WebWorkerKernel.IOptions): Worker {
@@ -54,7 +54,7 @@ initWorker(options: WebWorkerKernel.IOptions): Worker {
 
 ### 文件系统实现
 
-使用 [SharedBufferContentsAPI](../references/worker-modes-source.md#xeuscoincidentkernelcoincident模式)：
+使用 [SharedBufferContentsAPI](../references/worker-modes-source.md#xeuscoincidentkernel-coincident)：
 
 ```typescript
 async mount(driveName, mountpoint, baseUrl, browsingContextId): Promise<void> {
@@ -225,9 +225,9 @@ Header set Cross-Origin-Resource-Policy "cross-origin"
 
 ## 相关API
 
-- [WebWorkerKernel.initWorker()](../references/kernel-impl-source.md#initworker-实现)
-- [XeusCoincidentKernel实现](../references/worker-modes-source.md#xeuscoincidentkernelcoincident模式)
-- [XeusComlinkKernel实现](../references/worker-modes-source.md#xeuscomlinkkernelcomlink模式)
+- [WebWorkerKernel.initWorker()](../references/kernel-impl-source.md#initworker)
+- [XeusCoincidentKernel实现](../references/worker-modes-source.md#xeuscoincidentkernel-coincident)
+- [XeusComlinkKernel实现](../references/worker-modes-source.md#xeuscomlinkkernel-comlink)
 - [文件系统桥接](07-filesystem-bridge.md)
 
 ## 相关概念

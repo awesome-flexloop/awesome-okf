@@ -20,7 +20,7 @@ sources:
 # 10 · 论文谱系与口径边界
 
 > 本篇回答一个问题：**当你要引用"VISTA 取得了 ARC-AGI-3 满分"这个说法时，应该同时说出哪些来自其他文献的限定？**
-> 文献坐标登记见 [论文谱系与阅读地图](/references/paper-reading-map.md) [F-129]。
+> 文献坐标登记见 [论文谱系与阅读地图](../references/paper-reading-map.md) [F-129]。
 
 ## 一、VISTA 在文献谱系中的位置
 
@@ -123,8 +123,8 @@ VISTA 论文**没有重新定义**任何基准——它引用并沿用四份既�
 
 ## 七、下一步
 
-- 核验与勘误全表 → [references/verification.md](/references/verification.md)
-- 论文结构导航 → [论文谱系与阅读地图](/references/paper-reading-map.md)
+- 核验与勘误全表 → [references/verification.md](../references/verification.md)
+- 论文结构导航 → [论文谱系与阅读地图](../references/paper-reading-map.md)
 
 ## 相关
 

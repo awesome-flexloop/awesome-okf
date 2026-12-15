@@ -195,7 +195,7 @@ URL
 
 ## 相关概念
 
-- [Bundle 数据模型与语义边](/concepts/01-bundle-data-model.md)
-- [增量同步与安全阀门](/concepts/03-sync-incremental.md)
-- [MCP/Chat/HTTP 三模服务架构](/concepts/04-service-modes.md)
-- [CLI 使用示例](/examples/cli-usage.md)
+- [Bundle 数据模型与语义边](01-bundle-data-model.md)
+- [增量同步与安全阀门](03-sync-incremental.md)
+- [MCP/Chat/HTTP 三模服务架构](04-service-modes.md)
+- [CLI 使用示例](../examples/cli-usage.md)

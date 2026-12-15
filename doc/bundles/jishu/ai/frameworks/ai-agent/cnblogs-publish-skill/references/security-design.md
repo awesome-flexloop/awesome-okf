@@ -103,6 +103,6 @@ Linux 没有 Secret Service/keyring 时返回退出码 5 与安装提示，绝�
 
 ## 相关文档
 
-- [安全模型](/concepts/02-security-model.md)
-- [首次配置](/concepts/03-credentials-setup.md)
-- [源码登记](/references/source-code.md)
+- [安全模型](../concepts/02-security-model.md)
+- [首次配置](../concepts/03-credentials-setup.md)
+- [源码登记](source-code.md)

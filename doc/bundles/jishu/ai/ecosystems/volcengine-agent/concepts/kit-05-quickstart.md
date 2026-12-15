@@ -254,4 +254,4 @@ if __name__ == "__main__":
 
 | 上一章 | 返回目录 | 下一章 |
 |--------|---------|--------|
-| ← [04 SDK & CLI](04-agentkit-sdk-cli.md) | [README](README.md) | → [06 应用场景](06-application-scenarios.md) |
+| ← [04 SDK & CLI](04-agentkit-sdk-cli.md) | [README](../../../../../../../README.md) | → [06 应用场景](06-application-scenarios.md) |

@@ -91,32 +91,32 @@ RFC 编号即 PR 编号：提交时不预先分配编号，PR 合并（RFC 被�
 
 | RFC 文件 | Start Date | 主题 | 事实编号 | 归属概念文档 |
 |----------|-----------|------|---------|------------|
-| `text/0114-closures.md` | 2014-07-29 | 闭包与 Fn trait 统一 | F-rfcs-034~038 | [01 语言演进：表达式与模式](/concepts/01-lang-evolution-expr-pattern.md) |
-| `text/3137-let-else.md` | 2021-05-31 | let-else 语句 | F-rfcs-039~043 | [01 语言演进：表达式与模式](/concepts/01-lang-evolution-expr-pattern.md) |
-| `text/0160-if-let.md` | 2014-08-26 | if let 表达式 | F-rfcs-044~048 | [01 语言演进：表达式与模式](/concepts/01-lang-evolution-expr-pattern.md) |
-| `text/0214-while-let.md` | 2014-08-27 | while let 循环 | F-rfcs-049~053 | [01 语言演进：表达式与模式](/concepts/01-lang-evolution-expr-pattern.md) |
-| `text/0132-ufcs.md` | 2014-03-17 | 统一函数调用语法 | F-rfcs-054~058 | [02 类型系统演进](/concepts/02-type-system-evolution.md) |
-| `text/0135-where.md` | 2014-09-30 | where 子句 | F-rfcs-059~063 | [02 类型系统演进](/concepts/02-type-system-evolution.md) |
-| `text/0911-const-fn.md` | 2015-02-25 | const 函数 | F-rfcs-064~069 | [02 类型系统演进](/concepts/02-type-system-evolution.md) |
-| `text/1444-union.md` | 2015-12-29 | union 类型 | F-rfcs-070~074 | [02 类型系统演进](/concepts/02-type-system-evolution.md) |
-| `text/0401-coercions.md` | 2014-10-30 | 类型强制转换 | F-rfcs-075~079 | [02 类型系统演进](/concepts/02-type-system-evolution.md) |
-| `text/0221-panic.md` | 2014-09-23 | panic 术语重命名 | F-rfcs-080~084 | [03 错误处理与安全演进](/concepts/03-error-safety-evolution.md) |
-| `text/1859-try-trait.md` | 2017-01-19 | Try trait | F-rfcs-085~089 | [03 错误处理与安全演进](/concepts/03-error-safety-evolution.md) |
-| `text/2388-try-expr.md` | 2018-04-04 | try 关键字与 try 表达式 | F-rfcs-090~095 | [03 错误处理与安全演进](/concepts/03-error-safety-evolution.md) |
-| `text/3128-io-safety.md` | 2021-05-24 | I/O 安全 | F-rfcs-139~144 | [03 错误处理与安全演进](/concepts/03-error-safety-evolution.md) |
-| `text/0050-assert.md` | 2014-04-18 | debug_assert 宏 | F-rfcs-158~161 | [03 错误处理与安全演进](/concepts/03-error-safety-evolution.md) |
-| `text/2094-nll.md` | 2017-08-02 | 非词法生命周期 | F-rfcs-096~101 | [04 异步与借用](/concepts/04-async-and-borrowing.md) |
-| `text/2349-pin.md` | 2018-02-19 | Pin 与 Unpin | F-rfcs-102~107 | [04 异步与借用](/concepts/04-async-and-borrowing.md) |
-| `text/2592-futures.md` | 2018-11-09 | futures API 稳定化 | F-rfcs-108~112 | [04 异步与借用](/concepts/04-async-and-borrowing.md) |
-| `text/1191-hir.md` | 2015-07-06 | 高层中间表示 HIR | F-rfcs-113~117 | [05 编译器架构演进](/concepts/05-compiler-arch-evolution.md) |
-| `text/1211-mir.md` | 2015-07-14 | 中层中间表示 MIR | F-rfcs-118~123 | [05 编译器架构演进](/concepts/05-compiler-arch-evolution.md) |
-| `text/3192-dyno.md` | 2021-11-04 | 基于类型的数据访问 | F-rfcs-124~128 | [05 编译器架构演进](/concepts/05-compiler-arch-evolution.md) |
-| `text/2052-epochs.md` | 2017-06-26 | Rust Edition 机制 | F-rfcs-129~133 | [06 标准库与生态演进](/concepts/06-std-ecosystem-evolution.md) |
-| `text/1044-io-fs-2.1.md` | 2015-04-04 | std::fs 扩展 | F-rfcs-134~138 | [06 标准库与生态演进](/concepts/06-std-ecosystem-evolution.md) |
-| `text/1506-adt-kinds.md` | 2016-02-07 | ADT 种类模型 | F-rfcs-145~148 | [02 类型系统演进](/concepts/02-type-system-evolution.md) |
-| `text/0953-op-assign.md` | 2015-03-08 | 复合赋值 trait | F-rfcs-149~153 | [02 类型系统演进](/concepts/02-type-system-evolution.md) |
-| `text/0048-traits.md` | 2014-06-10 | trait 系统清理 | F-rfcs-154~157 | [02 类型系统演进](/concepts/02-type-system-evolution.md) |
-| `text/0342-keywords.md` | 2014-10-07 | 保留关键字 | F-rfcs-162~164 | [07 RFC 生命周期与团队治理](/concepts/07-rfc-lifecycle-governance.md) |
+| `text/0114-closures.md` | 2014-07-29 | 闭包与 Fn trait 统一 | F-rfcs-034~038 | [01 语言演进：表达式与模式](../concepts/01-lang-evolution-expr-pattern.md) |
+| `text/3137-let-else.md` | 2021-05-31 | let-else 语句 | F-rfcs-039~043 | [01 语言演进：表达式与模式](../concepts/01-lang-evolution-expr-pattern.md) |
+| `text/0160-if-let.md` | 2014-08-26 | if let 表达式 | F-rfcs-044~048 | [01 语言演进：表达式与模式](../concepts/01-lang-evolution-expr-pattern.md) |
+| `text/0214-while-let.md` | 2014-08-27 | while let 循环 | F-rfcs-049~053 | [01 语言演进：表达式与模式](../concepts/01-lang-evolution-expr-pattern.md) |
+| `text/0132-ufcs.md` | 2014-03-17 | 统一函数调用语法 | F-rfcs-054~058 | [02 类型系统演进](../concepts/02-type-system-evolution.md) |
+| `text/0135-where.md` | 2014-09-30 | where 子句 | F-rfcs-059~063 | [02 类型系统演进](../concepts/02-type-system-evolution.md) |
+| `text/0911-const-fn.md` | 2015-02-25 | const 函数 | F-rfcs-064~069 | [02 类型系统演进](../concepts/02-type-system-evolution.md) |
+| `text/1444-union.md` | 2015-12-29 | union 类型 | F-rfcs-070~074 | [02 类型系统演进](../concepts/02-type-system-evolution.md) |
+| `text/0401-coercions.md` | 2014-10-30 | 类型强制转换 | F-rfcs-075~079 | [02 类型系统演进](../concepts/02-type-system-evolution.md) |
+| `text/0221-panic.md` | 2014-09-23 | panic 术语重命名 | F-rfcs-080~084 | [03 错误处理与安全演进](../concepts/03-error-safety-evolution.md) |
+| `text/1859-try-trait.md` | 2017-01-19 | Try trait | F-rfcs-085~089 | [03 错误处理与安全演进](../concepts/03-error-safety-evolution.md) |
+| `text/2388-try-expr.md` | 2018-04-04 | try 关键字与 try 表达式 | F-rfcs-090~095 | [03 错误处理与安全演进](../concepts/03-error-safety-evolution.md) |
+| `text/3128-io-safety.md` | 2021-05-24 | I/O 安全 | F-rfcs-139~144 | [03 错误处理与安全演进](../concepts/03-error-safety-evolution.md) |
+| `text/0050-assert.md` | 2014-04-18 | debug_assert 宏 | F-rfcs-158~161 | [03 错误处理与安全演进](../concepts/03-error-safety-evolution.md) |
+| `text/2094-nll.md` | 2017-08-02 | 非词法生命周期 | F-rfcs-096~101 | [04 异步与借用](../concepts/04-async-and-borrowing.md) |
+| `text/2349-pin.md` | 2018-02-19 | Pin 与 Unpin | F-rfcs-102~107 | [04 异步与借用](../concepts/04-async-and-borrowing.md) |
+| `text/2592-futures.md` | 2018-11-09 | futures API 稳定化 | F-rfcs-108~112 | [04 异步与借用](../concepts/04-async-and-borrowing.md) |
+| `text/1191-hir.md` | 2015-07-06 | 高层中间表示 HIR | F-rfcs-113~117 | [05 编译器架构演进](../concepts/05-compiler-arch-evolution.md) |
+| `text/1211-mir.md` | 2015-07-14 | 中层中间表示 MIR | F-rfcs-118~123 | [05 编译器架构演进](../concepts/05-compiler-arch-evolution.md) |
+| `text/3192-dyno.md` | 2021-11-04 | 基于类型的数据访问 | F-rfcs-124~128 | [05 编译器架构演进](../concepts/05-compiler-arch-evolution.md) |
+| `text/2052-epochs.md` | 2017-06-26 | Rust Edition 机制 | F-rfcs-129~133 | [06 标准库与生态演进](../concepts/06-std-ecosystem-evolution.md) |
+| `text/1044-io-fs-2.1.md` | 2015-04-04 | std::fs 扩展 | F-rfcs-134~138 | [06 标准库与生态演进](../concepts/06-std-ecosystem-evolution.md) |
+| `text/1506-adt-kinds.md` | 2016-02-07 | ADT 种类模型 | F-rfcs-145~148 | [02 类型系统演进](../concepts/02-type-system-evolution.md) |
+| `text/0953-op-assign.md` | 2015-03-08 | 复合赋值 trait | F-rfcs-149~153 | [02 类型系统演进](../concepts/02-type-system-evolution.md) |
+| `text/0048-traits.md` | 2014-06-10 | trait 系统清理 | F-rfcs-154~157 | [02 类型系统演进](../concepts/02-type-system-evolution.md) |
+| `text/0342-keywords.md` | 2014-10-07 | 保留关键字 | F-rfcs-162~164 | [07 RFC 生命周期与团队治理](../concepts/07-rfc-lifecycle-governance.md) |
 
 ## 抽样 RFC 清单（7 篇）
 
@@ -124,24 +124,24 @@ RFC 编号即 PR 编号：提交时不预先分配编号，PR 合并（RFC 被�
 
 | RFC 文件 | Start Date | 要点 | 事实编号 | 归属概念文档 |
 |----------|-----------|------|---------|------------|
-| `text/0002-rfc-process.md` | 2014-03-11 | RFC 流程本身的定义（流程源头 RFC） | F-rfcs-171 | [00 RFC 流程与模板](/concepts/00-rfc-process-and-template.md) |
-| `text/0243-trait-based-exception-handling.md` | 2014-09-16 | `?` 操作符与 `catch` 表达式的起源 | F-rfcs-172 | [03 错误处理与安全演进](/concepts/03-error-safety-evolution.md) |
-| `text/2394-async_await.md` | 2018-03-30 | async/await 语法（2592 的姊妹 RFC） | F-rfcs-173 | [04 异步与借用](/concepts/04-async-and-borrowing.md) |
-| `text/3984-libs-team-refactor.md` | 2026-07-15 | 库团队重组（编号最大的 RFC） | F-rfcs-174 | [07 RFC 生命周期与团队治理](/concepts/07-rfc-lifecycle-governance.md) |
-| `text/1522-conservative-impl-trait.md` | 2016-01-31 | 保守形式 impl Trait | F-rfcs-175 | [02 类型系统演进](/concepts/02-type-system-evolution.md) |
-| `text/2497-if-let-chains.md` | 2018-07-13 | if let 链式写法 | F-rfcs-176 | [01 语言演进：表达式与模式](/concepts/01-lang-evolution-expr-pattern.md) |
-| `text/2195-really-tagged-unions.md` | 2017-10-30 | enum 布局属性形式化 | F-rfcs-177 | [02 类型系统演进](/concepts/02-type-system-evolution.md) |
+| `text/0002-rfc-process.md` | 2014-03-11 | RFC 流程本身的定义（流程源头 RFC） | F-rfcs-171 | [00 RFC 流程与模板](../concepts/00-rfc-process-and-template.md) |
+| `text/0243-trait-based-exception-handling.md` | 2014-09-16 | `?` 操作符与 `catch` 表达式的起源 | F-rfcs-172 | [03 错误处理与安全演进](../concepts/03-error-safety-evolution.md) |
+| `text/2394-async_await.md` | 2018-03-30 | async/await 语法（2592 的姊妹 RFC） | F-rfcs-173 | [04 异步与借用](../concepts/04-async-and-borrowing.md) |
+| `text/3984-libs-team-refactor.md` | 2026-07-15 | 库团队重组（编号最大的 RFC） | F-rfcs-174 | [07 RFC 生命周期与团队治理](../concepts/07-rfc-lifecycle-governance.md) |
+| `text/1522-conservative-impl-trait.md` | 2016-01-31 | 保守形式 impl Trait | F-rfcs-175 | [02 类型系统演进](../concepts/02-type-system-evolution.md) |
+| `text/2497-if-let-chains.md` | 2018-07-13 | if let 链式写法 | F-rfcs-176 | [01 语言演进：表达式与模式](../concepts/01-lang-evolution-expr-pattern.md) |
+| `text/2195-really-tagged-unions.md` | 2017-10-30 | enum 布局属性形式化 | F-rfcs-177 | [02 类型系统演进](../concepts/02-type-system-evolution.md) |
 
 ## 事实登记口径说明
 
 本 bundle 的事实清单共 177 条（F-rfcs-001~177），分三段：
 
-- **A 段（流程与模板，001~033）**：README 流程、模板结构、三团队准则——主覆盖分配给 [00 RFC 流程与模板](/concepts/00-rfc-process-and-template.md)（001~007、013~017）、[07 RFC 生命周期与团队治理](/concepts/07-rfc-lifecycle-governance.md)（008~012、025~033）与本登记页（018~024，book 构建工具链类事实）。
+- **A 段（流程与模板，001~033）**：README 流程、模板结构、三团队准则——主覆盖分配给 [00 RFC 流程与模板](../concepts/00-rfc-process-and-template.md)（001~007、013~017）、[07 RFC 生命周期与团队治理](../concepts/07-rfc-lifecycle-governance.md)（008~012、025~033）与本登记页（018~024，book 构建工具链类事实）。
 - **B 段（精读 RFC，034~164）**：26 篇 RFC 的逐篇事实——按语言特性家族分配到概念文档 01~07。
-- **C 段（目录统计与抽样，165~177）**：目录统计主覆盖在 [00 RFC 流程与模板](/concepts/00-rfc-process-and-template.md)（165~170），抽样事实（171~177）按各自主题归入对应概念文档。
+- **C 段（目录统计与抽样，165~177）**：目录统计主覆盖在 [00 RFC 流程与模板](../concepts/00-rfc-process-and-template.md)（165~170），抽样事实（171~177）按各自主题归入对应概念文档。
 
 ## 相关概念
 
-- [RFC 流程与模板](/concepts/00-rfc-process-and-template.md) — 提交流程、编号机制、模板结构与目录统计的语义解读
-- [RFC 生命周期与团队治理](/concepts/07-rfc-lifecycle-governance.md) — 三团队准则文件（lang/compiler/libs changes）的完整解读
-- [类型系统演进](/concepts/02-type-system-evolution.md) — 精读数量最多的主题家族（九篇 RFC + 两篇抽样）
+- [RFC 流程与模板](../concepts/00-rfc-process-and-template.md) — 提交流程、编号机制、模板结构与目录统计的语义解读
+- [RFC 生命周期与团队治理](../concepts/07-rfc-lifecycle-governance.md) — 三团队准则文件（lang/compiler/libs changes）的完整解读
+- [类型系统演进](../concepts/02-type-system-evolution.md) — 精读数量最多的主题家族（九篇 RFC + 两篇抽样）

@@ -131,11 +131,11 @@ de.rs 的文档（原文）："The Deserializer type is the main driver of deser
 
 - **Workspace 构造依赖 gctx**：`Workspace<'gctx>` 的第一个字段即 `gctx: &'gctx GlobalContext`（F-cargo-079）
 - **CLI 状态注入**：`main()` 构造 `GlobalContext::default()` 后传入 `cli::main(&mut gctx)`（F-cargo-014），`configure_gctx` 在命令分发前完成配置装配（F-cargo-021）
-- **credential 缓存**：`credential_cache` 与 `save_credentials` 是[认证与 credential](/concepts/08-auth-credential.md)的入口端
+- **credential 缓存**：`credential_cache` 与 `save_credentials` 是[认证与 credential](08-auth-credential.md)的入口端
 
 ## 相关概念
 
-- [简介与架构总览](/concepts/00-intro-architecture-overview.md) — File Overview 中 `**/.cargo/config.toml` 的坐标
-- [Workspace 与 Package 模型](/concepts/02-workspace-package-model.md) — gctx 的下游消费者
-- [认证与 credential](/concepts/08-auth-credential.md) — credential_cache 与 save_credentials 的展开
-- [Cargo.toml 解析流程](/examples/cargo-toml-parsing-flow.md) — 配置文件与清单文件两种 TOML 的对照
+- [简介与架构总览](00-intro-architecture-overview.md) — File Overview 中 `**/.cargo/config.toml` 的坐标
+- [Workspace 与 Package 模型](02-workspace-package-model.md) — gctx 的下游消费者
+- [认证与 credential](08-auth-credential.md) — credential_cache 与 save_credentials 的展开
+- [Cargo.toml 解析流程](../examples/cargo-toml-parsing-flow.md) — 配置文件与清单文件两种 TOML 的对照

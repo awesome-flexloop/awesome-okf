@@ -298,4 +298,4 @@ def hello():
 
 ## 导航
 
-[« 上一章：交叉引用](05-advanced-cross-references.md) | [返回目录](README.md) | [下一章：注释、脚注与参考文献 »](07-advanced-notes-citations.md)
+[« 上一章：交叉引用](05-advanced-cross-references.md) | [返回目录](../../../../../../../README.md) | [下一章：注释、脚注与参考文献 »](07-advanced-notes-citations.md)

@@ -16,7 +16,7 @@ sources:
     title: MAI-UI 信源登记
 ---
 
-`cookbook/run_agent.ipynb` 演示 MAIUINaivigationAgent 的多步工作方式：对 5 张连续截图循环调用同一 Agent 实例，让 TrajMemory 轨迹逐步累积。notebook 标题为 "# Run Naivagation"（notebook 内即此拼写，F-050）——该拼写是检索代码的关键签名（F-005、F-026）。与 [/examples/01-grounding-notebook.md](/examples/01-grounding-notebook.md) 的关键区别：obs 是字典而非裸图，且 Agent 实例跨步复用。
+`cookbook/run_agent.ipynb` 演示 MAIUINaivigationAgent 的多步工作方式：对 5 张连续截图循环调用同一 Agent 实例，让 TrajMemory 轨迹逐步累积。notebook 标题为 "# Run Naivagation"（notebook 内即此拼写，F-050）——该拼写是检索代码的关键签名（F-005、F-026）。与 [/examples/01-grounding-notebook.md](01-grounding-notebook.md) 的关键区别：obs 是字典而非裸图，且 Agent 实例跨步复用。
 
 ## 前置条件
 
@@ -98,8 +98,8 @@ notebook 对每个结果做与 grounding notebook 相同的坐标可视化（F-0
 
 ## 相关概念
 
-- [/concepts/04-navigation-agent.md](/concepts/04-navigation-agent.md)：本示例背后全部机制（回放/滑窗/生命周期）
-- [/concepts/02-base-agent-traj-memory.md](/concepts/02-base-agent-traj-memory.md)：TrajStep/TrajMemory 与 save_traj
-- [/concepts/05-prompt-action-space.md](/concepts/05-prompt-action-space.md)：动作空间与输出协议
-- [/examples/01-grounding-notebook.md](/examples/01-grounding-notebook.md)：单图定位版 notebook
+- [/concepts/04-navigation-agent.md](../concepts/04-navigation-agent.md)：本示例背后全部机制（回放/滑窗/生命周期）
+- [/concepts/02-base-agent-traj-memory.md](../concepts/02-base-agent-traj-memory.md)：TrajStep/TrajMemory 与 save_traj
+- [/concepts/05-prompt-action-space.md](../concepts/05-prompt-action-space.md)：动作空间与输出协议
+- [/examples/01-grounding-notebook.md](01-grounding-notebook.md)：单图定位版 notebook
 - [MobileWorld 评测环境束](../../mobile-world/index.md)：把这套循环接入真实 Android 容器的下一步

@@ -184,7 +184,7 @@ NOT status = Done
 
 ## 相关概念
 
-- [快速开始](/concepts/03-quickstart.md)：搜索命令入门
-- [jira-communication 技能](/concepts/04-jira-communication.md)：API操作详解
-- [最佳实践](/concepts/07-best-practices.md)：查询优化建议
-- [CLI API 参考](/references/api-reference.md)：search命令参数
+- [快速开始](03-quickstart.md)：搜索命令入门
+- [jira-communication 技能](04-jira-communication.md)：API操作详解
+- [最佳实践](07-best-practices.md)：查询优化建议
+- [CLI API 参考](../references/api-reference.md)：search命令参数

@@ -277,13 +277,13 @@ He <u>might be</u> able to help if he <u>were</u> here.（要是有他在，说�
 
 ### 前置知识
 
-- [16 语气助动词](/concepts/16-modal-auxiliaries.md) — 陈述语气与条件语气的判定依赖语气助动词，虚拟语气主要从句必用过去拼法的语气助动词（would、should、could、might）
+- [16 语气助动词](16-modal-auxiliaries.md) — 陈述语气与条件语气的判定依赖语气助动词，虚拟语气主要从句必用过去拼法的语气助动词（would、should、could、might）
 
 ### 进阶拓展
 
-- [18 动名词](/concepts/18-gerunds.md) — 动词体系的下一站，动名词与不定式的选择需运用本章的语气判断（无不确定语气的位置不能使用不定式）
-- [26 倒装句](/concepts/26-inversion.md) — 虚拟语气条件从句省略 if 后，be 动词或助动词倒装到句首（如 Were I you、Had the landslide occurred）
+- [18 动名词](18-gerunds.md) — 动词体系的下一站，动名词与不定式的选择需运用本章的语气判断（无不确定语气的位置不能使用不定式）
+- [26 倒装句](26-inversion.md) — 虚拟语气条件从句省略 if 后，be 动词或助动词倒装到句首（如 Were I you、Had the landslide occurred）
 
 ### 关联参考
 
-- [14 动词时态](/concepts/14-verb-tenses.md) — 虚拟语气以过去时、过去完成时为表达手段，需时态知识支撑
+- [14 动词时态](14-verb-tenses.md) — 虚拟语气以过去时、过去完成时为表达手段，需时态知识支撑

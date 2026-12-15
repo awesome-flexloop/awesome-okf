@@ -98,6 +98,6 @@ python -m unittest discover -s tests -v
 
 ## 相关概念
 
-- [架构设计](/concepts/01-architecture.md)
-- [安全模型](/concepts/02-security-model.md)
-- [源码登记](/references/source-code.md)
+- [架构设计](01-architecture.md)
+- [安全模型](02-security-model.md)
+- [源码登记](../references/source-code.md)

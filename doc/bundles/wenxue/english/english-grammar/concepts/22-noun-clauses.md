@@ -374,13 +374,13 @@ sources:
 
 ### 前置知识
 
-- [21 复合句](/concepts/21-compound-sentences.md) — 复杂句的构成原理与从属从句的三种角色（名词、形容词、副词），是本章的直接基础
+- [21 复合句](21-compound-sentences.md) — 复杂句的构成原理与从属从句的三种角色（名词、形容词、副词），是本章的直接基础
 
 ### 进阶拓展
 
-- [29 名词从句简化](/concepts/29-reduced-noun-clauses.md) — 完整名词从句如何省略 that 与重复主语、be 动词，简化为动名词或不定式
+- [29 名词从句简化](29-reduced-noun-clauses.md) — 完整名词从句如何省略 that 与重复主语、be 动词，简化为动名词或不定式
 
 ### 关联参考
 
-- [23 副词从句](/concepts/23-adverb-clauses.md) — 同属从属从句，构造相似但角色不同：副词从句是可有可无的修饰语
-- [24 关系从句](/concepts/24-relative-clauses.md) — 同属从属从句的形容词从句，修饰名词而非充当名词
+- [23 副词从句](23-adverb-clauses.md) — 同属从属从句，构造相似但角色不同：副词从句是可有可无的修饰语
+- [24 关系从句](24-relative-clauses.md) — 同属从属从句的形容词从句，修饰名词而非充当名词

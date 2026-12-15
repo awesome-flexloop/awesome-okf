@@ -137,4 +137,4 @@ Text(
 - 样式值本体与位掩码存储：[/concepts/03-rich-style-system.md](03-rich-style-system.md)
 - Console 如何消费 Text 并输出：[/concepts/01-rich-console-and-protocol.md](01-rich-console-and-protocol.md)
 - 基于 Span 区间的正则/词语高亮：[/concepts/04-rich-highlighters.md](04-rich-highlighters.md)
-- 信源登记：[/references/rich.md](/references/rich.md)
+- 信源登记：[/references/rich.md](../references/rich.md)

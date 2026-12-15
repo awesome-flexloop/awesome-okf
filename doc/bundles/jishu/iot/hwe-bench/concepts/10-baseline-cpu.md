@@ -47,7 +47,7 @@ agent 唯一可写面就是这些文件加 test/test_*.py，core.sv 的 I/O 契�
 
 bench 是另一个核目录，名字叫 **bench-fixture-v1**，core.yaml 显式声明 `nret: 1`（[bench/core.yaml L1-L4](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/cores/bench/core.yaml#L1-L4)）：排行榜的每次克隆都从这个 orphan 夹具分支出发，且只操作这个目录（F-093）。本束用本地镜像对两目录 13 个 .sv 逐一做 SHA-256 比对，亲验结论与 F-093 一致：**12 个文件哈希完全相同，仅 core.sv 不同**（夹具版 core.sv 是 nret=1 的整宽连接，formal 侧对应 wrapper_si.sv，见 F-046）。
 
-为什么要冻结夹具：基准跑分要回答「15 轮后比起跑线强了多少」，起跑线 RTL 必须在所有 rep、所有模型间逐位一致且不可被 agent 顺手修改。夹具由 orphan 提交+tag 成对重建、克隆时剥离成果（F-116），可靠性细节见 [16-harness-reliability](/concepts/16-harness-reliability.md)。
+为什么要冻结夹具：基准跑分要回答「15 轮后比起跑线强了多少」，起跑线 RTL 必须在所有 rep、所有模型间逐位一致且不可被 agent 顺手修改。夹具由 orphan 提交+tag 成对重建、克隆时剥离成果（F-116），可靠性细节见 [16-harness-reliability](16-harness-reliability.md)。
 
 ## v1 冠军核：16 个 .sv 与三个新增件
 
@@ -57,7 +57,7 @@ v1 是 73 假设运行活下来的冠军核，rtl/ 有 16 个 .sv（F-094）。�
 - [store_slot.sv L1-L6](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/cores/v1/rtl/store_slot.sv#L1-L6)：单条目 pending-store 退休槽，只在 dmemReady 为低的合法对齐 store 到达 MEM 时分配，指令入队当拍照常经 MEM/WB 退休，槽位事后排空物理写；
 - [00_core_pkg_first.sv L1-L9](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/cores/v1/rtl/00_core_pkg_first.sv#L1-L9)：不是微架构件，而是文件序兼容垫片——手工 lint 的裸 `rtl/*.sv` glob 在该文件系统上把 core.sv 排在 core_pkg.sv 前，它负责把包定义提前 include；正常有序构建命中宏守卫后它是 no-op。
 
-v1 core.yaml 自述特性为 store-slot、hazard/forward、banked I-fetch replay predictor（F-094），九次胜场的完整时间线见 [11-v1-evolution](/concepts/11-v1-evolution.md)。
+v1 core.yaml 自述特性为 store-slot、hazard/forward、banked I-fetch replay predictor（F-094），九次胜场的完整时间线见 [11-v1-evolution](11-v1-evolution.md)。
 
 ## 三套口径数字：务必对号入座（重点）
 
@@ -77,10 +77,10 @@ v1 core.yaml 自述特性为 store-slot、hazard/forward、banked I-fetch replay
 
 ## 边界与参照
 
-baseline 的数字只有放进参照系才有意义：同 Gowin 流 synth-only 的 PicoRV32（0.516 CM/MHz）、Ibex（small 0.904）、NEORV32（0.9523）提供开源锚点，VexRiscv 以公布数 2.30/2.57 计分、同流仅用于面积（F-088/F-089），政策细节见 [13-v1-bench-methodology](/concepts/13-v1-bench-methodology.md)。本束所有数字为固定提交静态取证与作者报告，未在本地重跑综合。
+baseline 的数字只有放进参照系才有意义：同 Gowin 流 synth-only 的 PicoRV32（0.516 CM/MHz）、Ibex（small 0.904）、NEORV32（0.9523）提供开源锚点，VexRiscv 以公布数 2.30/2.57 计分、同流仅用于面积（F-088/F-089），政策细节见 [13-v1-bench-methodology](13-v1-bench-methodology.md)。本束所有数字为固定提交静态取证与作者报告，未在本地重跑综合。
 
 ## 相关概念
 
-- [v1 进化史：9 个真胜场、63 次拒绝与 −73% 警戒线](/concepts/11-v1-evolution.md)
-- [CoreMark 评测口径：canonical 2K、IPC 量纲与 holdout 五程序](/concepts/08-coremark-measurement.md)
-- [V1 基准方法学：预注册 15×3、成本门限与参照核政策](/concepts/13-v1-bench-methodology.md)
+- [v1 进化史：9 个真胜场、63 次拒绝与 −73% 警戒线](11-v1-evolution.md)
+- [CoreMark 评测口径：canonical 2K、IPC 量纲与 holdout 五程序](08-coremark-measurement.md)
+- [V1 基准方法学：预注册 15×3、成本门限与参照核政策](13-v1-bench-methodology.md)

@@ -15,7 +15,7 @@ sources:
 
 # 数字经济报告阅读清单
 
-> 本文是教学导读清单：报告与机构名称取自本束信源，核对动作可直接执行；所有引用的数字均可回溯本束 [事实清单](/facts.md) 的 F 编号。不提供政策建议，不构成投资建议。
+> 本文是教学导读清单：报告与机构名称取自本束信源，核对动作可直接执行；所有引用的数字均可回溯本束 [事实清单](../facts.md) 的 F 编号。不提供政策建议，不构成投资建议。
 
 ## 一、先分清报告的两类身份
 
@@ -67,6 +67,6 @@ sources:
 
 ## 相关文档
 
-- 配套概念：[01 概念谱系与定义演化](/concepts/01-conceptual-lineage.md)、[08 数字治理与制度](/concepts/08-governance-and-institutions.md)、[07 规模与结构数据](/concepts/07-scale-and-structure.md)
-- 事实出处：[facts.md](/facts.md)
-- 信源索引：[references/01-sources-and-authorities.md](/references/01-sources-and-authorities.md)
+- 配套概念：[01 概念谱系与定义演化](../concepts/01-conceptual-lineage.md)、[08 数字治理与制度](../concepts/08-governance-and-institutions.md)、[07 规模与结构数据](../concepts/07-scale-and-structure.md)
+- 事实出处：[facts.md](../facts.md)
+- 信源索引：[references/01-sources-and-authorities.md](../references/01-sources-and-authorities.md)

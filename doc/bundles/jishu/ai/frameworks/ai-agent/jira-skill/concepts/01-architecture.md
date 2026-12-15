@@ -116,7 +116,7 @@ jira-skill/
 
 ## 相关概念
 
-- [教程总览](/concepts/00-overview.md)：返回教程总览
-- [安装与配置](/concepts/02-installation.md)：环境搭建指南
-- [jira-communication 技能](/concepts/04-jira-communication.md)：API操作技能详解
-- [源码结构信源](/references/source-code.md)：源码目录结构参考
+- [教程总览](00-overview.md)：返回教程总览
+- [安装与配置](02-installation.md)：环境搭建指南
+- [jira-communication 技能](04-jira-communication.md)：API操作技能详解
+- [源码结构信源](../references/source-code.md)：源码目录结构参考

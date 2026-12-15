@@ -45,7 +45,7 @@ rustc_ast/src/lib.rs 声明模块 util、ast、ast_traits、attr、entry、expan
 | `TyKind` | L2518 | 类型（四个同名 TyKind 中偏语法的那一个） |
 | `ItemKind` | L4126 | 项 |
 
-注意这里的 `TyKind` 只是**语法层**的类型表示——写在源码里的类型长什么样。它与其他三处同名定义的关系见 [HIR 与 AST Lowering](/concepts/04-hir-ast-lowering.md) 与 [类型系统](/concepts/05-type-system-trait-solving.md)。
+注意这里的 `TyKind` 只是**语法层**的类型表示——写在源码里的类型长什么样。它与其他三处同名定义的关系见 [HIR 与 AST Lowering](04-hir-ast-lowering.md) 与 [类型系统](05-type-system-trait-solving.md)。
 
 ## 宏展开：一个 query provider
 
@@ -55,7 +55,7 @@ rustc_ast/src/lib.rs 声明模块 util、ast、ast_traits、attr、entry、expan
 pub fn provide(providers: &mut rustc_middle::query::Providers)  // rustc_expand/src/lib.rs:27
 ```
 
-把自己的 query 实现挂进系统（这正是 [流水线总览](/concepts/02-compiler-pipeline-overview.md) 所述 query 心智模型的实例）。
+把自己的 query 实现挂进系统（这正是 [流水线总览](02-compiler-pipeline-overview.md) 所述 query 心智模型的实例）。
 
 **ExtCtxt**（`pub struct ExtCtxt<'a>`，rustc_expand/src/base.rs:1189）是宏展开上下文——声明宏与过程宏在展开期间看到的"世界"。macro-by-example（`macro_rules!`）的规则解析位于 `rustc_expand/src/mbe/quoted.rs`。
 
@@ -67,11 +67,11 @@ rustc_builtin_macros 实现编译器自带的宏。其 src/lib.rs 的私有模�
 
 ## 与流水线的衔接
 
-在 [rustc_interface 的 passes.rs 骨架](/concepts/02-compiler-pipeline-overview.md) 中，`parse`(L54) 与 `configure_and_expand`(L134) 对应本篇的两个世界：前者把源码交给 rustc_parse 得到初始 Crate，后者在配置（crate 级 cfg、feature）就绪后驱动 rustc_expand 反复展开直到定点——因为宏可以产生新的宏调用，展开是一个迭代收敛过程。展开完成的 AST 随后交给 AST lowering 进入 HIR。
+在 [rustc_interface 的 passes.rs 骨架](02-compiler-pipeline-overview.md) 中，`parse`(L54) 与 `configure_and_expand`(L134) 对应本篇的两个世界：前者把源码交给 rustc_parse 得到初始 Crate，后者在配置（crate 级 cfg、feature）就绪后驱动 rustc_expand 反复展开直到定点——因为宏可以产生新的宏调用，展开是一个迭代收敛过程。展开完成的 AST 随后交给 AST lowering 进入 HIR。
 
 ## 相关概念
 
-- [编译器流水线总览](/concepts/02-compiler-pipeline-overview.md) — parse 与 configure_and_expand 在驱动骨架中的位置
-- [HIR 与 AST Lowering](/concepts/04-hir-ast-lowering.md) — 展开后的 AST 如何降级为 HIR
-- [rustc 基础设施](/concepts/09-rustc-infrastructure.md) — rustc_expand 的 provide() 所挂入的 query 系统
-- [rustc 编译器信源登记](/references/rustc-source-map.md) — 本篇各 crate 的关键坐标速查
+- [编译器流水线总览](02-compiler-pipeline-overview.md) — parse 与 configure_and_expand 在驱动骨架中的位置
+- [HIR 与 AST Lowering](04-hir-ast-lowering.md) — 展开后的 AST 如何降级为 HIR
+- [rustc 基础设施](09-rustc-infrastructure.md) — rustc_expand 的 provide() 所挂入的 query 系统
+- [rustc 编译器信源登记](../references/rustc-source-map.md) — 本篇各 crate 的关键坐标速查

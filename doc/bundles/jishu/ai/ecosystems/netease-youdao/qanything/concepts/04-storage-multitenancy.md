@@ -46,7 +46,7 @@ kb_id 由服务端生成，形如 `'KB' + uuid.uuid4().hex`，`quick=True` 时�
 
 ES 侧由 `StoreElasticSearchClient` 包装 LangChain `ElasticsearchStore`，strategy 为 `ElasticsearchStore.BM25RetrievalStrategy()`，es_url 取 `ES_URL`（`http://{GATEWAY_IP}:9210/`），index_name 取 `ES_INDEX_NAME='qanything_es_index_240625'`（F-qa-015、F-qa-023）。MySQL 侧的数据访问统一收敛在 `KnowledgeBaseManager`（构造函数签名 `__init__(pool_size=8)`，提供 add_file、add_document、add_faq、add_qalog、get_qalog_by_filter、new_qanything_bot 等方法，共 57 个方法定义），连接参数 MYSQL_PORT_LOCAL=3316、MYSQL_PASSWORD_LOCAL='123456'、MYSQL_DATABASE_LOCAL='qanything'（F-qa-022、F-qa-023）。
 
-MySQL 中还有一类容易被忽视的角色：`MysqlStore(InMemoryStore)` 作为 parent docstore，`mset()` 把 `doc.to_json()` 写入 Document 表，`mget()` 检索后回填 parent 全文并对 FAQ 条目展开为 `question：answer` 形式（F-qa-016）。也就是说，MySQL 不仅是"元数据库"，还是检索链路上 parent 内容的权威来源（详见 [/concepts/03-retrieval.md](/concepts/03-retrieval.md)）。
+MySQL 中还有一类容易被忽视的角色：`MysqlStore(InMemoryStore)` 作为 parent docstore，`mset()` 把 `doc.to_json()` 写入 Document 表，`mget()` 检索后回填 parent 全文并对 FAQ 条目展开为 `question：answer` 形式（F-qa-016）。也就是说，MySQL 不仅是"元数据库"，还是检索链路上 parent 内容的权威来源（详见 [/concepts/03-retrieval.md](03-retrieval.md)）。
 
 ## 一致性维护
 
@@ -65,6 +65,6 @@ MySQL 中还有一类容易被忽视的角色：`MysqlStore(InMemoryStore)` 作�
 
 ## 相关概念
 
-- [03 父子切分与 Milvus/ES 混合检索](/concepts/03-retrieval.md)
-- [05 依赖服务化：五个本地推理/解析进程](/concepts/05-dependent-servers.md)
-- [07 演进痕迹：死代码、失效导入与版本错位](/concepts/07-evolution-traces.md)
+- [03 父子切分与 Milvus/ES 混合检索](03-retrieval.md)
+- [05 依赖服务化：五个本地推理/解析进程](05-dependent-servers.md)
+- [07 演进痕迹：死代码、失效导入与版本错位](07-evolution-traces.md)

@@ -67,6 +67,6 @@ SDK 没有显式的状态机类，状态由「底层连接是否打开 + 是否�
 
 ## 延伸阅读
 
-- [帧协议与事件分发](/concepts/02-frame-protocol.md)：认证回执与心跳回执如何被 `req_id` 前缀识别。
-- [流式回复与模板卡片](/concepts/03-streaming-and-card.md)：断连时待回执消息如何被清空。
-- [概览与快速开始](/concepts/00-overview.md)：最小骨架中的连接事件注册。
+- [帧协议与事件分发](02-frame-protocol.md)：认证回执与心跳回执如何被 `req_id` 前缀识别。
+- [流式回复与模板卡片](03-streaming-and-card.md)：断连时待回执消息如何被清空。
+- [概览与快速开始](00-overview.md)：最小骨架中的连接事件注册。

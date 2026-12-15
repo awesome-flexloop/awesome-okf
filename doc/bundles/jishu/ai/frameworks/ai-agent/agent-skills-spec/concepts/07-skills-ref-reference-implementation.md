@@ -90,7 +90,7 @@ __version__ = "0.1.0"
 | 存在字符既非 `isalnum()` 也非 `-` | `contains invalid characters. Only letters, digits, and hyphens are allowed.` |
 | 目录名（同样 NFKC 归一化）与 name 不等 | `Directory name 'X' must match skill name 'Y'` |
 
-docstring "Skill names support i18n characters (Unicode letters) plus hyphens."——`isalnum()` 使中文 `技能`、俄文 `мой-навык` 通过校验（F-068 测试锁定），比规范文本的 "a-z, 0-9" 宽半步（三方差异分析见 [/concepts/02-frontmatter-fields.md](/concepts/02-frontmatter-fields.md)）。
+docstring "Skill names support i18n characters (Unicode letters) plus hyphens."——`isalnum()` 使中文 `技能`、俄文 `мой-навык` 通过校验（F-068 测试锁定），比规范文本的 "a-z, 0-9" 宽半步（三方差异分析见 [/concepts/02-frontmatter-fields.md](02-frontmatter-fields.md)）。
 
 **其余校验函数**（F-060）：`_validate_description`（>1024 → "Description exceeds 1024 character limit (N chars)"）；`_validate_compatibility`（非 str → "Field 'compatibility' must be a string"；>500 → "Compatibility exceeds 500 character limit (N chars)"）；`_validate_metadata_fields`（白名单外字段 → "Unexpected fields in frontmatter: X, Y. Only [...] are allowed."，字段名排序输出）。
 
@@ -124,7 +124,7 @@ click 骨架：`@click.group()` + `@click.version_option()` 的 `main()`；辅�
 | `read-properties` | `skill_path` | stdout `json.dumps(props.to_dict(), indent=2)` | 捕获 `SkillError` → stderr `Error: {e}` | 0 成功 / 1 解析错误 |
 | `to-prompt` | `skill_paths`（`nargs=-1, required=True`） | stdout XML | `SkillError` → stderr | 0 成功 / 1 错误 |
 
-（F-064；CLI 实战见 [/examples/02-skills-ref-cli.md](/examples/02-skills-ref-cli.md)。）
+（F-064；CLI 实战见 [/examples/02-skills-ref-cli.md](../examples/02-skills-ref-cli.md)。）
 
 ## 错误风格分工与测试锁定
 
@@ -137,7 +137,7 @@ click 骨架：`@click.group()` + `@click.version_option()` 的 `main()`；辅�
 
 ## 相关概念
 
-- [/concepts/02-frontmatter-fields.md](/concepts/02-frontmatter-fields.md) —— 校验规则对应的规范约束
-- [/concepts/06-client-integration.md](/concepts/06-client-integration.md) —— 三个接触点对应的客户端生命周期
-- [/references/skills-ref-sources.md](/references/skills-ref-sources.md) —— 本文所有 API 的逐文件信源登记
-- [/examples/02-skills-ref-cli.md](/examples/02-skills-ref-cli.md) —— 三个子命令的实战演练
+- [/concepts/02-frontmatter-fields.md](02-frontmatter-fields.md) —— 校验规则对应的规范约束
+- [/concepts/06-client-integration.md](06-client-integration.md) —— 三个接触点对应的客户端生命周期
+- [/references/skills-ref-sources.md](../references/skills-ref-sources.md) —— 本文所有 API 的逐文件信源登记
+- [/examples/02-skills-ref-cli.md](../examples/02-skills-ref-cli.md) —— 三个子命令的实战演练

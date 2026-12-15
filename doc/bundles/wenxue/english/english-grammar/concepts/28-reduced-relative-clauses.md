@@ -393,15 +393,15 @@ I’m glad <u>because I have</u> <u>something</u> [that I can look forward to]. 
 
 ### 前置知识
 
-- [13 分词](/concepts/13-participles.md) — 现在分词/过去分词作形容词的用法正是关系从句省略 which is/that is 后的产物
-- [24 关系从句](/concepts/24-relative-clauses.md) — 完整关系从句的构造：关系词与先行词的重复是产生简化空间的前提
-- [27 简化从句](/concepts/27-reduced-clauses-introduction.md) — 省略主语与 be 动词的共同做法及动词处理三原则
+- [13 分词](13-participles.md) — 现在分词/过去分词作形容词的用法正是关系从句省略 which is/that is 后的产物
+- [24 关系从句](24-relative-clauses.md) — 完整关系从句的构造：关系词与先行词的重复是产生简化空间的前提
+- [27 简化从句](27-reduced-clauses-introduction.md) — 省略主语与 be 动词的共同做法及动词处理三原则
 
 ### 进阶拓展
 
-- [29 名词从句简化](/concepts/29-reduced-noun-clauses.md) — 本章不定式短语的延伸：名词从句省略 that 后简化为动名词与不定式
-- [30 副词从句简化](/concepts/30-reduced-adverb-clauses.md) — 本章「连贯性原则」一节预告的副词从句简化详述
+- [29 名词从句简化](29-reduced-noun-clauses.md) — 本章不定式短语的延伸：名词从句省略 that 后简化为动名词与不定式
+- [30 副词从句简化](30-reduced-adverb-clauses.md) — 本章「连贯性原则」一节预告的副词从句简化详述
 
 ### 关联参考
 
-- [19 不定式短语](/concepts/19-infinitives.md) — 不定式作形容词（to do 修饰名词）源自含语气助动词的关系从句简化
+- [19 不定式短语](19-infinitives.md) — 不定式作形容词（to do 修饰名词）源自含语气助动词的关系从句简化

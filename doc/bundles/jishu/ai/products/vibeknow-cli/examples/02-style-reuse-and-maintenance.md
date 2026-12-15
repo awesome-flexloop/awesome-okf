@@ -158,7 +158,7 @@ vibeknow kb prune --pattern "tmp-*" --yes
 
 ## 延伸
 
-- [/concepts/06-preset-contract.md](/concepts/06-preset-contract.md) —— preset 的白名单与拒绝清单
-- [/concepts/07-subtitle-style-and-work-edit.md](/concepts/07-subtitle-style-and-work-edit.md) —— 读-改-写语义
-- [/concepts/09-cleanup-safety-contract.md](/concepts/09-cleanup-safety-contract.md) —— 清理命令的安全契约
-- [/concepts/02-paid-action-gate.md](/concepts/02-paid-action-gate.md) —— edit 与 export 的授权门
+- [/concepts/06-preset-contract.md](../concepts/06-preset-contract.md) —— preset 的白名单与拒绝清单
+- [/concepts/07-subtitle-style-and-work-edit.md](../concepts/07-subtitle-style-and-work-edit.md) —— 读-改-写语义
+- [/concepts/09-cleanup-safety-contract.md](../concepts/09-cleanup-safety-contract.md) —— 清理命令的安全契约
+- [/concepts/02-paid-action-gate.md](../concepts/02-paid-action-gate.md) —— edit 与 export 的授权门

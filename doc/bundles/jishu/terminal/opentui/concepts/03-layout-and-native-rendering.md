@@ -53,7 +53,7 @@ OpenTUI 使用宿主 event loop 进行调度与终端输入。native library 不
 
 ## 相关概念
 
-- [Core renderer 与 renderables](/concepts/02-core-renderer-and-renderables.md)
-- [输入、焦点和 Keymap](/concepts/04-input-focus-and-keymap.md)
-- [Native frames 示例](/examples/05-native-rendering-boundaries.md)
-- [源码快照登记](/references/source-code-snapshot.md)
+- [Core renderer 与 renderables](02-core-renderer-and-renderables.md)
+- [输入、焦点和 Keymap](04-input-focus-and-keymap.md)
+- [Native frames 示例](../examples/05-native-rendering-boundaries.md)
+- [源码快照登记](../references/source-code-snapshot.md)

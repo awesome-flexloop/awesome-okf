@@ -18,7 +18,7 @@ sources:
 
 # vLLM 加速路径与服务化
 
-Confucius4-TTS 提供两套并行维护的 T2S 实现：普通路径以 Hugging Face 方式加载 `Text2Semantic`（见 [00 总览](/concepts/00-overview.md)）；vLLM 路径把 T2S 重新实现为 vLLM 自定义多模态架构，以获得 LLM 级的解码加速与流式输出能力。本篇说明双后端的差异、vLLM 适配层机制，以及两种服务化形态。
+Confucius4-TTS 提供两套并行维护的 T2S 实现：普通路径以 Hugging Face 方式加载 `Text2Semantic`（见 [00 总览](00-overview.md)）；vLLM 路径把 T2S 重新实现为 vLLM 自定义多模态架构，以获得 LLM 级的解码加速与流式输出能力。本篇说明双后端的差异、vLLM 适配层机制，以及两种服务化形态。
 
 ## 双后端分治
 
@@ -52,7 +52,7 @@ async def generate_stream(..., first_chunk_size_tokens=25,
                           chunk_size_tokens=50, overlap_tokens=10, ...)
 ```
 
-返回 AsyncIterator[torch.Tensor]（F-c4t-037）。内部以 `_synth_segment_stream`（流式）与 `_synth_segment`（非流式）分别合成各段：段内按 chunk 切块产出音频，相邻 chunk 以 overlap_tokens=10 重叠保证连续性。chunk 粒度（50 token）与 [02 长度调节](/concepts/02-length-regulation.md) 中的段切分（80 token/段）是两个独立层次：段间靠 cross_fade 拼接，chunk 间靠 overlap 衔接。
+返回 AsyncIterator[torch.Tensor]（F-c4t-037）。内部以 `_synth_segment_stream`（流式）与 `_synth_segment`（非流式）分别合成各段：段内按 chunk 切块产出音频，相邻 chunk 以 overlap_tokens=10 重叠保证连续性。chunk 粒度（50 token）与 [02 长度调节](02-length-regulation.md) 中的段切分（80 token/段）是两个独立层次：段间靠 cross_fade 拼接，chunk 间靠 overlap 衔接。
 
 ## 服务化形态一：server.py（FastAPI）
 
@@ -73,6 +73,6 @@ webui.py 基于 Gradio Blocks（theme Soft），默认 `--port 7860 --host 0.0.0
 
 ## 相关概念
 
-- [00 仓库全景与推理链路总览](/concepts/00-overview.md)
-- [02 长度调节与时长启发式](/concepts/02-length-regulation.md)
-- [04 声码器与 BigVGAN 集成](/concepts/04-bigvgan-vocoder.md)
+- [00 仓库全景与推理链路总览](00-overview.md)
+- [02 长度调节与时长启发式](02-length-regulation.md)
+- [04 声码器与 BigVGAN 集成](04-bigvgan-vocoder.md)

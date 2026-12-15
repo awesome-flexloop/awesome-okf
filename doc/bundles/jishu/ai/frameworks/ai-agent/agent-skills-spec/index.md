@@ -52,42 +52,42 @@ related:
                               （生态如何消费 / 架构样本）
 ```
 
-1. **入门**：[00 技能解剖](/concepts/00-skill-anatomy.md) 认识物理形态 → [01 渐进式披露](/concepts/01-progressive-disclosure.md) 理解组织原理；
-2. **核心**：[02 Frontmatter 字段](/concepts/02-frontmatter-fields.md) 掌握格式契约 → [03 创作原则](/concepts/03-authoring-principles.md) 学会填充内容；
-3. **高级**：[04 Eval 驱动迭代](/concepts/04-eval-driven-iteration.md) 与 [05 Description 优化](/concepts/05-description-optimization.md) 构成治理闭环 → [06 客户端集成](/concepts/06-client-integration.md) 与 [07 skills-ref](/concepts/07-skills-ref-reference-implementation.md) 面向实现者；
-4. **动手**：[01 roll-dice 实战](/examples/01-first-skill-roll-dice.md) → [02 skills-ref CLI 实战](/examples/02-skills-ref-cli.md)。
+1. **入门**：[00 技能解剖](concepts/00-skill-anatomy.md) 认识物理形态 → [01 渐进式披露](concepts/01-progressive-disclosure.md) 理解组织原理；
+2. **核心**：[02 Frontmatter 字段](concepts/02-frontmatter-fields.md) 掌握格式契约 → [03 创作原则](concepts/03-authoring-principles.md) 学会填充内容；
+3. **高级**：[04 Eval 驱动迭代](concepts/04-eval-driven-iteration.md) 与 [05 Description 优化](concepts/05-description-optimization.md) 构成治理闭环 → [06 客户端集成](concepts/06-client-integration.md) 与 [07 skills-ref](concepts/07-skills-ref-reference-implementation.md) 面向实现者；
+4. **动手**：[01 roll-dice 实战](examples/01-first-skill-roll-dice.md) → [02 skills-ref CLI 实战](examples/02-skills-ref-cli.md)。
 
 ## 🧩 概念导航（Concepts）
 
 | 文件 | 标题 | 一句话 |
 |---|---|---|
-| [00-skill-anatomy](/concepts/00-skill-anatomy.md) | 技能解剖 | 一个含 SKILL.md 的目录 + 三个可选子目录的物理形态 |
-| [01-progressive-disclosure](/concepts/01-progressive-disclosure.md) | 渐进式披露 | Metadata ~100 tokens → Instructions <5000 tokens → Resources 按需 |
-| [02-frontmatter-fields](/concepts/02-frontmatter-fields.md) | Frontmatter 全字段规范 | 六字段规范约束 × validator 实现规则双栏对照 |
-| [03-authoring-principles](/concepts/03-authoring-principles.md) | 创作原则 | add-what-agent-lacks、五种内容模式、脚本工程要点 |
-| [04-eval-driven-iteration](/concepts/04-eval-driven-iteration.md) | Eval 驱动迭代 | 双臂对照、断言分级、benchmark delta、迭代闭环 |
-| [05-description-optimization](/concepts/05-description-optimization.md) | Description 优化 | 触发率测量、near-miss 负例、60/40 防过拟合切分 |
-| [06-client-integration](/concepts/06-client-integration.md) | 客户端集成 | 46 客户端、.agents/skills/ 惯例、宽松校验四规则、双激活路径 |
-| [07-skills-ref-reference-implementation](/concepts/07-skills-ref-reference-implementation.md) | skills-ref 参考实现 | 8 个公开 API、两种错误风格分工、CLI 三子命令 |
-| [08-scripts-guide](/concepts/08-scripts-guide.md) | 脚本使用指南 | 一次性命令版本固定、四种自包含脚本、面向智能体设计六原则 |
-| [09-osmani-agent-skills-practice](/concepts/09-osmani-agent-skills-practice.md) | 实践案例：Osmani agent-skills | 六阶段生命周期、20 技能索引、7 斜杠命令、五大应用场景 |
-| [10-google-engineering-culture](/concepts/10-google-engineering-culture.md) | Google 工程文化术语 | Hyrum 定律、测试金字塔、Chesterton 栅栏等 8 术语 |
+| [00-skill-anatomy](concepts/00-skill-anatomy.md) | 技能解剖 | 一个含 SKILL.md 的目录 + 三个可选子目录的物理形态 |
+| [01-progressive-disclosure](concepts/01-progressive-disclosure.md) | 渐进式披露 | Metadata ~100 tokens → Instructions <5000 tokens → Resources 按需 |
+| [02-frontmatter-fields](concepts/02-frontmatter-fields.md) | Frontmatter 全字段规范 | 六字段规范约束 × validator 实现规则双栏对照 |
+| [03-authoring-principles](concepts/03-authoring-principles.md) | 创作原则 | add-what-agent-lacks、五种内容模式、脚本工程要点 |
+| [04-eval-driven-iteration](concepts/04-eval-driven-iteration.md) | Eval 驱动迭代 | 双臂对照、断言分级、benchmark delta、迭代闭环 |
+| [05-description-optimization](concepts/05-description-optimization.md) | Description 优化 | 触发率测量、near-miss 负例、60/40 防过拟合切分 |
+| [06-client-integration](concepts/06-client-integration.md) | 客户端集成 | 46 客户端、.agents/skills/ 惯例、宽松校验四规则、双激活路径 |
+| [07-skills-ref-reference-implementation](concepts/07-skills-ref-reference-implementation.md) | skills-ref 参考实现 | 8 个公开 API、两种错误风格分工、CLI 三子命令 |
+| [08-scripts-guide](concepts/08-scripts-guide.md) | 脚本使用指南 | 一次性命令版本固定、四种自包含脚本、面向智能体设计六原则 |
+| [09-osmani-agent-skills-practice](concepts/09-osmani-agent-skills-practice.md) | 实践案例：Osmani agent-skills | 六阶段生命周期、20 技能索引、7 斜杠命令、五大应用场景 |
+| [10-google-engineering-culture](concepts/10-google-engineering-culture.md) | Google 工程文化术语 | Hyrum 定律、测试金字塔、Chesterton 栅栏等 8 术语 |
 
 ## 🎯 示例导航（Examples）
 
 | 文件 | 标题 | 一句话 |
 |---|---|---|
-| [01-first-skill-roll-dice](/examples/01-first-skill-roll-dice.md) | 创建第一个 Skill | quickstart 蓝本：从空目录到发现/激活/校验全流程 |
-| [02-skills-ref-cli](/examples/02-skills-ref-cli.md) | skills-ref CLI 实战 | validate / read-properties / to-prompt 三子命令全流程 |
+| [01-first-skill-roll-dice](examples/01-first-skill-roll-dice.md) | 创建第一个 Skill | quickstart 蓝本：从空目录到发现/激活/校验全流程 |
+| [02-skills-ref-cli](examples/02-skills-ref-cli.md) | skills-ref CLI 实战 | validate / read-properties / to-prompt 三子命令全流程 |
 
 ## 📚 参考导航（References）
 
 | 文件 | 标题 | 一句话 |
 |---|---|---|
-| [spec-sources](/references/spec-sources.md) | 规范文档信源登记 | 12 个规范/指南信源逐文件登记与 F-xxx 追溯 |
-| [skills-ref-sources](/references/skills-ref-sources.md) | skills-ref 源码信源登记 | 12 个源码/测试文件逐文件登记与 API 签名 |
-| [quick-reference](/references/quick-reference.md) | 快速参考卡 | SKILL.md 模板、验证命令、名称规则与检查清单 |
-| [osmani-extended-resources](/references/osmani-extended-resources.md) | 实践案例延伸资源 | Google 工程实践、Osmani 著作、Google 软件工程、Karpathy 观察 |
+| [spec-sources](references/spec-sources.md) | 规范文档信源登记 | 12 个规范/指南信源逐文件登记与 F-xxx 追溯 |
+| [skills-ref-sources](references/skills-ref-sources.md) | skills-ref 源码信源登记 | 12 个源码/测试文件逐文件登记与 API 签名 |
+| [quick-reference](references/quick-reference.md) | 快速参考卡 | SKILL.md 模板、验证命令、名称规则与检查清单 |
+| [osmani-extended-resources](references/osmani-extended-resources.md) | 实践案例延伸资源 | Google 工程实践、Osmani 著作、Google 软件工程、Karpathy 观察 |
 
 ## 📊 文档统计
 

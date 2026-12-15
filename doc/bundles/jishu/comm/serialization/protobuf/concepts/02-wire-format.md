@@ -112,7 +112,7 @@ Objective-C 运行时把同一套编码规则原样复刻为函数族（F-RT-086
 
 ## 相关概念
 
-- [/concepts/01-message-model.md](/concepts/01-message-model.md)——调用方视角的消息序列化接口。
-- [/concepts/05-containers-extensions-unknown-fields.md](/concepts/05-containers-extensions-unknown-fields.md)——未知 wire type 的保留机制与打包 repeated 的容器语义。
-- [/concepts/03-descriptors-and-reflection.md](/concepts/03-descriptors-and-reflection.md)——`FieldDescriptor::Type` 到 wire type 的映射来源。
-- [/concepts/16-wkt-conformance-benchmarks.md](/concepts/16-wkt-conformance-benchmarks.md)——线格式跨语言一致性的一线验证。
+- [/concepts/01-message-model.md](01-message-model.md)——调用方视角的消息序列化接口。
+- [/concepts/05-containers-extensions-unknown-fields.md](05-containers-extensions-unknown-fields.md)——未知 wire type 的保留机制与打包 repeated 的容器语义。
+- [/concepts/03-descriptors-and-reflection.md](03-descriptors-and-reflection.md)——`FieldDescriptor::Type` 到 wire type 的映射来源。
+- [/concepts/16-wkt-conformance-benchmarks.md](16-wkt-conformance-benchmarks.md)——线格式跨语言一致性的一线验证。

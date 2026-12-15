@@ -63,9 +63,9 @@ sources:
 
 ## 主题关联
 
-- [tvm-ffi](../../../comm/tvm-ffi/index.md)：TVM 张量 IR 的 stride/布局语义与 PyTorch 张量布局同属「张量内存表示」主题。
-- [deep-learning-atomic-design](../../../ai/practice/ai-engineering-methodology/concepts/engineering-notes/deep-learning-atomic-design/index.md)：深度学习原子设计——张量布局是其中可复用的工程细节。
-- [numPy（PyData 栈）](../../../data/pydata/numpy/index.md)：NumPy 与 PyTorch 共享「shape/stride/连续」的数组视图语义。
+- [tvm-ffi](../../comm/tvm-ffi/index.md)：TVM 张量 IR 的 stride/布局语义与 PyTorch 张量布局同属「张量内存表示」主题。
+- [deep-learning-atomic-design](../../ai/practice/ai-engineering-methodology/concepts/engineering-notes/deep-learning-atomic-design/index.md)：深度学习原子设计——张量布局是其中可复用的工程细节。
+- [numPy（PyData 栈）](../../data/pydata/numpy/index.md)：NumPy 与 PyTorch 共享「shape/stride/连续」的数组视图语义。
 
 ## 已知边界
 

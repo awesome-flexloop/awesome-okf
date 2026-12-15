@@ -63,5 +63,5 @@ Mode 允许在应用层同时声明多个命名屏幕并按名快速互相切换
 
 ## 相关概念
 
-- [/concepts/16-textual-dom-widget-builtin.md](/concepts/16-textual-dom-widget-builtin.md) — `Screen` 继承自 `Widget`（`Widget` ← `DOMNode` ← `MessagePump`），其 DOM 与组件方法与内置 Widget 一致
-- [/concepts/17-textual-events-bindings.md](/concepts/17-textual-events-bindings.md) — `ScreenSuspend`/`ScreenResume`/`Focus`/`Blur` 等事件与 `Screen.BINDINGS` 按键绑定体系
+- [/concepts/16-textual-dom-widget-builtin.md](16-textual-dom-widget-builtin.md) — `Screen` 继承自 `Widget`（`Widget` ← `DOMNode` ← `MessagePump`），其 DOM 与组件方法与内置 Widget 一致
+- [/concepts/17-textual-events-bindings.md](17-textual-events-bindings.md) — `ScreenSuspend`/`ScreenResume`/`Focus`/`Blur` 等事件与 `Screen.BINDINGS` 按键绑定体系

@@ -28,7 +28,7 @@ tiktoken 是 OpenAI 开源的高性能 BPE（字节对编码，Byte Pair Encodin
 
 ## BPE 分词简介
 
-BPE 是一种贪心（greedy）子词分词算法，起源于 1994 年的数据压缩算法，后被 OpenAI 的 GPT-2（2019）以**字节级 BPE（byte-level BPE）**形式引入自然语言处理，使基础词表固定为 256 个字节，从而对任意 Unicode 输入都不会产生未登录词（OOV）。其核心思路是：反复寻找语料中出现频率最高的相邻 token 对并合并，直到词表达到目标大小；编码（inference）时按训练学习到的合并规则贪心应用即可（见 [背景调研](/references/background-research.md)）。
+BPE 是一种贪心（greedy）子词分词算法，起源于 1994 年的数据压缩算法，后被 OpenAI 的 GPT-2（2019）以**字节级 BPE（byte-level BPE）**形式引入自然语言处理，使基础词表固定为 256 个字节，从而对任意 Unicode 输入都不会产生未登录词（OOV）。其核心思路是：反复寻找语料中出现频率最高的相邻 token 对并合并，直到词表达到目标大小；编码（inference）时按训练学习到的合并规则贪心应用即可（见 [背景调研](../references/background-research.md)）。
 
 tiktoken 封装了 OpenAI 的四代词汇体系：`gpt2`/`r50k_base`（约 5 万）、`p50k_base`/`p50k_edit`、`cl100k_base`（约 10 万）、`o200k_base`/`o200k_harmony`（约 20 万），词表规模随模型演进持续翻倍。
 
@@ -65,20 +65,20 @@ tiktoken 以极少的顶层函数对外暴露，全部在 `__init__.py` 中 re-e
 本 bundle 的 `concepts/` 按"入门 → 核心"分批组织，推荐顺序如下：
 
 - **00 整体架构**（本文）→ 建立双层心智模型
-- [01 安装与快速上手](/concepts/01-getting-started.md) → 跑通第一个编解码闭环
-- [02 Encoding 对象核心 API](/concepts/02-encoding-api.md) → 掌握公开方法全集（可与 03 并行）
-- [03 BPE 分词与预切分](/concepts/03-bpe-tokenizer.md) → 理解预分词 + BPE 合并两个阶段
-- [04 Rust 核心 CoreBPE 与性能](/concepts/04-rust-core.md) → 深入 Rust 底层实现（依赖 03）
-- [05 注册表与模型映射](/concepts/05-registry-model.md) → 双入口与插件机制（依赖 02）
+- [01 安装与快速上手](01-getting-started.md) → 跑通第一个编解码闭环
+- [02 Encoding 对象核心 API](02-encoding-api.md) → 掌握公开方法全集（可与 03 并行）
+- [03 BPE 分词与预切分](03-bpe-tokenizer.md) → 理解预分词 + BPE 合并两个阶段
+- [04 Rust 核心 CoreBPE 与性能](04-rust-core.md) → 深入 Rust 底层实现（依赖 03）
+- [05 注册表与模型映射](05-registry-model.md) → 双入口与插件机制（依赖 02）
 
 若目标仅是**用库**，掌握 00/01/02/05 即可；若目标是**自定义 tokenizer 或深入学习**，建议完整走 03 → 04，并结合词表文件加载机制理解编码的来源。
 
 ## 相关概念
 
-- [01 安装与快速上手](/concepts/01-getting-started.md)：双入口与最小 roundtrip
-- [02 Encoding 对象核心 API](/concepts/02-encoding-api.md)：`Encoding` 公开方法全集
-- [03 BPE 分词与预切分](/concepts/03-bpe-tokenizer.md)：预分词与 BPE 合并
-- [04 Rust 核心 CoreBPE 与性能](/concepts/04-rust-core.md)：Rust 底层实现
-- [05 注册表与模型映射](/concepts/05-registry-model.md)：编码与模型解析
-- 事实来源：[Python 事实清单](/references/facts-python.md)、[Rust 事实清单](/references/facts-rust.md)
-- 架构剖析：[架构洞察](/references/insights.md)
+- [01 安装与快速上手](01-getting-started.md)：双入口与最小 roundtrip
+- [02 Encoding 对象核心 API](02-encoding-api.md)：`Encoding` 公开方法全集
+- [03 BPE 分词与预切分](03-bpe-tokenizer.md)：预分词与 BPE 合并
+- [04 Rust 核心 CoreBPE 与性能](04-rust-core.md)：Rust 底层实现
+- [05 注册表与模型映射](05-registry-model.md)：编码与模型解析
+- 事实来源：[Python 事实清单](../references/facts-python.md)、[Rust 事实清单](../references/facts-rust.md)
+- 架构剖析：[架构洞察](../references/insights.md)

@@ -14,11 +14,11 @@ sources:
 
 # cargo new 源码路径追踪
 
-本篇实走 `cargo new hello` 的完整源码路径：从进程入口的命令分发，到 workspace 数据模型构造，最终落在 `ops::cargo_new` 的目录生成。这是一次覆盖 CLI 层 → 数据模型层 → ops 层的纵贯走读，读者可以把本篇当作[架构总览](/concepts/00-intro-architecture-overview.md)各组件的串联练习。
+本篇实走 `cargo new hello` 的完整源码路径：从进程入口的命令分发，到 workspace 数据模型构造，最终落在 `ops::cargo_new` 的目录生成。这是一次覆盖 CLI 层 → 数据模型层 → ops 层的纵贯走读，读者可以把本篇当作[架构总览](../concepts/00-intro-architecture-overview.md)各组件的串联练习。
 
 ## 第 0 站：进程入口（src/bin/cargo/main.rs）
 
-`main()` 的前置流程（F-cargo-014）：`setup_logger()`（`CARGO_LOG` 过滤，F-cargo-015）→ `GlobalContext::default()`（配置语境，见[GlobalContext 配置系统](/concepts/03-global-context-config.md)）→ channel 判定（`features::channel()`，F-cargo-087：读 `RUSTC_BOOTSTRAP` 或 `version().release_channel`）→ 非 fix 代理路径走 `cargo::util::job::setup()`（Windows Job Objects，F-cargo-097）→ `cli::main(&mut gctx)`。
+`main()` 的前置流程（F-cargo-014）：`setup_logger()`（`CARGO_LOG` 过滤，F-cargo-015）→ `GlobalContext::default()`（配置语境，见[GlobalContext 配置系统](../concepts/03-global-context-config.md)）→ channel 判定（`features::channel()`，F-cargo-087：读 `RUSTC_BOOTSTRAP` 或 `version().release_channel`）→ 非 fix 代理路径走 `cargo::util::job::setup()`（Windows Job Objects，F-cargo-097）→ `cli::main(&mut gctx)`。
 
 ## 第 1 站：cli::main() 分发序（src/bin/cargo/cli.rs）
 
@@ -58,7 +58,7 @@ pub fn init(opts: &NewOptions, gctx: &GlobalContext) -> CargoResult<NewProjectKi
 
 ## 对照站：如果命令需要 Workspace（F-cargo-077~080）
 
-作为对比，设想 `cargo build` 的路径会多一站数据模型构造（详见[Cargo.toml 解析流程](/examples/cargo-toml-parsing-flow.md)）：
+作为对比，设想 `cargo build` 的路径会多一站数据模型构造（详见[Cargo.toml 解析流程](cargo-toml-parsing-flow.md)）：
 
 ```rust
 // workspace.rs 的构造入口（F-cargo-079/080）
@@ -103,7 +103,7 @@ $ cargo new hello
 
 ## 相关概念
 
-- [Crate 组织与 CLI 分发](/concepts/01-crate-organization-cli-dispatch.md) — 本篇决策树的完整定义
-- [Workspace 与 Package 模型](/concepts/02-workspace-package-model.md) — 对照站的数据模型
-- [ops 命令实现](/concepts/06-ops-command-implementation.md) — 第 4 站的模块全景
-- [Cargo.toml 解析流程](/examples/cargo-toml-parsing-flow.md) — `cargo new` 产出的文件如何被读回
+- [Crate 组织与 CLI 分发](../concepts/01-crate-organization-cli-dispatch.md) — 本篇决策树的完整定义
+- [Workspace 与 Package 模型](../concepts/02-workspace-package-model.md) — 对照站的数据模型
+- [ops 命令实现](../concepts/06-ops-command-implementation.md) — 第 4 站的模块全景
+- [Cargo.toml 解析流程](cargo-toml-parsing-flow.md) — `cargo new` 产出的文件如何被读回

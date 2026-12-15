@@ -14,7 +14,7 @@ sources:
 
 # std 模块结构剖析
 
-本篇是 [标准库分层架构](/concepts/08-std-layered-architecture.md) 的实操走读：拿 `library/std` 当标本，从 lib.rs 一路走到平台后端，练习"看一个标准库模块该看什么"。前置阅读：[简介与仓库导航](/concepts/00-intro-repo-navigation.md)（library 是独立 workspace）。
+本篇是 [标准库分层架构](../concepts/08-std-layered-architecture.md) 的实操走读：拿 `library/std` 当标本，从 lib.rs 一路走到平台后端，练习"看一个标准库模块该看什么"。前置阅读：[简介与仓库导航](../concepts/00-intro-repo-navigation.md)（library 是独立 workspace）。
 
 ## 第 0 步：确认构建语境
 
@@ -70,7 +70,7 @@ sources:
 
 ## 相关概念
 
-- [标准库分层架构](/concepts/08-std-layered-architecture.md) — 本篇的概念基础（洋葱分层全图）
-- [简介与仓库导航](/concepts/00-intro-repo-navigation.md) — library workspace 的独立性
-- [rustdoc 与工具链](/concepts/10-rustdoc-toolchain.md) — std 文档的测试守护（rustdoc-js-std）
-- [标准库信源登记](/references/std-source-map.md) — 走读中每个坐标的登记页
+- [标准库分层架构](../concepts/08-std-layered-architecture.md) — 本篇的概念基础（洋葱分层全图）
+- [简介与仓库导航](../concepts/00-intro-repo-navigation.md) — library workspace 的独立性
+- [rustdoc 与工具链](../concepts/10-rustdoc-toolchain.md) — std 文档的测试守护（rustdoc-js-std）
+- [标准库信源登记](../references/std-source-map.md) — 走读中每个坐标的登记页

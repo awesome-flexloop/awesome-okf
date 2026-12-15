@@ -151,6 +151,6 @@ sources:
 
 ## 相关概念
 
-- [/concepts/00-cli-overview.md](/concepts/00-cli-overview.md) —— 面向读者的整体导览
-- [/references/flag-inventory.md](/references/flag-inventory.md) —— 旗标清单与统计口径
-- [/references/backend-endpoints.md](/references/backend-endpoints.md) —— 后端端点全表
+- [/concepts/00-cli-overview.md](../concepts/00-cli-overview.md) —— 面向读者的整体导览
+- [/references/flag-inventory.md](flag-inventory.md) —— 旗标清单与统计口径
+- [/references/backend-endpoints.md](backend-endpoints.md) —— 后端端点全表

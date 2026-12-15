@@ -191,7 +191,7 @@ python -m swerex.utils.aws_teardown
 
 ## 相关概念
 
-- [部署矩阵](/concepts/04-deployments.md)
-- [运行时与执行语义](/concepts/05-runtimes-and-execution.md)
-- [源码地图](/concepts/08-source-map.md)
-- [验证报告](/references/verification.md)
+- [部署矩阵](04-deployments.md)
+- [运行时与执行语义](05-runtimes-and-execution.md)
+- [源码地图](08-source-map.md)
+- [验证报告](../references/verification.md)

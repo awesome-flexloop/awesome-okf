@@ -21,7 +21,7 @@ sources:
 
 ## Workspace 的边界
 
-根 manifest 声明五个 glob：`packages/*`、`packages/plugins/*`、`services/*`、`packages/console/*`、`packages/stats/*`。按这些 glob 枚举到 39 个 manifest，分组计数为 29、1、4、2、3。逐包路径、manifest 包名和覆盖范围见[事实清单中的 workspace 覆盖矩阵](/spec/facts-2.0.32.md)。（F-082、F-083、F-110）
+根 manifest 声明五个 glob：`packages/*`、`packages/plugins/*`、`services/*`、`packages/console/*`、`packages/stats/*`。按这些 glob 枚举到 39 个 manifest，分组计数为 29、1、4、2、3。逐包路径、manifest 包名和覆盖范围见[事实清单中的 workspace 覆盖矩阵](../spec/facts-2.0.32.md)。（F-082、F-083、F-110）
 
 地图可先按职责粗分：
 
@@ -54,10 +54,10 @@ sources:
 
 ## 适用范围
 
-本篇是固定快照的导航图，不是所有包的实现手册，也不描述浮动分支的当前状态。需要复核时，先从[源码地图](/references/source-code-map-2.0.32.md)选择 commit 固定的入口，再回到[版本化事实](/spec/facts-2.0.32.md)查看该结论的证据与覆盖等级。
+本篇是固定快照的导航图，不是所有包的实现手册，也不描述浮动分支的当前状态。需要复核时，先从[源码地图](../references/source-code-map-2.0.32.md)选择 commit 固定的入口，再回到[版本化事实](../spec/facts-2.0.32.md)查看该结论的证据与覆盖等级。
 
 ## 相关概念
 
-- [会话执行生命周期](/concepts/06-session-execution-lifecycle.md)
-- [Protocol、Server、Client 与 SDK 边界](/concepts/08-protocol-server-client-sdk.md)
-- [产品入口与工程交付](/concepts/09-product-surfaces-and-delivery.md)
+- [会话执行生命周期](06-session-execution-lifecycle.md)
+- [Protocol、Server、Client 与 SDK 边界](08-protocol-server-client-sdk.md)
+- [产品入口与工程交付](09-product-surfaces-and-delivery.md)

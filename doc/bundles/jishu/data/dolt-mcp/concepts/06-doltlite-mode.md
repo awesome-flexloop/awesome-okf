@@ -15,7 +15,7 @@ sources:
 
 # DoltLite 内嵌模式
 
-> 本文解析 dolt-mcp 的第三种后端：内嵌 DoltLite。对应 [F-090~F-095](/references/source.md)。
+> 本文解析 dolt-mcp 的第三种后端：内嵌 DoltLite。对应 [F-090~F-095](../references/source.md)。
 
 ## 什么是 DoltLite 模式
 
@@ -113,6 +113,6 @@ README 明确把 DoltLite 定位为 **local-first AI workflow**（F-161）：在
 
 ## 相关概念
 
-* [概述](/concepts/00-overview.md)
-* [部署与配置](/concepts/02-deployment-configuration.md)
-* [方言设计](/concepts/05-dialect-design.md)
+* [概述](00-overview.md)
+* [部署与配置](02-deployment-configuration.md)
+* [方言设计](05-dialect-design.md)

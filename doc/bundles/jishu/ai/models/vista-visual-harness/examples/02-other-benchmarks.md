@@ -178,4 +178,4 @@ export BABYVISION_ROOT="$PWD/local/BabyVision"
 ## 相关
 
 - [00 环境准备与授权配置](00-setup-and-auth.md) · [01 ARC-AGI-3 单局与批量](01-arc3-single-and-batch.md)
-- [08 复现与运维](../concepts/08-reproduction-and-operations.md) · [源码快照登记](/references/source-code-map.md)
+- [08 复现与运维](../concepts/08-reproduction-and-operations.md) · [源码快照登记](../references/source-code-map.md)

@@ -118,7 +118,7 @@ Compilation（产物汇总：Doctest、UnitOutput 等）
 
 ## 相关概念
 
-- [ops 命令实现](/concepts/06-ops-command-implementation.md) — create_bcx 的调用方与 CompileOptions 的构造
-- [依赖解析 resolver](/concepts/04-dependency-resolver.md) — Resolve 图是 unit 图的输入
-- [Workspace 与 Package 模型](/concepts/02-workspace-package-model.md) — Unit.pkg 的类型来源
-- [util 基础设施](/concepts/09-util-infrastructure.md) — Rustc 探测、Graph 与 Queue 的定义地
+- [ops 命令实现](06-ops-command-implementation.md) — create_bcx 的调用方与 CompileOptions 的构造
+- [依赖解析 resolver](04-dependency-resolver.md) — Resolve 图是 unit 图的输入
+- [Workspace 与 Package 模型](02-workspace-package-model.md) — Unit.pkg 的类型来源
+- [util 基础设施](09-util-infrastructure.md) — Rustc 探测、Graph 与 Queue 的定义地

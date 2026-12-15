@@ -119,7 +119,7 @@ external/libs/anthropics/skills/          # 482 个文件，72 个 .py
 | **Claude Code Wiki** | [/claude-code/concepts/01-plugin-system.md](../claude-code/concepts/01-plugin-system.md) | Skills 是 Claude Code 插件体系四大扩展机制之一 |
 | **Python SDK Wiki** | [/python-sdk/concepts/08-beta-agents.md](../python-sdk/concepts/08-beta-agents.md) | SDK Beta Skills API 是云端 API 层面概念，与本地文件系统级 Skills 不同 |
 | **Python SDK 概览** | [/python-sdk/concepts/00-overview.md](../python-sdk/concepts/00-overview.md) | claude-api Skill 中 Python 部分的详细文档 |
-| **Agent Skills 规范束** | [../../frameworks/ai-agent/anthropics-skills/index.md](../../frameworks/ai-agent/anthropics-skills/index.md) | 通用格式规范视角，本 bundle 是官方库实例视角 |
+| **Agent Skills 规范束** | [../../frameworks/ai-agent/anthropics-skills/index.md](../../../frameworks/ai-agent/anthropics-skills/index.md) | 通用格式规范视角，本 bundle 是官方库实例视角 |
 
 > ⚠️ **两个 bundle 的分工**：本 bundle（`official-skills`）聚焦**官方 19 个 skill 的逐个剖析与实测**；`ai-agent/anthropics-skills` 聚焦**SKILL.md 格式规范与渐进式加载机制**的通用说明。两者互补，不重复。
 

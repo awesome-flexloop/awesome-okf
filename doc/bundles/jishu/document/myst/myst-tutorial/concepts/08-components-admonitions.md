@@ -13,7 +13,7 @@ generated: { by: process:learning-to-okf-migration, at: 2026-09-02 }
 提示框（Admonitions）是技术文档中最常用的 UI 组件之一，用于以醒目的视觉样式突出显示重要信息、警告、技巧等内容。
 
 :::{note}
-本章配套示例文件：[examples/admonitions-demo.md](examples/admonitions-demo.md)。完整官方示例参见 [../executablebooks-myst-guide/examples/admonitions.md](../executablebooks-myst-guide/examples/admonitions.md)。
+本章配套示例文件：[examples/admonitions-demo.md](../examples/admonitions-demo.md)。完整官方示例参见 [../executablebooks-myst-guide/examples/admonitions.md](../executablebooks-myst-guide/examples/admonitions.md)。
 :::
 
 ## 8.1 概述与基本语法
@@ -238,4 +238,4 @@ error 样式用于展示已发生的错误状态：
 
 ## 导航
 
-[« 上一章：注释、脚注与参考文献](07-advanced-notes-citations.md) | [返回目录](README.md) | [下一章：卡片、折叠与标签页 »](09-components-ui.md)
+[« 上一章：注释、脚注与参考文献](07-advanced-notes-citations.md) | [返回目录](../../../../../../../README.md) | [下一章：卡片、折叠与标签页 »](09-components-ui.md)

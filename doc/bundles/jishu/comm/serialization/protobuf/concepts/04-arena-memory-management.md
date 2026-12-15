@@ -83,7 +83,7 @@ inline bool IsMutable() const { return as_int() & kMutableBit; }
 
 ## 相关概念
 
-- [/concepts/01-message-model.md](/concepts/01-message-model.md)——`New(Arena*)`、`MessageCreator` 与 `UnsafeArenaReleaseMessage` 的上层语境。
-- [/concepts/03-descriptors-and-reflection.md](/concepts/03-descriptors-and-reflection.md)——反射写路径如何在 Arena 上创建子消息。
-- [/concepts/12-upb-and-rust-runtime.md](/concepts/12-upb-and-rust-runtime.md)——upb C 内核 Arena 与 Rust 绑定的深潜。
-- [/concepts/13-hpb.md](/concepts/13-hpb.md)——hpb 双后端 Arena 与 `OwnedArenaBox` 等所有权封装。
+- [/concepts/01-message-model.md](01-message-model.md)——`New(Arena*)`、`MessageCreator` 与 `UnsafeArenaReleaseMessage` 的上层语境。
+- [/concepts/03-descriptors-and-reflection.md](03-descriptors-and-reflection.md)——反射写路径如何在 Arena 上创建子消息。
+- [/concepts/12-upb-and-rust-runtime.md](12-upb-and-rust-runtime.md)——upb C 内核 Arena 与 Rust 绑定的深潜。
+- [/concepts/13-hpb.md](13-hpb.md)——hpb 双后端 Arena 与 `OwnedArenaBox` 等所有权封装。

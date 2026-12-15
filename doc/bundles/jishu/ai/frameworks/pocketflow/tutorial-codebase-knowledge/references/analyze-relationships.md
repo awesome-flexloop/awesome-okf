@@ -33,7 +33,7 @@ class AnalyzeRelationships(Node):
 **内部逻辑**：
 1. 遍历所有抽象，格式化抽象信息行（`- Index {i}: {name} (Relevant file indices: [{files}])\n  Description: {description}`）
 2. 收集所有抽象引用的文件索引（取并集）
-3. 调用 [get_content_for_indices()](identify-abstractions.md#get_content_for_indicesfiles_data-indices) 提取相关文件内容
+3. 调用 [get_content_for_indices()](identify-abstractions.md#get-content-for-indices-files-data-indices) 提取相关文件内容
 4. 拼接上下文字符串
 
 **返回值** (tuple)：

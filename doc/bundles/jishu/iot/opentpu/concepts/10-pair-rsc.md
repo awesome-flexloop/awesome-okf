@@ -61,7 +61,7 @@ pair = self.cfg.PAIR and 2 * x.rows <= self.cfg.MCOLS
 
 ## 相关概念
 
-- [MM 指令与四列脉动 MXU](/concepts/06-mm-and-mxu.md)
-- [量化器：QACT/QST、行尺度 Sa/da 与 q8 公式](/concepts/08-quantization-unit.md)
-- [权重格式族：int8/int4/FP4/NVFP4](/concepts/09-weight-formats.md)
-- [ol 内核语言与编译器](/concepts/11-ol-language-compiler.md)
+- [MM 指令与四列脉动 MXU](06-mm-and-mxu.md)
+- [量化器：QACT/QST、行尺度 Sa/da 与 q8 公式](08-quantization-unit.md)
+- [权重格式族：int8/int4/FP4/NVFP4](09-weight-formats.md)
+- [ol 内核语言与编译器](11-ol-language-compiler.md)

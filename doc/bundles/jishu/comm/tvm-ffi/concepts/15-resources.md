@@ -270,15 +270,15 @@ from tvm_ffi import (
 
 本知识库中与 TVM FFI 相关的其他教程：
 
-- **[Interface/API/ABI/Protocol 四层技术栈](../interface-api-abi-protocol-wiki/00-overview.md)**
-  - [概念总览](../interface-api-abi-protocol-wiki/00-overview.md) — 理解接口、API、ABI、协议四个层次的区别和联系
+- **[Interface/API/ABI/Protocol 四层技术栈](00-overview.md)**
+  - [概念总览](00-overview.md) — 理解接口、API、ABI、协议四个层次的区别和联系
   - [ABI 章节](../interface-api-abi-protocol-wiki/03-abi.md) — TVM FFI 是 ABI 层设计的典范案例（调用约定、名称修饰、内存布局）
 
-- **[IDL Wiki 教程](../idl-wiki/00-overview.md)**
+- **[IDL Wiki 教程](00-overview.md)**
   - [IDL 定义与作用](../idl-wiki/01-what-is-idl.md) — 接口定义语言的核心概念
   - [应用案例与最佳实践](../idl-wiki/07-use-cases.md) — TVM FFI 采用运行时注册而非 IDL 代码生成的设计对比
 
-- **[FFI 基础教程](../ffi-wiki/00-overview.md)**
+- **[FFI 基础教程](00-overview.md)**
   - [FFI 工作原理](../ffi-wiki/02-working-principles.md) — 调用约定、数据封送、内存管理等底层机制
   - [各语言 FFI 实现](../ffi-wiki/03-language-implementations.md) — TVM FFI 是 C++/Python FFI 的一个具体高级实现
 
@@ -391,4 +391,4 @@ TVM FFI 是一个设计精良的跨语言互操作框架，其设计思想——
 
 **本章导航：**
 - 上一章：[14-常见问题解答](14-faq.md)
-- [返回目录](README.md)
+- [返回目录](../../../../../../README.md)

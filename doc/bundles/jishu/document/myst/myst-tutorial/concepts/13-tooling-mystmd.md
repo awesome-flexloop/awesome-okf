@@ -267,4 +267,4 @@ mystmd 是以下场景首选：
 - 选择：新项目首选 mystmd，API 文档选 Sphinx，计算叙事选 Jupyter Book
 
 ## 导航
-[« 上一章：Jupyter Book v1 集成](12-tooling-jupyter-book.md) | [返回目录](README.md) | [下一章：实战案例 - 技术文档写作 »](14-case-study-tech-docs.md)
+[« 上一章：Jupyter Book v1 集成](12-tooling-jupyter-book.md) | [返回目录](../../../../../../../README.md) | [下一章：实战案例 - 技术文档写作 »](14-case-study-tech-docs.md)

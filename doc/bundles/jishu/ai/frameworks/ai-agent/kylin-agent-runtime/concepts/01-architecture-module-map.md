@@ -86,7 +86,7 @@ flowchart TD
 3. 第一代根脚本 model_tools.py 第 32 行导入 registry 与发现函数，第 180 行模块级直接调用 `discover_builtin_tools()`，并暴露 get_tool_definitions、coerce_tool_args、handle_function_call、get_all_tool_names 等函数给对话环（F-049）。
 4. 对话环经 model_tools 拿到工具定义与分发函数；toolsets.py 以 31 个顶层工具集键组织工具，`_HERMES_CORE_TOOLS` 是 CLI 与全部消息平台共享的核心工具名列表（F-050、F-051、Q-003）。
 
-与工具链的开放注册相反，网关内置平台走枚举硬连：Platform 枚举固定 22 个内置成员，GatewayRunner._create_adapter 以 if/elif 链逐个接适配器，platform_registry 只服务插件平台（F-108、F-110、I-2）。32 个 platforms 文件、21 个适配器实现、22 个枚举成员是三个不同口径，见 [网关与 Cron](/concepts/08-gateway-and-cron.md)（Q-002）。
+与工具链的开放注册相反，网关内置平台走枚举硬连：Platform 枚举固定 22 个内置成员，GatewayRunner._create_adapter 以 if/elif 链逐个接适配器，platform_registry 只服务插件平台（F-108、F-110、I-2）。32 个 platforms 文件、21 个适配器实现、22 个枚举成员是三个不同口径，见 [网关与 Cron](08-gateway-and-cron.md)（Q-002）。
 
 ## 技术栈
 
@@ -136,8 +136,8 @@ flowchart TD
 
 ## 相关概念
 
-- [Kylin Agent Runtime 总览](/concepts/00-overview.md) —— 定位、版本与 Hermes 血缘
-- [Agent 核心对话环](/concepts/02-agent-core-loop.md) —— init_agent 之后的一轮对话细节
-- [CLI 与 TUI](/concepts/03-cli-and-tui.md) —— 第三代交互层展开
-- [工具体系](/concepts/04-tool-system.md) —— 自注册发现链与 31 个工具集
-- [网关与 Cron](/concepts/08-gateway-and-cron.md) —— 平台双轨制与 32/21/22 口径
+- [Kylin Agent Runtime 总览](00-overview.md) —— 定位、版本与 Hermes 血缘
+- [Agent 核心对话环](02-agent-core-loop.md) —— init_agent 之后的一轮对话细节
+- [CLI 与 TUI](03-cli-and-tui.md) —— 第三代交互层展开
+- [工具体系](04-tool-system.md) —— 自注册发现链与 31 个工具集
+- [网关与 Cron](08-gateway-and-cron.md) —— 平台双轨制与 32/21/22 口径

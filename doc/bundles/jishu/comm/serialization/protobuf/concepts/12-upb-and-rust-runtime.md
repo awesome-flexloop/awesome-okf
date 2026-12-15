@@ -16,7 +16,7 @@ sources:
     title: "protobuf 仓库结构与构建系统信源"
 ---
 
-protobuf 的"多语言"实为"多绑定"：同一份 proto schema 可由 C++ 全功能内核或 upb 轻量 C 内核执行。Python（见 [Python 运行时（upb C 扩展）](/concepts/11-python-runtime.md)）、PHP、Ruby、Lua 通过 C FFI 内嵌 upb；Rust 则把"双内核"做成一等公民——`protobuf_lite.rs` 按编译开关选择 `use protobuf_cpp as kernel;` 或 `use protobuf_upb as kernel;`（F-RT-033）。本篇是"双运行时内核"洞察的主证据文档：先看 upb C 内核的结构，再解析 Rust 的双 kernel 体系与构建规则。
+protobuf 的"多语言"实为"多绑定"：同一份 proto schema 可由 C++ 全功能内核或 upb 轻量 C 内核执行。Python（见 [Python 运行时（upb C 扩展）](11-python-runtime.md)）、PHP、Ruby、Lua 通过 C FFI 内嵌 upb；Rust 则把"双内核"做成一等公民——`protobuf_lite.rs` 按编译开关选择 `use protobuf_cpp as kernel;` 或 `use protobuf_upb as kernel;`（F-RT-033）。本篇是"双运行时内核"洞察的主证据文档：先看 upb C 内核的结构，再解析 Rust 的双 kernel 体系与构建规则。
 
 ## upb C 内核结构
 
@@ -48,7 +48,7 @@ pub use kernel::*;
 
 该文件转导出 sys 层 C API（标注 "intended to be burned down"，即计划逐步烧除换为安全封装）（F-RT-035）：`upb_Array_Append/DataPtr/Get/GetMutable/MutableDataPtr/New/Reserve/Resize/Set/Size`、`upb_Map_Clear/Delete/Get/GetMutable/Insert/Next/Size`、`upb_Message_ClearExtension/DeepClone/DeepCopy/GetExtension*(Bool/Double/Float/Int32/Int64/Message/MutableArray/String/UInt32/UInt64)/GetMap/GetOrCreateMutableMap/HasExtension/IsEqual/MergeFrom/SetBaseField/SetExtension*/WhichOneofFieldNumber`、`upb_MiniTable*_Build/Link`、`upb_ExtensionRegistry_Add/New`、`upb_Arena`、`upb_MessageValue`、`CType`、`StringView`。
 
-类型层（F-RT-036）：`arena.rs` 定义 `pub struct Arena`；`message.rs` 定义 `pub struct MessagePtr<T>`；`wire.rs` 定义 `pub fn encode<T: AssociatedMiniTable>(msg: MessagePtr<T>) -> Result<Vec<u8>, EncodeStatus>` 与 `pub fn byte_size<T: AssociatedMiniTable>(msg: MessagePtr<T>) -> usize`（Arena 语义见 [Arena 内存管理](/concepts/04-arena-memory-management.md)）。
+类型层（F-RT-036）：`arena.rs` 定义 `pub struct Arena`；`message.rs` 定义 `pub struct MessagePtr<T>`；`wire.rs` 定义 `pub fn encode<T: AssociatedMiniTable>(msg: MessagePtr<T>) -> Result<Vec<u8>, EncodeStatus>` 与 `pub fn byte_size<T: AssociatedMiniTable>(msg: MessagePtr<T>) -> usize`（Arena 语义见 [Arena 内存管理](04-arena-memory-management.md)）。
 
 sys 层结构（F-RT-037/038）：`rust/upb/sys/lib.rs` 模块清单为 `pub mod base`、`mem`、`message`、`mini_table`、`opaque_pointee`、`text`、`wire`；目录含 base/（ctype.rs、string_view.rs）、mem/（arena.rs）、message/（array.rs、map.rs、message.rs、message_value.rs）、mini_table/（extension_registry.rs、mini_table.rs）、text/（text.rs）、wire/（wire.rs）、opaque_pointee.rs、upb_api.c。错误枚举（F-RT-040）：`sys/wire/wire.rs` 定义 `pub enum EncodeStatus` 与 `pub enum DecodeStatus`；`sys/message/map.rs` 定义 `pub enum MapInsertStatus`。
 
@@ -59,7 +59,7 @@ kernel 无关的抽象层之下，upb 与 cpp 两个内核各有一套平行实�
 - upb_kernel/（F-RT-041/042）：文件 conversions.rs、extension.rs、interop.rs、map.rs、message.rs、minitable.rs、repeated.rs、string.rs、mod.rs；mod.rs 将上述模块全部 `pub mod` 并 `pub use *`，导出 `debug_string<T: UpbGetMessagePtr>` 函数、`MapKey` trait、`MiniTablePtr`/`MiniTableEnumPtr`/`MiniTableExtensionPtr`/`ExtensionRegistryPtr` 类型别名、`THREAD_LOCAL_ARENA`（`ManuallyDrop<Arena>`）、`pub mod __unstable`（含 `DescriptorInfo` 结构体）。map.rs 定义 `InnerMap`、`InnerMapMut<'msg>`、`RawMapIter`；repeated.rs 定义 `InnerRepeated`、`InnerRepeatedMut<'msg>`；string.rs 定义 `InnerProtoString(OwnedArenaBox<[u8]>)`；extension.rs 定义 `InnerExtensionId`。
 - cpp_kernel/（F-RT-043/044）：文件 mod.rs、extension.rs/.cc、interop.rs、map.rs/.cc、message.rs/.cc、raw.rs、repeated.rs/.cc、string.rs、strings.cc/.h、compare.cc/.h、debug.cc/.h、serialized_data.h、rust_alloc_for_cpp_api.h/.rs。cpp_kernel/map.rs 定义 `MapKey` trait、`InnerMap`、`InnerMapMut<'msg>`、`UntypedMapIterator`、`FfiMapValueTag` 枚举、`FfiMapValue`、`CppMapTypeConversions` trait、`FfiMapKey` trait；repeated.rs 定义 `InnerRepeated`、`InnerRepeatedMut<'msg>`、`CppTypeConversions` trait。
 
-InnerMap/InnerRepeated 在两个 kernel 中同名平行存在——上层 Repeated/Map 容器（见 [容器、扩展与未知字段](/concepts/05-containers-extensions-unknown-fields.md)）按 kernel 选择实例化其一。
+InnerMap/InnerRepeated 在两个 kernel 中同名平行存在——上层 Repeated/Map 容器（见 [容器、扩展与未知字段](05-containers-extensions-unknown-fields.md)）按 kernel 选择实例化其一。
 
 ## Proxied trait 体系
 
@@ -78,11 +78,11 @@ kernel 之上的类型抽象层由一组 trait 构成：
 
 测试资产（F-RT-053、F-REPO-015）：rust/test/ 含 proto 文件 bad_names.proto、edition2023.proto、unittest.proto、unittest_proto3.proto、map_unittest.proto、dots_in_package.proto、same_name_direct_deps.proto、no_package.proto 等，及子目录 cpp/、upb/、shared/、p/、q/、more_test_protos/、treeshaking/、encode_raw_string_as_crate_name/、rust_proto_library_unit_test/——cpp/ 与 upb/ 子目录再次印证双内核平行测试。
 
-发布（F-RT-054、F-REPO-014）：rust/release_crates/ 含 `google_protobuf`、`google_protobuf_codegen`、`protobuf`、`protobuf_codegen`、`protobuf_example`、`protobuf_macros`、`protobuf_tests`、`protobuf_well_known_types` 八个 crate 目录，及 Cargo.toml、cargo_test.sh、substitute_rust_release_version.bzl。版本基准：PROTOBUF_RUST_VERSION = "0.37.0"（见 [仓库总览与双构建系统](/concepts/00-repo-overview-and-build-systems.md)）。
+发布（F-RT-054、F-REPO-014）：rust/release_crates/ 含 `google_protobuf`、`google_protobuf_codegen`、`protobuf`、`protobuf_codegen`、`protobuf_example`、`protobuf_macros`、`protobuf_tests`、`protobuf_well_known_types` 八个 crate 目录，及 Cargo.toml、cargo_test.sh、substitute_rust_release_version.bzl。版本基准：PROTOBUF_RUST_VERSION = "0.37.0"（见 [仓库总览与双构建系统](00-repo-overview-and-build-systems.md)）。
 
 ## 相关概念
 
-- [Python 运行时（upb C 扩展）](/concepts/11-python-runtime.md) —— upb 内核的 Python 绑定
-- [hpb：C++ 多后端 API 层与 hpb_generator](/concepts/13-hpb.md) —— C++ 侧的多后端选择
-- [其他语言运行时概览](/concepts/14-other-language-runtimes.md) —— 内嵌 upb 的 PHP/Ruby/Lua 绑定
-- [Arena 内存管理](/concepts/04-arena-memory-management.md) —— upb::Arena 与 THREAD_LOCAL_ARENA
+- [Python 运行时（upb C 扩展）](11-python-runtime.md) —— upb 内核的 Python 绑定
+- [hpb：C++ 多后端 API 层与 hpb_generator](13-hpb.md) —— C++ 侧的多后端选择
+- [其他语言运行时概览](14-other-language-runtimes.md) —— 内嵌 upb 的 PHP/Ruby/Lua 绑定
+- [Arena 内存管理](04-arena-memory-management.md) —— upb::Arena 与 THREAD_LOCAL_ARENA

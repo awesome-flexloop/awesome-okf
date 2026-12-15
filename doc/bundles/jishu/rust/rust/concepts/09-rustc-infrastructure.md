@@ -82,15 +82,15 @@ L212 的注释补上规则："If you do modify this struct, also bump the `METAD
 
 一次编译的横切视角：
 
-1. rustc_lexer 产出 token，**rustc_span** 的 Span 附着其上（见[解析与宏展开](/concepts/03-parsing-macro-expansion.md)）；
+1. rustc_lexer 产出 token，**rustc_span** 的 Span 附着其上（见[解析与宏展开](03-parsing-macro-expansion.md)）；
 2. **rustc_resolve** 解析名字，产出 resolutions query 的输出；
 3. 每一步计算经由 **query 系统**调度、缓存、检测循环；
 4. 编译本 crate 之外的依赖从 **rustc_metadata** 读取 rmeta；
-5. 所有错误经由 DiagCtxt 汇报（见[诊断与错误体系](/concepts/11-diagnostics-error-system.md)）。
+5. 所有错误经由 DiagCtxt 汇报（见[诊断与错误体系](11-diagnostics-error-system.md)）。
 
 ## 相关概念
 
-- [编译器流水线总览](/concepts/02-compiler-pipeline-overview.md) — query 心智模型的首次引入
-- [诊断与错误体系](/concepts/11-diagnostics-error-system.md) — Span 的最大消费方
-- [类型系统与 trait 求解](/concepts/05-type-system-trait-solving.md) — TyCtxt 与 query 系统的交点
-- [rustc 编译器信源登记](/references/rustc-source-map.md) — 基础设施各 crate 的关键坐标
+- [编译器流水线总览](02-compiler-pipeline-overview.md) — query 心智模型的首次引入
+- [诊断与错误体系](11-diagnostics-error-system.md) — Span 的最大消费方
+- [类型系统与 trait 求解](05-type-system-trait-solving.md) — TyCtxt 与 query 系统的交点
+- [rustc 编译器信源登记](../references/rustc-source-map.md) — 基础设施各 crate 的关键坐标

@@ -19,7 +19,7 @@ sources:
     title: kywc 源码信源登记与固定快照
 ---
 
-> **本篇在数据流中的位置**：本篇把 [01](/concepts/01-build-run.md) 装好的 kylin-wlcom 进程从 `main()` 一路带到 wl_display 主循环，是连接「构建运行」与「后端→渲染→场景」主线的枢纽。前置阅读 [02 Wayland 基础](/concepts/02-wayland-wlroots-basics.md)；后端创建一句带过，细节在 [04 后端层](/concepts/04-backends.md)。
+> **本篇在数据流中的位置**：本篇把 [01](01-build-run.md) 装好的 kylin-wlcom 进程从 `main()` 一路带到 wl_display 主循环，是连接「构建运行」与「后端→渲染→场景」主线的枢纽。前置阅读 [02 Wayland 基础](02-wayland-wlroots-basics.md)；后端创建一句带过，细节在 [04 后端层](04-backends.md)。
 
 ## 全局图景：一个文件级静态 server
 
@@ -45,7 +45,7 @@ static struct server server = {
 
 1. **本地化**：`setlocale(LC_ALL, "")` 后再把 LC_NUMERIC 钉回 "C"（main.c:186-187），保证配置/日志中的数字格式不受用户语言影响；
 2. **NLS**：`HAVE_NLS` 时 `nls_setup_message(TARGET_NAME, locales, ...)`，`.mo` 数据在编译期内嵌、运行期写入 XDG_RUNTIME_DIR 后 bindtextdomain（main.c:189-191，F-R1-120）；
-3. **解析参数**：getopt_long 循环，短串 `"hdD:s:vV"`（main.c:196-227），参数细节见 [01](/concepts/01-build-run.md)；
+3. **解析参数**：getopt_long 循环，短串 `"hdD:s:vV"`（main.c:196-227），参数细节见 [01](01-build-run.md)；
 4. **拒绝 SUID**：`detect_suid()` 检测 euid/egid 为 0 且与 uid/gid 不同即打印 "SUID operation is no longer supported, refusing to start." 并退出（F-R1-043，main.c:54-66）；
 5. **日志**：默认级别 KYWC_WARN，`-d` 升 DEBUG、`-V` 升 INFO（F-R1-040）；`logger_init(level, "kylin-wlcom.log", ...)` 后设限速 5000ms/10 条（main.c:234-244）；
 6. **抬文件句柄上限**：`limit_set_nofile()` 把 RLIMIT_NOFILE 软限抬到硬限（F-R1-050）；
@@ -80,7 +80,7 @@ SIGCHLD 处理器 `child_handler` 只关心 `server.session_pid`，区分 CLD_EX
 5. 初始化 session_active 监听器节点（server.c:324-325）；
 6. `dbus_context_create(server)`：D-Bus 上下文（server.c:327）；
 7. `server_init_power(server)`：对接 logind 电源管理（见下节）；
-8. `queue_create(64, 4, server)`：自研通用工作队列，max_jobs=64、4 个工作线程（server.c:330，注意区别于输入侧容量 64 的 SPSC 队列，见 [04](/concepts/04-backends.md)）；
+8. `queue_create(64, 4, server)`：自研通用工作队列，max_jobs=64、4 个工作线程（server.c:330，注意区别于输入侧容量 64 的 SPSC 队列，见 [04](04-backends.md)）；
 9. `config_manager_create`、`security_manager_create`、`theme_manager_create`（server.c:332-334）；
 10. `wlroots_server_init`：wlroots 核心对象（下节详述，server.c:336）；
 11. `output_manager_create`（server.c:340）；
@@ -100,13 +100,13 @@ SIGCHLD 处理器 `child_handler` 只关心 `server.session_pid`，区分 CLD_EX
 
 1. `wlr_log_init(WLR_DEBUG, kywc_log_callback)`——把 wlroots 日志枚举映射进 kywc 日志（F-R1-064，`wlr_log_init` 为 wlroots 符号）；
 2. `backend_autocreate(display, &session)`：后端自动选择，失败直接致命（server.c:241）；嵌套（无 session）时标记 active=true（server.c:247-254）；
-3. `renderer_autocreate(backend, server)` 与 `allocator_create(...)`（server.c:256-262，详见 [05 渲染](/concepts/05-rendering.md)）；
-4. `wlr_compositor_create(display, 6, renderer)`、`wlr_subcompositor_create(display)`（server.c:269-270，版本 6 见 [02](/concepts/02-wayland-wlroots-basics.md)）；
+3. `renderer_autocreate(backend, server)` 与 `allocator_create(...)`（server.c:256-262，详见 [05 渲染](05-rendering.md)）；
+4. `wlr_compositor_create(display, 6, renderer)`、`wlr_subcompositor_create(display)`（server.c:269-270，版本 6 见 [02](02-wayland-wlroots-basics.md)）；
 5. `renderer_init_wl_display(...)`：shm、single-pixel-buffer、linux-dmabuf、drm_syncobj 等 buffer 协议挂接（server.c:272-273）；
-6. `wlr_output_layout_create()` 与自研 `scene_create()`（server.c:275-276，分别见 [07](/concepts/07-output-management.md)/[06 场景](/concepts/06-scene-graph.md)）；
+6. `wlr_output_layout_create()` 与自研 `scene_create()`（server.c:275-276，分别见 [07](07-output-management.md)/[06 场景](06-scene-graph.md)）；
 7. 一批全局协议：tearing_control、presentation、viewporter、fractional_scale(v1)、自研 alpha_modifier（server.c:281-286）。
 
-其中第 2 步的 `backend_autocreate` 是 kywc 自有函数（src/backend/backend.c:427），不是 wlroots 的同名函数：嵌套环境直接转发给 wlroots，原生环境组装 multi backend（DRM/fbdev + libinput + session）。它的完整决策树是 [04 后端层](/concepts/04-backends.md) 的主题，证据起点 F-R2-001。
+其中第 2 步的 `backend_autocreate` 是 kywc 自有函数（src/backend/backend.c:427），不是 wlroots 的同名函数：嵌套环境直接转发给 wlroots，原生环境组装 multi backend（DRM/fbdev + libinput + session）。它的完整决策树是 [04 后端层](04-backends.md) 的主题，证据起点 F-R2-001。
 
 ## struct server 字段分组
 
@@ -134,7 +134,7 @@ server 内部直接走系统总线对接 org.freedesktop.login1（F-R1-059~061�
 - 服务/路径/接口为固定的 "org.freedesktop.login1"、"/org/freedesktop/login1"、"org.freedesktop.login1.Manager"；
 - `server_create_inhibitor` 调 Inhibit("sleep", TARGET_NAME, "Power off outputs when hibernate", "delay")，拿到的 fd 用 F_DUPFD_CLOEXEC 复制到最小 fd 3；
 - 初始化时先 Introspect，仅当 XML 中含 PrepareForSuspend/PrepareForHibernate 字符串才置 need_inhibit；PrepareForSleep 无条件 match，另两个按需 match（F-R1-060）；
-- 三个总线信号处理器分别把系统状态转成 server 的 suspend/hibernate/resume `wl_signal`，下行挂起时释放 inhibitor（F-R1-061）。输出管理器据此关闭/恢复输出（见 [07](/concepts/07-output-management.md)）。
+- 三个总线信号处理器分别把系统状态转成 server 的 suspend/hibernate/resume `wl_signal`，下行挂起时释放 inhibitor（F-R1-061）。输出管理器据此关闭/恢复输出（见 [07](07-output-management.md)）。
 
 ## com.kylin.Wlcom：5 个无特权 D-Bus 方法
 
@@ -148,7 +148,7 @@ src/config/common.c 在会话总线上注册对象 /com/kylin/Wlcom、接口 com
 | TrimMemory | "b" | 开/关 5 秒周期定时器，回调 `malloc_trim(4096)`（F-R1-077） |
 | LogScene | "u" | 以给定 depth 调 `scene_node_log` 打印场景树（F-R1-078） |
 
-这是运行时观察/干预合成器的轻量控制面，与 [01](/concepts/01-build-run.md) 的 `KYWC_LOG_LEVEL` 环境变量互补。
+这是运行时观察/干预合成器的轻量控制面，与 [01](01-build-run.md) 的 `KYWC_LOG_LEVEL` 环境变量互补。
 
 ## manager 分层与关闭路径
 
@@ -160,8 +160,8 @@ kywc 的功能子系统统一采用 `xxx_manager_create(server)` + `wl_signal`/`
 
 ## 相关概念
 
-- 前导：[02 Wayland 与 wlroots 基础](/concepts/02-wayland-wlroots-basics.md)
-- 后继：[04 后端层](/concepts/04-backends.md) — wlroots_server_init 第 2 步 backend_autocreate 的完整决策
-- [05 渲染](/concepts/05-rendering.md) — renderer_autocreate 与 allocator_create
-- [06 场景树](/concepts/06-scene-graph.md)、[07 输出管理](/concepts/07-output-management.md) — scene/layout 及电源信号的消费方
-- 信源：[R1 事实清单](/references/facts-build-startup.md)、[R2 图形事实清单](/references/facts-graphics.md)、[源码信源登记](/references/source-code-map.md)
+- 前导：[02 Wayland 与 wlroots 基础](02-wayland-wlroots-basics.md)
+- 后继：[04 后端层](04-backends.md) — wlroots_server_init 第 2 步 backend_autocreate 的完整决策
+- [05 渲染](05-rendering.md) — renderer_autocreate 与 allocator_create
+- [06 场景树](06-scene-graph.md)、[07 输出管理](07-output-management.md) — scene/layout 及电源信号的消费方
+- 信源：[R1 事实清单](../references/facts-build-startup.md)、[R2 图形事实清单](../references/facts-graphics.md)、[源码信源登记](../references/source-code-map.md)

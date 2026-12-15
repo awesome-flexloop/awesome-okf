@@ -131,8 +131,8 @@ CLI 与 Dashboard 共享一套皮肤概念。skin_engine.py 定义 SkinConfig（
 
 ## 相关概念
 
-- [Kylin Agent Runtime 总览](/concepts/00-overview.md) —— 九种运行形态与版本现状
-- [架构与模块地图](/concepts/01-architecture-module-map.md) —— 双 CLI 在三代结构中的位置
-- [Agent 核心对话环](/concepts/02-agent-core-loop.md) —— chat 子命令背后的迭代机制
-- [ACP / MCP 协议](/concepts/09-acp-mcp-protocols.md) —— acp 子命令与 stdio 服务器
-- [网关与 Cron](/concepts/08-gateway-and-cron.md) —— gateway 二级命令与 systemd 服务
+- [Kylin Agent Runtime 总览](00-overview.md) —— 九种运行形态与版本现状
+- [架构与模块地图](01-architecture-module-map.md) —— 双 CLI 在三代结构中的位置
+- [Agent 核心对话环](02-agent-core-loop.md) —— chat 子命令背后的迭代机制
+- [ACP / MCP 协议](09-acp-mcp-protocols.md) —— acp 子命令与 stdio 服务器
+- [网关与 Cron](08-gateway-and-cron.md) —— gateway 二级命令与 systemd 服务

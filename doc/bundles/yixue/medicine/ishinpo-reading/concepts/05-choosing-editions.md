@@ -26,7 +26,7 @@ sources:
 
 # 如何选读整理本
 
-![现代书案上影印本校注本与放大镜书签](/_static/bundles/yixue/medicine/ishinpo-reading/images/modern-desk-collated-editions.png)
+![现代书案上影印本校注本与放大镜书签](../../../../../_static/bundles/yixue/medicine/ishinpo-reading/images/modern-desk-collated-editions.png)
 
 *AI 生成意境图，非历史图像，仅作阅读氛围辅助*
 

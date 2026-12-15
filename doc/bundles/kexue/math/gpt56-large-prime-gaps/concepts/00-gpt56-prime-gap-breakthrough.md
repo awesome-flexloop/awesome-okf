@@ -152,6 +152,6 @@ Lean 是由 Leonardo de Moura 等人开发的交互式定理证明器（Interact
 
 ## 四、相关知识包
 
-- **经典阅读**：[国外数学经典阅读教程](../classics-reading/index.md)（数论历史与经典著作谱系）
-- **中西对读**：[中西数学对读教程](../east-west-dialogue/index.md)（比较视角）
-- **勾股定理**：[勾股定理教程](../pythagorean-theorem/index.md)（另一个数论/几何经典主题）
+- **经典阅读**：[国外数学经典阅读教程](../../classics-reading/index.md)（数论历史与经典著作谱系）
+- **中西对读**：[中西数学对读教程](../../east-west-dialogue/index.md)（比较视角）
+- **勾股定理**：[勾股定理教程](../../pythagorean-theorem/index.md)（另一个数论/几何经典主题）

@@ -377,4 +377,4 @@ sequenceDiagram
 
 ---
 
-← [上一章：文件系统互操作](05-filesystem-interop.md) | [返回目录](README.md) | [下一章：网络、配置与systemd](07-network-config-systemd.md) →
+← [上一章：文件系统互操作](05-filesystem-interop.md) | [返回目录](../../../../../../README.md) | [下一章：网络、配置与systemd](07-network-config-systemd.md) →

@@ -135,8 +135,8 @@ def encode_single_token(self, text_or_bytes: str | bytes) -> int
 
 ## 相关概念
 
-- [01 安装与快速上手](/concepts/01-getting-started.md)：`encode`/`decode` 的最小用法
-- [03 BPE 分词与预切分](/concepts/03-bpe-tokenizer.md)：`_encode_only_native_bpe` 依赖的 `pat_str` 正则切分
-- [04 Rust 核心 CoreBPE 与性能](/concepts/04-rust-core.md)：`self._core_bpe.*` 对应的 Rust 实现
-- [05 注册表与模型映射](/concepts/05-registry-model.md)：Encoding 由注册表/模型映射构造
-- 事实来源：[Python 事实清单](/references/facts-python.md)
+- [01 安装与快速上手](01-getting-started.md)：`encode`/`decode` 的最小用法
+- [03 BPE 分词与预切分](03-bpe-tokenizer.md)：`_encode_only_native_bpe` 依赖的 `pat_str` 正则切分
+- [04 Rust 核心 CoreBPE 与性能](04-rust-core.md)：`self._core_bpe.*` 对应的 Rust 实现
+- [05 注册表与模型映射](05-registry-model.md)：Encoding 由注册表/模型映射构造
+- 事实来源：[Python 事实清单](../references/facts-python.md)

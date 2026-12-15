@@ -237,6 +237,6 @@ PassContext 在整个 Sequential 执行期间保持在栈顶，每个 Pass 可�
 
 ## 相关概念
 
-- [TVM 整体架构与编译流水线](/concepts/00-overview.md)
-- [Object/Node/ObjectRef 对象系统](/concepts/02-object-system.md)
-- [Target 与代码生成](/concepts/04-target-codegen.md)
+- [TVM 整体架构与编译流水线](00-overview.md)
+- [Object/Node/ObjectRef 对象系统](02-object-system.md)
+- [Target 与代码生成](04-target-codegen.md)

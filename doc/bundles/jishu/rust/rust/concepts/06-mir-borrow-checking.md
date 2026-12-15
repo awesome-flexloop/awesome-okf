@@ -32,7 +32,7 @@ sources:
 
 - **rustc_middle**：MIR/THIR 的**数据**；
 - **rustc_mir_build**：THIR→MIR 的**构建**；
-- **rustc_mir_transform**：MIR 上的**改写**（pass，见[下一概念文档](/concepts/07-mir-optimization-codegen.md)）。
+- **rustc_mir_transform**：MIR 上的**改写**（pass，见[下一概念文档](07-mir-optimization-codegen.md)）。
 
 ## rustc_mir_build：从 THIR 到 MIR
 
@@ -74,7 +74,7 @@ rustc_mir_transform（优化 pass 群，见下一篇）
 
 ## 相关概念
 
-- [类型系统与 trait 求解](/concepts/05-type-system-trait-solving.md) — MIR 构建所需的类型信息来源
-- [MIR 优化与代码生成](/concepts/07-mir-optimization-codegen.md) — 借用检查通过后的 pass 流与后端
-- [rustc 基础设施](/concepts/09-rustc-infrastructure.md) — mir_borrowck 等 query 的注册与缓存机制
-- [rustc 编译器信源登记](/references/rustc-source-map.md) — MIR 域各结构体的精确行号坐标
+- [类型系统与 trait 求解](05-type-system-trait-solving.md) — MIR 构建所需的类型信息来源
+- [MIR 优化与代码生成](07-mir-optimization-codegen.md) — 借用检查通过后的 pass 流与后端
+- [rustc 基础设施](09-rustc-infrastructure.md) — mir_borrowck 等 query 的注册与缓存机制
+- [rustc 编译器信源登记](../references/rustc-source-map.md) — MIR 域各结构体的精确行号坐标

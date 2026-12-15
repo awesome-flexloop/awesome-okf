@@ -91,7 +91,7 @@ rtl vs isa: tokens the same in 1/1 prompts, logits bit-exact in 1/1
 
 ## 相关概念
 
-- [/concepts/16-verification-system.md](/concepts/16-verification-system.md)：golden 构造、KL 判据与 78 文件测试金字塔
-- [/concepts/14-board-and-targets.md](/concepts/14-board-and-targets.md)：板卡、镜像、target 配置与 `make bit`
-- [/examples/02-moe-mailbox-waitw.md](/examples/02-moe-mailbox-waitw.md)：validate 不覆盖的 MoE 路径如何验收
-- [/references/facts.md](/references/facts.md)：F-091~F-097 事实条目
+- [/concepts/16-verification-system.md](../concepts/16-verification-system.md)：golden 构造、KL 判据与 78 文件测试金字塔
+- [/concepts/14-board-and-targets.md](../concepts/14-board-and-targets.md)：板卡、镜像、target 配置与 `make bit`
+- [/examples/02-moe-mailbox-waitw.md](02-moe-mailbox-waitw.md)：validate 不覆盖的 MoE 路径如何验收
+- [/references/facts.md](../references/facts.md)：F-091~F-097 事实条目

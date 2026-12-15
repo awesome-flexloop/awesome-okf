@@ -39,7 +39,7 @@ sources:
 
 五运六气上本古天文星象之学，下图以环形古天文星图示意（装饰性图，非运气推演图谱）。
 
-![环形古天文星图，五星五色微光、风云纹环绕的装饰性星象图](/_static/bundles/yixue/huangdi-neijing/images/yunqi-celestial.jpg)
+![环形古天文星图，五星五色微光、风云纹环绕的装饰性星象图](../../../../../_static/bundles/yixue/huangdi-neijing/images/yunqi-celestial.jpg)
 
 ## 二、五运：天干化运
 

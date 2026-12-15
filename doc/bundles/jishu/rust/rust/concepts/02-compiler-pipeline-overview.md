@@ -74,21 +74,21 @@ rustc 是 query 驱动的**懒求值**（lazy evaluation）系统：
 - 缓存策略逐 query 声明，如 `derive_macro_expansion` 用 cache_on_disk、`env_var_os` 用 eval_always（每次求值，"get the value of an environment variable"）、`resolver_for_lowering_raw` 用 eval_always + no_hash。
 - 系统内建循环检测、增量缓存与自我剖析：rustc_query_impl crate 含 job、cycle、incremental、self_profile 等模块；rustc_middle/src/query/ 的 job.rs 定义 `QueryJobId`、`QueryJob`、`QueryState`、`QueryStackFrame`、`QueryCycle`。
 
-query 体系的完整剖析（宏体结构、缓存实现、循环检测细节）见 [rustc 基础设施](/concepts/09-rustc-infrastructure.md)。本篇只需立住一个观念：**阅读任何流水线阶段 crate，都先问"它注册了哪些 query"**——把 `rustc_middle/src/queries.rs` 的宏体当作编译器能力总清单来读。这一模式也解释了为什么后续每一篇阶段文档（解析、HIR、类型检查、MIR、代码生成）都会出现同构的 `provide()` 函数。
+query 体系的完整剖析（宏体结构、缓存实现、循环检测细节）见 [rustc 基础设施](09-rustc-infrastructure.md)。本篇只需立住一个观念：**阅读任何流水线阶段 crate，都先问"它注册了哪些 query"**——把 `rustc_middle/src/queries.rs` 的宏体当作编译器能力总清单来读。这一模式也解释了为什么后续每一篇阶段文档（解析、HIR、类型检查、MIR、代码生成）都会出现同构的 `provide()` 函数。
 
 ## 三层数据表示预告
 
 流水线各阶段之间的数据表示切换是 rustc 源码阅读的第二张地图：
 
-1. **AST**（rustc_ast）——语法表示，来自解析与宏展开（[解析与宏展开](/concepts/03-parsing-macro-expansion.md)）；
-2. **HIR**（rustc_hir）——面向编译器的 IR，由 AST lowering 产出（[HIR 与 AST Lowering](/concepts/04-hir-ast-lowering.md)）；
-3. **THIR/MIR**（rustc_middle）——类型检查后的求值与优化域（[类型系统](/concepts/05-type-system-trait-solving.md)、[MIR 与借用检查](/concepts/06-mir-borrow-checking.md)）。
+1. **AST**（rustc_ast）——语法表示，来自解析与宏展开（[解析与宏展开](03-parsing-macro-expansion.md)）；
+2. **HIR**（rustc_hir）——面向编译器的 IR，由 AST lowering 产出（[HIR 与 AST Lowering](04-hir-ast-lowering.md)）；
+3. **THIR/MIR**（rustc_middle）——类型检查后的求值与优化域（[类型系统](05-type-system-trait-solving.md)、[MIR 与借用检查](06-mir-borrow-checking.md)）。
 
-代码生成则由三大后端承接（[MIR 优化与代码生成](/concepts/07-mir-optimization-codegen.md)）。
+代码生成则由三大后端承接（[MIR 优化与代码生成](07-mir-optimization-codegen.md)）。
 
 ## 相关概念
 
-- [简介与仓库导航](/concepts/00-intro-repo-navigation.md) — 入口链各 crate 在 70-crate 联邦中的位置
-- [解析与宏展开](/concepts/03-parsing-macro-expansion.md) — passes.rs 中 parse 与 configure_and_expand 的内部世界
-- [rustc 基础设施](/concepts/09-rustc-infrastructure.md) — query 系统、增量缓存与循环检测的完整机制
-- [rustc 编译器信源登记](/references/rustc-source-map.md) — 入口链各 crate 的关键文件与行号坐标
+- [简介与仓库导航](00-intro-repo-navigation.md) — 入口链各 crate 在 70-crate 联邦中的位置
+- [解析与宏展开](03-parsing-macro-expansion.md) — passes.rs 中 parse 与 configure_and_expand 的内部世界
+- [rustc 基础设施](09-rustc-infrastructure.md) — query 系统、增量缓存与循环检测的完整机制
+- [rustc 编译器信源登记](../references/rustc-source-map.md) — 入口链各 crate 的关键文件与行号坐标

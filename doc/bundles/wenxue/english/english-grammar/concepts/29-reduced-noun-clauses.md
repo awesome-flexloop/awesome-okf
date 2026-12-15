@@ -297,7 +297,7 @@ sources:
 
 名词从句（第二个中括号内）的简化方式是省略掉重复的主语 he、助动词 can 简化为表示不定式的 to。
 
-请注意：如果采用的是类似 what one does is (to) V 这种特别的分裂句来强调动词（见[第十九章](/concepts/24-relative-clauses.md)），那么 be 动词后面的补语位置可以用不定式短语、也可以用原形动词。例如：
+请注意：如果采用的是类似 what one does is (to) V 这种特别的分裂句来强调动词（见[第十九章](24-relative-clauses.md)），那么 be 动词后面的补语位置可以用不定式短语、也可以用原形动词。例如：
 
   - <u>I</u> only <u>asked</u> <u>him</u> <u>a simple question</u>. S V O O（我只不过是问他一个简单的问题而已。）
 
@@ -425,15 +425,15 @@ sources:
 
 ### 前置知识
 
-- [18 动名词](/concepts/18-gerunds.md) — V-ing 作名词的用法，名词从句简化为动名词的词类基础
-- [19 不定式短语](/concepts/19-infinitives.md) — to V 作名词用法与语气助动词简化为 to 的对应，名词从句简化为不定式的词类基础
-- [22 名词从句](/concepts/22-noun-clauses.md) — 完整名词从句的构造与主语、宾语、补语、同位格四种位置，简化的原型结构
-- [27 简化从句](/concepts/27-reduced-clauses-introduction.md) — 简化从句总论：省略主语与 be 动词、语气助动词简化为 to 的共同原则
+- [18 动名词](18-gerunds.md) — V-ing 作名词的用法，名词从句简化为动名词的词类基础
+- [19 不定式短语](19-infinitives.md) — to V 作名词用法与语气助动词简化为 to 的对应，名词从句简化为不定式的词类基础
+- [22 名词从句](22-noun-clauses.md) — 完整名词从句的构造与主语、宾语、补语、同位格四种位置，简化的原型结构
+- [27 简化从句](27-reduced-clauses-introduction.md) — 简化从句总论：省略主语与 be 动词、语气助动词简化为 to 的共同原则
 
 ### 进阶拓展
 
-- [30 副词从句简化](/concepts/30-reduced-adverb-clauses.md) — 三类从句简化的最后一章，读完即完成整个简化从句体系
+- [30 副词从句简化](30-reduced-adverb-clauses.md) — 三类从句简化的最后一章，读完即完成整个简化从句体系
 
 ### 关联参考
 
-- [28 关系从句简化](/concepts/28-reduced-relative-clauses.md) — 同属简化从句篇，关系从句省略 which is/that is 的平行做法
+- [28 关系从句简化](28-reduced-relative-clauses.md) — 同属简化从句篇，关系从句省略 which is/that is 的平行做法

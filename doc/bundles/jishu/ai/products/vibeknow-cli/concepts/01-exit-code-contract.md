@@ -22,7 +22,7 @@ sources:
 
 # 退出码契约：把结果编码进 8 档状态
 
-> **事实编号**：F-014~F-023、F-037~F-039（完整清单见 [/references/source-facts.md](/references/source-facts.md)）
+> **事实编号**：F-014~F-023、F-037~F-039（完整清单见 [/references/source-facts.md](../references/source-facts.md)）
 
 
 VibeKnow CLI 的退出码不是「成功 / 失败」两分，而是八档各自对应一种可判定的语义。设计目标很直接：让一个小模型或一段 shell 脚本不必解析任何散文就能分流。
@@ -117,7 +117,7 @@ VibeKnow CLI 的退出码不是「成功 / 失败」两分，而是八档各自�
 
 ## 相关概念
 
-- [/concepts/02-paid-action-gate.md](/concepts/02-paid-action-gate.md) —— 退出码 8 的授权门
-- [/concepts/03-output-and-events.md](/concepts/03-output-and-events.md) —— 怎么把 `error.detail` 读出来
-- [/examples/01-agent-safe-automation.md](/examples/01-agent-safe-automation.md) —— 按退出码分流的完整脚本范式
-- [/references/exit-code-contract.md](/references/exit-code-contract.md) —— 退出码全表与使用点分布
+- [/concepts/02-paid-action-gate.md](02-paid-action-gate.md) —— 退出码 8 的授权门
+- [/concepts/03-output-and-events.md](03-output-and-events.md) —— 怎么把 `error.detail` 读出来
+- [/examples/01-agent-safe-automation.md](../examples/01-agent-safe-automation.md) —— 按退出码分流的完整脚本范式
+- [/references/exit-code-contract.md](../references/exit-code-contract.md) —— 退出码全表与使用点分布

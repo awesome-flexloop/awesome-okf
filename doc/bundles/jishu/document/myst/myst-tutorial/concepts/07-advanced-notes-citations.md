@@ -286,4 +286,4 @@ MyST 提供 `margin` 和 `sidebar` 指令创建边注——内容显示在页面
 
 ## 导航
 
-[« 上一章：数学公式与代码块](06-advanced-math-code.md) | [返回目录](README.md) | [下一章：扩展组件：提示框 »](08-components-admonitions.md)
+[« 上一章：数学公式与代码块](06-advanced-math-code.md) | [返回目录](../../../../../../../README.md) | [下一章：扩展组件：提示框 »](08-components-admonitions.md)

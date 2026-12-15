@@ -753,7 +753,7 @@ acme_retail是四个示例中**最有价值的一个**，它展示了OKF超越�
 
 | 上一章 | 目录 | 下一章 |
 |--------|------|--------|
-| [04 工具链与可视化系统](04-toolchain-and-visualization.md) | [README](README.md) | [06 集成模式与最佳实践](06-integration-patterns.md) |
+| [04 工具链与可视化系统](04-toolchain-and-visualization.md) | [README](../../../../../README.md) | [06 集成模式与最佳实践](06-integration-patterns.md) |
 
 
 ---

@@ -105,17 +105,17 @@ WSL 核心代码位于 [microsoft/WSL](https://github.com/microsoft/WSL) 仓库�
 ### 实战与参考篇
 [最佳实践与FAQ](09-best-practices-faq.md) → **[术语表与参考资料](10-glossary-references.md)（当前页）**
 
-回到[完整目录](README.md)
+回到[完整目录](../../../../../../README.md)
 
 ## 第四部分：教程版本与来源说明
 
 - **教程版本**：v1.0
 - **创建日期**：2026-07-20
 - **整合来源**：
-  - [WSL系统学习计划](../wsl-learning-plan.md)：架构/进程/网络/文件系统/开发环境知识体系
-  - [WSL CLI与架构参考手册](../wsl-cli-and-architecture-wiki.md)：CLI命令树/Container API/四层架构细节
+  - [WSL系统学习计划](wsl-learning-plan.md)：架构/进程/网络/文件系统/开发环境知识体系
+  - [WSL CLI与架构参考手册](wsl-cli-and-architecture-wiki.md)：CLI命令树/Container API/四层架构细节
 - **状态标注**：WSL Container API (WSLC) 相关内容处于 preview 阶段，GA 计划 2026 年秋季，API 接口可能发生变更。生产环境集成前请参考最新官方 SDK 文档。
 
 ---
 
-← [上一章：最佳实践与FAQ](09-best-practices-faq.md) | [返回目录](README.md)
+← [上一章：最佳实践与FAQ](09-best-practices-faq.md) | [返回目录](../../../../../../README.md)

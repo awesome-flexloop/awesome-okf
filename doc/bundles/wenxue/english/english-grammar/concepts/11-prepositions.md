@@ -471,12 +471,12 @@ No one <u>but</u>(= except) <u>a fool</u> would accept a challenge like that.（
 
 ### 前置知识
 
-- [10 副词](/concepts/10-adverbs.md) — 介副词（particles）的概念在副词章首次介绍，本章对照介系词与介副词的差异
+- [10 副词](10-adverbs.md) — 介副词（particles）的概念在副词章首次介绍，本章对照介系词与介副词的差异
 
 ### 进阶拓展
 
-- [22 名词从句](/concepts/22-noun-clauses.md) — 介系词短语位置的模棱两可问题涉及 that 从句的句尾判断
-- [24 关系从句](/concepts/24-relative-clauses.md) — 介系词短语与 which 引导的关系从句的修饰关系
+- [22 名词从句](22-noun-clauses.md) — 介系词短语位置的模棱两可问题涉及 that 从句的句尾判断
+- [24 关系从句](24-relative-clauses.md) — 介系词短语与 which 引导的关系从句的修饰关系
 
 ### 关联参考
 

@@ -49,37 +49,37 @@ sources:
 ### A1 价值公理：价值源于需求方的效用判断
 **表述**：价值不是客体的固有属性，而是需求方对客体满足其需求之能力的判断；没有需求方的效用感知，就没有价值。
 **推导链**：客体客观存在 → 但其"值得"与否由主体判定 → 同一客体对不同主体价值不同（主观价值论）→ 价值是可创造的（改变需求方感知）而非可攫取的固有物。
-**信源**：[sheke/marketing](../../marketing/index.md)（营销本质——价值由顾客感知而非生产方定义）；[sheke/finance](../../finance/index.md)（收益数学——价值与价格分离）；[sheke/industry/ai-monetization](../../ai-monetization/index.md)（AI 价值 = 需求匹配度）。
+**信源**：[sheke/marketing](../../../marketing/index.md)（营销本质——价值由顾客感知而非生产方定义）；[sheke/finance](../../../finance/index.md)（收益数学——价值与价格分离）；[sheke/industry/ai-monetization](../../ai-monetization/index.md)（AI 价值 = 需求匹配度）。
 
 ### A2 交换公理：变现 = 价值向货币的自愿交换
 **表述**：变现的本质是把"他人认可的价值"通过自愿交换转化为货币媒介；交换双方均预期交换后效用提升（双赢），交换才发生；强制或欺骗不可持续。
 **推导链**：人有不同需求与禀赋 → 各自拥有对方更看重的价值 → 自愿让渡各自"次优"价值换取"更优"价值 → 货币作为一般等价物降低交换难度。
-**信源**：[sheke/industry/ai-monetization](../../ai-monetization/index.md)（商业模式 = 价值交换结构）；[sheke/marketing](../../marketing/index.md)（STP 与交换前提）；[sheke/relationships](../../relationships/index.md)（人际互惠交换）。
+**信源**：[sheke/industry/ai-monetization](../../ai-monetization/index.md)（商业模式 = 价值交换结构）；[sheke/marketing](../../../marketing/index.md)（STP 与交换前提）；[sheke/relationships](../../../relationships/index.md)（人际互惠交换）。
 
 ### A3 稀缺公理：只有稀缺价值可被定价
 **表述**：付费源于稀缺性感知；充裕到边际效用趋零的资源无法定价（空气无价）。变现者必须创造或占据某种稀缺性（信息差/能力差/位置差/时间差/注意力差/许可差）。
 **推导链**：需求无限而资源有限 → 需求方为稀缺资源竞争出价 → 稀缺性决定价格上限 → 消除稀缺（技术普及）则价格归零。
-**信源**：[sheke/finance](../../finance/index.md)（供需与价格）；[sheke/industry](../../index.md)（大模型成本下降→稀缺性从"能力"转移至"场景与数据"）；[jishu/ai](../../../jishu/ai/index.md)（工具普及降低稀缺）。
+**信源**：[sheke/finance](../../../finance/index.md)（供需与价格）；[sheke/industry](../../index.md)（大模型成本下降→稀缺性从"能力"转移至"场景与数据"）；[jishu/ai](../../../../jishu/ai/index.md)（工具普及降低稀缺）。
 
 ### A4 交易成本公理：降低交易成本即扩大可变现边界
 **表述**：交易必然承担交易成本（搜索/信息/议价/决策/执行/监督）；若交易成本超过交换效用增量，交易不发生。降低交易成本是变现工程的第一杠杆（聚合、标准化、自动化、平台化）。
 **推导链**：交换需要双方发现彼此（搜索）→ 核验价值（信息）→ 达成价格（议价）→ 履约（执行）→ 防违约（监督）→ 每一步都是成本 → 成本高于收益则交易死亡。
-**信源**：科斯《企业的性质》（交易成本决定组织边界，公认经济事实）；[sheke/marketing](../../marketing/index.md)（顾客旅程摩擦=交易成本）；[jishu/document](../../../jishu/document/index.md) 与 [jishu/ai](../../../jishu/ai/index.md)（自动化降低执行与信息成本）。
+**信源**：科斯《企业的性质》（交易成本决定组织边界，公认经济事实）；[sheke/marketing](../../../marketing/index.md)（顾客旅程摩擦=交易成本）；[jishu/document](../../../../jishu/document/index.md) 与 [jishu/ai](../../../../jishu/ai/index.md)（自动化降低执行与信息成本）。
 
 ### A5 信任公理：信任是变现的通用货币
 **表述**：交换建立在信任之上；信息不对称与欺诈风险使交换成本激增或无法达成。信誉积累降低信任成本，是可持续变现的核心资本；欺诈型变现以一次性收益透支长期信任。信任成本虽是交易成本的子类，但其**非线性放大效应**（信任崩塌呈指数性）使其值得单列。
 **推导链**：价值交付有先后与不确定性 → 买方需相信卖方履约 → 信任缺失则需担保/平台/验货等额外成本 → 可信度本身成为可定价资产。
-**信源**：[sheke/finance](../../finance/index.md)（防骗自查清单——信任是投资前提）；[jishu/ai/ai-security](../../../jishu/ai/ai-security/index.md)（安全可信是 AI 服务前提）；[guoxue/confucian](../../../guoxue/confucian/index.md)（信——五常之一，人伦交换基础）。
+**信源**：[sheke/finance](../../../finance/index.md)（防骗自查清单——信任是投资前提）；[jishu/ai/ai-security](../../../jishu/ai/ai-security/index.md)（安全可信是 AI 服务前提）；[guoxue/confucian](../../../../guoxue/confucian/index.md)（信——五常之一，人伦交换基础）。
 
 ### A6 再分配公理：变现所得必经再分配结构
 **表述**：变现所得必然经过再分配：税收、平台抽成、渠道分成、竞争稀释、机会成本。净收益 = 创造价值 − 交易成本 − 再分配让渡；理解价值捕获（value capture）结构才能预测真实净收益。
 **推导链**：交换发生在生态中 → 平台/中介/政府提供履约与秩序 → 抽取分成 → 竞争者入场稀释价格 → 净收益 ≠ 名义营收。
-**信源**：[sheke/industry](../../index.md)（平台生态抽成结构）；[sheke/industry/ai-monetization](../../ai-monetization/index.md)（渠道与分成成本）；[sheke/finance](../../finance/index.md)（费率与税收）。
+**信源**：[sheke/industry](../../index.md)（平台生态抽成结构）；[sheke/industry/ai-monetization](../../ai-monetization/index.md)（渠道与分成成本）；[sheke/finance](../../../finance/index.md)（费率与税收）。
 
 ### A7 循环公理：可持续变现是可重复的正循环
 **表述**：一次性交易不是变现；可持续变现是"价值创造→交换→反馈→再创造"的正循环。循环要求边际成本递减、复利积累（用户/数据/品牌/信任）、不竭泽而渔。
 **推导链**：单次交换收益有限 → 需重复 → 重复依赖满意度与复利资产 → 反馈改善下次价值 → 形成自强化循环。
-**信源**：[sheke/marketing](../../marketing/index.md)（AARRR 增长循环=获客-激活-留存-收入-推荐）；[guoxue/daojia](../../../guoxue/daojia/index.md)（"天之道损有余而补不足"——可持续的平衡观）。
+**信源**：[sheke/marketing](../../../marketing/index.md)（AARRR 增长循环=获客-激活-留存-收入-推荐）；[guoxue/daojia](../../../../guoxue/daojia/index.md)（"天之道损有余而补不足"——可持续的平衡观）。
 
 ## 2. 变现本质一句话概括
 

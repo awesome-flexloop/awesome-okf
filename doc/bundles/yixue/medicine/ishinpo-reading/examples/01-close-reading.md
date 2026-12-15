@@ -25,7 +25,7 @@ sources:
 
 # 辑佚文选读对照——《医心方》卷二十七与卷二十八选段
 
-![古人展卷细读，手持朱笔批注](/_static/bundles/yixue/medicine/ishinpo-reading/images/close-reading-with-vermilion-brush.png)
+![古人展卷细读，手持朱笔批注](../../../../../_static/bundles/yixue/medicine/ishinpo-reading/images/close-reading-with-vermilion-brush.png)
 
 *AI 生成意境图，非历史图像，仅作阅读氛围辅助*
 

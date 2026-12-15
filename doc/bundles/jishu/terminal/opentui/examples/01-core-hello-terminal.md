@@ -50,10 +50,10 @@ renderer.keyInput.on("keypress", (key) => {
 
 ## 验证边界
 
-此示例覆盖 Core API 的最小挂载和正常关闭路径。它不声明所有异常退出信号都已处理；真实 CLI 若有额外资源，应把它们纳入应用自己的关闭流程。`renderer.destroy()` 的生命周期语义见[生命周期与资源所有权](/concepts/05-lifecycle-and-resource-ownership.md)。
+此示例覆盖 Core API 的最小挂载和正常关闭路径。它不声明所有异常退出信号都已处理；真实 CLI 若有额外资源，应把它们纳入应用自己的关闭流程。`renderer.destroy()` 的生命周期语义见[生命周期与资源所有权](../concepts/05-lifecycle-and-resource-ownership.md)。
 
 ## 相关概念
 
-- [Core renderer 与 renderables](/concepts/02-core-renderer-and-renderables.md)
-- [生命周期与资源所有权](/concepts/05-lifecycle-and-resource-ownership.md)
-- [输入、焦点和 Keymap](/concepts/04-input-focus-and-keymap.md)
+- [Core renderer 与 renderables](../concepts/02-core-renderer-and-renderables.md)
+- [生命周期与资源所有权](../concepts/05-lifecycle-and-resource-ownership.md)
+- [输入、焦点和 Keymap](../concepts/04-input-focus-and-keymap.md)

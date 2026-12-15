@@ -327,7 +327,7 @@ rag/app/
 
 ## 下一步
 
-- 探索其他高级配方：[Agents](../concepts/02-nlp-recipes.md#agents智能体)、[Codegen](../concepts/02-nlp-recipes.md#codegen代码生成)
+- 探索其他高级配方：[Agents](../concepts/02-nlp-recipes.md#agents)、[Codegen](../concepts/02-nlp-recipes.md#codegen)
 - 学习将 RAG 部署为 [Bootc可启动容器](../concepts/03-deployment.md#方式二bootc可启动容器)
 - 尝试 Node.js 版本的 RAG：`rag-nodejs/` 目录
 

@@ -17,7 +17,7 @@ sources:
 
 # 资产配置、定投与再平衡：把规律变成纪律
 
-![天平两端均衡摆放三只分别装着现金、债券、股票符号的篮子，寓意资产分散配置。](/_static/bundles/sheke/finance/personal-investing/images/asset-allocation-balance.jpg)
+![天平两端均衡摆放三只分别装着现金、债券、股票符号的篮子，寓意资产分散配置。](../../../../../_static/bundles/sheke/finance/personal-investing/images/asset-allocation-balance.jpg)
 
 ## 是什么
 

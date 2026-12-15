@@ -18,7 +18,7 @@ sources:
 
 # 联合推理完整流程示例
 
-本例基于推理主入口 `inference_am_vocoder_joint.py`，从零演练一次完整的 TTS 推理：从准备测试文件到拿到 `1.wav`。概念背景见 [00 整体架构与推理入口](/concepts/00-architecture.md)。
+本例基于推理主入口 `inference_am_vocoder_joint.py`，从零演练一次完整的 TTS 推理：从准备测试文件到拿到 `1.wav`。概念背景见 [00 整体架构与推理入口](../concepts/00-architecture.md)。
 
 ## 第 1 步：准备测试文件
 
@@ -32,7 +32,7 @@ sources:
 
 - `8051`：说话人标识，须存在于 `data/youdao/text/speaker2`（2014 个音色之一，F-ev-027）；
 - `Happy`：风格提示文本，进入风格嵌入计算（F-ev-025）；
-- `<sos/eos> ... <sos/eos>`：音素序列，由前端生成——实际使用中**不需要手敲**，用 [中英混读文本处理示例](/examples/mixed-lingual-g2p.md) 中的命令从 content 生成；
+- `<sos/eos> ... <sos/eos>`：音素序列，由前端生成——实际使用中**不需要手敲**，用 [中英混读文本处理示例](mixed-lingual-g2p.md) 中的命令从 content 生成；
 - `今天天气真好`：原始文本，作为 content 嵌入的输入。
 
 ## 第 2 步：执行推理命令
@@ -107,6 +107,6 @@ outputs/prompt_tts_open_source_joint/test_audio/audio/g_00140000/1.wav
 
 ## 相关概念
 
-- [00 整体架构与推理入口](/concepts/00-architecture.md)
-- [03 PromptTTS 风格条件注入](/concepts/03-style-conditioning.md)
-- [中英混读文本处理示例](/examples/mixed-lingual-g2p.md)
+- [00 整体架构与推理入口](../concepts/00-architecture.md)
+- [03 PromptTTS 风格条件注入](../concepts/03-style-conditioning.md)
+- [中英混读文本处理示例](mixed-lingual-g2p.md)

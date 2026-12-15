@@ -209,7 +209,7 @@ controllers/types.py 定义了设备控制的核心数据类型：
 
 ## 相关概念
 
-- [多 Agent 协作架构](/concepts/01-multi-agent-architecture.md)
-- [工具系统与执行节点](/concepts/03-tools-system.md)
-- [SDK 双层 API 与生命周期](/concepts/05-sdk-layer.md)
-- [mobile-use 项目概览](/concepts/00-overview.md)
+- [多 Agent 协作架构](01-multi-agent-architecture.md)
+- [工具系统与执行节点](03-tools-system.md)
+- [SDK 双层 API 与生命周期](05-sdk-layer.md)
+- [mobile-use 项目概览](00-overview.md)

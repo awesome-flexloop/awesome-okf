@@ -106,7 +106,7 @@ status: stable
 2. **控制面**：[CubeAPI](concepts/04-cubeapi.md) → [CubeMaster](concepts/05-cubemaster.md)
 3. **数据面深入**：[Cubelet](concepts/06-cubelet.md) → [cube-hypervisor](concepts/07-hypervisor.md) → [cube-agent 与 CubeShim](concepts/08-agent-shim.md) → [CubeNet](concepts/09-network.md) → [网关](concepts/10-gateways.md) → [存储](concepts/11-storage.md)
 4. **运维与生态**：[CubeOps 与生命周期](concepts/12-ops-lifecycle.md) → [SDK 与模板](concepts/13-sdk-ecosystem.md)
-5. **实操**：按 [examples/](examples/) 四篇照做
+5. **实操**：按 [examples/](examples/index.md) 四篇照做
 6. **溯源**：通过 [锚点索引](references/02-anchor-index.md) 回到 v0.7.2 源码核对
 
 ## 骨架判定说明

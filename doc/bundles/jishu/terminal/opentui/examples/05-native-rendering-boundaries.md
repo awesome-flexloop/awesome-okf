@@ -65,6 +65,6 @@ try {
 
 ## 相关概念
 
-- [Layout、native scene 与终端帧渲染](/concepts/03-layout-and-native-rendering.md)
-- [Test renderer 与交互测试](/concepts/08-testing.md)
-- [Core renderer 与 renderables](/concepts/02-core-renderer-and-renderables.md)
+- [Layout、native scene 与终端帧渲染](../concepts/03-layout-and-native-rendering.md)
+- [Test renderer 与交互测试](../concepts/08-testing.md)
+- [Core renderer 与 renderables](../concepts/02-core-renderer-and-renderables.md)

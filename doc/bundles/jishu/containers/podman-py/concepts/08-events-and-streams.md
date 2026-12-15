@@ -163,4 +163,4 @@ flowchart TD
 - [03 - 容器生命周期与状态机](03-containers.md)：exec_run/logs/wait 在生命周期中的位置
 - [04 - 镜像管理与 Rich 进度条构建](04-images.md)：pull/build 进度流的上层封装（Rich 消费的正是 NDJSON 行）
 - [10 - 传输与配置深化](10-transport-deep-dive.md)：UDS 连接池与 SSH 隧道为何决定 socket 劫持边界
-- [信源登记：vendor 全量源码地图](/references/source-code-map.md)：帧格式常量与各消费器行号
+- [信源登记：vendor 全量源码地图](../references/source-code-map.md)：帧格式常量与各消费器行号

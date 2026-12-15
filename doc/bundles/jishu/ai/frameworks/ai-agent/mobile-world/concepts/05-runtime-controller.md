@@ -117,7 +117,7 @@ DRAG="drag", ASK_USER="ask_user", MCP="mcp", ENV_FAIL="error_env"
 
 ## 相关概念
 
-- [/concepts/02-architecture-layers.md](/concepts/02-architecture-layers.md)——/step 分发表消费 JSONAction 的服务端视角
-- [/concepts/03-agent-registry.md](/concepts/03-agent-registry.md)——predict 返回 JSONAction 的 Agent 侧契约
-- [/concepts/04-tasks-registry.md](/concepts/04-tasks-registry.md)——initialize_task 如何调用 controller 的快照与清理能力
-- [/concepts/06-eval-server-mcp.md](/concepts/06-eval-server-mcp.md)——MCP 动作（`MCP="mcp"`）的工具注入与执行
+- [/concepts/02-architecture-layers.md](02-architecture-layers.md)——/step 分发表消费 JSONAction 的服务端视角
+- [/concepts/03-agent-registry.md](03-agent-registry.md)——predict 返回 JSONAction 的 Agent 侧契约
+- [/concepts/04-tasks-registry.md](04-tasks-registry.md)——initialize_task 如何调用 controller 的快照与清理能力
+- [/concepts/06-eval-server-mcp.md](06-eval-server-mcp.md)——MCP 动作（`MCP="mcp"`）的工具注入与执行

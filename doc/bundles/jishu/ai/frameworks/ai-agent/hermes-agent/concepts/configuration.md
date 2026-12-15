@@ -106,4 +106,4 @@ profile 与 gateway（网关）也联动——不同 profile 可运行各自独�
 
 | 上一章 | 目录 | 下一章 |
 |--------|------|--------|
-| [03 CLI 与斜杠命令](03-cli-commands.md) | [README](README.md) | [05 消息网关](05-messaging-gateway.md) |
+| [03 CLI 与斜杠命令](03-cli-commands.md) | [README](../../../../../../../../README.md) | [05 消息网关](05-messaging-gateway.md) |

@@ -145,7 +145,7 @@ uv run scripts/core/jira-validate.py
 
 ## 相关概念
 
-- [架构设计](/concepts/01-architecture.md)：理解插件架构
-- [快速开始](/concepts/03-quickstart.md)：安装后快速上手
-- [故障排查](/concepts/08-troubleshooting.md)：安装问题排查
-- [官方文档信源](/references/official-docs.md)：外部参考资源
+- [架构设计](01-architecture.md)：理解插件架构
+- [快速开始](03-quickstart.md)：安装后快速上手
+- [故障排查](08-troubleshooting.md)：安装问题排查
+- [官方文档信源](../references/official-docs.md)：外部参考资源

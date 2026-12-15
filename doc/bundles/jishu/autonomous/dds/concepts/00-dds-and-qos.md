@@ -14,7 +14,7 @@ sources:
 ---
 # DDS 与 QoS
 
-本文基于 2020 年前后教程（译自 dds-foundation.org 的 "What is DDS"），介绍数据分发服务（DDS）的核心概念：中间件标准定位、QoS 控制的数据共享、域隔离、全局数据空间、动态发现、安全机制与 DomainParticipant（F-312~F-318）。ROS 2 的通信底座建立在 DDS/RTPS 之上（[ROS 2 概念总览](../ros2/index.md)）。
+本文基于 2020 年前后教程（译自 dds-foundation.org 的 "What is DDS"），介绍数据分发服务（DDS）的核心概念：中间件标准定位、QoS 控制的数据共享、域隔离、全局数据空间、动态发现、安全机制与 DomainParticipant（F-312~F-318）。ROS 2 的通信底座建立在 DDS/RTPS 之上（[ROS 2 概念总览](../../ros2/index.md)）。
 
 ## DDS 是什么
 

@@ -298,7 +298,7 @@ if __name__ == "__main__":
 
 **需要x86_64兼容性**：云手机运行在x86_64架构上。您的APK必须包含x86_64原生库或与架构无关。仅为ARM设备构建的APK将无法工作。
 
-有关`install_apk()`方法的完整文档，请参阅[Agent SDK参考](../05-sdk-reference/01-agent-class.md#install_apk)。
+有关`install_apk()`方法的完整文档，请参阅[Agent SDK参考](../05-sdk-reference/01-agent-class.md#install-apk)。
 
 ---
 

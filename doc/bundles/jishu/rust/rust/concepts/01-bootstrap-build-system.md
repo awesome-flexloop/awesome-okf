@@ -71,7 +71,7 @@ sources:
 
 ## 相关概念
 
-- [简介与仓库导航](/concepts/00-intro-repo-navigation.md) — bootstrap 在仓库三层地图中的位置（src/bootstrap 被根 workspace exclude）
-- [编译器流水线总览](/concepts/02-compiler-pipeline-overview.md) — bootstrap 产出的 rustc 内部如何组织
-- [x.py 构建流程剖析](/examples/x-py-build-walkthrough.md) — 沿一次构建调用链的逐步走读
-- [rustdoc 与工具链](/concepts/10-rustdoc-toolchain.md) — 45 个工具目录如何被 bootstrap 编排
+- [简介与仓库导航](00-intro-repo-navigation.md) — bootstrap 在仓库三层地图中的位置（src/bootstrap 被根 workspace exclude）
+- [编译器流水线总览](02-compiler-pipeline-overview.md) — bootstrap 产出的 rustc 内部如何组织
+- [x.py 构建流程剖析](../examples/x-py-build-walkthrough.md) — 沿一次构建调用链的逐步走读
+- [rustdoc 与工具链](10-rustdoc-toolchain.md) — 45 个工具目录如何被 bootstrap 编排

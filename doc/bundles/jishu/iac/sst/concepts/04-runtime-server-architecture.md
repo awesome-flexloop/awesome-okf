@@ -27,7 +27,7 @@ SST v4.17.2 的源码将运行时接口、RPC 服务、事件总线和 Pulumi Au
 
 `server.New()` 创建 JSON-RPC server，并把 `/rpc` 注册为 HTTP handler；非 POST 请求返回 Method Not Allowed（F-015，[源码](https://github.com/anomalyco/sst/blob/e49ac31411f63ab4ed0d802b7e15d95f6b827e47/pkg/server/server.go#L31-L51)）。`Server.Start()` 注册 `resource`、`aws`、`runtime` 三个 RPC 服务（F-016，[源码](https://github.com/anomalyco/sst/blob/e49ac31411f63ab4ed0d802b7e15d95f6b827e47/pkg/server/server.go#L54-L62)）。
 
-事件总线的 API 位于 `pkg/bus`，包括 `Subscribe`、`SubscribeAll` 和 `Publish`（F-020，[源码](https://github.com/anomalyco/sst/blob/e49ac31411f63ab4ed0d802b7e15d95f6b827e47/pkg/bus/bus.go#L21-L67)）。Mosaic 对该 bus 的具体用法见 [Live 与 Mosaic 开发机制](/concepts/06-live-mosaic-development.md)。
+事件总线的 API 位于 `pkg/bus`，包括 `Subscribe`、`SubscribeAll` 和 `Publish`（F-020，[源码](https://github.com/anomalyco/sst/blob/e49ac31411f63ab4ed0d802b7e15d95f6b827e47/pkg/bus/bus.go#L21-L67)）。Mosaic 对该 bus 的具体用法见 [Live 与 Mosaic 开发机制](06-live-mosaic-development.md)。
 
 ## 平台程序入口
 
@@ -37,7 +37,7 @@ SST v4.17.2 的源码将运行时接口、RPC 服务、事件总线和 Pulumi Au
 
 ## 相关概念
 
-- [CLI 到项目执行生命周期](/concepts/02-cli-project-lifecycle.md)
-- [组件与 provider 边界](/concepts/03-components-and-providers.md)
-- [资源链接与 SDK 数据边界](/concepts/05-resource-linking.md)
-- [Live 与 Mosaic 开发机制](/concepts/06-live-mosaic-development.md)
+- [CLI 到项目执行生命周期](02-cli-project-lifecycle.md)
+- [组件与 provider 边界](03-components-and-providers.md)
+- [资源链接与 SDK 数据边界](05-resource-linking.md)
+- [Live 与 Mosaic 开发机制](06-live-mosaic-development.md)

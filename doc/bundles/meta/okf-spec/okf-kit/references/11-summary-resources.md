@@ -282,5 +282,5 @@ okf zip react-docs
 
 ---
 
-- [← 上一章：FAQ 与排错](/references/10-faq-troubleshooting.md)
+- [← 上一章：FAQ 与排错](10-faq-troubleshooting.md)
 - [返回概述](/index.md)

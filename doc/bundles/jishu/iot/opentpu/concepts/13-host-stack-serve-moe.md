@@ -38,7 +38,7 @@ host/ 内部按职责分：`board.py` 是逻辑地址的 DRAM 访问、程序装
 
 ## 常驻 decode 程序：主机为什么几乎不挡路
 
-对 LFM2 与 Qwen3，卡上运行的是**一次编译、常驻 IMEM 的 decode 程序**：位置不通过立即数传入，而由程序在运行时从寄存器（R8..R15 的 run 参数，CAPS bit25）读取；embedding 行与 RoPE 行由卡自己查找；logits 在卡仍在运行时流式回传主机。HALT CHAIN（见 [sequencer 概念](/concepts/03-sequencer-and-chaining.md)）让 attention 各 bucket 程序互相链接，主机视角始终是一次 run。
+对 LFM2 与 Qwen3，卡上运行的是**一次编译、常驻 IMEM 的 decode 程序**：位置不通过立即数传入，而由程序在运行时从寄存器（R8..R15 的 run 参数，CAPS bit25）读取；embedding 行与 RoPE 行由卡自己查找；logits 在卡仍在运行时流式回传主机。HALT CHAIN（见 [sequencer 概念](03-sequencer-and-chaining.md)）让 attention 各 bucket 程序互相链接，主机视角始终是一次 run。
 
 作者报告（README，omarchy 主机）：这条路径主机每 token 只增加 **0.17-0.30 ms**；另一台主机（opentpu，Intel i7-4790）为 0.45-1.3 ms。注意区分两套计时口径：`tools/qual/perf.py` 的 512 prompt+64 greedy 把主机 argmax 放在环内、非流式，device/wall 分列；`tools/decode_profile.py` 的 96 token 口径则是卡自选取、logits 流式。Qwen3.5 的 decode 同样常驻，但 prefill 仍由主机提前逐 chunk 编译程序。
 
@@ -85,9 +85,9 @@ def post(mbox, ids):
 
 ## 相关概念
 
-- [sequencer：顺序派发、WIN=16 足迹窗口与 HALT CHAIN 常驻程序](/concepts/03-sequencer-and-chaining.md)
-- [STREAM/DSTEP 状态引擎、WAITW 轮询与 CAPS 能力位](/concepts/12-stream-dstep-caps.md)
-- [位精确验证体系：validate 四行表、KL 判据与 78 文件测试金字塔](/concepts/16-verification-system.md)
-- [板卡与多 target：YPCB-00338、镜像演进、bcu1525、Lens 与 scoreboard](/concepts/14-board-and-targets.md)
-- [示例：MoE 专家流的 WAITW + mailbox fence 协议](/examples/02-moe-mailbox-waitw.md)
-- [openTPU 事实登记表 F-001~F-123](/references/facts.md)
+- [sequencer：顺序派发、WIN=16 足迹窗口与 HALT CHAIN 常驻程序](03-sequencer-and-chaining.md)
+- [STREAM/DSTEP 状态引擎、WAITW 轮询与 CAPS 能力位](12-stream-dstep-caps.md)
+- [位精确验证体系：validate 四行表、KL 判据与 78 文件测试金字塔](16-verification-system.md)
+- [板卡与多 target：YPCB-00338、镜像演进、bcu1525、Lens 与 scoreboard](14-board-and-targets.md)
+- [示例：MoE 专家流的 WAITW + mailbox fence 协议](../examples/02-moe-mailbox-waitw.md)
+- [openTPU 事实登记表 F-001~F-123](../references/facts.md)

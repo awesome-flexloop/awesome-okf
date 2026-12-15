@@ -349,4 +349,4 @@ wsl --status
 
 ---
 
-- ← [上一章：WSL 概述与核心概念](00-overview.md) | [返回目录](README.md) | [下一章：快速开始](02-quickstart.md) →
+- ← [上一章：WSL 概述与核心概念](00-overview.md) | [返回目录](../../../../../../README.md) | [下一章：快速开始](02-quickstart.md) →

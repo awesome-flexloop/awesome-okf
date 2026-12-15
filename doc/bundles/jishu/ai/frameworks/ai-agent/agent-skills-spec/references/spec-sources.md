@@ -121,8 +121,8 @@ description 触发优化指南。核心内容：触发机制定位与能力阈�
 
 ## 相关概念
 
-- [/concepts/00-skill-anatomy.md](/concepts/00-skill-anatomy.md) —— 权威规范 specification.mdx 的完整解析
-- [/concepts/03-authoring-principles.md](/concepts/03-authoring-principles.md) —— 创作指南组信源的整合应用
-- [/concepts/06-client-integration.md](/concepts/06-client-integration.md) —— 客户端实现指南信源的整合应用
-- [/concepts/07-skills-ref-reference-implementation.md](/concepts/07-skills-ref-reference-implementation.md) —— 源码类信源登记见 skills-ref 源码登记表
-- [/references/skills-ref-sources.md](/references/skills-ref-sources.md) —— skills-ref 源码/测试文件信源登记
+- [/concepts/00-skill-anatomy.md](../concepts/00-skill-anatomy.md) —— 权威规范 specification.mdx 的完整解析
+- [/concepts/03-authoring-principles.md](../concepts/03-authoring-principles.md) —— 创作指南组信源的整合应用
+- [/concepts/06-client-integration.md](../concepts/06-client-integration.md) —— 客户端实现指南信源的整合应用
+- [/concepts/07-skills-ref-reference-implementation.md](../concepts/07-skills-ref-reference-implementation.md) —— 源码类信源登记见 skills-ref 源码登记表
+- [/references/skills-ref-sources.md](skills-ref-sources.md) —— skills-ref 源码/测试文件信源登记

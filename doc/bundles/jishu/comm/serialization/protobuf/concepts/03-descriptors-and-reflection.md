@@ -101,7 +101,7 @@ descriptor 单一事实源的跨语言印证（本束洞察 1 与洞察 2 的交
 
 ## 相关概念
 
-- [/concepts/01-message-model.md](/concepts/01-message-model.md)——`GetDescriptor`/`GetReflection` 入口与 ReflectionSchema 偏移机制。
-- [/concepts/05-containers-extensions-unknown-fields.md](/concepts/05-containers-extensions-unknown-fields.md)——反射矩阵背后的容器与扩展载体。
-- [/concepts/08-parser-and-importer.md](/concepts/08-parser-and-importer.md)——descriptor 数据在编译器侧的诞生过程。
-- [/concepts/10-plugin-protocol.md](/concepts/10-plugin-protocol.md)——FileDescriptorProto 作为插件协议载荷的流转。
+- [/concepts/01-message-model.md](01-message-model.md)——`GetDescriptor`/`GetReflection` 入口与 ReflectionSchema 偏移机制。
+- [/concepts/05-containers-extensions-unknown-fields.md](05-containers-extensions-unknown-fields.md)——反射矩阵背后的容器与扩展载体。
+- [/concepts/08-parser-and-importer.md](08-parser-and-importer.md)——descriptor 数据在编译器侧的诞生过程。
+- [/concepts/10-plugin-protocol.md](10-plugin-protocol.md)——FileDescriptorProto 作为插件协议载荷的流转。

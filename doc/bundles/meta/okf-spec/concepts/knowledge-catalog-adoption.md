@@ -744,7 +744,7 @@ OKF规范只定义了核心字段，鼓励按需扩展，但扩展字段设计�
 
 | 上一章 | 目录 | 下一章 |
 |--------|------|--------|
-| [05 示例Bundle深度解析](05-samples-and-bundles.md) | [README](README.md) | [07 架构决策与方案对比](07-architecture-decisions.md) |
+| [05 示例Bundle深度解析](05-samples-and-bundles.md) | [README](../../../../../README.md) | [07 架构决策与方案对比](07-architecture-decisions.md) |
 
 
 ---
@@ -1279,7 +1279,7 @@ flowchart TD
 
 | 上一章 | 目录 | 下一章 |
 |--------|------|--------|
-| [06 集成模式与最佳实践](06-integration-patterns.md) | [README](README.md) | [08 资源与术语表](08-resources-and-glossary.md) |
+| [06 集成模式与最佳实践](06-integration-patterns.md) | [README](../../../../../README.md) | [08 资源与术语表](08-resources-and-glossary.md) |
 
 
 ---
@@ -1640,4 +1640,4 @@ OKF设计了**渐进式披露**机制应对规模问题：
 
 ---
 
-返回入口：[README.md](README.md)
+返回入口：[README.md](../../../../../README.md)

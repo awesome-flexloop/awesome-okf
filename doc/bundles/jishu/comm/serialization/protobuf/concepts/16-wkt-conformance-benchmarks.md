@@ -115,7 +115,7 @@ BENCHMARK 注册的 BM_* 函数族按主题分组（F-TST-039）：
 
 ## 相关概念
 
-- [/concepts/15-editions-feature-system.md](/concepts/15-editions-feature-system.md)——conformance_test 宏的 maximum_edition 参数与 EDITION_UNSTABLE 测试 proto 的上游机制
-- [/concepts/03-descriptors-and-reflection.md](/concepts/03-descriptors-and-reflection.md)——benchmarks 镜像的 descriptor.proto 与 DescriptorPool 反射体系
-- [/concepts/04-arena-memory-management.md](/concepts/04-arena-memory-management.md)——BM_ArenaFuse* 基准所度量的 Arena Fuse 机制
-- [/examples/01-addressbook-proto.md](/examples/01-addressbook-proto.md)——Timestamp WKT 在入门 schema 中的实际引用
+- [/concepts/15-editions-feature-system.md](15-editions-feature-system.md)——conformance_test 宏的 maximum_edition 参数与 EDITION_UNSTABLE 测试 proto 的上游机制
+- [/concepts/03-descriptors-and-reflection.md](03-descriptors-and-reflection.md)——benchmarks 镜像的 descriptor.proto 与 DescriptorPool 反射体系
+- [/concepts/04-arena-memory-management.md](04-arena-memory-management.md)——BM_ArenaFuse* 基准所度量的 Arena Fuse 机制
+- [/examples/01-addressbook-proto.md](../examples/01-addressbook-proto.md)——Timestamp WKT 在入门 schema 中的实际引用

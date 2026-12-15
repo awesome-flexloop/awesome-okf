@@ -69,7 +69,7 @@ rustc 的诊断不是集中式"错误报告模块"，而是**分布式 + 中央�
 
 ## 相关概念
 
-- [rustc 基础设施](/concepts/09-rustc-infrastructure.md) — 诊断所依附的 Span 与 query 系统
-- [编译器流水线总览](/concepts/02-compiler-pipeline-overview.md) — Session 与 EarlyDiagCtxt 在入口链中的诞生点
-- [MIR 与借用检查](/concepts/06-mir-borrow-checking.md) — borrowck_errors：错误信息最密集的阶段之一
-- [rustc 编译器信源登记](/references/rustc-source-map.md) — rustc_errors 家族的精确行号坐标
+- [rustc 基础设施](09-rustc-infrastructure.md) — 诊断所依附的 Span 与 query 系统
+- [编译器流水线总览](02-compiler-pipeline-overview.md) — Session 与 EarlyDiagCtxt 在入口链中的诞生点
+- [MIR 与借用检查](06-mir-borrow-checking.md) — borrowck_errors：错误信息最密集的阶段之一
+- [rustc 编译器信源登记](../references/rustc-source-map.md) — rustc_errors 家族的精确行号坐标

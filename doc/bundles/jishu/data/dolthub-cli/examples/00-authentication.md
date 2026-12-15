@@ -65,5 +65,5 @@ DH_OAUTH_CLIENT_ID="your-client-id" dh auth login --hostname your-host.example.c
 
 ## 相关概念
 
-* [认证与凭据管理](/concepts/02-authentication.md)
-* [SQL 查询示例](/examples/01-sql-queries.md)
+* [认证与凭据管理](../concepts/02-authentication.md)
+* [SQL 查询示例](01-sql-queries.md)

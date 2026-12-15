@@ -61,7 +61,7 @@ image-blaster 是一个**开源的、运行在 Claude Code 上的「图像到世
 
 ## 主题关联
 
-- [LoopX 长程 Agent 控制面](../.././loopx/index.md)：同为微信博文→OKF 核验转化的产品教程包，其"编排层 vs 单一模型"叙事与 image-blaster 的"多模型编排"形成方法论对照
+- [LoopX 长程 Agent 控制面](../loopx/index.md)：同为微信博文→OKF 核验转化的产品教程包，其"编排层 vs 单一模型"叙事与 image-blaster 的"多模型编排"形成方法论对照
 - 同域 AI 产品终端工具（见 [AI 产品与终端工具组索引](../index.md)）：image-blaster 属"图像→3D 创作管线 Agent 工具"定位，与 LoopX、wigolo、orca-ade 等同属开箱即用的 Agent 驱动工具
 
 > 📌 **注**：本文为单源博文 + 单仓库核验的轻量教程包，未来可在「多模型编排」这一方法论维度与 LoopX 的控制面编排做法做横向对照。

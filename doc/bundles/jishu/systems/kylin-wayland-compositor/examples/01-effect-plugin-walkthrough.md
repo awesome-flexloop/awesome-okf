@@ -22,7 +22,7 @@ sources:
     title: kywc 固定快照 4df6562
 ---
 
-> **本篇在教程中的位置**：本篇是实战篇的第 1 篇，跟读 `examples/` 里与插件/私有协议有关的三个 C 示例。前置概念请先读 [11 插件系统](/concepts/11-plugin-system.md)（插件 ABI、加载器、D-Bus 配置）与 [10 特效框架](/concepts/10-effects-framework.md)（40 个内置特效为什么是静态编译）；本篇只"跟代码走"，不重复机制讲解。所有行号锚定固定提交 `4df6562`。
+> **本篇在教程中的位置**：本篇是实战篇的第 1 篇，跟读 `examples/` 里与插件/私有协议有关的三个 C 示例。前置概念请先读 [11 插件系统](../concepts/11-plugin-system.md)（插件 ABI、加载器、D-Bus 配置）与 [10 特效框架](../concepts/10-effects-framework.md)（40 个内置特效为什么是静态编译）；本篇只"跟代码走"，不重复机制讲解。所有行号锚定固定提交 `4df6562`。
 
 ## 先厘清身份：三个示例里只有一个是插件
 
@@ -142,7 +142,7 @@ struct kywc_plugin_data simple_plugin_data = {
 
 ## 对比：内置 40 特效走的是静态编译路径
 
-simple_plugin 演示的"薄插件 ABI"与动效扩展的现实路径形成对照（洞察 I-4，另见 [10 特效框架](/concepts/10-effects-framework.md)）：
+simple_plugin 演示的"薄插件 ABI"与动效扩展的现实路径形成对照（洞察 I-4，另见 [10 特效框架](../concepts/10-effects-framework.md)）：
 
 | 维度 | 内置特效（src/effect/） | 外部插件（simple_plugin） |
 |---|---|---|
@@ -176,8 +176,8 @@ simple_plugin 演示的"薄插件 ABI"与动效扩展的现实路径形成对照
 
 ## 相关概念
 
-- [11 插件系统](/concepts/11-plugin-system.md)：加载器、ABI 校验、D-Bus 配置与 FIXED 插件
-- [10 特效框架](/concepts/10-effects-framework.md)：17 钩子、40 个静态特效与 effect D-Bus
-- [15 libkywc 与客户端生态](/concepts/15-libkywc-clients.md)：另一条带稳定 ABI 承诺的扩展路线
-- [R4 特效/插件/安全事实清单](/references/facts-effect-plugin.md)
-- [R5 协议/libkywc/portal/示例事实清单](/references/facts-protocols-clients.md)
+- [11 插件系统](../concepts/11-plugin-system.md)：加载器、ABI 校验、D-Bus 配置与 FIXED 插件
+- [10 特效框架](../concepts/10-effects-framework.md)：17 钩子、40 个静态特效与 effect D-Bus
+- [15 libkywc 与客户端生态](../concepts/15-libkywc-clients.md)：另一条带稳定 ABI 承诺的扩展路线
+- [R4 特效/插件/安全事实清单](../references/facts-effect-plugin.md)
+- [R5 协议/libkywc/portal/示例事实清单](../references/facts-protocols-clients.md)

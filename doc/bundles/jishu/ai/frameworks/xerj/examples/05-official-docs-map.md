@@ -42,19 +42,19 @@ FOR AI       面向智能体的总览 · 快速上手 · 端点契约
 
 | 站点页面 | 本束承接文档 |
 |---|---|
-| `index.html` | [00 整体架构](/concepts/00-overview.md) |
-| `quickstart.html` / `install.html` | [01 安装与快速上手](/concepts/01-getting-started.md) |
-| `migration-from-es.html` | [04 从 ES 迁移的评估路径](/examples/04-migration-from-elasticsearch.md) · [07 ES 兼容与基准](/concepts/07-es-compat-and-benchmarks.md) |
-| `cli.html` / `config.html` / `env.html` | [12 配置与环境变量](/concepts/12-config-and-environment.md) |
-| `api-native.html` | [12 配置与环境变量](/concepts/12-config-and-environment.md) |
-| `api-es-compat.html` | [04 检索路径与响应裁剪](/concepts/04-search-query-path.md) · [07](/concepts/07-es-compat-and-benchmarks.md) |
-| `queries.html` / `aggregations.html` | [09 查询类型与聚合](/concepts/09-query-types-and-aggregations.md) |
-| `analyzers.html` / `ingest.html` | [10 分析器与摄取管线](/concepts/10-analyzers-and-ingest.md) |
-| `vectors.html` | [05 向量、嵌入与混合检索](/concepts/05-vector-and-hybrid.md) |
-| `storage.html` / `compression.html` / `clustering.html` | [11 存储、压缩与集群现状](/concepts/11-storage-compression-clustering.md) |
-| `metrics.html` / `security.html` / `operations.html` / `backup-restore.html` / `upgrades.html` / `troubleshooting.html` | [12](/concepts/12-config-and-environment.md) · [13 生产运维与排障](/concepts/13-operations-and-troubleshooting.md) |
-| `playbooks/*` · `recipes/*` | 本文 || `corpus-hub.html` | [08 参考编码与语料库](/concepts/08-reference-coding.md) |
-| `agents/*` | [03 MCP 智能体接口](/concepts/03-mcp-agent-surface.md) · [06 智能体记忆与第二大脑](/concepts/06-agent-memory-and-brain.md) |
+| `index.html` | [00 整体架构](../concepts/00-overview.md) |
+| `quickstart.html` / `install.html` | [01 安装与快速上手](../concepts/01-getting-started.md) |
+| `migration-from-es.html` | [04 从 ES 迁移的评估路径](04-migration-from-elasticsearch.md) · [07 ES 兼容与基准](../concepts/07-es-compat-and-benchmarks.md) |
+| `cli.html` / `config.html` / `env.html` | [12 配置与环境变量](../concepts/12-config-and-environment.md) |
+| `api-native.html` | [12 配置与环境变量](../concepts/12-config-and-environment.md) |
+| `api-es-compat.html` | [04 检索路径与响应裁剪](../concepts/04-search-query-path.md) · [07](../concepts/07-es-compat-and-benchmarks.md) |
+| `queries.html` / `aggregations.html` | [09 查询类型与聚合](../concepts/09-query-types-and-aggregations.md) |
+| `analyzers.html` / `ingest.html` | [10 分析器与摄取管线](../concepts/10-analyzers-and-ingest.md) |
+| `vectors.html` | [05 向量、嵌入与混合检索](../concepts/05-vector-and-hybrid.md) |
+| `storage.html` / `compression.html` / `clustering.html` | [11 存储、压缩与集群现状](../concepts/11-storage-compression-clustering.md) |
+| `metrics.html` / `security.html` / `operations.html` / `backup-restore.html` / `upgrades.html` / `troubleshooting.html` | [12](../concepts/12-config-and-environment.md) · [13 生产运维与排障](../concepts/13-operations-and-troubleshooting.md) |
+| `playbooks/*` · `recipes/*` | 本文 || `corpus-hub.html` | [08 参考编码与语料库](../concepts/08-reference-coding.md) |
+| `agents/*` | [03 MCP 智能体接口](../concepts/03-mcp-agent-surface.md) · [06 智能体记忆与第二大脑](../concepts/06-agent-memory-and-brain.md) |
 
 ## 13 个官方 Recipe 的选型表
 
@@ -67,7 +67,7 @@ FOR AI       面向智能体的总览 · 快速上手 · 端点契约
 | 02 | **智能体长期记忆** | `/_memory` API：存、语义 + 关键词召回、元数据过滤、遗忘、按智能体隔离 | — |
 | 03 | **长文档段落检索** | 文档很长，需要以**任一段落**参与竞争（best-passage，max-sim 评分） | **98% top-3 vs 汇总式 32%**（F-350） |
 | 04 | **向量搜索 kNN** | `dense_vector` 上的最近邻 | 未过滤 HNSW，过滤走精确扫描 |
-| 05 | **向量量化** | 把 `dense_vector` 字段 opt-in 到 `scalar8`（接受 ES 的 `int8_hnsw`） | **recall@10 = 0.998**（F-351）。**精度，不是内存**（见 [05](/concepts/05-vector-and-hybrid.md)） |
+| 05 | **向量量化** | 把 `dense_vector` 字段 opt-in 到 `scalar8`（接受 ES 的 `int8_hnsw`） | **recall@10 = 0.998**（F-351）。**精度，不是内存**（见 [05](../concepts/05-vector-and-hybrid.md)） |
 | 06 | **混合搜索** | 关键词 + 向量在一次查询里——结果不是 BM25 单独能找到的，也不是 kNN 单独能找到的 | — |
 | 07 | **日志分析** | 从原始日志到仪表盘：错误率、p95 延迟、Top 服务 | — |
 | 08 | **异常检测** | `_ml` 的统计型检测器，标记指标与日志里的尖峰 | — |
@@ -88,7 +88,7 @@ FOR AI       面向智能体的总览 · 快速上手 · 端点契约
 | 想少一点召回损失换打分精度 | 05（注意：**不是**省内存） |
 | 关键词与语义都要 | 06（`hybrid`，`fusion: rrf`） |
 | 日志 / 指标 / trace | 07 · 08 · 09 · Playbook 02 · Playbook 05 |
-| 替换 ES | 10 + [04 从 ES 迁移的评估路径](/examples/04-migration-from-elasticsearch.md) |
+| 替换 ES | 10 + [04 从 ES 迁移的评估路径](04-migration-from-elasticsearch.md) |
 | 合规环境无外网 | 13 |
 
 ## 5 个 Playbook
@@ -185,7 +185,7 @@ git push -u origin corpus/<your-name>
 
 ## 相关概念
 
-- [05 官方文档地图与选型](/examples/05-official-docs-map.md)：本文
-- [12 配置与环境变量](/concepts/12-config-and-environment.md)：未接线键的完整清单
-- [08 参考编码与语料库](/concepts/08-reference-coding.md)：语料闭环与许可证纪律
+- [05 官方文档地图与选型](05-official-docs-map.md)：本文
+- [12 配置与环境变量](../concepts/12-config-and-environment.md)：未接线键的完整清单
+- [08 参考编码与语料库](../concepts/08-reference-coding.md)：语料闭环与许可证纪律
 - [Examples 索引](index.md)：全部示例

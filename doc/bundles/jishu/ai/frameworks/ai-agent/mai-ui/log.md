@@ -18,7 +18,7 @@
 
 ## 信源
 
-- **源码根**：`external/libs/tools/Tongyi-MAI/MAI-UI/MAI-UI`（伞仓 README 位于其上一级），逐项登记见 [/references/source-registry.md](/references/source-registry.md)
+- **源码根**：`external/libs/tools/Tongyi-MAI/MAI-UI/MAI-UI`（伞仓 README 位于其上一级），逐项登记见 [/references/source-registry.md](references/source-registry.md)
 - **官方渠道**（仅限事实台账已登记条目）：arXiv:2512.22047（技术报告，F-001）、GitHub `Tongyi-MAI/MAI-UI`、HuggingFace `Tongyi-MAI/mai-ui` 集合（F-027）
 - **博客边界**：MAI-UI-blog 两篇 Notion 重定向 stub（F-036/F-037）仅登记存在性与 URL 字面标题，正文零引用
 

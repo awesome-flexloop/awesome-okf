@@ -195,6 +195,6 @@ with ssh2_nc as nc:
 
 ## 相关概念
 
-- [/concepts/02-transport-layer.md](/concepts/02-transport-layer.md) — bin/ssh2/telnet 三种 transport 的机制与适用场景
-- [/concepts/12-repository-examples.md](/concepts/12-repository-examples.md) — 官方示例体系、clab 拓扑契约与学习路径
-- [/examples/basic-connect.md](/examples/basic-connect.md) — 不经跳转的基础连接与命令发送
+- [/concepts/02-transport-layer.md](../concepts/02-transport-layer.md) — bin/ssh2/telnet 三种 transport 的机制与适用场景
+- [/concepts/12-repository-examples.md](../concepts/12-repository-examples.md) — 官方示例体系、clab 拓扑契约与学习路径
+- [/examples/basic-connect.md](basic-connect.md) — 不经跳转的基础连接与命令发送

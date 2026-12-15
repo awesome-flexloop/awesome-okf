@@ -75,5 +75,5 @@ dh browse --db OWNER/DATABASE --branch main  # 打开 main 分支
 
 ## 相关概念
 
-* [仓库协作操作](/concepts/04-repository-operations.md)
-* [结构化输出与异步操作](/concepts/05-output-and-operations.md)
+* [仓库协作操作](../concepts/04-repository-operations.md)
+* [结构化输出与异步操作](../concepts/05-output-and-operations.md)

@@ -76,7 +76,7 @@ Motivation 有一段坦白的历史注记：Swift 也支持 while let，但这�
 
 irrefutable 模式给 while let 是错误（源于脱糖后 match 出现不可达模式）；以 feature gate（特性门，名为 `while_let`）引入。
 
-这是一篇 84 行的短文档，Unresolved questions 一节内容为 "None."（F-rfcs-053）——与 [RFC 流程与模板](/concepts/00-rfc-process-and-template.md)所述「诚实条款」一致：没有未决问题也要如实写明。
+这是一篇 84 行的短文档，Unresolved questions 一节内容为 "None."（F-rfcs-053）——与 [RFC 流程与模板](00-rfc-process-and-template.md)所述「诚实条款」一致：没有未决问题也要如实写明。
 
 ## 3137-let-else：let-else 语句
 
@@ -108,7 +108,7 @@ Motivation 精确刻画了 if-let 的痛点（F-rfcs-042）：if-let 只能在�
 
 ## 相关概念
 
-- [RFC 流程与模板](/concepts/00-rfc-process-and-template.md) — 本家族 RFC 的文体与流程背景
-- [类型系统演进](/concepts/02-type-system-evolution.md) — 闭包的 Fn trait 统一是 trait 系统演进的组成部分
-- [错误处理与安全演进](/concepts/03-error-safety-evolution.md) — let-else 的主要动机是错误处理模式简化
-- [异步与借用](/concepts/04-async-and-borrowing.md) — ? 操作符与 let-else 同为错误路径语法
+- [RFC 流程与模板](00-rfc-process-and-template.md) — 本家族 RFC 的文体与流程背景
+- [类型系统演进](02-type-system-evolution.md) — 闭包的 Fn trait 统一是 trait 系统演进的组成部分
+- [错误处理与安全演进](03-error-safety-evolution.md) — let-else 的主要动机是错误处理模式简化
+- [异步与借用](04-async-and-borrowing.md) — ? 操作符与 let-else 同为错误路径语法

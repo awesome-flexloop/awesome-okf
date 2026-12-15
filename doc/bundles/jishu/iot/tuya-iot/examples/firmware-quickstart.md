@@ -452,10 +452,10 @@ Boot count: 1
 
 ## 相关概念
 
-- [TuyaOpen IoT 框架概览](/concepts/00-overview.md)
-- [系统服务](/concepts/02-system-services.md)
-- [网络栈](/concepts/03-network-stack.md)
-- [安全与 KV 存储](/concepts/04-security-kv.md)
-- [外设驱动](/concepts/10-peripherals.md)
-- [构建系统](/concepts/06-build-system.md)
-- [IoT 开发完整工作流](/concepts/14-iot-workflow.md)
+- [TuyaOpen IoT 框架概览](../concepts/00-overview.md)
+- [系统服务](../concepts/02-system-services.md)
+- [网络栈](../concepts/03-network-stack.md)
+- [安全与 KV 存储](../concepts/04-security-kv.md)
+- [外设驱动](../concepts/10-peripherals.md)
+- [构建系统](../concepts/06-build-system.md)
+- [IoT 开发完整工作流](../concepts/14-iot-workflow.md)

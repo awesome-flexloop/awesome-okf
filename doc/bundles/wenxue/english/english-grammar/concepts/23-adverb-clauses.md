@@ -388,13 +388,13 @@ The virus <u>thrives</u> <u>where people live in close proximity to one another<
 
 ### 前置知识
 
-- [22 名词从句](/concepts/22-noun-clauses.md) — 名词从句的构造与五种名词位置用法，本章反复对比两种从句的构造差异
+- [22 名词从句](22-noun-clauses.md) — 名词从句的构造与五种名词位置用法，本章反复对比两种从句的构造差异
 
 ### 进阶拓展
 
-- [30 副词从句简化](/concepts/30-reduced-adverb-clauses.md) — 副词从句如何省略主语与 be 动词，简化为分词构句或不定式短语
+- [30 副词从句简化](30-reduced-adverb-clauses.md) — 副词从句如何省略主语与 be 动词，简化为分词构句或不定式短语
 
 ### 关联参考
 
-- [24 关系从句](/concepts/24-relative-clauses.md) — 同属从属从句的形容词从句，三种从属从句至此完整
-- [26 倒装句](/concepts/26-inversion.md) — no sooner … than 等连词的例句涉及否定副词前移倒装
+- [24 关系从句](24-relative-clauses.md) — 同属从属从句的形容词从句，三种从属从句至此完整
+- [26 倒装句](26-inversion.md) — no sooner … than 等连词的例句涉及否定副词前移倒装

@@ -88,9 +88,9 @@ sequenceDiagram
 
 ## 在 Agent 工具谱系中的位置
 
-- 与 [openai-codex](../openai-codex/index.md)：Codex 是被增强的执行端；Oracle 以 skill 形式挂入其 `~/.codex/skills/`（F-016）
-- 与 [orca](../orca/index.md)（多 Agent 编排框架）：Orca 解决多 Agent 的编排拓扑；Oracle 不做编排，只做"一次上下文打包+第二模型往返"，可作为编排中的一个咨询节点
-- 与 [ai-agent-fundamentals](../ai-agent-fundamentals/index.md)：本模式是"核心循环 + 外部工具调用"的轻量特例——工具不是函数调用，而是一次带真实文件的跨模型评审
+- 与 [openai-codex](../../openai-codex/index.md)：Codex 是被增强的执行端；Oracle 以 skill 形式挂入其 `~/.codex/skills/`（F-016）
+- 与 [orca](../../orca/index.md)（多 Agent 编排框架）：Orca 解决多 Agent 的编排拓扑；Oracle 不做编排，只做"一次上下文打包+第二模型往返"，可作为编排中的一个咨询节点
+- 与 [ai-agent-fundamentals](../../ai-agent-fundamentals/index.md)：本模式是"核心循环 + 外部工具调用"的轻量特例——工具不是函数调用，而是一次带真实文件的跨模型评审
 - 方法论上与本组多篇博文教程（wigolo 的研究取证、claude-vision-skill 的能力外挂）同属"用订阅/本地能力补齐主 Agent 短板"的工具链思路
 
 ## 下一篇

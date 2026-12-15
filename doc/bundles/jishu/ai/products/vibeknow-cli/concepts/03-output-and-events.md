@@ -22,7 +22,7 @@ sources:
 
 # 输出三通道：stdout 是答案、stderr 是过程、磁盘是记忆
 
-> **事实编号**：F-037~F-042、F-095~F-100（完整清单见 [/references/source-facts.md](/references/source-facts.md)）
+> **事实编号**：F-037~F-042、F-095~F-100（完整清单见 [/references/source-facts.md](../references/source-facts.md)）
 
 
 VibeKnow CLI 把「给人看的结果」「给程序看的进度」「跨会话的记忆」分在三个地方。这个拆分不是风格偏好，而是让 Agent 与人类共用同一套命令的前提。
@@ -108,6 +108,6 @@ vk_event={"type":"resource_ready","asset_kind":"cover_image",...}
 
 ## 相关概念
 
-- [/concepts/01-exit-code-contract.md](/concepts/01-exit-code-contract.md) —— 退出码与 `error.detail` 的读法
-- [/concepts/08-preview-artifacts.md](/concepts/08-preview-artifacts.md) —— `resource_ready` 事件与落盘产物
-- [/concepts/10-ai-skill-contract.md](/concepts/10-ai-skill-contract.md) —— 「不合并两个流」的出处
+- [/concepts/01-exit-code-contract.md](01-exit-code-contract.md) —— 退出码与 `error.detail` 的读法
+- [/concepts/08-preview-artifacts.md](08-preview-artifacts.md) —— `resource_ready` 事件与落盘产物
+- [/concepts/10-ai-skill-contract.md](10-ai-skill-contract.md) —— 「不合并两个流」的出处

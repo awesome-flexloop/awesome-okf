@@ -94,10 +94,10 @@ deployment = DockerDeployment(image="python:3.12")
 
 ## 注意
 
-`LocalDeployment` 直接在本机执行，`rm -rf /` 会真的删文件。官方文档在第8-10行明确警告（F-099 所在的 usage.md 开头）。需要隔离请用 [Docker 示例](/examples/02-docker-sandbox.md)。
+`LocalDeployment` 直接在本机执行，`rm -rf /` 会真的删文件。官方文档在第8-10行明确警告（F-099 所在的 usage.md 开头）。需要隔离请用 [Docker 示例](02-docker-sandbox.md)。
 
 ## 相关文档
 
-- [项目总览](/concepts/00-project-overview.md)
-- [会话模型](/concepts/02-session-model.md)
-- [Docker 沙箱示例](/examples/02-docker-sandbox.md)
+- [项目总览](../concepts/00-project-overview.md)
+- [会话模型](../concepts/02-session-model.md)
+- [Docker 沙箱示例](02-docker-sandbox.md)

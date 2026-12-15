@@ -141,6 +141,6 @@ if __name__ == "__main__":
 
 ## 延伸阅读
 
-- [流式回复与模板卡片](/concepts/03-streaming-and-card.md)：队列上限、回执窗口与 `stream` 字段的完整规则。
-- [最小回声机器人](/examples/01-minimal-echo-bot.md)：先跑通单帧回复。
-- [事件回调与文件](/examples/03-template-card-and-file-download.md)：把流式与卡片、文件组合使用。
+- [流式回复与模板卡片](../concepts/03-streaming-and-card.md)：队列上限、回执窗口与 `stream` 字段的完整规则。
+- [最小回声机器人](01-minimal-echo-bot.md)：先跑通单帧回复。
+- [事件回调与文件](03-template-card-and-file-download.md)：把流式与卡片、文件组合使用。

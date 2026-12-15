@@ -69,7 +69,7 @@ sources:
 }
 ```
 
-轮询节奏要遵守**契约层**约定：SKILL.md 要求间隔 10–15 秒、最多 40 次（最坏约 10 分钟）（F-sc-047）。注意状态取值的防御性判断：类型层枚举为 `pending/running/completed/failed` 四值（F-sc-007），但服务端实际可能返回 `processing`、`queued`、`success` 等超集取值（F-sc-063）——`blog.sh` 即以三组并集分支匹配（`completed|success`、`failed|error`、`pending|running|processing|queued`，F-sc-037），自研轮询应沿用分组匹配而非精确等值比较（详见 [/concepts/04-evolution-inconsistency.md](/concepts/04-evolution-inconsistency.md)）。
+轮询节奏要遵守**契约层**约定：SKILL.md 要求间隔 10–15 秒、最多 40 次（最坏约 10 分钟）（F-sc-047）。注意状态取值的防御性判断：类型层枚举为 `pending/running/completed/failed` 四值（F-sc-007），但服务端实际可能返回 `processing`、`queued`、`success` 等超集取值（F-sc-063）——`blog.sh` 即以三组并集分支匹配（`completed|success`、`failed|error`、`pending|running|processing|queued`，F-sc-037），自研轮询应沿用分组匹配而非精确等值比较（详见 [/concepts/04-evolution-inconsistency.md](../concepts/04-evolution-inconsistency.md)）。
 
 ### 第 3 步：获取结果
 
@@ -120,7 +120,7 @@ sources:
 | SKILL.md（LLM 契约） | 10–15 秒 | 40 次（约 10 分钟） | 面向 LLM 客户端的长期稳定面 |
 | `blog.sh`（shell 实现） | 5 秒 | 总超时 600 秒 | 面向人类/CI 的实现层 |
 
-自研 LLM 客户端以 SKILL.md 的 10–15s×40 轮为准；在 CI 中用 `blog.sh` 时按 600 秒常量显式放宽步骤超时（详见 [/concepts/03-skill-contract.md](/concepts/03-skill-contract.md)）。
+自研 LLM 客户端以 SKILL.md 的 10–15s×40 轮为准；在 CI 中用 `blog.sh` 时按 600 秒常量显式放宽步骤超时（详见 [/concepts/03-skill-contract.md](../concepts/03-skill-contract.md)）。
 
 ## 完整 shell 工作流参考
 
@@ -152,7 +152,7 @@ fi
 
 ## 相关概念
 
-- [/concepts/01-server-client.md](/concepts/01-server-client.md)
-- [/concepts/02-shell-toolchain.md](/concepts/02-shell-toolchain.md)
-- [/concepts/03-skill-contract.md](/concepts/03-skill-contract.md)
-- [/concepts/04-evolution-inconsistency.md](/concepts/04-evolution-inconsistency.md)
+- [/concepts/01-server-client.md](../concepts/01-server-client.md)
+- [/concepts/02-shell-toolchain.md](../concepts/02-shell-toolchain.md)
+- [/concepts/03-skill-contract.md](../concepts/03-skill-contract.md)
+- [/concepts/04-evolution-inconsistency.md](../concepts/04-evolution-inconsistency.md)

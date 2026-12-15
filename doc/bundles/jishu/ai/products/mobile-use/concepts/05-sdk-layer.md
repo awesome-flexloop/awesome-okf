@@ -272,8 +272,8 @@ await agent.clean()
 
 ## 相关概念
 
-- [多 Agent 协作架构](/concepts/01-multi-agent-architecture.md)
-- [LLM 配置与可插拔体系](/concepts/04-llm-configuration.md)
-- [设备控制抽象层](/concepts/02-device-control.md)
-- [图结构与状态管理](/concepts/06-graph-state.md)
-- [CLI 命令使用示例](/examples/cli-usage.md)
+- [多 Agent 协作架构](01-multi-agent-architecture.md)
+- [LLM 配置与可插拔体系](04-llm-configuration.md)
+- [设备控制抽象层](02-device-control.md)
+- [图结构与状态管理](06-graph-state.md)
+- [CLI 命令使用示例](../examples/cli-usage.md)

@@ -54,6 +54,6 @@ README.md 引擎表列出 9 个引擎且**含 `openalex`、不含 `cache`**；�
 
 ## 相关概念
 
-- [/concepts/01-server-client.md](/concepts/01-server-client.md)
-- [/concepts/02-shell-toolchain.md](/concepts/02-shell-toolchain.md)
-- [/concepts/03-skill-contract.md](/concepts/03-skill-contract.md)
+- [/concepts/01-server-client.md](01-server-client.md)
+- [/concepts/02-shell-toolchain.md](02-shell-toolchain.md)
+- [/concepts/03-skill-contract.md](03-skill-contract.md)

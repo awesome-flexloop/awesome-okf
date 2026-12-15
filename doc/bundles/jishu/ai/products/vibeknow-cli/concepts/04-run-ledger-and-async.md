@@ -22,7 +22,7 @@ sources:
 
 # 运行账本、目标解析与异步语义
 
-> **事实编号**：F-043~F-053（完整清单见 [/references/source-facts.md](/references/source-facts.md)）
+> **事实编号**：F-043~F-053（完整清单见 [/references/source-facts.md](../references/source-facts.md)）
 
 
 一次视频生成会跑很久。上下文被裁剪、终端被关、进程重启之后，怎么找回那条还在跑、还在计费的运行？这套机制由本地账本 + 三级目标解析 + 异步脱离共同承担。
@@ -139,7 +139,7 @@ ndjson 模式下额外带 `"event": "task.submitted"`。
 
 ## 相关概念
 
-- [/concepts/01-exit-code-contract.md](/concepts/01-exit-code-contract.md) —— 退出码 6 的三态判定
-- [/concepts/02-paid-action-gate.md](/concepts/02-paid-action-gate.md) —— 导出时的授权门
-- [/concepts/05-create-parameter-space.md](/concepts/05-create-parameter-space.md) —— `--async` 的互斥校验
-- [/examples/01-agent-safe-automation.md](/examples/01-agent-safe-automation.md) —— 异步收口的脚本范式
+- [/concepts/01-exit-code-contract.md](01-exit-code-contract.md) —— 退出码 6 的三态判定
+- [/concepts/02-paid-action-gate.md](02-paid-action-gate.md) —— 导出时的授权门
+- [/concepts/05-create-parameter-space.md](05-create-parameter-space.md) —— `--async` 的互斥校验
+- [/examples/01-agent-safe-automation.md](../examples/01-agent-safe-automation.md) —— 异步收口的脚本范式

@@ -39,7 +39,7 @@ nearest 插值是零开销的保持型上采样：它把每个语义 token 对�
 
 ## 文本分段策略
 
-长文本并非一次性送入，而是按 `max_text_tokens_per_segment=80` 切段（F-c4t-006）。分段长度与 1.72 系数联动决定单段音频时长上限：80 token × 1.72 ≈ 138 帧 mel，按 22050 Hz / hop_length=256 折算约 1.6 秒/段。vLLM 流式路径的段内还有进一步切块：first_chunk_size_tokens=25、chunk_size_tokens=50、overlap_tokens=10（F-c4t-037），切块粒度与段级启发式独立，详见 [05 vLLM 加速路径与服务化](/concepts/05-vllm-serving.md)。
+长文本并非一次性送入，而是按 `max_text_tokens_per_segment=80` 切段（F-c4t-006）。分段长度与 1.72 系数联动决定单段音频时长上限：80 token × 1.72 ≈ 138 帧 mel，按 22050 Hz / hop_length=256 折算约 1.6 秒/段。vLLM 流式路径的段内还有进一步切块：first_chunk_size_tokens=25、chunk_size_tokens=50、overlap_tokens=10（F-c4t-037），切块粒度与段级启发式独立，详见 [05 vLLM 加速路径与服务化](05-vllm-serving.md)。
 
 ## 段间拼接：cross_fade 与 edge_fade
 
@@ -59,6 +59,6 @@ nearest 插值是零开销的保持型上采样：它把每个语义 token 对�
 
 ## 相关概念
 
-- [00 仓库全景与推理链路总览](/concepts/00-overview.md)
-- [03 声学生成：flow matching 与 DiT 估计器](/concepts/03-flow-matching.md)
-- [05 vLLM 加速路径与服务化](/concepts/05-vllm-serving.md)
+- [00 仓库全景与推理链路总览](00-overview.md)
+- [03 声学生成：flow matching 与 DiT 估计器](03-flow-matching.md)
+- [05 vLLM 加速路径与服务化](05-vllm-serving.md)

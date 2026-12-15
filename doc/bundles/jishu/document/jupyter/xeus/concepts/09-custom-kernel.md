@@ -380,9 +380,9 @@ const yourKernelPlugin: JupyterFrontEndPlugin<void> = {
 
 ## 相关API
 
-- [IXeusWorkerKernel 接口](../references/kernel-base-source.md#ixeusworkerkernel-接口)
-- [WebWorkerKernelBase 类](../references/kernel-base-source.md#webworkerkernelbase-类)
-- [XeusRemoteKernelBase 类](../references/kernel-base-source.md#xeusremotekernelbase-类)
+- [IXeusWorkerKernel 接口](../references/kernel-base-source.md#ixeusworkerkernel)
+- [WebWorkerKernelBase 类](../references/kernel-base-source.md#webworkerkernelbase)
+- [XeusRemoteKernelBase 类](../references/kernel-base-source.md#xeusremotekernelbase)
 - [EmpackedXeusRemoteKernel 类](../references/kernel-impl-source.md#empackedxuesremoterkernel-类)
 - [Worker模式参考](../references/worker-modes-source.md)
 

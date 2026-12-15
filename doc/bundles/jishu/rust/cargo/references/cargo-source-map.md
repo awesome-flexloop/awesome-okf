@@ -126,6 +126,6 @@ sources:
 
 ## 相关概念
 
-- [简介与架构总览](/concepts/00-intro-architecture-overview.md) — 主 crate 组件地图与版本双轨制
-- [Crate 组织与 CLI 分发](/concepts/01-crate-organization-cli-dispatch.md) — src/bin/cargo/ 入口链与 19+5 个子 crate
-- [util 基础设施](/concepts/09-util-infrastructure.md) — build.rs 注入链（F-cargo-135~138）的展开
+- [简介与架构总览](../concepts/00-intro-architecture-overview.md) — 主 crate 组件地图与版本双轨制
+- [Crate 组织与 CLI 分发](../concepts/01-crate-organization-cli-dispatch.md) — src/bin/cargo/ 入口链与 19+5 个子 crate
+- [util 基础设施](../concepts/09-util-infrastructure.md) — build.rs 注入链（F-cargo-135~138）的展开

@@ -88,6 +88,6 @@ sources:
 
 ## 相关概念
 
-- [/concepts/03-bpe-tokenizer.md](/concepts/03-bpe-tokenizer.md)：本模块复现的 BPE 算法与预分词原理。
-- [/concepts/04-rust-core.md](/concepts/04-rust-core.md)：与教学实现对照的 Rust 生产实现与性能机制。
-- [/concepts/07-openai-vocabularies.md](/concepts/07-openai-vocabularies.md)：`from_tiktoken` 所桥接的真实词表来源。
+- [/concepts/03-bpe-tokenizer.md](03-bpe-tokenizer.md)：本模块复现的 BPE 算法与预分词原理。
+- [/concepts/04-rust-core.md](04-rust-core.md)：与教学实现对照的 Rust 生产实现与性能机制。
+- [/concepts/07-openai-vocabularies.md](07-openai-vocabularies.md)：`from_tiktoken` 所桥接的真实词表来源。

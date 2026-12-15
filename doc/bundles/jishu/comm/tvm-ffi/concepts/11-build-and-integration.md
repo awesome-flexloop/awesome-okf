@@ -352,4 +352,4 @@ TVM FFI 官方 CI 覆盖以下平台：
 **本章导航：**
 - 上一章：[10-DLPack 集成](10-dlpack-integration.md)
 - 下一章：[12-完整实战示例](12-examples.md)
-- [返回目录](README.md)
+- [返回目录](../../../../../../README.md)

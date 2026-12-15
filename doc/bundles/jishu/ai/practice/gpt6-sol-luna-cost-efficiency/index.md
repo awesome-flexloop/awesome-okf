@@ -54,4 +54,4 @@ log
 ## 主题关联
 
 - [GPT-6 Astra 官方使用指南](../gpt6-astra-usage-guide/index.md)：旗舰模型能力、提示词和 API 行为。
-- [DeepSeek-V4 免费方案与 API 定价](deepseek-pricing/index.md)：DeepSeek 价格与免费方案背景。
+- [DeepSeek-V4 免费方案与 API 定价](../../ecosystems/deepseek-pricing/index.md)：DeepSeek 价格与免费方案背景。

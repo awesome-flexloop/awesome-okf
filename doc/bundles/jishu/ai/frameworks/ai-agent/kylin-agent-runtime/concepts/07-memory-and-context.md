@@ -117,7 +117,7 @@ README 把本项目描述为"自进化智能体运行时"，但代码里并不�
 
 ## 相关概念
 
-- [02-agent-core-loop](/concepts/02-agent-core-loop.md)：对话环如何调用压缩引擎与后台复盘写记忆。
-- [06-skills-and-plugins](/concepts/06-skills-and-plugins.md)：curator 策展的技能运行时与插件发现机制。
-- [08-gateway-and-cron](/concepts/08-gateway-and-cron.md)：InsightsEngine 的 gateway 渲染出口与多平台会话身份。
+- [02-agent-core-loop](02-agent-core-loop.md)：对话环如何调用压缩引擎与后台复盘写记忆。
+- [06-skills-and-plugins](06-skills-and-plugins.md)：curator 策展的技能运行时与插件发现机制。
+- [08-gateway-and-cron](08-gateway-and-cron.md)：InsightsEngine 的 gateway 渲染出口与多平台会话身份。
 - 上游机制可对照跨束的 [hermes-agent](../../hermes-agent/index.md) 文档。

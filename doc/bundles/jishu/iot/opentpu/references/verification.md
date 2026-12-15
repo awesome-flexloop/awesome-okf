@@ -93,7 +93,7 @@ sources:
 
 ## 相关概念
 
-- [位精确验证体系](/concepts/16-verification-system.md)
+- [位精确验证体系](../concepts/16-verification-system.md)
 - [源码地图与基线对账](source-code-map.md)
 - [事实登记表](facts.md)
 - [架构洞察四元组](insights.md)

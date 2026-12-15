@@ -19,7 +19,7 @@ sources:
     title: kywc 固定快照 4df6562
 ---
 
-> **本篇在教程中的位置**：本篇是实战篇第 3 篇，处理"带稳定 ABI 的客户端库 + Qt/QML 界面"这一层。前置概念请先读 [15 libkywc 与客户端生态](/concepts/15-libkywc-clients.md)（provider 绑定与快照模型）；[02 篇](./02-wlu-utilities-walkthrough.md) 里的顶层 thumbnail.c 是同一能力的 C 语言最小版，可对照阅读。所有行号锚定固定提交 `4df6562`。
+> **本篇在教程中的位置**：本篇是实战篇第 3 篇，处理"带稳定 ABI 的客户端库 + Qt/QML 界面"这一层。前置概念请先读 [15 libkywc 与客户端生态](../concepts/15-libkywc-clients.md)（provider 绑定与快照模型）；[02 篇](./02-wlu-utilities-walkthrough.md) 里的顶层 thumbnail.c 是同一能力的 C 语言最小版，可对照阅读。所有行号锚定固定提交 `4df6562`。
 
 ## libkywc 是什么：一个只装一个头文件的共享库
 
@@ -145,8 +145,8 @@ examples/gui/thumbnail.cpp 是 libkywc thumbnail 组 API 的 C++ 包装层：
 
 ## 相关概念
 
-- [15 libkywc 与客户端生态](/concepts/15-libkywc-clients.md)：67 API、provider 静态表与快照/回调模型
-- [12 协议全景](/concepts/12-protocols.md)：kywc-capture/output/toplevel/workspace/stream 五协议
+- [15 libkywc 与客户端生态](../concepts/15-libkywc-clients.md)：67 API、provider 静态表与快照/回调模型
+- [12 协议全景](../concepts/12-protocols.md)：kywc-capture/output/toplevel/workspace/stream 五协议
 - [02 wlu 示例工具库与三个协议客户端](./02-wlu-utilities-walkthrough.md)：同一缩略图能力的 C + wlu 版本
 - [01 跟写一个特效插件](./01-effect-plugin-walkthrough.md)
-- [R5 协议/libkywc/portal/示例事实清单](/references/facts-protocols-clients.md)
+- [R5 协议/libkywc/portal/示例事实清单](../references/facts-protocols-clients.md)

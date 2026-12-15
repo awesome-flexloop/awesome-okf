@@ -45,7 +45,7 @@ sources:
 
 ## 相关 Bundle
 
-- [《了凡四训》原文 Bundle](../yuan-liaofan-sijun/index.md) — 古典层原文，需对照阅读
+- [《了凡四训》原文 Bundle](../../yuan-liaofan-sijun/index.md) — 古典层原文，需对照阅读
 - [信源参考](../references/index.md) — 可核查信源登记
 
 ```{toctree}

@@ -136,4 +136,4 @@ skopeo 的大部分命令共享同一组传输标志（定义为 `sharedCopyOpti
 
 ## 相关概念
 - [/concepts/01-copy-architecture.md](01-copy-architecture.md) — copy 命令详细流程与 sharedCopyOptions 标志组解析
-- [/concepts/02-sync-architecture.md](concepts/02-sync-architecture.md) — sync 批量同步命令与 YAML 配置驱动机制
+- [/concepts/02-sync-architecture.md](02-sync-architecture.md) — sync 批量同步命令与 YAML 配置驱动机制

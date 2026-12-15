@@ -27,7 +27,7 @@ SpecWeave 项目已经将 Karpathy LLM 编程四条准则**有机融入**到现�
 
 | Karpathy 原则 | 整合位置 | 说明 |
 |--------------|---------|------|
-| **原则一：编码前先思考（歧义澄清）** | [global-core-rules.md](../../../../../../.agents/global-core-rules.md) | 新增「歧义主动澄清」全局核心规则 |
+| **原则一：编码前先思考（歧义澄清）** | [global-core-rules.md](../../../../../../../../../.agents/global-core-rules.md) | 新增「歧义主动澄清」全局核心规则 |
 | **原则二：简约至上** | [development-standards.md](../../../../../tech/references/development-standards.md) | 新增「简约设计原则」章节（6条具体规则） |
 | **原则三：精确编辑** | [developer.md](../../../../../../.agents/roles/developer.md) | 新增「外科手术式精确编辑」职责与Non-Goals约束 |
 | **原则四：目标驱动** | [development-standards.md](../../../../../tech/references/development-standards.md) | 融入「简约设计原则」第6条 + 测试工作流 |
@@ -39,7 +39,7 @@ SpecWeave 项目已经将 Karpathy LLM 编程四条准则**有机融入**到现�
 
 ### 1. 全局核心规则：歧义主动澄清
 
-**文件：** [.agents/global-core-rules.md](../../../../../../.agents/global-core-rules.md)
+**文件：** [.agents/global-core-rules.md](../../../../../../../../../.agents/global-core-rules.md)
 
 新增规则（"代码修改"规则之后）：
 
@@ -94,7 +94,7 @@ SpecWeave 项目已经将 Karpathy LLM 编程四条准则**有机融入**到现�
 
 同时更新了：
 - [.agents/rules/README.md](../../../../../../.agents/rules/README.md) - 规则清单、场景导航、角色导航
-- [.agents/context-routing.md](../../../../../../.agents/context-routing.md) - 上下文路由表
+- [.agents/context-routing.md](../../../../../../../../../.agents/context-routing.md) - 上下文路由表
 
 ---
 

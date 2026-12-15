@@ -23,8 +23,8 @@
 
 阅读示例前建议先了解以下概念文档：
 
-- [Registry 与 Model 映射](/concepts/05-registry-model.md)：`get_encoding` 惰性构造与模型映射机制。
-- [OpenAI 词汇表](/concepts/07-openai-vocabularies.md)：`o200k_base`/`cl100k_base` 等词汇表的构造。
+- [Registry 与 Model 映射](../concepts/05-registry-model.md)：`get_encoding` 惰性构造与模型映射机制。
+- [OpenAI 词汇表](../concepts/07-openai-vocabularies.md)：`o200k_base`/`cl100k_base` 等词汇表的构造。
 
 ## 运行环境
 

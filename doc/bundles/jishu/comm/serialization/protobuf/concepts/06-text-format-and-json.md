@@ -110,7 +110,7 @@ TextFormat 的 conformance 特别关注"未知字段是否打印"这一跨实现
 
 ## 相关概念
 
-- [/concepts/02-wire-format.md](/concepts/02-wire-format.md)——二进制与文本两种编码形态的分界。
-- [/concepts/03-descriptors-and-reflection.md](/concepts/03-descriptors-and-reflection.md)——文本/JSON 遍历字段所依赖的反射矩阵。
-- [/concepts/11-python-runtime.md](/concepts/11-python-runtime.md)——Python 侧 JSON 与 TextFormat 的实现路径。
-- [/concepts/16-wkt-conformance-benchmarks.md](/concepts/16-wkt-conformance-benchmarks.md)——TextFormat 与 JSON 的一致性套件及 failure list 机制。
+- [/concepts/02-wire-format.md](02-wire-format.md)——二进制与文本两种编码形态的分界。
+- [/concepts/03-descriptors-and-reflection.md](03-descriptors-and-reflection.md)——文本/JSON 遍历字段所依赖的反射矩阵。
+- [/concepts/11-python-runtime.md](11-python-runtime.md)——Python 侧 JSON 与 TextFormat 的实现路径。
+- [/concepts/16-wkt-conformance-benchmarks.md](16-wkt-conformance-benchmarks.md)——TextFormat 与 JSON 的一致性套件及 failure list 机制。

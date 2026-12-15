@@ -115,7 +115,7 @@ RFC 953（Feature Name `op_assign`，Start Date 2015-03-08，Rust Issue rust#282
 
 ## 相关概念
 
-- [语言演进：表达式与模式](/concepts/01-lang-evolution-expr-pattern.md) — 闭包的 Fn trait 统一是 0048 trait 系统清理的直接受益者
-- [错误处理与安全演进](/concepts/03-error-safety-evolution.md) — Try trait 与 From 转换是类型强制体系在错误路径上的应用
-- [异步与借用](/concepts/04-async-and-borrowing.md) — Pin 的 auto trait 设计延续 0048 的 trait 语义框架
-- [编译器架构演进](/concepts/05-compiler-arch-evolution.md) — where 子句与关联类型直接驱动 HIR/MIR 的类型检查设计
+- [语言演进：表达式与模式](01-lang-evolution-expr-pattern.md) — 闭包的 Fn trait 统一是 0048 trait 系统清理的直接受益者
+- [错误处理与安全演进](03-error-safety-evolution.md) — Try trait 与 From 转换是类型强制体系在错误路径上的应用
+- [异步与借用](04-async-and-borrowing.md) — Pin 的 auto trait 设计延续 0048 的 trait 语义框架
+- [编译器架构演进](05-compiler-arch-evolution.md) — where 子句与关联类型直接驱动 HIR/MIR 的类型检查设计

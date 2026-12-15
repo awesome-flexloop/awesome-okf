@@ -13,7 +13,7 @@ description: "中医典籍体系——四大经典（黄帝内经·难经·伤�
 
 *下图为中医典籍域意象：*
 
-![中医典籍域封面：书案上摊开的线装古籍与笔墨](/_static/bundles/yixue/tcm/images/tcm-classics-domain-cover.jpg)
+![中医典籍域封面：书案上摊开的线装古籍与笔墨](../../../_static/bundles/yixue/tcm/images/tcm-classics-domain-cover.jpg)
 
 ## 域级文档
 

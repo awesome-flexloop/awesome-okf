@@ -23,7 +23,7 @@ server = Server("python -m textual")
 server.serve()
 ```
 
-其本质是一个 aiohttp Web 服务器（`Server`，F-SV-02/F-SV-03）：启动一个子进程承载你的 TUI 应用，用**注入环境变量**强制 Textual 选择 `WebDriver`，再通过一套**自定义二进制包协议**在浏览器 WebSocket 与 TUI 子进程之间搬运终端的输入/绘制数据，并附带一套分块的下载交付机制。本文沿「Driver 抽象 → 环境变量注入 → 包协议 → 下载管理」四段链路拆解它，思路与托管版 [/concepts/26-textual-web.md](/concepts/26-textual-web.md) 同源。
+其本质是一个 aiohttp Web 服务器（`Server`，F-SV-02/F-SV-03）：启动一个子进程承载你的 TUI 应用，用**注入环境变量**强制 Textual 选择 `WebDriver`，再通过一套**自定义二进制包协议**在浏览器 WebSocket 与 TUI 子进程之间搬运终端的输入/绘制数据，并附带一套分块的下载交付机制。本文沿「Driver 抽象 → 环境变量注入 → 包协议 → 下载管理」四段链路拆解它，思路与托管版 [/concepts/26-textual-web.md](26-textual-web.md) 同源。
 
 ## Driver 抽象层接入（TEXTUAL_DRIVER）
 
@@ -84,7 +84,7 @@ TUI 内触发文件下载时，`WebDriver.deliver_binary` 会把字节流以 `de
 
 - **F-SV-07 ↔ F-T Driver 抽象层（F-T-105/106/107）**：`_build_environment()` 设 `TEXTUAL_DRIVER="...:WebDriver"`，直接复用 Driver 抽象层提供的环境钩子选择一条驱动；`AppService` 不触碰 App 代码，只换驱动。
 - **F-SV-13 ↔ F-T-108（`WebDriver`）**：下载分块语义来自 `WebDriver.deliver_binary`（driver.py:208，F-T-107）——`deliver_chunk`/`deliver_chunk_request`/`deliver_file_start` 是 WebDriver 下载协议的 Serve 侧接收端；`DownloadManager` 只在中间做一个按 key 汇聚的转发层。
-- Driver 生命周期钩子（`open_url` 对应 F-SV-11 的 `open_url` meta）、`SignalResume` 等继承叙事的其余部分见 [/concepts/19-textual-css-worker-driver.md](/concepts/19-textual-css-worker-driver.md)。
+- Driver 生命周期钩子（`open_url` 对应 F-SV-11 的 `open_url` meta）、`SignalResume` 等继承叙事的其余部分见 [/concepts/19-textual-css-worker-driver.md](19-textual-css-worker-driver.md)。
 
 ## 本工具示范的独有机制
 
@@ -95,7 +95,7 @@ TUI 内触发文件下载时，`WebDriver.deliver_binary` 会把字节流以 `de
 
 ## 相关概念
 
-- [/concepts/19-textual-css-worker-driver.md](/concepts/19-textual-css-worker-driver.md) — `Driver` 抽象层与 `WebDriver`、`TEXTUAL_DRIVER` 钩子的出处（F-T-105..108）
-- [/concepts/26-textual-web.md](/concepts/26-textual-web.md) — 托管版：同样复用 WebDriver/握手，但走 ganglion 网关与托管发布
-- [/concepts/00-ecosystem-overview.md](/concepts/00-ecosystem-overview.md) — Textualize 生态全景与 Serve/Web 的定位
-- [/references/textual-serve.md](/references/textual-serve.md) — textual-serve 仓库信源登记
+- [/concepts/19-textual-css-worker-driver.md](19-textual-css-worker-driver.md) — `Driver` 抽象层与 `WebDriver`、`TEXTUAL_DRIVER` 钩子的出处（F-T-105..108）
+- [/concepts/26-textual-web.md](26-textual-web.md) — 托管版：同样复用 WebDriver/握手，但走 ganglion 网关与托管发布
+- [/concepts/00-ecosystem-overview.md](00-ecosystem-overview.md) — Textualize 生态全景与 Serve/Web 的定位
+- [/references/textual-serve.md](../references/textual-serve.md) — textual-serve 仓库信源登记

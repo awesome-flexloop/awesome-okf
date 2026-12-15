@@ -51,7 +51,7 @@ STREAM（0x13）把 DSTEP 这一固定形态泛化为「对一个流的每一行
 - **MAP U**：`Y = S*G + D*B`（或 PASS/只乘/只加），即 OUTER 的原位更新；
 - **MAP/REDUCE Q**：`O[r] = isum_64(Y * Q)`，或把标量寄存器直接作为行输出。
 
-标量算子共 **11 种**（码 0-10）：`SC_ADD/SUB/MUL/MAX/MIN/MOV/RSQRT/RECIP/EXP2/LOG2/EXP2SUB`，复合函数复用 VPU 的两条长 lane，与 [fp32 数值契约](/concepts/04-fp32-contract.md)是同一套固定序列。
+标量算子共 **11 种**（码 0-10）：`SC_ADD/SUB/MUL/MAX/MIN/MOV/RSQRT/RECIP/EXP2/LOG2/EXP2SUB`，复合函数复用 VPU 的两条长 lane，与 [fp32 数值契约](04-fp32-contract.md)是同一套固定序列。
 
 程序不编码进指令字，而放在 TMEM 里的**描述符**中。`StreamDesc.words()` 生成「5 个固定字 + 每个标量 op 一个字」，常量定义在 isa.py：
 
@@ -97,8 +97,8 @@ WAITW 是「卡等主机」的唯一原语（[docs/isa.md L432-L486](https://git
 
 ## 相关概念
 
-- [VOP 向量指令：20 个功能码、四种广播与归约/OUTER/ARGMAX](/concepts/07-vop-vpu.md)
-- [主机软件栈：chat/serve、卡上批量与 MoE 专家流 offload](/concepts/13-host-stack-serve-moe.md)
-- [指令系统：17 条指令、8×32-bit 字编码与寄存器约定](/concepts/02-instruction-set.md)
-- [sequencer：顺序派发、WIN=16 足迹窗口与 HALT CHAIN 常驻程序](/concepts/03-sequencer-and-chaining.md)
-- [openTPU 事实登记表 F-001~F-123](/references/facts.md)
+- [VOP 向量指令：20 个功能码、四种广播与归约/OUTER/ARGMAX](07-vop-vpu.md)
+- [主机软件栈：chat/serve、卡上批量与 MoE 专家流 offload](13-host-stack-serve-moe.md)
+- [指令系统：17 条指令、8×32-bit 字编码与寄存器约定](02-instruction-set.md)
+- [sequencer：顺序派发、WIN=16 足迹窗口与 HALT CHAIN 常驻程序](03-sequencer-and-chaining.md)
+- [openTPU 事实登记表 F-001~F-123](../references/facts.md)

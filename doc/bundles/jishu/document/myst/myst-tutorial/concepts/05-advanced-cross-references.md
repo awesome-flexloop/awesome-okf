@@ -299,4 +299,4 @@ def optimized_sum(arr):
 
 ## 导航
 
-[« 上一章：Directives 和 Roles](04-advanced-directives-roles.md) | [返回目录](README.md) | [下一章：数学公式与代码块 »](06-advanced-math-code.md)
+[« 上一章：Directives 和 Roles](04-advanced-directives-roles.md) | [返回目录](../../../../../../../README.md) | [下一章：数学公式与代码块 »](06-advanced-math-code.md)

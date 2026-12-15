@@ -20,7 +20,7 @@ sources:
 
 "十道九医"最硬的证据是三个名字：葛洪、陶弘景、孙思邈。他们既是道教史的关键人物，也是医学史无法绕过的作者（AX-022、CAN-001~003）。
 
-![山间药圃背篓道者水墨意境图](/_static/bundles/yixue/daoyi/daoyi-reading/images/daoist-physicians.jpg)
+![山间药圃背篓道者水墨意境图](../../../../../_static/bundles/yixue/daoyi/daoyi-reading/images/daoist-physicians.jpg)
 *AI 生成意境图，非历史图像，仅作阅读氛围辅助*
 
 ## 葛洪（283-363，东晋）

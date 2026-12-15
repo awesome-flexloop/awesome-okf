@@ -4,11 +4,11 @@
 
 | 序号 | 示例 | 重点 |
 |---|---|---|
-| 01 | [Core 最小终端程序](/examples/01-core-hello-terminal.md) | 创建 renderer、添加文本 renderable、监听按键并销毁 renderer |
-| 02 | [测试渲染器与输入](/examples/02-test-renderer-and-input.md) | mock 按键、单帧渲染、字符帧断言与 `finally` 清理 |
-| 03 | [React 入口与 renderer 生命周期](/examples/03-react-entrypoint.md) | 创建 React root、挂载 JSX、分别卸载 root 与 renderer |
-| 04 | [Solid 入口与 renderer 生命周期](/examples/04-solid-entrypoint.md) | Solid `render`、JSX 前置配置与 renderer 所有权 |
-| 05 | [Native-backed 帧与观测边界](/examples/05-native-rendering-boundaries.md) | 观察 native-backed 字符帧，并区分内存测试 sink 与终端 transport |
+| 01 | [Core 最小终端程序](01-core-hello-terminal.md) | 创建 renderer、添加文本 renderable、监听按键并销毁 renderer |
+| 02 | [测试渲染器与输入](02-test-renderer-and-input.md) | mock 按键、单帧渲染、字符帧断言与 `finally` 清理 |
+| 03 | [React 入口与 renderer 生命周期](03-react-entrypoint.md) | 创建 React root、挂载 JSX、分别卸载 root 与 renderer |
+| 04 | [Solid 入口与 renderer 生命周期](04-solid-entrypoint.md) | Solid `render`、JSX 前置配置与 renderer 所有权 |
+| 05 | [Native-backed 帧与观测边界](05-native-rendering-boundaries.md) | 观察 native-backed 字符帧，并区分内存测试 sink 与终端 transport |
 
 ```{toctree}
 :hidden:

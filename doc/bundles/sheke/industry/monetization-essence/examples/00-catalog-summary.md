@@ -40,7 +40,7 @@ sources:
 | 🟡 **需集成** | 需接入第三方平台/API/生态（MCP、电商、SaaS），依赖外部账户 | 约 1/2 | M-T01 MCP 托管、M-S06 数据增值、M-G13 精读营（需知识付费平台） |
 | 🔴 **需牌照/授权** | 涉及金融、医疗、监管强相关，须持牌或显式授权，agent 默认禁行 | 少数 | M-T08 量化交易、M-T15 金融 Agent、M-G35 内经精读（医疗红线边界） |
 
-> ⚠️ **重要边界**：本目录是「可行性方案蓝图」，**不是「可自动赚钱的保证」**。真实变现需用户自接支付/授权适配器（见 [合规红绿区](../concepts/04-compliance-zones.md) 与平台 [apps/agent-monetize](../../../../../apps/agent-monetize/README.md) 适配器协议），本束平台仅提供沙箱框架与真实适配器接口。
+> ⚠️ **重要边界**：本目录是「可行性方案蓝图」，**不是「可自动赚钱的保证」**。真实变现需用户自接支付/授权适配器（见 [合规红绿区](../concepts/04-compliance-zones.md) 与平台 [apps/agent-monetize](../../../../../../../../apps/agent-monetize/README.md) 适配器协议），本束平台仅提供沙箱框架与真实适配器接口。
 
 ## 三、跨域洞察（G2 质量门，四元组）
 
@@ -103,6 +103,6 @@ sources:
 
 ## 六、与既有 ai-monetization 束的关系
 
-- [ai-monetization](../ai-monetization/index.md)（方法层）：回答"按 13 章流程怎么做 AI 变现"——市场分析、商业模式、技术选型、三大场景。
+- [ai-monetization](../../ai-monetization/index.md)（方法层）：回答"按 13 章流程怎么做 AI 变现"——市场分析、商业模式、技术选型、三大场景。
 - 本束（本质层）：回答"变现本质是什么、agent 如何自主自发做"，并给出 133 种方案蓝图与可运行平台参考。
 - **使用建议**：先读本束 [00-axioms](../concepts/00-axioms.md) 建立本质认知 → 用本目录挑选方案 → 按 ai-monetization 方法层执行落地。

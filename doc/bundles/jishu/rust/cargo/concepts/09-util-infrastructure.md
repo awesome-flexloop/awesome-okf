@@ -110,7 +110,7 @@ pub fn internal<S: fmt::Display>(error: S) -> anyhow::Error;  // :426
 
 ## 相关概念
 
-- [简介与架构总览](/concepts/00-intro-architecture-overview.md) — lib.rs re-exports 通道与版本链
-- [编译调度与 unit 图](/concepts/07-build-scheduling-unit-graph.md) — Graph/Queue/job/Rustc 的主要消费者
-- [依赖解析 resolver](/concepts/04-dependency-resolver.md) — Graph 与 InternedString 在解析侧的使用
-- [认证与 credential](/concepts/08-auth-credential.md) — auth 子模块与 credential 子模块的分工
+- [简介与架构总览](00-intro-architecture-overview.md) — lib.rs re-exports 通道与版本链
+- [编译调度与 unit 图](07-build-scheduling-unit-graph.md) — Graph/Queue/job/Rustc 的主要消费者
+- [依赖解析 resolver](04-dependency-resolver.md) — Graph 与 InternedString 在解析侧的使用
+- [认证与 credential](08-auth-credential.md) — auth 子模块与 credential 子模块的分工

@@ -15,7 +15,7 @@ sources:
 
 # 结构化输出与异步操作
 
-> 本文档介绍 `dh` 的统一输出机制（表格 / JSON / jq / template）与异步操作抽象（Operation + 轮询 + 分页）。对应 [F-043~F-046、F-050~F-051](/references/source.md)。
+> 本文档介绍 `dh` 的统一输出机制（表格 / JSON / jq / template）与异步操作抽象（Operation + 轮询 + 分页）。对应 [F-043~F-046、F-050~F-051](../references/source.md)。
 
 `dh` 用一套统一机制处理"给人看"与"给机器看"两种输出，并把所有异步写操作收敛为单一抽象。
 
@@ -68,5 +68,5 @@ DoltHub 的重写操作（SQL write、fork、merge、table import、Dolt CI）�
 
 ## 相关概念
 
-* [SQL 查询与表导入](/concepts/03-sql-and-import.md)
-* [仓库协作操作](/concepts/04-repository-operations.md)
+* [SQL 查询与表导入](03-sql-and-import.md)
+* [仓库协作操作](04-repository-operations.md)

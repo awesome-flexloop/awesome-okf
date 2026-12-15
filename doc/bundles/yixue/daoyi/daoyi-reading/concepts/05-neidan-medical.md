@@ -23,7 +23,7 @@ sources:
 
 胡孚琛概括道教医药学史的一大转折：**唐代以后内丹取代外丹，并转向重视肾脏**（AX-007）。外丹（烧炼金石药物）服食事故频发而渐衰，内丹（以身体为炉鼎的内炼体系）兴起，其话语深刻影响了宋以后医家的命门、肾命学说（见 [07 医道会通流派](07-yidao-schools.md)）。
 
-![松下静坐剪影与云气水墨意境图](/_static/bundles/yixue/daoyi/daoyi-reading/images/neidan-cultivation.jpg)
+![松下静坐剪影与云气水墨意境图](../../../../../_static/bundles/yixue/daoyi/daoyi-reading/images/neidan-cultivation.jpg)
 *AI 生成意境图，非历史图像，仅作阅读氛围辅助*
 
 ## 《周易参同契》：万古丹经王

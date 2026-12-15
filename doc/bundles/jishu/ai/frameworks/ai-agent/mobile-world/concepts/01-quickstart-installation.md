@@ -102,6 +102,6 @@ sudo mw env run
 
 ## 相关概念
 
-- [/concepts/07-docker-environment.md](/concepts/07-docker-environment.md)——容器内部十步启动序列与 DinD 镜像分层
-- [/concepts/02-architecture-layers.md](/concepts/02-architecture-layers.md)——env 子命令在 CLI 全家福中的位置
-- [/examples/02-customize-avd-snapshot.md](/examples/02-customize-avd-snapshot.md)——基于 dev 容器的快照定制实操
+- [/concepts/07-docker-environment.md](07-docker-environment.md)——容器内部十步启动序列与 DinD 镜像分层
+- [/concepts/02-architecture-layers.md](02-architecture-layers.md)——env 子命令在 CLI 全家福中的位置
+- [/examples/02-customize-avd-snapshot.md](../examples/02-customize-avd-snapshot.md)——基于 dev 容器的快照定制实操

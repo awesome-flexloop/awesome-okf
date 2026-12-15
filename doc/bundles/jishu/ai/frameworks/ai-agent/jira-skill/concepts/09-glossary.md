@@ -136,7 +136,7 @@ sources:
 
 ## 9.3 学习路径建议
 
-1. 先通读 [总览](/concepts/00-overview.md) 与 [架构设计](/concepts/01-architecture.md)，建立整体认知。
-2. 按 [安装与配置](/concepts/02-installation.md) 完成环境准备，再用 [快速开始](/concepts/03-quickstart.md) 上手命令。
-3. 深入 [jira-communication](/concepts/04-jira-communication.md) 与 [jira-syntax](/concepts/05-jira-syntax.md) 两大技能。
-4. 掌握 [JQL](/concepts/06-jql.md) 后，结合 [最佳实践与反模式](/concepts/07-best-practices.md) 提升使用质量，遇到问题查阅 [故障排查](/concepts/08-troubleshooting.md)。
+1. 先通读 [总览](00-overview.md) 与 [架构设计](01-architecture.md)，建立整体认知。
+2. 按 [安装与配置](02-installation.md) 完成环境准备，再用 [快速开始](03-quickstart.md) 上手命令。
+3. 深入 [jira-communication](04-jira-communication.md) 与 [jira-syntax](05-jira-syntax.md) 两大技能。
+4. 掌握 [JQL](06-jql.md) 后，结合 [最佳实践与反模式](07-best-practices.md) 提升使用质量，遇到问题查阅 [故障排查](08-troubleshooting.md)。

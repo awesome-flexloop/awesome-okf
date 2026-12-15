@@ -15,7 +15,7 @@ sources:
 
 # 认证与凭据管理
 
-> 本文档拆解 `dh` 的认证链路：OAuth PKCE 浏览器登录、双源凭据存储、token 自动刷新与安全脱敏。对应 [F-022~F-031、F-060](/references/source.md)。
+> 本文档拆解 `dh` 的认证链路：OAuth PKCE 浏览器登录、双源凭据存储、token 自动刷新与安全脱敏。对应 [F-022~F-031、F-060](../references/source.md)。
 
 CLI 的难点往往不在"发 HTTP 请求"，而在"安全地管理身份"。`dh` 的凭据子系统（`internal/credentials` + `internal/oauth` + `internal/authflow` + `internal/httptransport`）占了相当比重，是观察"生产级 CLI 身份工程"的绝佳样本。
 
@@ -76,5 +76,5 @@ OAuth 凭据作为"版本化 secret"整体序列化——`OAuthToken` 以 `dh.oa
 
 ## 相关概念
 
-* [dh CLI 架构与分层](/concepts/01-architecture.md)
-* [SQL 查询与表导入](/concepts/03-sql-and-import.md)
+* [dh CLI 架构与分层](01-architecture.md)
+* [SQL 查询与表导入](03-sql-and-import.md)

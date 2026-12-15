@@ -23,7 +23,7 @@ sources:
 
 ## WF 四档与 E2M1 码值
 
-MM 的 flags[5:4] 是 WF（weight format）字段，四个取值定义在 [isa.py L25-L27](https://github.com/FeSens/openTPU/blob/ffe997e9a8b8607b07b3d1bb3c1132db0faf044e/opentpu/isa.py#L25-L27)：`W8=0` int8、`W4I=1` int4、`W4F=2` FP4（E2M1）、`WNV=3` NVFP4。配套的移位窗口 `MX_W = {0:16, 1:11, 2:11, 3:13}` 决定累加时哪些低幅组被丢弃（见 [06-mm-and-mxu.md](/concepts/06-mm-and-mxu.md)）。
+MM 的 flags[5:4] 是 WF（weight format）字段，四个取值定义在 [isa.py L25-L27](https://github.com/FeSens/openTPU/blob/ffe997e9a8b8607b07b3d1bb3c1132db0faf044e/opentpu/isa.py#L25-L27)：`W8=0` int8、`W4I=1` int4、`W4F=2` FP4（E2M1）、`WNV=3` NVFP4。配套的移位窗口 `MX_W = {0:16, 1:11, 2:11, 3:13}` 决定累加时哪些低幅组被丢弃（见 [06-mm-and-mxu.md](06-mm-and-mxu.md)）。
 
 int8 行每元素 1 字节；三种 4-bit 格式都是**两元素塞一字节**：一块 D 个元素只占 D/2 字节，偶数下标元素在低 nibble、奇数在高 nibble（[isa.md L230-L236](https://github.com/FeSens/openTPU/blob/ffe997e9a8b8607b07b3d1bb3c1132db0faf044e/docs/isa.md#L230-L236)）。nibble 的解释分两种：int4 是二补码整数 `w = c - 16*c[3]`，范围 -8..7（码表 `DEC_INT4`，[quant.py L264](https://github.com/FeSens/openTPU/blob/ffe997e9a8b8607b07b3d1bb3c1132db0faf044e/opentpu/quant.py#L264)）；E2M1 则把码值**乘 2** 使用——幅度码取自集合 `{0, 1, 2, 3, 4, 6, 8, 12}`，对应浮点值 `{0, .5, 1, 1.5, 2, 3, 4, 6}`，bit3 是符号位（`DEC_FP4` 与 `E2M1` 表，[quant.py L39-L40](https://github.com/FeSens/openTPU/blob/ffe997e9a8b8607b07b3d1bb3c1132db0faf044e/opentpu/quant.py#L39-L40)、[L265](https://github.com/FeSens/openTPU/blob/ffe997e9a8b8607b07b3d1bb3c1132db0faf044e/opentpu/quant.py#L265)）。「乘 2」这个约定很关键：存储的 E2M1 矩阵本身自带一半尺度，所以 fp4 打包时行尺度要减半（`sw = Sw * 0.5`，[quant.py L363-L365](https://github.com/FeSens/openTPU/blob/ffe997e9a8b8607b07b3d1bb3c1132db0faf044e/opentpu/quant.py#L363-L365)），NVFP4 行则带 16 倍尺度。
 
@@ -57,7 +57,7 @@ checkpoint 侧若已是标准格式，不必重新量化：`import_nvfp4(codes, 
 
 ## LM head 保 int8 与提速机制
 
-所有混合格式方案里 **LM head 一律保 int8**（docs/formats.md 的选档规则明写「The LM head stays int8 in every mix」）；大模型还存在按层选格式的混合布局（如 Gemma4 E4B-it 默认让头与前 12 层 gate/up 走 4-bit），总之不能写成「全模型 4bit」。提速的机理也不是算力翻倍，而是**减 DRAM 流量**：decode 每 token 要把全部权重流式读一遍，天然带宽受限，权重字节下降约 1/3。作者报告的收益是 decode +40%（Qwen3.5）到 +45%（Qwen3、LFM2），口径为 README 结果表（[README L115-L118](https://github.com/FeSens/openTPU/blob/ffe997e9a8b8607b07b3d1bb3c1132db0faf044e/README.md#L115-L118)）；让 4-bit 在 MXU 上跑满速则要靠 PAIR 列复用，见 [10-pair-rsc.md](/concepts/10-pair-rsc.md)。
+所有混合格式方案里 **LM head 一律保 int8**（docs/formats.md 的选档规则明写「The LM head stays int8 in every mix」）；大模型还存在按层选格式的混合布局（如 Gemma4 E4B-it 默认让头与前 12 层 gate/up 走 4-bit），总之不能写成「全模型 4bit」。提速的机理也不是算力翻倍，而是**减 DRAM 流量**：decode 每 token 要把全部权重流式读一遍，天然带宽受限，权重字节下降约 1/3。作者报告的收益是 decode +40%（Qwen3.5）到 +45%（Qwen3、LFM2），口径为 README 结果表（[README L115-L118](https://github.com/FeSens/openTPU/blob/ffe997e9a8b8607b07b3d1bb3c1132db0faf044e/README.md#L115-L118)）；让 4-bit 在 MXU 上跑满速则要靠 PAIR 列复用，见 [10-pair-rsc.md](10-pair-rsc.md)。
 
 ## quant.py 关键 API
 
@@ -68,6 +68,6 @@ checkpoint 侧若已是标准格式，不必重新量化：`import_nvfp4(codes, 
 
 ## 相关概念
 
-- [量化器：QACT/QST、行尺度 Sa/da 与 q8 公式](/concepts/08-quantization-unit.md)
-- [PAIR 列复用、RSC K-cache 与 DUP](/concepts/10-pair-rsc.md)
-- [MM 指令与四列脉动 MXU](/concepts/06-mm-and-mxu.md)
+- [量化器：QACT/QST、行尺度 Sa/da 与 q8 公式](08-quantization-unit.md)
+- [PAIR 列复用、RSC K-cache 与 DUP](10-pair-rsc.md)
+- [MM 指令与四列脉动 MXU](06-mm-and-mxu.md)

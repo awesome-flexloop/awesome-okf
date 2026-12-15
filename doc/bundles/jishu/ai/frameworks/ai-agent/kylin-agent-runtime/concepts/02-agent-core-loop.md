@@ -152,8 +152,8 @@ FailoverReason 枚举有 18 个成员，覆盖 auth、billing、rate_limit、ove
 
 ## 相关概念
 
-- [架构与模块地图](/concepts/01-architecture-module-map.md) —— 对话环在三代结构中的位置
-- [CLI 与 TUI](/concepts/03-cli-and-tui.md) —— 对话环的交互入口
-- [工具体系](/concepts/04-tool-system.md) —— 31 个工具集与 8 个终端环境
-- [模型与 Provider](/concepts/05-model-providers.md) —— 4 种传输、凭证池轮换与懒安装
-- [记忆与上下文](/concepts/07-memory-and-context.md) —— 压缩引擎、画像治理与 SessionDB
+- [架构与模块地图](01-architecture-module-map.md) —— 对话环在三代结构中的位置
+- [CLI 与 TUI](03-cli-and-tui.md) —— 对话环的交互入口
+- [工具体系](04-tool-system.md) —— 31 个工具集与 8 个终端环境
+- [模型与 Provider](05-model-providers.md) —— 4 种传输、凭证池轮换与懒安装
+- [记忆与上下文](07-memory-and-context.md) —— 压缩引擎、画像治理与 SessionDB

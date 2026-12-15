@@ -37,9 +37,9 @@ sources:
 
 | 平台 | 需要做什么 | 相关束 |
 |------|-----------|--------|
-| DeepSeek Harness | 升级到 0.2.1-rc.1 及以上（0.2.1 同步发布） | [DeepSeek Harness 2.0 桌面应用](../../ecosystems/deepseek-harness/index.md) |
-| 腾讯 CodeBuddy | 平台侧已适配，随版本更新生效 | [CodeBuddy](../../ecosystems/tencent/codebuddy/index.md) |
-| WorkBuddy | 平台侧已适配，随版本更新生效 | [WorkBuddy 官方文档](../../ecosystems/tencent/workbuddy-official-docs/index.md) |
+| DeepSeek Harness | 升级到 0.2.1-rc.1 及以上（0.2.1 同步发布） | [DeepSeek Harness 2.0 桌面应用](../../../ecosystems/deepseek-harness/index.md) |
+| 腾讯 CodeBuddy | 平台侧已适配，随版本更新生效 | [CodeBuddy](../../../ecosystems/tencent/codebuddy/index.md) |
+| WorkBuddy | 平台侧已适配，随版本更新生效 | [WorkBuddy 官方文档](../../../ecosystems/tencent/workbuddy-official-docs/index.md) |
 
 ## 2. 版本迁移：旧模型名仍可调用，但背后已是新模型
 

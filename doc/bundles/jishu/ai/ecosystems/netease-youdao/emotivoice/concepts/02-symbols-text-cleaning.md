@@ -71,17 +71,17 @@ sources:
 | 序数词 | first、second…… |
 | 普通数字 | 一般整数 |
 
-注意与中文侧的分工：中文场景的数字在更上游已由 `tn_chinese` + cn2an 转成中文数字（见 [01 中英混合前端与 g2p 管线](/concepts/01-g2p-pipeline.md)），`numbers.py` 服务的是英文读法。
+注意与中文侧的分工：中文场景的数字在更上游已由 `tn_chinese` + cn2an 转成中文数字（见 [01 中英混合前端与 g2p 管线](01-g2p-pipeline.md)），`numbers.py` 服务的是英文读法。
 
 ## 设计启示
 
 符号表、清洗器与数字规范化三者共同划定了「模型能读什么」的边界：
 
-1. **想加新语言/新标记** → 改 `symbols.py` 的拼接段与 `_silences`/`_arpabet`，并同步训练数据侧的标记约定（见 [05](/concepts/05-labels-dataset-mfa.md)）；
+1. **想加新语言/新标记** → 改 `symbols.py` 的拼接段与 `_silences`/`_arpabet`，并同步训练数据侧的标记约定（见 [05](05-labels-dataset-mfa.md)）；
 2. **英文发音错误** → 先查缩写是否被 18 条展开表覆盖、数字是否命中六组规则，再查词典（F-ev-016、F-ev-017）；
 3. **调试序列化问题** → 用 `sequence_to_text` 回显整数 id 对应的符号（F-ev-013）。
 
 ## 相关概念
 
-- [01 中英混合前端与 g2p 管线](/concepts/01-g2p-pipeline.md)
-- [04 JETS 联合训练与 HiFiGAN 声码器](/concepts/04-jets-joint-training.md)
+- [01 中英混合前端与 g2p 管线](01-g2p-pipeline.md)
+- [04 JETS 联合训练与 HiFiGAN 声码器](04-jets-joint-training.md)

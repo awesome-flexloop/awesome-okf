@@ -408,4 +408,4 @@ git add -A && git commit -m "Sync: +3 -1 =5"
 
 ---
 
-- [← 上一章：CLI 命令参考](/references/02-cli-reference.md) | [下一章：核心架构](/concepts/04-core-architecture.md) →
+- [← 上一章：CLI 命令参考](../../okf-spec/okf-kit/references/02-cli-reference.md) | [下一章：核心架构](/concepts/04-core-architecture.md) →

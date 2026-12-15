@@ -172,4 +172,4 @@ orca worktree show --worktree active --json
 
 | 上一章 | 返回目录 | 下一章 |
 |--------|---------|--------|
-| ← [04 支持的 Agent 清单](04-supported-agents.md) | [README](README.md) | [06 核心价值总结与行业趋势](06-value-and-trends.md) → |
+| ← [04 支持的 Agent 清单](04-supported-agents.md) | [README](../../../../../../../../README.md) | [06 核心价值总结与行业趋势](06-value-and-trends.md) → |

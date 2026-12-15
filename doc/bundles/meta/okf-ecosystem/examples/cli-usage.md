@@ -305,7 +305,7 @@ pip install "okf-kit[dev]"
 
 ## 相关概念
 
-- [OKF 知识包生态概览](/concepts/00-okf-overview.md)
-- [网站爬取与 Bundle 构建流水线](/concepts/02-crawl-build-pipeline.md)
-- [增量同步与安全阀门](/concepts/03-sync-incremental.md)
-- [MCP/Chat/HTTP 三模服务架构](/concepts/04-service-modes.md)
+- [OKF 知识包生态概览](../concepts/00-okf-overview.md)
+- [网站爬取与 Bundle 构建流水线](../concepts/02-crawl-build-pipeline.md)
+- [增量同步与安全阀门](../concepts/03-sync-incremental.md)
+- [MCP/Chat/HTTP 三模服务架构](../concepts/04-service-modes.md)

@@ -207,9 +207,9 @@ walk → hash → scan → prepare → graph → index → graph-corpus
 
 ## 相关概念
 
-- [00 整体架构](/concepts/00-overview.md)：autoindex 与引擎的解耦关系
-- [01 安装与快速上手](/concepts/01-getting-started.md)：数据目录与索引目录的约束
-- [03 MCP 智能体接口](/concepts/03-mcp-agent-surface.md)：`xerj_map` 读取 autoindex 目录
-- [04 检索路径与响应裁剪](/concepts/04-search-query-path.md)：`_passage` 与数据集字段
-- 事实来源：[事实清单](/references/facts.md)
-- 架构洞察：[架构洞察](/references/insights.md)
+- [00 整体架构](00-overview.md)：autoindex 与引擎的解耦关系
+- [01 安装与快速上手](01-getting-started.md)：数据目录与索引目录的约束
+- [03 MCP 智能体接口](03-mcp-agent-surface.md)：`xerj_map` 读取 autoindex 目录
+- [04 检索路径与响应裁剪](04-search-query-path.md)：`_passage` 与数据集字段
+- 事实来源：[事实清单](../references/facts.md)
+- 架构洞察：[架构洞察](../references/insights.md)

@@ -121,4 +121,4 @@ XERJ 的质量自宣附测量条件、失败案例与一键复现脚本（F-012�
 - [02 上下文成本与接口契约](02-context-cost-and-contracts.md)：上下文预算的两种控制法
 - [03 失败语义与可诊断性](03-failure-semantics-and-boundaries.md)：错误码作为契约
 - [04 成本曲线与选型](04-cost-model-and-selection.md)：成本模型与决策树
-- 事实来源：[对比事实清单](/references/facts.md)
+- 事实来源：[对比事实清单](../references/facts.md)

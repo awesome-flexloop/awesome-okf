@@ -149,8 +149,8 @@ uv run scripts/extract.py
 
 ## 相关概念
 
-- [/concepts/00-skill-anatomy.md](/concepts/00-skill-anatomy.md) —— 模式落点的物理结构
-- [/concepts/01-progressive-disclosure.md](/concepts/01-progressive-disclosure.md) —— 上下文经济学背后的预算约束
-- [/concepts/04-eval-driven-iteration.md](/concepts/04-eval-driven-iteration.md) —— 用真实执行打磨的系统化版本
-- [/concepts/07-skills-ref-reference-implementation.md](/concepts/07-skills-ref-reference-implementation.md) —— skills-ref 自身的 CLI 就是本附录设计纪律的示范
-- [/examples/01-first-skill-roll-dice.md](/examples/01-first-skill-roll-dice.md) —— 最小技能的实战创作
+- [/concepts/00-skill-anatomy.md](00-skill-anatomy.md) —— 模式落点的物理结构
+- [/concepts/01-progressive-disclosure.md](01-progressive-disclosure.md) —— 上下文经济学背后的预算约束
+- [/concepts/04-eval-driven-iteration.md](04-eval-driven-iteration.md) —— 用真实执行打磨的系统化版本
+- [/concepts/07-skills-ref-reference-implementation.md](07-skills-ref-reference-implementation.md) —— skills-ref 自身的 CLI 就是本附录设计纪律的示范
+- [/examples/01-first-skill-roll-dice.md](../examples/01-first-skill-roll-dice.md) —— 最小技能的实战创作

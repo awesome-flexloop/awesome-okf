@@ -387,4 +387,4 @@ appendWindowsPath = true
 
 ---
 
-← [上一章：核心架构与进程模型](04-architecture.md) | [返回目录](README.md) | [下一章：WSL Container API](06-wslc-api.md) →
+← [上一章：核心架构与进程模型](04-architecture.md) | [返回目录](../../../../../../README.md) | [下一章：WSL Container API](06-wslc-api.md) →

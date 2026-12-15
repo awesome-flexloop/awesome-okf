@@ -13,7 +13,7 @@ sources:
     title: "protobuf-ci 仓库 CI 动作信源"
 ---
 
-除通用构建与缓存动作外，protobuf-ci 提供两个专项动作：composer-setup 服务 PHP 依赖管理，cross-compile-protoc（交叉编译 protoc——在一种环境下构建另一种目标架构产物）服务 protoc 二进制的多架构产出。二者在 [01 篇](/concepts/01-repo-positioning-and-structure.md)的全景之内，本篇展开各自的内部机制；字段级细节见 [/references/protobuf-ci-actions.md](/references/protobuf-ci-actions.md)。
+除通用构建与缓存动作外，protobuf-ci 提供两个专项动作：composer-setup 服务 PHP 依赖管理，cross-compile-protoc（交叉编译 protoc——在一种环境下构建另一种目标架构产物）服务 protoc 二进制的多架构产出。二者在 [01 篇](01-repo-positioning-and-structure.md)的全景之内，本篇展开各自的内部机制；字段级细节见 [/references/protobuf-ci-actions.md](../references/protobuf-ci-actions.md)。
 
 ## composer-setup：PHP 依赖缓存
 
@@ -25,7 +25,7 @@ inputs：cache-prefix（required: true）、directory（"The directory containin
 composer-${{ runner.os }}-${{ inputs.cache-prefix }}-${{ hashFiles(format('{0}/composer.json', inputs.directory)) }}
 ```
 
-（restore-keys 两级回退。）pull_request_target 事件则改用 actions/cache/restore——注释原句 "will never upload a new cache (untrusted path)"：不可信路径永不写缓存，与 bazel 远程缓存（[02 篇](/concepts/02-bazel-build-actions.md)）的 fork PR 禁写策略一脉相承。无论哪种事件，都设置 `COMPOSER_HOME=${{ github.workspace }}/composer-cache`，把 composer 主目录（含其缓存）固定到工作区内以便被捕获。
+（restore-keys 两级回退。）pull_request_target 事件则改用 actions/cache/restore——注释原句 "will never upload a new cache (untrusted path)"：不可信路径永不写缓存，与 bazel 远程缓存（[02 篇](02-bazel-build-actions.md)）的 fork PR 禁写策略一脉相承。无论哪种事件，都设置 `COMPOSER_HOME=${{ github.workspace }}/composer-cache`，把 composer 主目录（含其缓存）固定到工作区内以便被捕获。
 
 执行步骤为 `composer install --ignore-platform-reqs --working-dir=${{ inputs.directory }}`（注释说明 php-actions/composer 在非 Linux 平台不可用，引用 php-actions/composer#95，故改为直接调用 composer）。随后执行权限修复：
 
@@ -57,5 +57,5 @@ mv protoc_static $PROTOC
 
 ## 相关概念
 
-- [/concepts/01-repo-positioning-and-structure.md](/concepts/01-repo-positioning-and-structure.md) — 仓库定位与结构：可复用 CI 动作集合
-- [/concepts/02-bazel-build-actions.md](/concepts/02-bazel-build-actions.md) — bazel 与 bazel-docker 构建动作及远程缓存
+- [/concepts/01-repo-positioning-and-structure.md](01-repo-positioning-and-structure.md) — 仓库定位与结构：可复用 CI 动作集合
+- [/concepts/02-bazel-build-actions.md](02-bazel-build-actions.md) — bazel 与 bazel-docker 构建动作及远程缓存

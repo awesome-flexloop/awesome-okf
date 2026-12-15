@@ -100,4 +100,4 @@ Style 描述「样式值」本身（颜色 + 效果位掩码），**不包含位
 - Style 如何通过 Span 绑定到文本区间：[/concepts/02-rich-text-and-markup.md](02-rich-text-and-markup.md)
 - Console 用 StyleStack 组装输出样式：[/concepts/01-rich-console-and-protocol.md](01-rich-console-and-protocol.md)
 - 高亮器如何结合样式类前缀生成区间：[/concepts/04-rich-highlighters.md](04-rich-highlighters.md)
-- 信源登记：[/references/rich.md](/references/rich.md)
+- 信源登记：[/references/rich.md](../references/rich.md)

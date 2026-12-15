@@ -51,7 +51,7 @@ sources:
 
 ## 五、三层区分的价值
 
-把三层分开读，直接决定「读庄子」的方法论（详见 [架构洞察](/insights.md) 洞察 1 与 [庄子通读计划](/examples/03-reading-plan.md)）：
+把三层分开读，直接决定「读庄子」的方法论（详见 [架构洞察](../insights.md) 洞察 1 与 [庄子通读计划](../examples/03-reading-plan.md)）：
 
 1. **想读庄子本人** → 以内篇七篇为核心（[内篇七篇全文](03-neipian-full-text.md)）。
 2. **想读庄学后学** → 读外杂篇名篇（[外篇与杂篇概述](04-waipian-and-zapian.md)）。

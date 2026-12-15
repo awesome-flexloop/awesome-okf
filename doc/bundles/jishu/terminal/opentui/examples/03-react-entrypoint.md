@@ -58,6 +58,6 @@ try {
 
 ## 相关概念
 
-- [React binding 与 reconciler](/concepts/06-react-binding.md)
-- [生命周期与资源所有权](/concepts/05-lifecycle-and-resource-ownership.md)
-- [Core renderer 与 renderables](/concepts/02-core-renderer-and-renderables.md)
+- [React binding 与 reconciler](../concepts/06-react-binding.md)
+- [生命周期与资源所有权](../concepts/05-lifecycle-and-resource-ownership.md)
+- [Core renderer 与 renderables](../concepts/02-core-renderer-and-renderables.md)

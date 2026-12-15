@@ -60,7 +60,7 @@ rustc_codegen_ssa/src/lib.rs 同时定义了骨架层的数据结构：`ModuleCo
 | Cranelift | rustc_codegen_cranelift | `crate-type = ["dylib"]`，version = "0.1.0"，edition = "2024"；依赖 cranelift-codegen/frontend/module/native/jit/object 均 0.134.0 | 快速编译的备选后端；**被根 workspace exclude**（自带独立构建域） |
 | GCC | rustc_codegen_gcc | `crate-type = ["dylib"]`，version = "0.1.0"；依赖 `gccjit = { version = "3.3.0", features = ["dlopen"] }`；features `master = ["gccjit/master"]`、`default = ["master"]` | 借助 libgccjit 的后端；同样被根 workspace exclude |
 
-两个备选后端都被根 workspace 显式 exclude（见[仓库导航](/concepts/00-intro-repo-navigation.md)），以独立方式构建——这是"79 crate 联邦"之外的两块飞地。
+两个备选后端都被根 workspace 显式 exclude（见[仓库导航](00-intro-repo-navigation.md)），以独立方式构建——这是"79 crate 联邦"之外的两块飞地。
 
 ## 端到端链条
 
@@ -78,11 +78,11 @@ rustc_codegen_ssa（后端无关骨架）
 目标代码 + 链接（rustc_interface/src/queries.rs 的 Linker/codegen_and_build_linker/link）
 ```
 
-回看[流水线总览](/concepts/02-compiler-pipeline-overview.md)中 queries.rs 的 `codegen_and_build_linker` 与 `link`：代码生成与链接正是从 MIR 优化结束后接管的最后两棒。
+回看[流水线总览](02-compiler-pipeline-overview.md)中 queries.rs 的 `codegen_and_build_linker` 与 `link`：代码生成与链接正是从 MIR 优化结束后接管的最后两棒。
 
 ## 相关概念
 
-- [MIR 与借用检查](/concepts/06-mir-borrow-checking.md) — 优化 pass 的输入：MIR 数据结构与借用检查
-- [编译器流水线总览](/concepts/02-compiler-pipeline-overview.md) — 代码生成在驱动骨架中的终点位置
-- [rustdoc 与工具链](/concepts/10-rustdoc-toolchain.md) — Miri：直接解释执行 MIR 的另一条路
-- [rustc 编译器信源登记](/references/rustc-source-map.md) — 后端与 monomorphize 的关键坐标速查
+- [MIR 与借用检查](06-mir-borrow-checking.md) — 优化 pass 的输入：MIR 数据结构与借用检查
+- [编译器流水线总览](02-compiler-pipeline-overview.md) — 代码生成在驱动骨架中的终点位置
+- [rustdoc 与工具链](10-rustdoc-toolchain.md) — Miri：直接解释执行 MIR 的另一条路
+- [rustc 编译器信源登记](../references/rustc-source-map.md) — 后端与 monomorphize 的关键坐标速查

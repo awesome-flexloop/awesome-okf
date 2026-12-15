@@ -13,7 +13,7 @@ generated: { by: process:learning-to-okf-migration, at: 2026-09-02 }
 除了提示框之外，MyST 还提供了丰富的 UI 交互组件，让技术文档具备类似网页应用的交互体验。本章介绍三种最常用的组件：卡片（Card）、下拉/折叠面板（Dropdown）和标签页（Tab/TabSet）。
 
 :::{note}
-本章配套示例文件：[examples/ui-components-demo.md](examples/ui-components-demo.md)。
+本章配套示例文件：[examples/ui-components-demo.md](../examples/ui-components-demo.md)。
 :::
 
 ## 9.1 卡片（Card）组件
@@ -272,4 +272,4 @@ Sphinx 的 sphinx-design 部分选项名称可能与 mystmd 略有差异，跨�
 
 ## 导航
 
-[« 上一章：提示框](08-components-admonitions.md) | [返回目录](README.md) | [下一章：图片与表格 »](10-components-figures.md)
+[« 上一章：提示框](08-components-admonitions.md) | [返回目录](../../../../../../../README.md) | [下一章：图片与表格 »](10-components-figures.md)

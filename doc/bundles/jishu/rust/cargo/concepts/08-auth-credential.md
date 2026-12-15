@@ -23,7 +23,7 @@ credential/README.md 的原文定义（F-cargo-124）：
 子系统分两端：
 
 - **协议端**：`credential/cargo-credential`（辅助编写 credential 进程的通用库）+ `src/util/credential/`（cargo 主进程内置的 provider，含 token/paseto/process 适配）
-- **实现端**：`credential/` 下 5 个平台 crate（1password、libsecret、macos-keychain、wincred，见[crate 家族](/concepts/01-crate-organization-cli-dispatch.md)）
+- **实现端**：`credential/` 下 5 个平台 crate（1password、libsecret、macos-keychain、wincred，见[crate 家族](01-crate-organization-cli-dispatch.md)）
 
 ## Credential trait：进程协议的入口（F-cargo-125）
 
@@ -123,7 +123,7 @@ Secret<String> 进入请求（crates-io / RegistrySource）
 
 ## 相关概念
 
-- [GlobalContext 配置系统](/concepts/03-global-context-config.md) — credential_cache 与 credential-alias 配置键
-- [Sources 与 registry](/concepts/05-sources-registry.md) — 凭据的消费者
-- [Crate 组织与 CLI 分发](/concepts/01-crate-organization-cli-dispatch.md) — 5 个 credential crate 的家族坐标
-- [cargo 源码信源登记](/references/cargo-source-map.md) — credential/ 目录与 doc/book 的 credential-provider-protocol 文档坐标
+- [GlobalContext 配置系统](03-global-context-config.md) — credential_cache 与 credential-alias 配置键
+- [Sources 与 registry](05-sources-registry.md) — 凭据的消费者
+- [Crate 组织与 CLI 分发](01-crate-organization-cli-dispatch.md) — 5 个 credential crate 的家族坐标
+- [cargo 源码信源登记](../references/cargo-source-map.md) — credential/ 目录与 doc/book 的 credential-provider-protocol 文档坐标

@@ -173,4 +173,4 @@ client.volumes.import_archive("pgdata", path="v.tar")  # 或读文件字节
 - [03 - 容器生命周期与状态机](03-containers.md)：容器入组（`pod=` 参数）与容器自身的状态流转
 - [07 - Secret / Manifest / Registry：密钥与多架构分发](07-secrets-manifests-registry.md)：另外两个"小契约"资源
 - [10 - 传输与配置深化](10-transport-deep-dive.md)：上述端点如何拼上 libpod/兼容双前缀
-- [信源登记：vendor 全量源码地图](/references/source-code-map.md)：端点差异速查表与文件行号
+- [信源登记：vendor 全量源码地图](../references/source-code-map.md)：端点差异速查表与文件行号

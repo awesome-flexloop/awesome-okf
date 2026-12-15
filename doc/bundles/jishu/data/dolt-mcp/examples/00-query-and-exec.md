@@ -15,7 +15,7 @@ sources:
 
 # query 与 exec：读/写双通道调用实操
 
-> 本文基于源码工具注册与官方集成测试（[F-113、F-114、F-150~F-156](/references/source.md)）演示 `query`/`exec` 的标准调用方式。测试基建以 people 表为样例（seed：tim/brian/aaron 三行，F-154）。
+> 本文基于源码工具注册与官方集成测试（[F-113、F-114、F-150~F-156](../references/source.md)）演示 `query`/`exec` 的标准调用方式。测试基建以 people 表为样例（seed：tim/brian/aaron 三行，F-154）。
 
 ## 前置：理解三个必填参数
 
@@ -108,7 +108,7 @@ dolt-mcp 依赖 mcp-go 的 TextContent 返回，`CallToolResult.IsError=true` �
 
 ## 相关概念
 
-* [工具全景](/concepts/03-tools-overview.md)
-* [SQL 安全机制](/concepts/04-sql-safety.md)
-* [架构分层](/concepts/01-architecture.md)
+* [工具全景](../concepts/03-tools-overview.md)
+* [SQL 安全机制](../concepts/04-sql-safety.md)
+* [架构分层](../concepts/01-architecture.md)
 * 下一个实操见 [examples/01-branch-commit-merge-workflow.md](01-branch-commit-merge-workflow.md)

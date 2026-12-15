@@ -362,8 +362,8 @@ Arith 子系统在 TVM 编译器中有广泛应用：
 
 ## 相关概念
 
-- [SBlock 声明式调度](/concepts/07-sblock-schedule.md)
-- [调度原语](/concepts/08-schedule-primitives.md)
-- [Buffer/Var/IterVar 核心类型](/concepts/06-buffer-var-itervar.md)
-- [TIRx 中间表示](/concepts/05-tirx-ir.md)
-- [MetaSchedule 自动调度](/concepts/09-meta-schedule.md)
+- [SBlock 声明式调度](07-sblock-schedule.md)
+- [调度原语](08-schedule-primitives.md)
+- [Buffer/Var/IterVar 核心类型](06-buffer-var-itervar.md)
+- [TIRx 中间表示](05-tirx-ir.md)
+- [MetaSchedule 自动调度](09-meta-schedule.md)

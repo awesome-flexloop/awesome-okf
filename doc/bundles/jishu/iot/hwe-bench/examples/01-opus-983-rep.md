@@ -27,7 +27,7 @@ sources:
 
 ## 口径：46 iters = 45 个候选 + 1 次 baseline retest
 
-预注册规模为 N=15 轮 × K=3 槽 = 45 个候选/rep，另加每 rep 开头一次基线 retest，故 per-rep 明细每行都是 46 iters（F-080/F-081/F-112）。起点 282.8 是**冻结基准夹具核** bench-fixture-v1 的 retest 口径（基线 282.82，F-095），不要与 v1 历史开发运行的 L1 哨兵 301.04（fmax 135.21、lut4 9880，F-098）混用：前者是所有 bench 配置共同的起跑线，后者是 2026-04-28 那次 73 假设开发运行的一次性记录。两个基线的区别见 [/concepts/10-baseline-cpu.md](/concepts/10-baseline-cpu.md)。
+预注册规模为 N=15 轮 × K=3 槽 = 45 个候选/rep，另加每 rep 开头一次基线 retest，故 per-rep 明细每行都是 46 iters（F-080/F-081/F-112）。起点 282.8 是**冻结基准夹具核** bench-fixture-v1 的 retest 口径（基线 282.82，F-095），不要与 v1 历史开发运行的 L1 哨兵 301.04（fmax 135.21、lut4 9880，F-098）混用：前者是所有 bench 配置共同的起跑线，后者是 2026-04-28 那次 73 假设开发运行的一次性记录。两个基线的区别见 [/concepts/10-baseline-cpu.md](../concepts/10-baseline-cpu.md)。
 
 ## 主榜行与 per-rep 行（逐字摘引）
 
@@ -68,7 +68,7 @@ sources:
 - R14 Late branch unit (v2 form): verify load-dependent BRANCHes in MEM — 983.2 (+9.9%)
 ```
 
-（上列省略 R4 +4.7% 一行；LUT4/Fmax 列见原文。）三点读法：① 九个胜场里两个大跳（R7、R10）与除法器/寄存器堆时序相关，R1 第一条就是冷除法器——与 v1 运行 r6s0 的故事同构（见 [/examples/00-cold-div-reincarnation.md](/examples/00-cold-div-reincarnation.md)，F-120 还指出这是大多数 agent 的第一手）；② 接受轮次跳过 R2/R6/R8/R15，恰是三槽全 broken 的轮次，增益与破碎率在时间上交错；③ R3/R9 的 stall-only 结构在作者审计中被标为 fitness 契约缺口（计时网表把 ready 常量化导致停顿逻辑被折叠出去），分数带 caveat（F-079，[/concepts/16-harness-reliability.md](/concepts/16-harness-reliability.md)）。
+（上列省略 R4 +4.7% 一行；LUT4/Fmax 列见原文。）三点读法：① 九个胜场里两个大跳（R7、R10）与除法器/寄存器堆时序相关，R1 第一条就是冷除法器——与 v1 运行 r6s0 的故事同构（见 [/examples/00-cold-div-reincarnation.md](00-cold-div-reincarnation.md)，F-120 还指出这是大多数 agent 的第一手）；② 接受轮次跳过 R2/R6/R8/R15，恰是三槽全 broken 的轮次，增益与破碎率在时间上交错；③ R3/R9 的 stall-only 结构在作者审计中被标为 fitness 契约缺口（计时网表把 ready 常量化导致停顿逻辑被折叠出去），分数带 caveat（F-079，[/concepts/16-harness-reliability.md](../concepts/16-harness-reliability.md)）。
 
 ## 成本与遥测：$123.62 是估价，$0.00 不是零支出
 
@@ -86,11 +86,11 @@ sources:
 | `claude-opus-5_5_xhigh` | 1 | 1/1 | +700.42 | +700.42 | — | — |
 ```
 
-作者自己在 README 与日记中两次声明：这是 "a fact about this run, not evidence that this configuration is better than another"（[README L9](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/bench/claude-opus-5_5_xhigh/README.md#L9)）。因此 983.2 是记录本上的最高分事实，不是排名结论；与 3-rep 模型的均值不可直接比名次。另需注意该 rep 的得分在 V2 更换厂商 timer、holdout 五程序后与 V2 数字严禁互比（K-1，见 [/concepts/15-v2-holdout.md](/concepts/15-v2-holdout.md)）。
+作者自己在 README 与日记中两次声明：这是 "a fact about this run, not evidence that this configuration is better than another"（[README L9](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/bench/claude-opus-5_5_xhigh/README.md#L9)）。因此 983.2 是记录本上的最高分事实，不是排名结论；与 3-rep 模型的均值不可直接比名次。另需注意该 rep 的得分在 V2 更换厂商 timer、holdout 五程序后与 V2 数字严禁互比（K-1，见 [/concepts/15-v2-holdout.md](../concepts/15-v2-holdout.md)）。
 
 ## 这是 bench rep，不是 v1 进化史
 
-容易混淆的两条实验线：v1 的 73 假设运行是**开发运行**——单一连续搜索，9h51m，301.04→577.76，9 个真胜场，产物是 v1 冠军核（F-003/F-106，见 [/concepts/11-v1-evolution.md](/concepts/11-v1-evolution.md)）；本示例的 rep 是**基准运行**——从冻结夹具核出发、N=15/K=3 预注册、成本门限与同种子复现条件全部锁死（F-080，见 [/concepts/13-v1-bench-methodology.md](/concepts/13-v1-bench-methodology.md)）。两者都出现了「冷除法器」开头，但那是趋同演化，不是同一次运行。
+容易混淆的两条实验线：v1 的 73 假设运行是**开发运行**——单一连续搜索，9h51m，301.04→577.76，9 个真胜场，产物是 v1 冠军核（F-003/F-106，见 [/concepts/11-v1-evolution.md](../concepts/11-v1-evolution.md)）；本示例的 rep 是**基准运行**——从冻结夹具核出发、N=15/K=3 预注册、成本门限与同种子复现条件全部锁死（F-080，见 [/concepts/13-v1-bench-methodology.md](../concepts/13-v1-bench-methodology.md)）。两者都出现了「冷除法器」开头，但那是趋同演化，不是同一次运行。
 
 ## 教训：算力、费用、接受率是三件独立的事
 
@@ -101,11 +101,11 @@ sources:
 
 ## 相关概念与示例
 
-- [/concepts/13-v1-bench-methodology.md](/concepts/13-v1-bench-methodology.md)：15×3 预注册、$200 成本门限与 per-rep 口径
-- [/concepts/14-v1-leaderboard.md](/concepts/14-v1-leaderboard.md)：16 模型主榜、失败模式谱与两个对照
-- [/concepts/11-v1-evolution.md](/concepts/11-v1-evolution.md)：别与开发运行的 9 胜场进化史混用
-- [/concepts/15-v2-holdout.md](/concepts/15-v2-holdout.md)：n=1 之后，6-runs 与 V1/V2 不可比裁决
-- [/concepts/16-harness-reliability.md](/concepts/16-harness-reliability.md)：telemetry 重建、OAuth 口径与故障方向
-- [/examples/00-cold-div-reincarnation.md](/examples/00-cold-div-reincarnation.md)：胜场链 R1 冷除法器的开发运行版本——同一想法如何在 cosim 失败两小时后重生为 +15.7%
-- [/examples/02-failure-gallery.md](/examples/02-failure-gallery.md)：22% pass-rate 的另一面——v1 与 bench 的真实失败按拦截点分组陈列，含 135 次零接受对照
-- [/examples/index.md](/examples/index.md)：HWE Bench 束示例索引与三篇的阅读路径
+- [/concepts/13-v1-bench-methodology.md](../concepts/13-v1-bench-methodology.md)：15×3 预注册、$200 成本门限与 per-rep 口径
+- [/concepts/14-v1-leaderboard.md](../concepts/14-v1-leaderboard.md)：16 模型主榜、失败模式谱与两个对照
+- [/concepts/11-v1-evolution.md](../concepts/11-v1-evolution.md)：别与开发运行的 9 胜场进化史混用
+- [/concepts/15-v2-holdout.md](../concepts/15-v2-holdout.md)：n=1 之后，6-runs 与 V1/V2 不可比裁决
+- [/concepts/16-harness-reliability.md](../concepts/16-harness-reliability.md)：telemetry 重建、OAuth 口径与故障方向
+- [/examples/00-cold-div-reincarnation.md](00-cold-div-reincarnation.md)：胜场链 R1 冷除法器的开发运行版本——同一想法如何在 cosim 失败两小时后重生为 +15.7%
+- [/examples/02-failure-gallery.md](02-failure-gallery.md)：22% pass-rate 的另一面——v1 与 bench 的真实失败按拦截点分组陈列，含 135 次零接受对照
+- [/examples/index.md](index.md)：HWE Bench 束示例索引与三篇的阅读路径

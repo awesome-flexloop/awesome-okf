@@ -68,7 +68,7 @@ result = bits(p) + (i << 23)   # 指数字段加 i
 
 ## 修复史：文档为什么保留「曾经错在哪」
 
-契约文档不回避失败案例，两处修复史直接钉住曾经出错的输入（也是 [F-101](/references/facts.md) 所说「修复配反例」文化的一部分）：
+契约文档不回避失败案例，两处修复史直接钉住曾经出错的输入（也是 [F-101](../references/facts.md) 所说「修复配反例」文化的一部分）：
 
 - **exp2 的 Taylor 系数**：早期用 `ln2^k/k!` 展开，在 `f = 1` 附近偏差高达 **13 ulp**；改用相对误差 minimax 并在 fp32 空间搜索后落到 1.26/1.61 ulp（[isa.md L91-L92](https://github.com/FeSens/openTPU/blob/ffe997e9a8b8607b07b3d1bb3c1132db0faf044e/docs/isa.md#L91-L92)）。
 - **recip(1) 曾为 0.99999994**：没有 FMA 时，纯 Newton 步 `y*(2-a*y)` 的驻点比 `1/a` 恰好低约 1 ulp，`a=1` 暴露为 `recip(1) = 0.99999994`。校正步 `y*e + y`（`e = 1 - a*y`）把驻点抬回 `1/a`（[isa.md L99-L100](https://github.com/FeSens/openTPU/blob/ffe997e9a8b8607b07b3d1bb3c1132db0faf044e/docs/isa.md#L99-L100)）。rsqrt 的校正步同构。
@@ -85,6 +85,6 @@ tests/test_fp.py 在全 fp32 网格与指数采样上核 ulp 与精确点，test
 
 ## 相关概念
 
-- [fp32 数值契约（上）：RNE+FTZ 与零/NaN 规则](/concepts/04-fp32-contract.md)
-- [VOP 向量指令：20 个功能码与 VPU](/concepts/07-vop-vpu.md)
-- [事实登记表 F-001~F-123](/references/facts.md)
+- [fp32 数值契约（上）：RNE+FTZ 与零/NaN 规则](04-fp32-contract.md)
+- [VOP 向量指令：20 个功能码与 VPU](07-vop-vpu.md)
+- [事实登记表 F-001~F-123](../references/facts.md)

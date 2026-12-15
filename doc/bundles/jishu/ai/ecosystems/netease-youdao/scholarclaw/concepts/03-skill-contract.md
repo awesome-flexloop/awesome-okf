@@ -18,7 +18,7 @@ sources:
 
 # SKILL.md 技能契约与调用时序
 
-`SKILL.md`（frontmatter：`name: scholarclaw`、`version: 1.4.1`、`official: false`）（F-sc-043）承担的不是 README 式说明，而是**面向 LLM 的运行时契约**：任何遵循该文档的 LLM 客户端都能正确驱动远端服务，无需 SDK。理解这一点是正确集成 ScholarClaw 的前提（参见 [/concepts/00-overview.md](/concepts/00-overview.md)）。
+`SKILL.md`（frontmatter：`name: scholarclaw`、`version: 1.4.1`、`official: false`）（F-sc-043）承担的不是 README 式说明，而是**面向 LLM 的运行时契约**：任何遵循该文档的 LLM 客户端都能正确驱动远端服务，无需 SDK。理解这一点是正确集成 ScholarClaw 的前提（参见 [/concepts/00-overview.md](00-overview.md)）。
 
 ## 五重契约
 
@@ -36,7 +36,7 @@ SSE 流中仅提取 `final_response` 与 `response_chunk` 两类事件；`sessio
 
 ### 4. 博客异步三步法
 
-博客生成按「提交 → 轮询任务状态 → 获取结果」三步执行（F-sc-047），对应 TS 侧 `submitBlog()` → `getBlogTask()` → `getBlogResult()` 三个路由（F-sc-015、F-sc-016），shell 侧 `blog_submit.sh` → `blog_status.sh` → `blog_result.sh` 三个脚本（F-sc-035、F-sc-036）。SKILL.md 约定**轮询间隔 10–15 秒、最多轮询 40 次**（最坏约 10 分钟）。分步演练见 [/examples/blog-three-step-pipeline.md](/examples/blog-three-step-pipeline.md)。
+博客生成按「提交 → 轮询任务状态 → 获取结果」三步执行（F-sc-047），对应 TS 侧 `submitBlog()` → `getBlogTask()` → `getBlogResult()` 三个路由（F-sc-015、F-sc-016），shell 侧 `blog_submit.sh` → `blog_status.sh` → `blog_result.sh` 三个脚本（F-sc-035、F-sc-036）。SKILL.md 约定**轮询间隔 10–15 秒、最多轮询 40 次**（最坏约 10 分钟）。分步演练见 [/examples/blog-three-step-pipeline.md](../examples/blog-three-step-pipeline.md)。
 
 ### 5. 重试退避策略
 
@@ -57,8 +57,8 @@ HTTP 503/504 按 2s、4s、8s 指数退避重试，最多 3 次；HTTP 400/404 �
 
 ## 相关概念
 
-- [/concepts/00-overview.md](/concepts/00-overview.md)
-- [/concepts/02-shell-toolchain.md](/concepts/02-shell-toolchain.md)
-- [/concepts/04-evolution-inconsistency.md](/concepts/04-evolution-inconsistency.md)
-- [/examples/blog-three-step-pipeline.md](/examples/blog-three-step-pipeline.md)
-- [/examples/scholar-search-walkthrough.md](/examples/scholar-search-walkthrough.md)
+- [/concepts/00-overview.md](00-overview.md)
+- [/concepts/02-shell-toolchain.md](02-shell-toolchain.md)
+- [/concepts/04-evolution-inconsistency.md](04-evolution-inconsistency.md)
+- [/examples/blog-three-step-pipeline.md](../examples/blog-three-step-pipeline.md)
+- [/examples/scholar-search-walkthrough.md](../examples/scholar-search-walkthrough.md)

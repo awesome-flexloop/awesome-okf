@@ -44,7 +44,7 @@ v4.17.2 的 `platform/src/components/index.ts` 导出 `aws`、`cloudflare`、`ve
 
 ## 相关概念
 
-- [SST 应用模型与阅读边界](/concepts/00-application-model.md)
-- [运行时、RPC 与平台程序](/concepts/04-runtime-server-architecture.md)
-- [资源链接与 SDK 数据边界](/concepts/05-resource-linking.md)
-- [最小应用与组件示例](/examples/01-minimal-component-app.md)
+- [SST 应用模型与阅读边界](00-application-model.md)
+- [运行时、RPC 与平台程序](04-runtime-server-architecture.md)
+- [资源链接与 SDK 数据边界](05-resource-linking.md)
+- [最小应用与组件示例](../examples/01-minimal-component-app.md)

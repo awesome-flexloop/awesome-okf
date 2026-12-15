@@ -43,7 +43,7 @@ stale_after: 2027-09-02
 
 通则：拍点在每拍轨迹的尽头；整条轨迹在身前一个竖直平面内完成，不前后捅；慢速时放大轨迹、快速时收小轨迹，但图形与方向次序不变。初学者先单手把 2 拍走稳，再进 3 拍、4 拍。
 
-![指挥手势拍点轨迹示意（2/3/4 拍手部轨迹线条）](/_static/bundles/yishu/vocal/gesture-vocal-pedagogy/images/conducting-patterns.jpg)
+![指挥手势拍点轨迹示意（2/3/4 拍手部轨迹线条）](../../../../../_static/bundles/yishu/vocal/gesture-vocal-pedagogy/images/conducting-patterns.jpg)
 
 > 图为轨迹氛围示意；拍点方向与次序以本节文字描述为准（2 拍下—上、3 拍下—外—上、4 拍下—里—外—上，第 1 拍均为向下强拍）。
 

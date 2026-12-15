@@ -22,7 +22,7 @@ sources:
     title: kywc 源码信源登记与固定快照
 ---
 
-> **本篇在数据流中的位置**：XWayland 是横在 legacy X11 应用与 [09 view 体系](/concepts/09-view-workspace.md)之间的适配层——它在进程外拉起一个真正的 X server，又在进程内扮演它的窗口管理器（xwm），把 X11 窗口翻译成 kywc view。本篇对应 src/xwayland/ 的 15 个 `.c`（顶层 11 个 + selection/ 子目录 4 个，F-R3-004、F-R3-008）。
+> **本篇在数据流中的位置**：XWayland 是横在 legacy X11 应用与 [09 view 体系](09-view-workspace.md)之间的适配层——它在进程外拉起一个真正的 X server，又在进程内扮演它的窗口管理器（xwm），把 X11 窗口翻译成 kywc view。本篇对应 src/xwayland/ 的 15 个 `.c`（顶层 11 个 + selection/ 子目录 4 个，F-R3-004、F-R3-008）。
 
 ## 两道开关：构建期 HAVE_XWAYLAND 与运行时 -Dnoxwayland
 
@@ -62,7 +62,7 @@ xwm 不依赖外部 EWMH 库，自管一张约 90 项的 atom_map（F-R3-144，x
 
 - **WM 基础**：WM_S0、WM_PROTOCOLS、WM_STATE、WM_DELETE_WINDOW、WM_TAKE_FOCUS、WM_HINTS、WM_NORMAL_HINTS、_MOTIF_WM_HINTS；
 - **EWMH 通告**：_NET_SUPPORTED、_NET_SUPPORTING_WM_CHECK、_NET_CLIENT_LIST(_STACKING)、_NET_WORKAREA、_NET_ACTIVE_WINDOW、_NET_SHOWING_DESKTOP；
-- **窗口类型**：_NET_WM_WINDOW_TYPE_DESKTOP/DOCK/.../NOTIFICATION/NORMAL，以及 UKUI 私有的 _UKUI_NET_WM_WINDOW_TYPE_SYSTEMWINDOW/INPUTPANEL/LOGOUT/SCREENLOCK/WATERMARK（xwm.c:2726-2731）——这些类型是 X11 窗口映射到 kywc view 17 种角色（[09](/concepts/09-view-workspace.md)）的依据；
+- **窗口类型**：_NET_WM_WINDOW_TYPE_DESKTOP/DOCK/.../NOTIFICATION/NORMAL，以及 UKUI 私有的 _UKUI_NET_WM_WINDOW_TYPE_SYSTEMWINDOW/INPUTPANEL/LOGOUT/SCREENLOCK/WATERMARK（xwm.c:2726-2731）——这些类型是 X11 窗口映射到 kywc view 17 种角色（[09](09-view-workspace.md)）的依据；
 - **选择与 Xdnd**：CLIPBOARD、PRIMARY、TARGETS、INCR、UTF8_STRING、XdndSelection、XdndAware/Status/Position/Enter/Leave/Drop/Finished 等全套；
 - **sync**：_NET_WM_SYNC_REQUEST/_COUNTER、_XWAYLAND_ALLOW_COMMITS。
 
@@ -128,7 +128,7 @@ xwm 与 seat 的关系在运行时可变：seat 切换时经 xwm_update_seat →
 
 ## 与原生 Wayland view 路径的对照
 
-| 维度 | 原生 xdg view（[09](/concepts/09-view-workspace.md)） | XWayland view |
+| 维度 | 原生 xdg view（[09](09-view-workspace.md)） | XWayland view |
 |---|---|---|
 | 表面来源 | xdg_surface map 信号（xdg_shell.c:537-584） | X11 map_request/map_notify，经 rootless 重定向为 wlr_surface + xwayland_shell 关联 |
 | 协议 | xdg-shell（wlroots 跟踪器） | X11 协议 + xcb；xwayland_shell_v1 仅对 X server client 可见 |
@@ -147,8 +147,8 @@ xwm 与 seat 的关系在运行时可变：seat 切换时经 xwm_update_seat →
 
 ## 相关概念
 
-- [09 视图与工作区](/concepts/09-view-workspace.md)
-- [08 输入系统](/concepts/08-input.md)
-- [12 协议全景：34 个 XML 与编译期裁剪](/concepts/12-protocols.md)
-- [01 构建与运行](/concepts/01-build-run.md)
-- [14 安全模型与 xdg-desktop-portal-wlcom](/concepts/14-security-portal.md)
+- [09 视图与工作区](09-view-workspace.md)
+- [08 输入系统](08-input.md)
+- [12 协议全景：34 个 XML 与编译期裁剪](12-protocols.md)
+- [01 构建与运行](01-build-run.md)
+- [14 安全模型与 xdg-desktop-portal-wlcom](14-security-portal.md)

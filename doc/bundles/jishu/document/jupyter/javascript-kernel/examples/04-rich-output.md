@@ -320,5 +320,5 @@ try {
 ## 相关文档
 
 - [07-富媒体输出系统](../concepts/07-display-system.md) — display() 和 MIME 类型详解
-- [03-执行模型](../concepts/03-execution-model.md#mime-富输出-getmimebundle) — getMimeBundle 类型处理规则
+- [03-执行模型](../concepts/03-execution-model.md#mime) — getMimeBundle 类型处理规则
 - [03-使用 Widgets](03-using-widgets.md) — Output widget 输出

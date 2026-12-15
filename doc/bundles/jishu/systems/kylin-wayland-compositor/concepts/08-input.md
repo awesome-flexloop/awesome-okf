@@ -19,7 +19,7 @@ sources:
     title: kywc 源码信源登记与固定快照
 ---
 
-> **本篇在数据流中的位置**：[04 后端层](/concepts/04-backends.md)结尾交代了 libinput 独立线程的边界，本篇从事件跨进主循环开始，经 seat 聚合、键盘/指针/触摸分发、绑定匹配，最终调用 [09 视图与工作区](/concepts/09-view-workspace.md) 的 window_action/workspace 功能。命中测试发生在 [06 场景图](/concepts/06-scene-graph.md) 的树上；X11 客户端的输入桥接在 [13 XWayland](/concepts/13-xwayland.md)。
+> **本篇在数据流中的位置**：[04 后端层](04-backends.md)结尾交代了 libinput 独立线程的边界，本篇从事件跨进主循环开始，经 seat 聚合、键盘/指针/触摸分发、绑定匹配，最终调用 [09 视图与工作区](09-view-workspace.md) 的 window_action/workspace 功能。命中测试发生在 [06 场景图](06-scene-graph.md) 的树上；X11 客户端的输入桥接在 [13 XWayland](13-xwayland.md)。
 
 ## libinput 线程到主循环：SPSC 队列与 eventfd
 
@@ -140,20 +140,20 @@ seat 还提供一套合成事件注入 API（src/input/seat.c:443-482，F-R3-031
 
 server start/active 时 seat 会同步键盘并补发锁定键（seat.c:21-51，F-R3-030）：无硬件键盘时先用空 rules 编译一份 keymap set 上去，再补发 KEY_CAPSLOCK/KEY_NUMLOCK/KEY_SCROLLLOCK——这保证无键盘开机（如 kiosk）时虚拟键盘/IME 仍有有效 xkb 状态。
 
-所有输入事件在分发前先过 `input_event_filter`（input.c:1003-1026，F-R3-032）：过滤器先通知 idle_manager_notify_activity（空闲计时），再调用可安装的 event_filter_func_t（由 input_manager_set_event_filter 设置，EIS 输入过滤就挂这里，见 [04 后端层](/concepts/04-backends.md)）。封装的 struct input_event 含 seat/input/type/event，type 取 include/input/input.h:19-56 那套 100 分段编号——即 D-R3-02 提示的第二套同名枚举。
+所有输入事件在分发前先过 `input_event_filter`（input.c:1003-1026，F-R3-032）：过滤器先通知 idle_manager_notify_activity（空闲计时），再调用可安装的 event_filter_func_t（由 input_manager_set_event_filter 设置，EIS 输入过滤就挂这里，见 [04 后端层](04-backends.md)）。封装的 struct input_event 含 seat/input/type/event，type 取 include/input/input.h:19-56 那套 100 分段编号——即 D-R3-02 提示的第二套同名枚举。
 
 其余输入相关全局（F-R3-104）：org_kde_kwin_idle 与 ext_idle_notifier_v1（src/input/idle.c:361-368）、idle_inhibit 走 wlr 实现（idle_inhibit.c:175）、org_kde_kwin_keystate（kde_keystate.c:317）、ext_transient_seat_manager_v1（transient_seat.c:153）。
 
 ## data_device 与 primary_selection（简述）
 
-剪贴板/拖放协议多为 kywc 自有实现：wl_data_device_manager version 3 于 selection_manager_create 时 wl_global_create（src/input/data_device.c:1524，F-R3-098）；data_source 带 allow_read/drop/write/start_drag 安全闸门（F-R3-099）；DnD 在合成器内实现 pointer/keyboard/touch 三套 grab（data_device.c:996-1301，F-R3-100）；primary_selection v1、data_control v1、xdg_toplevel_drag v1 各有自有 global（F-R3-101、102）。Wayland↔X11 的选择双向桥在 [13 XWayland](/concepts/13-xwayland.md)。
+剪贴板/拖放协议多为 kywc 自有实现：wl_data_device_manager version 3 于 selection_manager_create 时 wl_global_create（src/input/data_device.c:1524，F-R3-098）；data_source 带 allow_read/drop/write/start_drag 安全闸门（F-R3-099）；DnD 在合成器内实现 pointer/keyboard/touch 三套 grab（data_device.c:996-1301，F-R3-100）；primary_selection v1、data_control v1、xdg_toplevel_drag v1 各有自有 global（F-R3-101、102）。Wayland↔X11 的选择双向桥在 [13 XWayland](13-xwayland.md)。
 
 ## 相关概念
 
-- 前导：[04 后端层](/concepts/04-backends.md) — libinput 线程与 SPSC 队列的后端侧
-- 后继：[09 视图、工作区与窗口管理](/concepts/09-view-workspace.md) — window_action 21 动作与 workspace 切换
-- [06 场景图](/concepts/06-scene-graph.md) — scene_node_at 命中的树
-- [10 特效框架](/concepts/10-effects-framework.md) — 滤镜/缩放等 FUNC_ID 的 effect 侧
-- [13 XWayland](/concepts/13-xwayland.md) — 键窃听、选择桥与整屏缩放
+- 前导：[04 后端层](04-backends.md) — libinput 线程与 SPSC 队列的后端侧
+- 后继：[09 视图、工作区与窗口管理](09-view-workspace.md) — window_action 21 动作与 workspace 切换
+- [06 场景图](06-scene-graph.md) — scene_node_at 命中的树
+- [10 特效框架](10-effects-framework.md) — 滤镜/缩放等 FUNC_ID 的 effect 侧
+- [13 XWayland](13-xwayland.md) — 键窃听、选择桥与整屏缩放
 - 源码锚点：[backend/libinput/backend.c](https://gitee.com/openkylin/kylin-wayland-compositor/blob/4df656222427f3cd0101e41d828fb64805e66c15/src/backend/libinput/backend.c#L121-L197)、[input/function.c](https://gitee.com/openkylin/kylin-wayland-compositor/blob/4df656222427f3cd0101e41d828fb64805e66c15/src/input/function.c#L1336-L1405)
-- 信源：[R3 输入事实清单](/references/facts-input-view.md)、[R2 图形事实清单](/references/facts-graphics.md)
+- 信源：[R3 输入事实清单](../references/facts-input-view.md)、[R2 图形事实清单](../references/facts-graphics.md)

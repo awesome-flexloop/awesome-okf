@@ -148,4 +148,4 @@ images = list(client.images.load(file_path="batch.tar"))   # 必须消费
 - [06 - Pod / Network / Volume](06-pods-networks-volumes.md)：另两类 libpod 小契约资源
 - [08 - 事件与三套流协议](08-events-and-streams.md)：pull 进度流的 chunked 解析机制
 - [09 - 构建上下文管线](09-build-context-pipeline.md)：多架构清单参数 `manifest=` 如何进入 /build
-- [信源登记：vendor 全量源码地图](/references/source-code-map.md)
+- [信源登记：vendor 全量源码地图](../references/source-code-map.md)

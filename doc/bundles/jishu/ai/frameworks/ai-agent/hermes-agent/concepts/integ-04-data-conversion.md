@@ -107,7 +107,7 @@ hermes okf search "SpecWeave 复盘"
 hermes okf show config/agent
 ```
 
-> **注意**：OKF concept 需要 frontmatter 有 `id` 等字段，SpecWeave 现有文档多数已具备；缺失字段的文档需补齐后再导入（详见 [OKF 指南](../../../01-agent-protocols-interfaces/okf-wiki/README.md)）。
+> **注意**：OKF concept 需要 frontmatter 有 `id` 等字段，SpecWeave 现有文档多数已具备；缺失字段的文档需补齐后再导入（详见 [OKF 指南](../../../../../../../../README.md)）。
 
 ### 4.3.3 可选 RAG 增强
 

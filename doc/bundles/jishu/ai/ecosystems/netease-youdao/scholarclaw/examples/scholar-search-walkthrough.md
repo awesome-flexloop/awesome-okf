@@ -132,6 +132,6 @@ const result = await client.scholarSearch({
 
 ## 相关概念
 
-- [/concepts/01-server-client.md](/concepts/01-server-client.md)
-- [/concepts/02-shell-toolchain.md](/concepts/02-shell-toolchain.md)
-- [/concepts/03-skill-contract.md](/concepts/03-skill-contract.md)
+- [/concepts/01-server-client.md](../concepts/01-server-client.md)
+- [/concepts/02-shell-toolchain.md](../concepts/02-shell-toolchain.md)
+- [/concepts/03-skill-contract.md](../concepts/03-skill-contract.md)

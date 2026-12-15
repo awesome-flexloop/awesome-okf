@@ -42,5 +42,5 @@ toolong 面向「超大日志 + tail 实时性 + 跨格式」做了四个可复�
 
 ## 相关概念
 
-- [04-rich-highlighters.md](/concepts/04-rich-highlighters.md)（Highlighter 体系，`LogHighlighter` 的直接父级与 F-R-016 出处）
-- [00-ecosystem-overview.md](/concepts/00-ecosystem-overview.md)（Textual 卫星应用生态总览）
+- [04-rich-highlighters.md](04-rich-highlighters.md)（Highlighter 体系，`LogHighlighter` 的直接父级与 F-R-016 出处）
+- [00-ecosystem-overview.md](00-ecosystem-overview.md)（Textual 卫星应用生态总览）

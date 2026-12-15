@@ -24,7 +24,7 @@ RFC 以 markdown 文件合并进 RFC 仓库后即为 "active"，作者可实现�
 - 不意味着功能最终合并
 - 不蕴含实现优先级或开发人员分配
 
-**RFC 通过 ≠ 官方承诺实现**——这是评估任何语言特性现状时最重要的纠偏。活跃 RFC 列表由 rfcbot.rs 追踪（见 [RFC 流程与模板](/concepts/00-rfc-process-and-template.md) 的 README 首行，F-rfcs-001）。
+**RFC 通过 ≠ 官方承诺实现**——这是评估任何语言特性现状时最重要的纠偏。活跃 RFC 列表由 rfcbot.rs 追踪（见 [RFC 流程与模板](00-rfc-process-and-template.md) 的 README 首行，F-rfcs-001）。
 
 ### 修正案与「不接受实质修改」
 
@@ -32,9 +32,9 @@ RFC 以 markdown 文件合并进 RFC 仓库后即为 "active"，作者可实现�
 
 ### postponed：无正式流程的重开
 
-被 "postponed" 标签关闭的 RFC 表明团队在将来之前既不想评估也不想实现该特性；历史上 postponed 被用于推迟到 1.0 之后；**postponed 的 PR 可在时机合适时重开，无正式流程**（F-rfcs-010）。实例见 [异步与借用](/concepts/04-async-and-borrowing.md)：RFC 2592 自述为更早 futures RFC（PR 2418）的修订精简版——后者被推迟至 nightly 获得更多经验后重提（F-rfcs-109）。
+被 "postponed" 标签关闭的 RFC 表明团队在将来之前既不想评估也不想实现该特性；历史上 postponed 被用于推迟到 1.0 之后；**postponed 的 PR 可在时机合适时重开，无正式流程**（F-rfcs-010）。实例见 [异步与借用](04-async-and-borrowing.md)：RFC 2592 自述为更早 futures RFC（PR 2418）的修订精简版——后者被推迟至 nightly 获得更多经验后重提（F-rfcs-109）。
 
-更罕见的形态是「批准后部分拒绝」：RFC 3192 的头部声明 Provider 接口被 libs team 会议拒绝、剩余的 Demand 类型重命名为 Request（F-rfcs-125，详见 [编译器架构演进](/concepts/05-compiler-arch-evolution.md)）。
+更罕见的形态是「批准后部分拒绝」：RFC 3192 的头部声明 Provider 接口被 libs team 会议拒绝、剩余的 Demand 类型重命名为 Request（F-rfcs-125，详见 [编译器架构演进](05-compiler-arch-evolution.md)）。
 
 ### 提交前准备与许可证
 
@@ -86,7 +86,7 @@ RFC 342（Start Date 2014-10-07，Rust Issue rust#17862）保留 `abstract`、`f
 
 Motivation：意图为 Rust 添加更高效的继承机制（引用 RFC PR #245、#250 及 discuss 线程），任何实现都可能使用 `virtual`（已使用、保持保留）、`abstract`、`final`、`override`。Detailed design 全文只有一句："Make `abstract`, `final`, and `override` reserved keywords."（F-rfcs-163）。
 
-全文 35 行、6 个二级章节、Unresolved questions 内容 "N/A"（F-rfcs-164）——**一篇 RFC 的全部内容可以是三个单词的保留**。这是「先占位、防未来破坏」的治理手法：在继承机制的提案远未成熟时，先锁住词汇空间，避免未来引入关键字时破坏现有代码。它的现代对应物是 Edition 机制（见 [标准库与生态演进](/concepts/06-std-ecosystem-evolution.md)）：新关键字（如 2388 的 `try`）经由新 edition 的 opt-in 获得，不再需要提前十年保留。
+全文 35 行、6 个二级章节、Unresolved questions 内容 "N/A"（F-rfcs-164）——**一篇 RFC 的全部内容可以是三个单词的保留**。这是「先占位、防未来破坏」的治理手法：在继承机制的提案远未成熟时，先锁住词汇空间，避免未来引入关键字时破坏现有代码。它的现代对应物是 Edition 机制（见 [标准库与生态演进](06-std-ecosystem-evolution.md)）：新关键字（如 2388 的 `try`）经由新 edition 的 opt-in 获得，不再需要提前十年保留。
 
 ## 3984-libs-team-refactor：流程至今活跃
 
@@ -96,8 +96,8 @@ Motivation：意图为 Rust 添加更高效的继承机制（引用 RFC PR #245�
 
 ## 相关概念
 
-- [RFC 流程与模板](/concepts/00-rfc-process-and-template.md) — 流程的「上半场」：提交、编号与 FCP 机制
-- [编译器架构演进](/concepts/05-compiler-arch-evolution.md) — 3192-dyno 的「先批准后部分拒绝」案例
-- [异步与借用](/concepts/04-async-and-borrowing.md) — 2592 对 2418 的推迟-重提关系
-- [标准库与生态演进](/concepts/06-std-ecosystem-evolution.md) — libs 准则适用的 std API 变更与 Edition 机制
-- [rust-lang/rfcs 信源登记](/references/rfcs-source-map.md) — 三团队准则文件路径与 3984 元数据
+- [RFC 流程与模板](00-rfc-process-and-template.md) — 流程的「上半场」：提交、编号与 FCP 机制
+- [编译器架构演进](05-compiler-arch-evolution.md) — 3192-dyno 的「先批准后部分拒绝」案例
+- [异步与借用](04-async-and-borrowing.md) — 2592 对 2418 的推迟-重提关系
+- [标准库与生态演进](06-std-ecosystem-evolution.md) — libs 准则适用的 std API 变更与 Edition 机制
+- [rust-lang/rfcs 信源登记](../references/rfcs-source-map.md) — 三团队准则文件路径与 3984 元数据

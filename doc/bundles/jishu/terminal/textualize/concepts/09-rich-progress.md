@@ -182,4 +182,4 @@ track(
 - 动态刷新依赖 Live 机制：[/concepts/01-rich-console-and-protocol.md](01-rich-console-and-protocol.md)
 - 进度行列由 Table.grid 组装：[/concepts/01-rich-console-and-protocol.md](01-rich-console-and-protocol.md)
 - Segment 与测量原语支撑列渲染：[/concepts/05-rich-segment-and-measure.md](05-rich-segment-and-measure.md)
-- 信源登记：[/references/rich.md](/references/rich.md)
+- 信源登记：[/references/rich.md](../references/rich.md)

@@ -311,7 +311,7 @@ SIGNAL_FUNCS = {
 
 ## 相关概念
 
-- [SKILL.md 标准与渐进式披露](/concepts/01-skill-md-standard.md)
-- [Jira Skill 工程化实践](/concepts/08-jira-skill-engineering.md)
-- [Retro Skill 自省与演进模式](/concepts/09-retro-skill-introspection.md)
-- [MCP 协议与工具集成](/concepts/04-mcp-protocol.md)
+- [SKILL.md 标准与渐进式披露](01-skill-md-standard.md)
+- [Jira Skill 工程化实践](08-jira-skill-engineering.md)
+- [Retro Skill 自省与演进模式](09-retro-skill-introspection.md)
+- [MCP 协议与工具集成](04-mcp-protocol.md)

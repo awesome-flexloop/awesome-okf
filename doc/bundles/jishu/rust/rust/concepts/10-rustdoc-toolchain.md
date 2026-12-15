@@ -44,19 +44,19 @@ Miri（`src/tools/miri`）是 Rust MIR 的实验性解释器，Cargo.toml descri
 
 ## 45 与 36 的差集
 
-[仓库导航](/concepts/00-intro-repo-navigation.md) 已指出：磁盘 45 个工具目录只有 36 个是根 workspace members（含 clippy/clippy_dev、miri/cargo-miri 双成员）。差集（不在根 workspace 的）包括 cargo、enzyme、rust-analyzer、rustc-perf、rustbook、error_index_generator 等——它们要么是外部维护（如 cargo 在独立仓库开发），要么有独立构建流程。
+[仓库导航](00-intro-repo-navigation.md) 已指出：磁盘 45 个工具目录只有 36 个是根 workspace members（含 clippy/clippy_dev、miri/cargo-miri 双成员）。差集（不在根 workspace 的）包括 cargo、enzyme、rust-analyzer、rustc-perf、rustbook、error_index_generator 等——它们要么是外部维护（如 cargo 在独立仓库开发），要么有独立构建流程。
 
 rust-analyzer 是最典型的"飞地中的飞地"：含独立 Cargo.toml、Cargo.lock、rust-version、josh-sync.toml、AGENTS.md、AI_POLICY.md 等文件，是 subtree/submodule 型外部维护工具。
 
 ## 测试世界：compiletest 与 22 套件
 
-测试执行器是 `src/tools/compiletest`（含 src/runtest/、directives.rs、executor.rs 等），它是根 workspace members 之一。[仓库导航](/concepts/00-intro-repo-navigation.md) 提到的 22 个 tests/ 套件由它统一驱动：ui/rustdoc-*（界面行为）、run-make/run-make-cargo（端到端构建）、mir-opt（MIR 优化）、incremental（增量编译）、debuginfo、assembly-llvm/codegen-llvm/codegen-units、coverage、crashes、pretty 等。
+测试执行器是 `src/tools/compiletest`（含 src/runtest/、directives.rs、executor.rs 等），它是根 workspace members 之一。[仓库导航](00-intro-repo-navigation.md) 提到的 22 个 tests/ 套件由它统一驱动：ui/rustdoc-*（界面行为）、run-make/run-make-cargo（端到端构建）、mir-opt（MIR 优化）、incremental（增量编译）、debuginfo、assembly-llvm/codegen-llvm/codegen-units、coverage、crashes、pretty 等。
 
-bootstrap 对测试的编排则由 build_steps/test 模块承接（见[bootstrap 构建系统](/concepts/01-bootstrap-build-system.md)），`x test` 命令（Kind::Test）把两者接在一起。工具自身的健康由 toolstate 机制追踪（build_steps 模块之一）。
+bootstrap 对测试的编排则由 build_steps/test 模块承接（见[bootstrap 构建系统](01-bootstrap-build-system.md)），`x test` 命令（Kind::Test）把两者接在一起。工具自身的健康由 toolstate 机制追踪（build_steps 模块之一）。
 
 ## 相关概念
 
-- [简介与仓库导航](/concepts/00-intro-repo-navigation.md) — 45/36 差集与三个世界
-- [bootstrap 构建系统](/concepts/01-bootstrap-build-system.md) — Kind::Test 与 build_steps 编排
-- [MIR 优化与代码生成](/concepts/07-mir-optimization-codegen.md) — Miri 解释的 MIR 数据结构来源
-- [rustc 编译器信源登记](/references/rustc-source-map.md) — tests/ 22 套件完整索引
+- [简介与仓库导航](00-intro-repo-navigation.md) — 45/36 差集与三个世界
+- [bootstrap 构建系统](01-bootstrap-build-system.md) — Kind::Test 与 build_steps 编排
+- [MIR 优化与代码生成](07-mir-optimization-codegen.md) — Miri 解释的 MIR 数据结构来源
+- [rustc 编译器信源登记](../references/rustc-source-map.md) — tests/ 22 套件完整索引

@@ -174,7 +174,7 @@ P2P 模块包含第三方代码（pjproject、KCP），编译时可能需要额�
 
 ## 相关概念
 
-- [网络栈](/concepts/03-network-stack.md)
-- [AI 组件](/concepts/08-ai-components.md)
-- [系统服务](/concepts/02-system-services.md)
-- [第三方库集成](/concepts/05-third-party-libs.md)
+- [网络栈](03-network-stack.md)
+- [AI 组件](08-ai-components.md)
+- [系统服务](02-system-services.md)
+- [第三方库集成](05-third-party-libs.md)

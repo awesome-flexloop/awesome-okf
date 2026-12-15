@@ -22,7 +22,7 @@ sources:
 
 # 预览产物：把本地产物交给调用方，把签名 URL 留在原地
 
-> **事实编号**：F-043~F-045（完整清单见 [/references/source-facts.md](/references/source-facts.md)）
+> **事实编号**：F-043~F-045（完整清单见 [/references/source-facts.md](../references/source-facts.md)）
 
 
 `vk create` 早期只回一个 `share_url`——一个托管的 HTML 页面。人能打开它，**在终端里驱动 CLI 的 Agent 打开不了**。于是一个视频工具唯一值得看的产出，恰好是 Agent 唯一没法转交的产出。
@@ -106,7 +106,7 @@ resource_ready 事件 = 一个绝对路径 + 一份已经写完的文件
 
 ## 相关概念
 
-- [/concepts/03-output-and-events.md](/concepts/03-output-and-events.md) —— 事件通道与 `vk_event=` 前缀
-- [/concepts/05-create-parameter-space.md](/concepts/05-create-parameter-space.md) —— preview 通道在校验序列中的位置
-- [/concepts/10-ai-skill-contract.md](/concepts/10-ai-skill-contract.md) —— Skill 对这些事件的消费纪律
-- [/references/flag-inventory.md](/references/flag-inventory.md) —— 旗标全清单
+- [/concepts/03-output-and-events.md](03-output-and-events.md) —— 事件通道与 `vk_event=` 前缀
+- [/concepts/05-create-parameter-space.md](05-create-parameter-space.md) —— preview 通道在校验序列中的位置
+- [/concepts/10-ai-skill-contract.md](10-ai-skill-contract.md) —— Skill 对这些事件的消费纪律
+- [/references/flag-inventory.md](../references/flag-inventory.md) —— 旗标全清单

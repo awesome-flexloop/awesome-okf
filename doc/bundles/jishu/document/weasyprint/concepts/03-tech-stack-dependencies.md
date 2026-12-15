@@ -13,7 +13,7 @@ generated: { by: process:learning-to-okf-migration, at: 2026-09-02 }
 
 ### 4.1 Python 包依赖
 
-从 [pyproject.toml](../../../../../../external/libs/book-to-skill/pyproject.toml#L14-L23)：
+从 [pyproject.toml](../../../../../../pyproject.toml#L14-L23)：
 
 | 包 | 作用 |
 |----|------|

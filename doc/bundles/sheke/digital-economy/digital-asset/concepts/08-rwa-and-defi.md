@@ -50,12 +50,12 @@ DeFi 的定义在本束**以 FATF 2026 年报告的监管口径为准，不采�
 
 ## 中国境内口径（并列陈述，不混同）
 
-- **NFT 相关活动**：受三协会倡议约束，禁止为集中交易、持续挂牌交易、标准化合约交易提供服务（行业倡议，非强制法规，F-074、F-075，见 [07 NFT 与数字藏品](/concepts/07-nft-and-digital-collectibles.md)）。
+- **NFT 相关活动**：受三协会倡议约束，禁止为集中交易、持续挂牌交易、标准化合约交易提供服务（行业倡议，非强制法规，F-074、F-075，见 [07 NFT 与数字藏品](07-nft-and-digital-collectibles.md)）。
 - **RWA / 代币化**：中国境内**未开放境内代币化交易**（勘误 1）。
 - **虚拟货币相关业务活动**：属**非法金融活动**；境外虚拟货币交易所通过互联网向我国境内居民提供服务，同样属于非法金融活动（F-082、F-083）。
 - **挖矿**：加强上下游全产业链监管、严禁新增项目（F-084）。
 
-**关键纪律**：香港的官方鼓励与新加坡的项目协作是**境外法域的安排**；中国境内未开放相应交易。两者必须在同一段落中并列呈现并标注法域，**禁止拼接为「全球监管趋同」**（勘误 1、勘误 5）。完整的境内监管链条见 [09 风险与合规红线](/concepts/09-risks-and-redlines.md)。
+**关键纪律**：香港的官方鼓励与新加坡的项目协作是**境外法域的安排**；中国境内未开放相应交易。两者必须在同一段落中并列呈现并标注法域，**禁止拼接为「全球监管趋同」**（勘误 1、勘误 5）。完整的境内监管链条见 [09 风险与合规红线](09-risks-and-redlines.md)。
 
 ## 边界与争议
 
@@ -68,7 +68,7 @@ DeFi 的定义在本束**以 FATF 2026 年报告的监管口径为准，不采�
 
 ## 相关文档
 
-- 上一篇：[07 NFT 与数字藏品](/concepts/07-nft-and-digital-collectibles.md)
-- 下一篇：[09 风险与合规红线](/concepts/09-risks-and-redlines.md)
-- 事实出处：[facts.md](/facts.md)；结构性判断：[insights.md](/insights.md)
-- 信源索引：[references/01-sources-and-authorities.md](/references/01-sources-and-authorities.md)
+- 上一篇：[07 NFT 与数字藏品](07-nft-and-digital-collectibles.md)
+- 下一篇：[09 风险与合规红线](09-risks-and-redlines.md)
+- 事实出处：[facts.md](../facts.md)；结构性判断：[insights.md](../insights.md)
+- 信源索引：[references/01-sources-and-authorities.md](../references/01-sources-and-authorities.md)

@@ -61,10 +61,10 @@ ToDesk AI 是 ToDesk（远程控制软件）旗下的跨设备 AI 助手：以�
 
 ## 主题关联
 
-- [EchoBird 百灵鸟 AI Agent 桌面管理工具](../../echobird/index.md)：同为桌面端 AI Agent 工具（模型枢纽 vs 远程操控视角互补）
-- [Matt Pocock Skills 生态解读](../../mattpocock-skills/index.md)：SKILL.md 技能目录约定的生态对标（Anthropic Agent Skills 范式）
-- [mobile-use 移动自动化框架](../../mobile-use/index.md)：移动端 GUI 自动化的开源框架对照
-- [BrowserAct 浏览器自动化 Agent](../../browseract/index.md)：网页端自动化场景的能力对照
+- [EchoBird 百灵鸟 AI Agent 桌面管理工具](../echobird/index.md)：同为桌面端 AI Agent 工具（模型枢纽 vs 远程操控视角互补）
+- [Matt Pocock Skills 生态解读](../../learning/mattpocock-skills/index.md)：SKILL.md 技能目录约定的生态对标（Anthropic Agent Skills 范式）
+- [mobile-use 移动自动化框架](../mobile-use/index.md)：移动端 GUI 自动化的开源框架对照
+- [BrowserAct 浏览器自动化 Agent](../browseract/index.md)：网页端自动化场景的能力对照
 
 ## 已知边界
 

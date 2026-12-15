@@ -36,7 +36,7 @@ status: stable
 | 文件 | 类型 | 行数（约） |
 |------|------|-----------|
 | [index.md](../index.md) | bundle 根索引 | 100 |
-| [log.md](../log.md) | 生成日志 | 本文件 |
+| [log.md](log.md) | 生成日志 | 本文件 |
 | [concepts/index.md](concepts/index.md) | 概念索引 | 50 |
 | [concepts/00-overview.md](concepts/00-overview.md) | 概念文档 | 70 |
 | [concepts/01-architecture.md](concepts/01-architecture.md) | 概念文档 | 90 |

@@ -62,7 +62,7 @@ docs/asic.md「Open problems」把瓶颈排得很具体：含端口 339 MHz 的�
 
 ## 相关概念
 
-- [板卡与多 target：YPCB-00338、镜像演进、bcu1525、Lens 与 scoreboard](/concepts/14-board-and-targets.md)
-- [位精确验证体系：validate 四行表、KL 判据与 78 文件测试金字塔](/concepts/16-verification-system.md)
-- [MM 指令与四列脉动 MXU：48-bit 精确累加、epilogue 与 replay](/concepts/06-mm-and-mxu.md)
-- [openTPU 事实登记表 F-001~F-123](/references/facts.md)
+- [板卡与多 target：YPCB-00338、镜像演进、bcu1525、Lens 与 scoreboard](14-board-and-targets.md)
+- [位精确验证体系：validate 四行表、KL 判据与 78 文件测试金字塔](16-verification-system.md)
+- [MM 指令与四列脉动 MXU：48-bit 精确累加、epilogue 与 replay](06-mm-and-mxu.md)
+- [openTPU 事实登记表 F-001~F-123](../references/facts.md)

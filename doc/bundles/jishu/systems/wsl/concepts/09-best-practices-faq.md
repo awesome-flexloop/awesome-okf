@@ -356,4 +356,4 @@ A: Docker Desktop 与原生 docker.io 冲突：
 
 ---
 
-← [上一章：调试诊断与开发环境](08-debugging-dev-env.md) | [返回目录](README.md) | [下一章：术语表与参考资料](10-glossary-references.md) →
+← [上一章：调试诊断与开发环境](08-debugging-dev-env.md) | [返回目录](../../../../../../README.md) | [下一章：术语表与参考资料](10-glossary-references.md) →

@@ -46,11 +46,11 @@ Core 提供基础 test renderer；React 和 Solid 还提供框架相关的 test 
 
 ## 示例
 
-[Test renderer 与输入示例](/examples/02-test-renderer-and-input.md)给出 setup、mock input、frame capture 与 finally cleanup 的完整流程。API 细节可对照官方 [Testing](https://opentui.com/docs/core-concepts/testing/) 文档和固定 commit 的 test renderer 源码。
+[Test renderer 与输入示例](../examples/02-test-renderer-and-input.md)给出 setup、mock input、frame capture 与 finally cleanup 的完整流程。API 细节可对照官方 [Testing](https://opentui.com/docs/core-concepts/testing/) 文档和固定 commit 的 test renderer 源码。
 
 ## 相关概念
 
-- [输入、焦点和 Keymap](/concepts/04-input-focus-and-keymap.md)
-- [生命周期与资源所有权](/concepts/05-lifecycle-and-resource-ownership.md)
-- [Core renderer 与 renderables](/concepts/02-core-renderer-and-renderables.md)
-- [Test renderer 与输入示例](/examples/02-test-renderer-and-input.md)
+- [输入、焦点和 Keymap](04-input-focus-and-keymap.md)
+- [生命周期与资源所有权](05-lifecycle-and-resource-ownership.md)
+- [Core renderer 与 renderables](02-core-renderer-and-renderables.md)
+- [Test renderer 与输入示例](../examples/02-test-renderer-and-input.md)

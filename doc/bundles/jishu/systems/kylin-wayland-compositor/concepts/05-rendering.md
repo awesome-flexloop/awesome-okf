@@ -16,7 +16,7 @@ sources:
     title: kywc 源码信源登记与固定快照
 ---
 
-> **本篇在数据流中的位置**：[04 后端层](/concepts/04-backends.md)把显卡变成 `wlr_backend` 并给出 DRM fd；本篇负责把 fd 变成渲染器（renderer）、缓冲（allocator）与同步原语（drm_syncobj），再由 [06 场景图](/concepts/06-scene-graph.md)消费这些能力把节点画进缓冲。上屏编排（direct scanout 之后的提交）在 [07 输出管理](/concepts/07-output-management.md)。
+> **本篇在数据流中的位置**：[04 后端层](04-backends.md)把显卡变成 `wlr_backend` 并给出 DRM fd；本篇负责把 fd 变成渲染器（renderer）、缓冲（allocator）与同步原语（drm_syncobj），再由 [06 场景图](06-scene-graph.md)消费这些能力把节点画进缓冲。上屏编排（direct scanout 之后的提交）在 [07 输出管理](07-output-management.md)。
 
 ## renderer 自动选择：GL 优先、pixman 兜底
 
@@ -143,7 +143,7 @@ scanout 成功时 present 事件携带的 flags 在 DRM 后端固定为 VSYNC|HW
 - 文本支持斜体、勾选 "✓"、子菜单箭头、快捷键、加速键标记、RTL 与中段省略；圆角由 cairo_arc 拼出，SVG 经 librsvg `rsvg_handle_render_document` 渲染（render.c:65-334，F-R2-177，`rsvg_*`/`pango_*`/`cairo_*` 均为外部库符号）；
 - 图像解码按文件头魔术数分派（src/painter/image.c，F-R2-178）：PNG→libpng（含预乘行回调）、JPEG→libjpeg/libjpeg-turbo（turbo 用 JCS_EXT_BGRA）、ICO（选 32bpp 最佳项）、BMP（仅 32bpp 无压缩）、XPM（自解析，宽高上限 1024）；编码仅 PNG 或 BMP，按文件名后缀选择。
 
-painter 的产物经 widget 层挂成 scene_buffer（见 [09 视图与工作区](/concepts/09-view-workspace.md) 的 widget 小节），与 GL 渲染路径解耦。
+painter 的产物经 widget 层挂成 scene_buffer（见 [09 视图与工作区](09-view-workspace.md) 的 widget 小节），与 GL 渲染路径解耦。
 
 ## 渲染相关回退链（洞察 I-5 的中间三级）
 
@@ -171,9 +171,9 @@ painter 的产物经 widget 层挂成 scene_buffer（见 [09 视图与工作区]
 
 ## 相关概念
 
-- 前导：[04 后端层](/concepts/04-backends.md) — DRM fd、多 GPU 后端与 page flip 事件
-- 后继：[06 场景图与 surface](/concepts/06-scene-graph.md) — render pass 如何被场景节点消费
-- [07 输出与多显示器管理](/concepts/07-output-management.md) — 模式 test、提交排序与硬件/软件色彩
-- [10 特效框架](/concepts/10-effects-framework.md) — blur 等特效对 render pass 与 direct scanout 的拦截
+- 前导：[04 后端层](04-backends.md) — DRM fd、多 GPU 后端与 page flip 事件
+- 后继：[06 场景图与 surface](06-scene-graph.md) — render pass 如何被场景节点消费
+- [07 输出与多显示器管理](07-output-management.md) — 模式 test、提交排序与硬件/软件色彩
+- [10 特效框架](10-effects-framework.md) — blur 等特效对 render pass 与 direct scanout 的拦截
 - 源码锚点：[renderer.c](https://gitee.com/openkylin/kylin-wayland-compositor/blob/4df656222427f3cd0101e41d828fb64805e66c15/src/render/renderer.c#L27-L101)、[scene/output.c](https://gitee.com/openkylin/kylin-wayland-compositor/blob/4df656222427f3cd0101e41d828fb64805e66c15/src/scene/output.c#L466-L572)
-- 信源：[R2 图形事实清单](/references/facts-graphics.md)、[源码信源登记](/references/source-code-map.md)
+- 信源：[R2 图形事实清单](../references/facts-graphics.md)、[源码信源登记](../references/source-code-map.md)

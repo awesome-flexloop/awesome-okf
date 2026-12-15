@@ -22,7 +22,7 @@ sources:
     title: kywc 源码信源登记与固定快照
 ---
 
-> **本篇在数据流中的位置**：安全子系统是画面与数据离开合成器前的最后一道仲裁——[10 特效](/concepts/10-effects-framework.md)里的 capture/stream manager 产出帧，是否允许某客户端拿到、拿到时要不要遮罩，由本篇的四层仲裁决定；portal 则是把这些能力以 xdg-desktop-portal 标准暴露给沙箱应用的进程外前台。
+> **本篇在数据流中的位置**：安全子系统是画面与数据离开合成器前的最后一道仲裁——[10 特效](10-effects-framework.md)里的 capture/stream manager 产出帧，是否允许某客户端拿到、拿到时要不要遮罩，由本篇的四层仲裁决定；portal 则是把这些能力以 xdg-desktop-portal 标准暴露给沙箱应用的进程外前台。
 
 ## 内置安全四层：固定启动顺序
 
@@ -39,7 +39,7 @@ security_context_manager_create(server->display); /* 第 4 层：wp_security_con
 
 ### 第 1 层 global_filter：谁能 bind 哪个 global
 
-global_filter.c 调 `wl_display_set_global_filter`（:103）注册全连接级过滤器；没有任何插件注册 filter 时 filter_global 直接返回 true（:39-42），内置规则处目前只有 TODO 注释（:37）。真实的过滤规则由插件经接口表的 `security_add_global_filter/remove_global_filter` 挂载（F-R4-082）。消费实例有两个：security 插件的自定义 global 仅对其 gui 进程可见（F-R4-063），XWayland 的 xwayland_shell_v1 global 仅对 X server client 可见（[13](/concepts/13-xwayland.md)，xwayland.c:58-62）。
+global_filter.c 调 `wl_display_set_global_filter`（:103）注册全连接级过滤器；没有任何插件注册 filter 时 filter_global 直接返回 true（:39-42），内置规则处目前只有 TODO 注释（:37）。真实的过滤规则由插件经接口表的 `security_add_global_filter/remove_global_filter` 挂载（F-R4-082）。消费实例有两个：security 插件的自定义 global 仅对其 gui 进程可见（F-R4-063），XWayland 的 xwayland_shell_v1 global 仅对 X server client 可见（[13](13-xwayland.md)，xwayland.c:58-62）。
 
 ### 第 2 层 ky_security：kywc-security-v1，默认 DENY
 
@@ -75,7 +75,7 @@ security_context.c 实现 wayland-protocols staging 的 wp_security_context_v1�
 
 ## security 插件与第 35 个 XML
 
-四层是内置子系统；[11](/concepts/11-plugin-system.md) 讲过的 security demo 插件是它们的**第一个外部消费者**（src/plugin/security/，F-R4 第七、八节）：
+四层是内置子系统；[11](11-plugin-system.md) 讲过的 security demo 插件是它们的**第一个外部消费者**（src/plugin/security/，F-R4 第七、八节）：
 
 - 插件 FIXED、ABI 1.0，setup 里注册快捷键 "Alt+Shift+d:no" 拉起一个 memfd 内嵌启动的 Qt5 GUI（F-R4-056~059）；
 - GUI 通过独立协议 **kywc_security_configuration_v1** 配置 protector：这是全树第 35 个 XML（src/plugin/security/security.xml），MulanPSL-2.0 头，4 个请求 destroy/set_protector_mode/set_protector_color/set_protector_image，mode 枚举 fill_none(0)/fill_color(1)/fill_image(2)，颜色为预乘 alpha、uint 按百分比解释，image 强制 DRM_FORMAT_ARGB8888（F-R4-066~069）；global 在 security.c:466 手写注册，且经 global filter 只对 gui client 可见（F-R4-063、F-R5-052）；
@@ -107,11 +107,11 @@ Session/Request 子对象各实现 Close，session 关闭发 Closed 信号；会
 
 ### UI 不在进程内：spawn_dialog("wldialog") + unix socket + JSON
 
-portal 不链接 GTK/Qt Widgets。所有交互（区域选择、设备选择、访问确认）经 `spawn_dialog("wldialog")` 拉起独立工具 wldialog，返回 unix socket fd，以 json-c 收发 JSON 请求/回复（F-R5-107，portal/stream.c:922、screenshot.c:495、access.c:196、input_capture.c:328、remote_desktop.c:623；spawn 声明 src/util/spawn.c:120）。RemoteDesktop 的 SelectDevices 还额外经 org.freedesktop.Notifications.Notify 发一条通知（remote_desktop.c:604-605）。wldialog 本体见 [15](/concepts/15-libkywc-clients.md)。
+portal 不链接 GTK/Qt Widgets。所有交互（区域选择、设备选择、访问确认）经 `spawn_dialog("wldialog")` 拉起独立工具 wldialog，返回 unix socket fd，以 json-c 收发 JSON 请求/回复（F-R5-107，portal/stream.c:922、screenshot.c:495、access.c:196、input_capture.c:328、remote_desktop.c:623；spawn 声明 src/util/spawn.c:120）。RemoteDesktop 的 SelectDevices 还额外经 org.freedesktop.Notifications.Notify 发一条通知（remote_desktop.c:604-605）。wldialog 本体见 [15](15-libkywc-clients.md)。
 
 ### PipeWire node id 透传：portal 不链 libpipewire
 
-ScreenCast/RemoteDesktop 的视频面有一个重要边界：**portal 的 meson 依赖里没有 libpipewire**（portal/meson.build:17-21，F-R5-104）。真正的 PipeWire 节点在合成器侧创建（[10](/concepts/10-effects-framework.md) 的 ky_stream manager），经自研协议 kywc-stream-v1 的 `created(uint32 node)` 事件抛出；portal 的 handle_stream_ready 收到 node 后，仅在 Start 回复里以 `"u"` 原样回给 xdg-desktop-portal 前端（stream.c:181-215、1006）。流的创建按源类型分派 `kywc_stream_create_from_output/toplevel`（stream.c:323-352，F-R5-106）。截图路径同理：libkywc thumbnail + kywc_buffer 静态库把帧写为临时 PNG（mkstemps，screenshot.c:331-357，F-R5-108）。
+ScreenCast/RemoteDesktop 的视频面有一个重要边界：**portal 的 meson 依赖里没有 libpipewire**（portal/meson.build:17-21，F-R5-104）。真正的 PipeWire 节点在合成器侧创建（[10](10-effects-framework.md) 的 ky_stream manager），经自研协议 kywc-stream-v1 的 `created(uint32 node)` 事件抛出；portal 的 handle_stream_ready 收到 node 后，仅在 Start 回复里以 `"u"` 原样回给 xdg-desktop-portal 前端（stream.c:181-215、1006）。流的创建按源类型分派 `kywc_stream_create_from_output/toplevel`（stream.c:323-352，F-R5-106）。截图路径同理：libkywc thumbnail + kywc_buffer 静态库把帧写为临时 PNG（mkstemps，screenshot.c:331-357，F-R5-108）。
 
 ### EIS fd：自有 D-Bus 回到合成器，与 EIS 后端闭环
 
@@ -136,16 +136,16 @@ ScreenCast/RemoteDesktop 的视频面有一个重要边界：**portal 的 meson 
 
 ei_sender 内部结构（ei_sender.h:8、24-56）持有 eis_fd、ei 实例、ei_seat、pointer/abs_pointer/keyboard 三类设备与 sequence_num、xkb_keyboard；导出的注入函数覆盖 motion/motion_absolute/button/axis/axis_discrete/keycode/keysym，RemoteDesktop 13 个 Notify* 方法最终都汇入这一层（F-R5-101）。portal 11 个 `.c` 的分工也由此清晰：main/request/session 管总线与会话生命周期，remote_desktop/input_capture/screencast/screenshot/access 是五个 impl 面，stream 管 kywc-stream 与 node，ei_sender 管 EI，wayland 管 libkywc context。
 
-另记两条打包事实：portal 独立成包 xdg-desktop-portal-wlcom，debian/control 中 **Conflicts: xdg-desktop-portal-wlr**（F-R1-133）；portal 有独立翻译域 xdg-desktop-portal-wlcom（i18n 细节见 [15](/concepts/15-libkywc-clients.md)，F-R5-113）。
+另记两条打包事实：portal 独立成包 xdg-desktop-portal-wlcom，debian/control 中 **Conflicts: xdg-desktop-portal-wlr**（F-R1-133）；portal 有独立翻译域 xdg-desktop-portal-wlcom（i18n 细节见 [15](15-libkywc-clients.md)，F-R5-113）。
 
 ## 端到端一图流
 
-以「沙箱内 Flatpak 应用请求录整个屏幕」为例：应用经 xdg-desktop-portal 调到 wlcom 的 ScreenCast.CreateSession/SelectSources → portal spawn wldialog 让用户确认源 → Start 时经 libkywc 调 kywc-stream，合成器侧 security 层完成帧仲裁、ky_stream 建好 PipeWire node → portal 把 node id 回给前端；若该会话同时是 RemoteDesktop，输入事件走 libei → portal 自有 D-Bus 取 EIS fd → 合成器 EIS backend → seat。截图（Screenshot）与内部 screenshot 特效（[10](/concepts/10-effects-framework.md)）共用同一套 capture/thumbnail 能力，只是出口分别是 portal PNG 与 D-Bus 兼容接口。
+以「沙箱内 Flatpak 应用请求录整个屏幕」为例：应用经 xdg-desktop-portal 调到 wlcom 的 ScreenCast.CreateSession/SelectSources → portal spawn wldialog 让用户确认源 → Start 时经 libkywc 调 kywc-stream，合成器侧 security 层完成帧仲裁、ky_stream 建好 PipeWire node → portal 把 node id 回给前端；若该会话同时是 RemoteDesktop，输入事件走 libei → portal 自有 D-Bus 取 EIS fd → 合成器 EIS backend → seat。截图（Screenshot）与内部 screenshot 特效（[10](10-effects-framework.md)）共用同一套 capture/thumbnail 能力，只是出口分别是 portal PNG 与 D-Bus 兼容接口。
 
 ## 相关概念
 
-- [11 插件系统：ABI 1.0 与唯一 security 示例](/concepts/11-plugin-system.md)
-- [10 特效框架：capture/stream 与截图](/concepts/10-effects-framework.md)
-- [12 协议全景](/concepts/12-protocols.md)
-- [13 XWayland 兼容层](/concepts/13-xwayland.md)
-- [15 libkywc 客户端库、示例生态与自带工具](/concepts/15-libkywc-clients.md)
+- [11 插件系统：ABI 1.0 与唯一 security 示例](11-plugin-system.md)
+- [10 特效框架：capture/stream 与截图](10-effects-framework.md)
+- [12 协议全景](12-protocols.md)
+- [13 XWayland 兼容层](13-xwayland.md)
+- [15 libkywc 客户端库、示例生态与自带工具](15-libkywc-clients.md)

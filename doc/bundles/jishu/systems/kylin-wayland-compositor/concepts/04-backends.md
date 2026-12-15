@@ -25,7 +25,7 @@ sources:
     title: kywc 源码信源登记与固定快照
 ---
 
-> **本篇在数据流中的位置**：本篇是主线的第一站——硬件/会话经后端层变成 wlroots 可消费的 `wlr_backend` 与输入事件，之后才轮到 [05 渲染](/concepts/05-rendering.md) 与 [08 输入](/concepts/08-input.md)。前置阅读 [03 启动架构](/concepts/03-startup-architecture.md)，其中 wlroots_server_init 的第 2 步就是调用本篇的 `backend_autocreate`。
+> **本篇在数据流中的位置**：本篇是主线的第一站——硬件/会话经后端层变成 wlroots 可消费的 `wlr_backend` 与输入事件，之后才轮到 [05 渲染](05-rendering.md) 与 [08 输入](08-input.md)。前置阅读 [03 启动架构](03-startup-architecture.md)，其中 wlroots_server_init 的第 2 步就是调用本篇的 `backend_autocreate`。
 
 ## 后端总览与自动选择决策
 
@@ -79,8 +79,8 @@ DRM 后端代码集中在 src/backend/drm/（backend.c、drm.c、fb.c、kms.c、
 ### framebuffer、提交与 page flip
 
 - framebuffer 添加三级回退：`drmModeAddFB2WithModifiers` → `drmModeAddFB2` → legacy `drmModeAddFB`；YUYV 路径宽度折半、格式 DRM_FORMAT_YUYV；另有 "drm_fb"/"drm_poisoned_fb" 两个 addon 名，关闭失败回退 RmFB（F-R2-035，fb.c:26-76，`drmMode*` 均为 libdrm 符号）。
-- 原子提交在 kms.c：设置 CRTC_ID/MODE_ID/ACTIVE、brightness/rgb_range/overscan/scaling_mode/GAMMA_LUT/CTM/VRR_ENABLED、plane 属性与 FB_DAMAGE_CLIPS、hotspot；IN_FENCE_FD 由 `drm_syncobj_timeline_export_sync_file` 导出 sync_file 写入（F-R2-034，kms.c:640-647）。提交 flags 为 TEST_ONLY/ALLOW_MODESET/NONBLOCK；plane 坐标是 16.16 定点；色彩矩阵硬编码 BT601 + LIMITED 范围（F-R2-034，深入见 [05 渲染](/concepts/05-rendering.md)）。
-- page flip 事件交换 queued/current buffer 并发 present，flags 为 VSYNC|HW_CLOCK|HW_COMPLETION，非多 GPU 子设备时追加 ZERO_COPY；`drmEventContext` version=3、处理函数 `page_flip_handler2`（F-R2-029，drm.c:1630-1716）——这是 0.17 API 形态的典型触点（见 [02](/concepts/02-wayland-wlroots-basics.md)）。
+- 原子提交在 kms.c：设置 CRTC_ID/MODE_ID/ACTIVE、brightness/rgb_range/overscan/scaling_mode/GAMMA_LUT/CTM/VRR_ENABLED、plane 属性与 FB_DAMAGE_CLIPS、hotspot；IN_FENCE_FD 由 `drm_syncobj_timeline_export_sync_file` 导出 sync_file 写入（F-R2-034，kms.c:640-647）。提交 flags 为 TEST_ONLY/ALLOW_MODESET/NONBLOCK；plane 坐标是 16.16 定点；色彩矩阵硬编码 BT601 + LIMITED 范围（F-R2-034，深入见 [05 渲染](05-rendering.md)）。
+- page flip 事件交换 queued/current buffer 并发 present，flags 为 VSYNC|HW_CLOCK|HW_COMPLETION，非多 GPU 子设备时追加 ZERO_COPY；`drmEventContext` version=3、处理函数 `page_flip_handler2`（F-R2-029，drm.c:1630-1716）——这是 0.17 API 形态的典型触点（见 [02](02-wayland-wlroots-basics.md)）。
 
 ### 连接器、热插拔与 lease
 
@@ -118,11 +118,11 @@ kywc 没有使用 wlroots 的 session 后端（构建时 `session=disabled`，F-
 - udev 监视器只过滤 drm 子系统：add→new_dev 事件，change→读 HOTPLUG/LEASE 分类，remove→销毁设备，按 devnum 去重（F-R2-045、F-R2-046）。后端层的 5 秒等设备等的就是 new_dev。
 - logind 实现走 sd-bus（libsystemd 符号 `sd_bus_*`），固定服务名 org.freedesktop.login1；打开设备（TakeDevice）取得可访问 fd，销毁时在互斥锁保护下异步调 Session.ReleaseControl（F-R2-048）。实现文件 logind.c 共 543 行、23 个函数，含 open/close_device、change_vt、pause_device、会话/seat 路径查找等（F-R2-049）。
 
-> ⚠️ 上游差异（D-R1-02）：README 依赖清单列 libseat，但 kywc 会话层不链接 libseat，设备授权直接对接 logind。详见 [01 构建运行](/concepts/01-build-run.md) 的依赖差异块。
+> ⚠️ 上游差异（D-R1-02）：README 依赖清单列 libseat，但 kywc 会话层不链接 libseat，设备授权直接对接 logind。详见 [01 构建运行](01-build-run.md) 的依赖差异块。
 
 ## EIS：libeis 虚拟输入后端
 
-src/backend/eis/ 实现基于 libeis（`libeis` 为独立库，Debian 构建依赖 libeis-dev/libei-dev，F-R1-016）的虚拟输入后端，服务于远程桌面/输入捕获，与 portal 的 RemoteDesktop/InputCapture 配套（深入在 [14 安全与 portal](/concepts/14-security-portal.md)）。要点：
+src/backend/eis/ 实现基于 libeis（`libeis` 为独立库，Debian 构建依赖 libeis-dev/libei-dev，F-R1-016）的虚拟输入后端，服务于远程桌面/输入捕获，与 portal 的 RemoteDesktop/InputCapture 配套（深入在 [14 安全与 portal](14-security-portal.md)）。要点：
 
 - EIS context 有 NORMAL/REMOTE_DESKTOP/INPUT_CAPTURE 三种类型；backend_start 固定创建一个 REMOTE_DESKTOP context（F-R2-050、F-R2-053）。
 - D-Bus 上暴露 InputCaptureManager（路径 /com/kylin/Wlcom/EIS/InputCapture），方法 AddInputCapture/RemoveInputCapture；per-context 发 Activated/Deactivated/Disabled 信号（F-R2-051、F-R2-055）。
@@ -134,7 +134,7 @@ src/backend/eis/ 实现基于 libeis（`libeis` 为独立库，Debian 构建依�
 
 ## libinput 后端：只看线程边界
 
-输入设备后端 src/backend/libinput/ 是 kywc 与主流 wlroots 合成器写法差异最大的地方（洞察 I-3），此处只交代线程边界，完整事件链在 [08 输入](/concepts/08-input.md)：
+输入设备后端 src/backend/libinput/ 是 kywc 与主流 wlroots 合成器写法差异最大的地方（洞察 I-3），此处只交代线程边界，完整事件链在 [08 输入](08-input.md)：
 
 - 自起一个 libinput 线程，入口 `libinput_thread_func`（src/backend/libinput/backend.c:121，本次回查核实）；线程内 epoll_wait 监听 libinput fd，`libinput_dispatch` 后把事件交给 handle_libinput_event（`libinput_*` 为 libinput 符号）。
 - 事件不直接进主循环，而是压入无锁 SPSC 环形队列 input_queue：`INPUT_QUEUE_CAPACITY 64`（src/backend/libinput/input_queue.h:147，本次回查核实），生产者在 events.c:54 `input_queue_push`，消费者在 events.c:361 `input_queue_pop`。
@@ -144,7 +144,7 @@ src/backend/eis/ 实现基于 libeis（`libeis` 为独立库，Debian 构建依�
 
 ## 后端相关环境变量速查
 
-下列变量的 getenv 消费点均在后端层（F-R1-114、F-R1-115），完整环境变量分组见 [01 构建运行](/concepts/01-build-run.md)：
+下列变量的 getenv 消费点均在后端层（F-R1-114、F-R1-115），完整环境变量分组见 [01 构建运行](01-build-run.md)：
 
 | 变量 | 取值/形态 | 消费点 | 效果 |
 |---|---|---|---|
@@ -169,9 +169,9 @@ src/backend/eis/ 实现基于 libeis（`libeis` 为独立库，Debian 构建依�
 
 ## 相关概念
 
-- 前导：[03 启动序列与 server 总体架构](/concepts/03-startup-architecture.md)
-- 后继：[05 渲染](/concepts/05-rendering.md) — renderer_autocreate、allocator 与多 GPU blit/timeline
-- [07 输出管理](/concepts/07-output-management.md) — new_output 之后的连接器编排、模式与色彩
-- [08 输入](/concepts/08-input.md) — libinput 事件在主线程的完整分发链
-- [14 安全与 portal](/concepts/14-security-portal.md) — EIS 与 RemoteDesktop/InputCapture 的完整关系
-- 信源：[R2 图形事实清单](/references/facts-graphics.md)、[R3 输入事实清单](/references/facts-input-view.md)、[项目文档登记](/references/project-docs.md)
+- 前导：[03 启动序列与 server 总体架构](03-startup-architecture.md)
+- 后继：[05 渲染](05-rendering.md) — renderer_autocreate、allocator 与多 GPU blit/timeline
+- [07 输出管理](07-output-management.md) — new_output 之后的连接器编排、模式与色彩
+- [08 输入](08-input.md) — libinput 事件在主线程的完整分发链
+- [14 安全与 portal](14-security-portal.md) — EIS 与 RemoteDesktop/InputCapture 的完整关系
+- 信源：[R2 图形事实清单](../references/facts-graphics.md)、[R3 输入事实清单](../references/facts-input-view.md)、[项目文档登记](../references/project-docs.md)

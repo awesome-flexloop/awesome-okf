@@ -261,4 +261,4 @@ graph LR
 
 ---
 
-- [← 上一章：MCP 与 HTTP 服务](/concepts/07-mcp-serve.md) | [下一章：扩展与开发](/concepts/09-extension-development.md) →
+- [← 上一章：MCP 与 HTTP 服务](07-mcp-serve.md) | [下一章：扩展与开发](09-extension-development.md) →

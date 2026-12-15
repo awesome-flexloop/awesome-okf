@@ -92,5 +92,5 @@ title: "SWE-ReX 架构洞察"
 ## 相关文档
 
 - [事实清单](../spec/facts.md)
-- [源码地图](/references/source-code-map.md)
-- [验证报告](/references/verification.md)
+- [源码地图](../references/source-code-map.md)
+- [验证报告](../references/verification.md)

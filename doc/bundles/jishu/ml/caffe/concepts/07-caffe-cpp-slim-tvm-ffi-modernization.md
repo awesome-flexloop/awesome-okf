@@ -650,7 +650,7 @@ Caffe 现代化改造中提炼的架构思想，超越深度学习领域的通�
 
 | 文档 | 关系 |
 |------|------|
-| [README.md](README.md) | 原始BVLC Caffe架构深度分析（Blob/Layer/Net/Solver四层抽象） |
+| [README.md](../../../../../../README.md) | 原始BVLC Caffe架构深度分析（Blob/Layer/Net/Solver四层抽象） |
 | [05-docker-pycaffe-standalone-build-postmortem.md](05-docker-pycaffe-standalone-build-postmortem.md) | Docker构建复盘（本改造的Docker体系前置实践） |
 | [04-proto2-vs-proto3-serialization-analysis.md](04-proto2-vs-proto3-serialization-analysis.md) | Protobuf版本分析（caffeproto底层技术基础） |
 | tvm-ffi-wiki | TVM FFI 技术wiki（绑定层技术细节） |

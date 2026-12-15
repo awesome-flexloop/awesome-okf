@@ -75,5 +75,5 @@ octop service start
 
 ## 阅读下一篇
 
-- [实操示例](../../examples/00-install-and-run.md)——带验证点的安装启动步骤清单
+- [实操示例](../examples/00-install-and-run.md)——带验证点的安装启动步骤清单
 - [安装与使用注意事项（博文边界）](../references/verification.md)

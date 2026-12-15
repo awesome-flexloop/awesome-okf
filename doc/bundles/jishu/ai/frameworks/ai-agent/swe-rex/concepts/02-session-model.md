@@ -171,6 +171,6 @@ await runtime.create_session(CreateBashSessionRequest(session="shell2"))
 
 ## 相关概念
 
-- [运行时与执行语义](/concepts/05-runtimes-and-execution.md)
-- [失败模式与测试](/concepts/07-failure-modes-and-tests.md)
-- [Docker 沙箱示例](/examples/02-docker-sandbox.md)
+- [运行时与执行语义](05-runtimes-and-execution.md)
+- [失败模式与测试](07-failure-modes-and-tests.md)
+- [Docker 沙箱示例](../examples/02-docker-sandbox.md)

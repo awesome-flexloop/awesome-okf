@@ -218,7 +218,7 @@ sources:
 | F-160 | `docs/e2e/DESC_SPEC.md` 首行为「# desc.md 规范标准」，第 16 行给出 `desc.md` 模板首行 `# <标题>`。 | `docs/e2e/DESC_SPEC.md:1`、`docs/e2e/DESC_SPEC.md:16` | `Get-Content docs/e2e/DESC_SPEC.md -TotalCount 16` |
 | F-161 | `docs/e2e/DESC_SPEC_HUMAN.md` 首行为「# desc.md 速写指南」。 | `docs/e2e/DESC_SPEC_HUMAN.md:1` | `Get-Content docs/e2e/DESC_SPEC_HUMAN.md -TotalCount 1` |
 | F-162 | 根 `README.md` 的「前置条件」节第 36 行写 `Node.js >= 18`；「安装 & 使用」节第 44 行为 `npm install -g @wecom/cli`，第 47 行为 `npx skills add WeComTeam/wecom-cli -y -g`。 | `README.md:33-47` | `Get-Content README.md \| Select-Object -Skip 32 -First 16` |
-| F-163 | 根 `README.md` 的「许可证」节第 68 行写「本项目基于 `[MIT 许可证](./LICENSE)` 开源」。 | `README.md:66-68` | `Get-Content README.md \| Select-Object -Skip 65 -First 3` |
+| F-163 | 根 `README.md` 的「许可证」节第 68 行写「本项目基于 `[MIT 许可证](../../../../../../../../LICENSE)` 开源」。 | `README.md:66-68` | `Get-Content README.md \| Select-Object -Skip 65 -First 3` |
 | F-164 | `docs/development.md` 第 7 行写「本仓库为 Cargo workspace，Rust 核心拆为三个 crate」，其后的结构表只列 `crates/wecom/`、`crates/wecom-cli/`、`crates/wecom-transport/` 三行 crate。 | `docs/development.md:7-13` | `Get-Content docs/development.md \| Select-Object -Skip 6 -First 7` |
 | F-165 | 口径差异（同一基线的并置登记）：根 `Cargo.toml` 的 `members` 列 5 个 crate——`crates/wecom`、`crates/wecom-cli`、`crates/wecom-transport`、`crates/wecom-fs`、`crates/wecom-error`。 | `Cargo.toml:3-9` | `Get-Content Cargo.toml -TotalCount 9` |
 | F-166 | `docs/development.md` 第 46 行记 e2e 套件位于各 crate 的 `<crate>/test-e2e/`，结构为 `run.rs` 编译入口 + `helpers/` + `cases/<group>/<NNN>-<slug>/{desc.md,test.rs}`。 | `docs/development.md:44-52` | `Get-Content docs/development.md \| Select-Object -Skip 43 -First 9` |

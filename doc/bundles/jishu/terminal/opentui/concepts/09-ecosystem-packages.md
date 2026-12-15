@@ -46,15 +46,15 @@ Keymap 的命令匹配可能改变同一按键是否继续传给 focused rendera
 
 `@opentui/ssh` 的官方入口说明列出 SSH server builder、authentication、middleware、sessions、logging、errors 与 public types。官方 entrypoints 同时给出其 Bun/Node 运行时版本要求；部署前需对照当前文档和 package engines，而不能用 Core 自身的要求替代。[SSH guide](https://opentui.com/docs/reference/ssh/) · [Package entrypoints](https://opentui.com/docs/reference/package-entrypoints/)
 
-SSH server 是应用拥有的服务资源。关闭时需要协调 server sessions、应用创建的异步资源和 renderer；参见[生命周期与资源所有权](/concepts/05-lifecycle-and-resource-ownership.md)。
+SSH server 是应用拥有的服务资源。关闭时需要协调 server sessions、应用创建的异步资源和 renderer；参见[生命周期与资源所有权](05-lifecycle-and-resource-ownership.md)。
 
 ## 查找完整 API
 
-本篇聚焦 package 定位，不枚举每个 subpath 的所有符号。版本升级或新增 integration 时，应先从[发布包与入口登记](/references/package-surface.md)进入官方 entrypoints，再打开对应的 feature guide。所有 package imports 和运行时约束须按固定源码/API 文档复核。
+本篇聚焦 package 定位，不枚举每个 subpath 的所有符号。版本升级或新增 integration 时，应先从[发布包与入口登记](../references/package-surface.md)进入官方 entrypoints，再打开对应的 feature guide。所有 package imports 和运行时约束须按固定源码/API 文档复核。
 
 ## 相关概念
 
-- [包与入口](/concepts/01-packages-and-entrypoints.md)
-- [输入、焦点和 Keymap](/concepts/04-input-focus-and-keymap.md)
-- [生命周期与资源所有权](/concepts/05-lifecycle-and-resource-ownership.md)
-- [官方文档登记](/references/official-documentation.md)
+- [包与入口](01-packages-and-entrypoints.md)
+- [输入、焦点和 Keymap](04-input-focus-and-keymap.md)
+- [生命周期与资源所有权](05-lifecycle-and-resource-ownership.md)
+- [官方文档登记](../references/official-documentation.md)

@@ -26,7 +26,7 @@ sources:
 - **03 数字技术应用业**：含软件开发，电信、广播电视和卫星传输服务，互联网相关服务，信息技术服务及其他 5 个中类、25 个小类，对应「软件和信息技术服务业」和「电信、广播电视和卫星传输服务」两个大类的全部内容（F-031）。
 - **04 数字要素驱动业**：含互联网平台、互联网批发零售、互联网金融、数字内容与媒体、信息基础设施建设、数据资源与产权交易及其他 7 个中类、27 个小类（F-032）。
 
-四大类的行业范围在《统计上如何划分数字经济》中逐项展开（F-029、F-030、F-031、F-032）；而核心产业核算口径的行业范围合计对应 126 个国民经济行业小类（F-019，详见 [02 测度框架与统计口径](/concepts/02-measurement-framework.md)）。
+四大类的行业范围在《统计上如何划分数字经济》中逐项展开（F-029、F-030、F-031、F-032）；而核心产业核算口径的行业范围合计对应 126 个国民经济行业小类（F-019，详见 [02 测度框架与统计口径](02-measurement-framework.md)）。
 
 ## 官方增加值序列与内部构成
 
@@ -50,12 +50,12 @@ sources:
 
 ## 边界与提醒
 
-- 核心产业是数字经济中最可精确核算的一层，但它只覆盖官方口径的约一成（F-035），不含融合渗透的产业数字化产出（见 [insights.md](/insights.md) 的 I-6）。
-- 分类所依托的底稿是《国民经济行业分类》（GB/T 4754-2017），其修订节奏慢于业态变化（F-015），因此四大类内部的小类边界可能滞后于产业现实（见 [09 争议与边界](/concepts/09-controversies-and-boundaries.md)）。
-- 2020—2022 年核心产业官方值本轮未检索到单独发布，正文只写 2023、2024 两期（登记见 [facts.md](/facts.md) 放弃核验清单）。
+- 核心产业是数字经济中最可精确核算的一层，但它只覆盖官方口径的约一成（F-035），不含融合渗透的产业数字化产出（见 [insights.md](../insights.md) 的 I-6）。
+- 分类所依托的底稿是《国民经济行业分类》（GB/T 4754-2017），其修订节奏慢于业态变化（F-015），因此四大类内部的小类边界可能滞后于产业现实（见 [09 争议与边界](09-controversies-and-boundaries.md)）。
+- 2020—2022 年核心产业官方值本轮未检索到单独发布，正文只写 2023、2024 两期（登记见 [facts.md](../facts.md) 放弃核验清单）。
 
 ## 相关文档
 
-- 上一篇：[02 测度框架与统计口径](/concepts/02-measurement-framework.md)；下一篇：[04 产业数字化：三次产业转型路径](/concepts/04-industrial-digitalization.md)
-- 事实出处：[facts.md](/facts.md)；结构性判断：[insights.md](/insights.md)
-- 信源索引：[references/01-sources-and-authorities.md](/references/01-sources-and-authorities.md)
+- 上一篇：[02 测度框架与统计口径](02-measurement-framework.md)；下一篇：[04 产业数字化：三次产业转型路径](04-industrial-digitalization.md)
+- 事实出处：[facts.md](../facts.md)；结构性判断：[insights.md](../insights.md)
+- 信源索引：[references/01-sources-and-authorities.md](../references/01-sources-and-authorities.md)

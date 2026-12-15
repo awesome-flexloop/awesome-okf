@@ -274,7 +274,7 @@ A: 如果PR描述中包含`Fixes gh-NNNNN`或`Closes gh-NNNNN`，合并时GitHub
 
 | 文件 | 标题 | 内容摘要 |
 |------|------|----------|
-| [README.md](README.md) | Wiki首页 | 目录索引和使用说明 |
+| [README.md](../../../../../../README.md) | Wiki首页 | 目录索引和使用说明 |
 | [00-overview.md](00-overview.md) | 总览：CPython贡献全景图 | TL;DR、贡献者全景图、速查表、三条核心洞察、贡献难度分级 |
 | [01-contributor-quickstart.md](01-contributor-quickstart.md) | 贡献者快速上手 | Codespaces、本地环境搭建（6步）、11步PR流程、跨平台编译、问题排查 |
 | [02-development-workflow.md](02-development-workflow.md) | 深度开发流程 | Git工作流详解、PR生命周期、开发周期与版本管理、测试体系 |
@@ -286,4 +286,4 @@ A: 如果PR描述中包含`Fixes gh-NNNNN`或`Closes gh-NNNNN`，合并时GitHub
 
 ## 下一步
 
-👉 [返回Wiki首页](README.md)
+👉 [返回Wiki首页](../../../../../../README.md)

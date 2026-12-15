@@ -153,4 +153,4 @@ sources:
 - [立命九法详解](09-li-ming-jiufa.md) — 九条方法的逐条深度阐释
 - [六想现代落地方法](06-liuxiang-modern-practice.md) — 六想自我训练操作指南
 - [六思行为层落地](07-liusi-behavior-layer.md) — 六思自我追问操作指南
-- [《立命之学》原文精读](../yuan-liaofan-sijun/concepts/01-li-ming.md) — 古典层原文完整呈现
+- [《立命之学》原文精读](../../yuan-liaofan-sijun/concepts/01-li-ming.md) — 古典层原文完整呈现

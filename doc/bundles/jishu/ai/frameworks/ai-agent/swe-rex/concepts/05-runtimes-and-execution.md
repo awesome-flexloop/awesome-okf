@@ -122,7 +122,7 @@ RemoteRuntime(
 
 ### 异常重建
 
-见 [HTTP 协议](/concepts/03-http-protocol.md#异常传输http-511)。要点：511 → `_ExceptionTransfer` → 动态导入 → 重建原类型；失败退化为 `SwerexException`（F-065、F-066）。
+见 [HTTP 协议](03-http-protocol.md#异常传输http-511)。要点：511 → `_ExceptionTransfer` → 动态导入 → 重建原类型；失败退化为 `SwerexException`（F-065、F-066）。
 
 ### 上传目录
 
@@ -205,7 +205,7 @@ class MyRuntime(AbstractRuntime):
 
 ## 相关概念
 
-- [会话模型](/concepts/02-session-model.md)
-- [部署矩阵](/concepts/04-deployments.md)
-- [配置与扩展](/concepts/06-configuration-and-extension.md)
-- [Agent 集成](/concepts/09-agent-integration.md)
+- [会话模型](02-session-model.md)
+- [部署矩阵](04-deployments.md)
+- [配置与扩展](06-configuration-and-extension.md)
+- [Agent 集成](09-agent-integration.md)

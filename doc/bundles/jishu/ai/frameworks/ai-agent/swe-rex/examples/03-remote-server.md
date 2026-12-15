@@ -160,6 +160,6 @@ RemoteRuntime(host=..., port=..., auth_token=..., timeout=30)
 
 ## 相关文档
 
-- [HTTP 协议](/concepts/03-http-protocol.md)
-- [部署矩阵](/concepts/04-deployments.md)
-- [失败模式与测试](/concepts/07-failure-modes-and-tests.md)
+- [HTTP 协议](../concepts/03-http-protocol.md)
+- [部署矩阵](../concepts/04-deployments.md)
+- [失败模式与测试](../concepts/07-failure-modes-and-tests.md)

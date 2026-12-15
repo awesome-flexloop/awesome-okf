@@ -100,4 +100,4 @@ XERJ 侧的例外要说清楚：默认不出机器，但有三个特性会把文
 - [04 成本曲线与选型](04-cost-model-and-selection.md)：决策树与成本模型
 - [XERJ 06 智能体记忆与第二大脑](../../../frameworks/xerj/concepts/06-agent-memory-and-brain.md)：记忆层细节
 - [DeepSeek 网页搜索与抓取 API](../../../ecosystems/deepseek-search-fetch/index.md)：托管侧的完整接口面
-- 事实来源：[对比事实清单](/references/facts.md)
+- 事实来源：[对比事实清单](../references/facts.md)

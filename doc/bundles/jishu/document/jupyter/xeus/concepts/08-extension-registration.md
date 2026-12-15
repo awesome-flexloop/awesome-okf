@@ -88,7 +88,7 @@ activate()
 
 ### kernels.json 结构
 
-构建时由 [write_empack_config()](../references/python-addon-source.md#write_empack_config) 生成：
+构建时由 [write_empack_config()](../references/python-addon-source.md#write-empack-config) 生成：
 
 ```json
 {
@@ -210,7 +210,7 @@ class XeusLogManager implements IXeusLogManager {
 
 ### Worker端日志使用
 
-[XeusWorkerLoggerBase](../references/kernel-base-source.md#xeusworkerloggerbase-类) 在Worker端创建对应名称的BroadcastChannel发送日志：
+[XeusWorkerLoggerBase](../references/kernel-base-source.md#xeusworkerloggerbase) 在Worker端创建对应名称的BroadcastChannel发送日志：
 
 ```typescript
 // Worker端
@@ -327,10 +327,10 @@ JupyterLab自动发现并激活 `autoStart: true` 的插件。
 
 ## 相关API
 
-- [kernelPlugin激活流程](../references/extension-source.md#kernelplugin内核注册)
-- [WebWorkerKernel构造函数](../references/kernel-impl-source.md#webworkerkernel-类)
-- [XeusLogManager](../references/extension-source.md#xeuslogmanager日志管理)
-- [EmpackEnvMetaManager](../references/extension-source.md#empackenvmetamanager环境元数据管理)
+- [kernelPlugin激活流程](../references/extension-source.md#kernelplugin)
+- [WebWorkerKernel构造函数](../references/kernel-impl-source.md#webworkerkernel)
+- [XeusLogManager](../references/extension-source.md#xeuslogmanager)
+- [EmpackEnvMetaManager](../references/extension-source.md#empackenvmetamanager)
 - [JupyterLab扩展参考](https://jupyterlab.readthedocs.io/en/stable/extension/)
 
 ## 相关概念

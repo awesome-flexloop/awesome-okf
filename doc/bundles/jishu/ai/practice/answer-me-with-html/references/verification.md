@@ -62,7 +62,7 @@ sources:
 /plugin install answer-me-with-html-always@answer-me-with-html
 ```
 
-仓库 README（权威源）明确：「**Installed the old `answer-me-with-html-always` plugin?** It is **gone from this repository**，…」——该插件已从仓库移除，官方在 2026-10-06 的 commit `5c53dcf`「refactor: drop the always-on plugin in favor of a rules-file snippet」中把开启方式重构为「在规则文件写入一条全局规则」（见[概念文档 04](concepts/04-modes-gotchas.md)）。
+仓库 README（权威源）明确：「**Installed the old `answer-me-with-html-always` plugin?** It is **gone from this repository**，…」——该插件已从仓库移除，官方在 2026-10-06 的 commit `5c53dcf`「refactor: drop the always-on plugin in favor of a rules-file snippet」中把开启方式重构为「在规则文件写入一条全局规则」（见[概念文档 04](../concepts/04-modes-gotchas.md)）。
 
 **处理：** bundle 正文以「规则文件」为唯一推荐开启方式；保留博文插件做法的说明并标注官方已废弃、继续使用仅适用于仍有旧副本的存量场景（需先 `/plugin uninstall`）。因此 E-1 不改变 bundle 主旨（该 Skill 是「改变呈现方式省 token」的可行工具），保留 `status: draft` 待独立审查。
 

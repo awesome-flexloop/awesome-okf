@@ -168,7 +168,7 @@ sources:
 
 ## 一个必须守住的红线
 
-`rerank` 是唯一在**搜索期**把文档文本发给第三方的特性（详见 [05](/concepts/05-vector-and-hybrid.md)）。除非用户明确同意，不要在必须留在本地的数据上加它。
+`rerank` 是唯一在**搜索期**把文档文本发给第三方的特性（详见 [05](../concepts/05-vector-and-hybrid.md)）。除非用户明确同意，不要在必须留在本地的数据上加它。
 
 它的失败契约值得记住：
 
@@ -187,7 +187,7 @@ sources:
 
 ## 相关概念
 
-- [05 向量、嵌入与混合检索](/concepts/05-vector-and-hybrid.md)：四种嵌入后端、ANN 判定规则、rerank 边界
-- [04 检索路径与响应裁剪](/concepts/04-search-query-path.md)：`_passage`、`_xerj.hints`、严格字段
-- [08 参考编码与语料库](/concepts/08-reference-coding.md)：BM25 为何是 `xerj code` 的默认模式
+- [05 向量、嵌入与混合检索](../concepts/05-vector-and-hybrid.md)：四种嵌入后端、ANN 判定规则、rerank 边界
+- [04 检索路径与响应裁剪](../concepts/04-search-query-path.md)：`_passage`、`_xerj.hints`、严格字段
+- [08 参考编码与语料库](../concepts/08-reference-coding.md)：BM25 为何是 `xerj code` 的默认模式
 - [Examples 索引](index.md)：全部示例

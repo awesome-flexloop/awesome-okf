@@ -19,7 +19,7 @@ sources:
 
 # 06 · 源码架构总览
 
-> 源码固定在 commit `c97c354f0a8948256545a3e8850a1848f8e5b8c1`（2026-10-04），MIT License，**仓库无任何 release tag**，故按 commit 固定 [F-086]。本篇所有源码引用均可回溯到 [源码快照登记](/references/source-code-map.md) 中的固定坐标。
+> 源码固定在 commit `c97c354f0a8948256545a3e8850a1848f8e5b8c1`（2026-10-04），MIT License，**仓库无任何 release tag**，故按 commit 固定 [F-086]。本篇所有源码引用均可回溯到 [源码快照登记](../references/source-code-map.md) 中的固定坐标。
 
 ## 一、仓库有多大
 
@@ -185,5 +185,5 @@ ARC-AGI-3 的 `play` 工具描述给出了全部 8 个动作的语义与键位�
 
 ## 相关
 
-- [源码快照登记](/references/source-code-map.md) · [论文谱系与阅读地图](/references/paper-reading-map.md) · [事实登记](/references/article-source.md)
+- [源码快照登记](../references/source-code-map.md) · [论文谱系与阅读地图](../references/paper-reading-map.md) · [事实登记](../references/article-source.md)
 - [01 三组件机制](01-visual-harness-components.md)：本文的源码层与该篇的论文层一一对应

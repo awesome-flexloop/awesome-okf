@@ -57,7 +57,7 @@ graph TD
 
 | 知识包 | 关系说明 |
 |--------|---------|
-| [pi-cli](../pi-cli/index.md) | pi-cli 知识包侧重源码级 monorepo 结构解读（9包：ai/tui/agent/client/server/evals等），本文侧重高层定位、能力综述与竞品对比 |
+| [pi-cli](../../pi-cli/index.md) | pi-cli 知识包侧重源码级 monorepo 结构解读（9包：ai/tui/agent/client/server/evals等），本文侧重高层定位、能力综述与竞品对比 |
 
 ```{toctree}
 :hidden:

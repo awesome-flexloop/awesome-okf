@@ -45,7 +45,7 @@ VOP（opcode `0x30`）是 VPU 对外的唯一指令：它对 TMEM 中的 `[rows,
 | 0-5 | ADD / SUB / RSUB / MUL / MAX / MIN | 对应二元逐元素运算（RSUB=B-A） |
 | 6 | OUTER | `A*Dv(c) + B(r)*Cv(c)`，原位更新（见下） |
 | 8 | COPY | `A` |
-| 9-11 | EXP2 / RECIP / RSQRT | 三个近似函数（[下篇](/concepts/05-elementary-functions.md)） |
+| 9-11 | EXP2 / RECIP / RSQRT | 三个近似函数（[下篇](05-elementary-functions.md)） |
 | 12-13 | ABS / FILL | `abs(A)`；FILL 写 `B`（不读 A） |
 | 14 | EXP2SUB | `exp2(A - B)`，融合 softmax 步 |
 | 15 | LOG2 | `log2(A)` |
@@ -100,7 +100,7 @@ VPU RTL 共 7 个文件（[rtl/vpu/](https://github.com/FeSens/openTPU/tree/ffe9
 
 ## 相关概念
 
-- [fp32 数值契约（上）：RNE+FTZ 与零/NaN 规则](/concepts/04-fp32-contract.md)
-- [fp32 数值契约（下）：四个近似函数的固定序列](/concepts/05-elementary-functions.md)
-- [STREAM/DSTEP 状态引擎与 WAITW](/concepts/12-stream-dstep-caps.md)
-- [事实登记表 F-001~F-123](/references/facts.md)
+- [fp32 数值契约（上）：RNE+FTZ 与零/NaN 规则](04-fp32-contract.md)
+- [fp32 数值契约（下）：四个近似函数的固定序列](05-elementary-functions.md)
+- [STREAM/DSTEP 状态引擎与 WAITW](12-stream-dstep-caps.md)
+- [事实登记表 F-001~F-123](../references/facts.md)

@@ -326,5 +326,5 @@ TVM_FFI_REGISTER_GLOBAL("demo.double_tensor")
 
 **导航：**
 - [上一章：06 - 序列化](06-serialization.md)
-- [返回目录](README.md)
+- [返回目录](../../../../../../README.md)
 - [下一章：08 - CUDA 支持](08-cuda-support.md)

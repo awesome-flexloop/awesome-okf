@@ -13,7 +13,7 @@ sources:
     title: "protobuf 测试与规范体系信源"
 ---
 
-examples/ 目录中，Java、Ruby 与 Dart 三种语言各自提供了操作同一份通讯录文件的 add_person / list_people 双程序（F-REPO-060），并与 [C++ 教程](/examples/02-cpp-tutorial.md)、[Python 教程](/examples/03-python-tutorial.md) 共享 schema [addressbook.proto](/examples/01-addressbook-proto.md)。三种语言的 API 风格差异明显：Java 以 Builder 模式构造不可变消息，Ruby 走动态类 + 模块方法，Dart 则用级联语法直接填充消息（F-TST-056 ~ F-TST-060）。
+examples/ 目录中，Java、Ruby 与 Dart 三种语言各自提供了操作同一份通讯录文件的 add_person / list_people 双程序（F-REPO-060），并与 [C++ 教程](02-cpp-tutorial.md)、[Python 教程](03-python-tutorial.md) 共享 schema [addressbook.proto](01-addressbook-proto.md)。三种语言的 API 风格差异明显：Java 以 Builder 模式构造不可变消息，Ruby 走动态类 + 模块方法，Dart 则用级联语法直接填充消息（F-TST-056 ~ F-TST-060）。
 
 ## Java：Builder 模式与流式 IO
 
@@ -195,10 +195,10 @@ list_people.dart 同样以 `AddressBook.fromBuffer(file.readAsBytesSync())` 读�
 
 ## 构建与互操作入口
 
-三语言的构建入口分散在 Makefile 的 `java` / `ruby` / `dart` 目标：Java 经 `javac_middleman` 编译后生成快捷脚本，Ruby 依赖 `protoc_middleman_ruby`（`--ruby_out=.`），Dart 依赖 `protoc_middleman_dart`（`--dart_out=dart_tutorial`，附带 `../src/google/protobuf/timestamp.proto`，并执行 `pub get`）（F-TST-062）。README 指出各语言示例操作同一格式文件，可以"用 add_person_java 创建通讯录、再用 list_people_python 读取"（F-TST-063），构建体系全景见 [05-examples-build-systems.md](/examples/05-examples-build-systems.md)。
+三语言的构建入口分散在 Makefile 的 `java` / `ruby` / `dart` 目标：Java 经 `javac_middleman` 编译后生成快捷脚本，Ruby 依赖 `protoc_middleman_ruby`（`--ruby_out=.`），Dart 依赖 `protoc_middleman_dart`（`--dart_out=dart_tutorial`，附带 `../src/google/protobuf/timestamp.proto`，并执行 `pub get`）（F-TST-062）。README 指出各语言示例操作同一格式文件，可以"用 add_person_java 创建通讯录、再用 list_people_python 读取"（F-TST-063），构建体系全景见 [05-examples-build-systems.md](05-examples-build-systems.md)。
 
 ## 相关概念
 
-- [其他语言运行时概览：Java/C#/ObjC/PHP/Ruby/Lua](/concepts/14-other-language-runtimes.md)——Java 双运行时与 Ruby C 扩展/FFI 实现的底层形态。
-- [消息模型基础：Message 与 MessageLite](/concepts/01-message-model.md)——各语言 API 风格背后的统一消息模型。
-- [公共契约层：Well-Known Types、Conformance 与 Benchmarks](/concepts/16-wkt-conformance-benchmarks.md)——`Timestamps.now()` 所用的 Timestamp WKT。
+- [其他语言运行时概览：Java/C#/ObjC/PHP/Ruby/Lua](../concepts/14-other-language-runtimes.md)——Java 双运行时与 Ruby C 扩展/FFI 实现的底层形态。
+- [消息模型基础：Message 与 MessageLite](../concepts/01-message-model.md)——各语言 API 风格背后的统一消息模型。
+- [公共契约层：Well-Known Types、Conformance 与 Benchmarks](../concepts/16-wkt-conformance-benchmarks.md)——`Timestamps.now()` 所用的 Timestamp WKT。

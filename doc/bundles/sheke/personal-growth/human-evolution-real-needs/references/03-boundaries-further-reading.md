@@ -18,16 +18,16 @@ stale_after: 2027-10-06
 2. **实证边界**：提纲无定义、无测量、无样本；本包练习为方法论设计而非经过效果研究的干预方案，六阶次序是**解读装置**不是被验证的发展心理学规律。
 3. **文化挪用边界**：「实事求是」「知行合一」均有厚重的思想语境，本包只做操作化借用（取其「事实校验」「知行对齐」的最低公共语义），不做哲学史阐释，也不暗示提纲作者属于某一思想谱系。
 4. **心理健康边界**：阶段一的练习是日常自我调节工具，不处理临床问题；持续严重的情绪困扰须就医（见 [01 安全边界](../concepts/01-stage-emotion.md#五安全边界)）。
-5. **财务边界**：第 6 阶「价值投资」是关系隐喻，不是证券投资建议；金融意义的价值投资另见库内 [personal-investing](../../finance/personal-investing/index.md) 知识包。
+5. **财务边界**：第 6 阶「价值投资」是关系隐喻，不是证券投资建议；金融意义的价值投资另见库内 [personal-investing](../../../finance/personal-investing/index.md) 知识包。
 
 ## 二、与库内姊妹包的分工
 
 | 姊妹包 | 与本包关系 | 何时读它 |
 |--------|-----------|---------|
-| [《真需求》全书精读](../../marketing/zhen-xu-qiu-reading/index.md) | 本包第 2–3 阶的商业理论深水区：价值—共识—模式三角 | 要系统判断一个生意能否成立时 |
-| [真需求发现通识](../../marketing/real-needs-discovery/index.md) | 本包第 2 阶「找真需求」的方法工具箱：问/看/算/试、JTBD、验证回路 | 需要访谈、MVP 验证的具体打法时 |
-| [三人关联枢纽包](../../personal-growth/taoxingzhi-youbenchang-huge/index.md) | 「正面解读师」框架与本包「正面解读/教会测试」互相印证 | 想学「如何把他人经验拆成结构」时 |
-| [personal-investing](../../finance/personal-investing/index.md) | 「价值投资」金融本义 | 处理家庭资产配置而非人际共创时 |
+| [《真需求》全书精读](../../../marketing/zhen-xu-qiu-reading/index.md) | 本包第 2–3 阶的商业理论深水区：价值—共识—模式三角 | 要系统判断一个生意能否成立时 |
+| [真需求发现通识](../../../marketing/real-needs-discovery/index.md) | 本包第 2 阶「找真需求」的方法工具箱：问/看/算/试、JTBD、验证回路 | 需要访谈、MVP 验证的具体打法时 |
+| [三人关联枢纽包](../../taoxingzhi-youbenchang-huge/index.md) | 「正面解读师」框架与本包「正面解读/教会测试」互相印证 | 想学「如何把他人经验拆成结构」时 |
+| [personal-investing](../../../finance/personal-investing/index.md) | 「价值投资」金融本义 | 处理家庭资产配置而非人际共创时 |
 
 ## 三、延伸阅读路径（按证据强度分级）
 

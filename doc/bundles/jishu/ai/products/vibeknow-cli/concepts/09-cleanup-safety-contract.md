@@ -22,7 +22,7 @@ sources:
 
 # 清理命令的安全契约：批量删除必须先证明你有范围
 
-> **事实编号**：F-081~F-085（完整清单见 [/references/source-facts.md](/references/source-facts.md)）
+> **事实编号**：F-081~F-085（完整清单见 [/references/source-facts.md](../references/source-facts.md)）
 
 
 CLI 里有两类「删东西」的命令：删知识库（`vk kb prune` / `vk kb delete`）与清理本地账本（`vk jobs prune`）。两者的共同点是**把「删掉一切」这个默认结果变成需要显式声明的意图**。
@@ -95,7 +95,7 @@ vk jobs prune --all
 
 ## 相关概念
 
-- [/concepts/01-exit-code-contract.md](/concepts/01-exit-code-contract.md) —— 退出码 7 与 5 的语义
-- [/concepts/04-run-ledger-and-async.md](/concepts/04-run-ledger-and-async.md) —— 账本语义与「缺失≠不存在」
-- [/concepts/02-paid-action-gate.md](/concepts/02-paid-action-gate.md) —— 与计费动作的授权门对照
-- [/references/flag-inventory.md](/references/flag-inventory.md) —— 旗标全清单
+- [/concepts/01-exit-code-contract.md](01-exit-code-contract.md) —— 退出码 7 与 5 的语义
+- [/concepts/04-run-ledger-and-async.md](04-run-ledger-and-async.md) —— 账本语义与「缺失≠不存在」
+- [/concepts/02-paid-action-gate.md](02-paid-action-gate.md) —— 与计费动作的授权门对照
+- [/references/flag-inventory.md](../references/flag-inventory.md) —— 旗标全清单

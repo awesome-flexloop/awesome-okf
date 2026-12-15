@@ -459,5 +459,5 @@ A: 使用 `TVM_FFI_CUDA_CALL` 宏包装所有 CUDA API 调用，出错时会自�
 
 **导航：**
 - [上一章：07 - Python 绑定机制](07-python-bindings.md)
-- [返回目录](README.md)
+- [返回目录](../../../../../../README.md)
 - [下一章：09 - ORCJIT 扩展](09-orcjit-extension.md)

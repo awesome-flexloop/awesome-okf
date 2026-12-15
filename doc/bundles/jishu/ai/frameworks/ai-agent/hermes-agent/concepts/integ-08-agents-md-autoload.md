@@ -158,4 +158,4 @@ tools:
 
 | 上一章 | 目录 | 下一章 |
 |--------|------|--------|
-| [07 常见问题](07-troubleshooting.md) | [README](README.md) | （无，末章） |
+| [07 常见问题](07-troubleshooting.md) | [README](../../../../../../../../README.md) | （无，末章） |

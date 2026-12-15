@@ -45,7 +45,7 @@ sources:
 
 Fetch 的具体形态（第三方信源补充，F-063 同源）：把选中网页**抓成 Markdown 交给模型分析**，支持限定网站、语言和发布时间。
 
-> 接口的完整参数、搜索语法、错误码与重试策略，见仓库内独立束 [DeepSeek 网页搜索与抓取 API（Search / Fetch）](../../ecosystems/deepseek-search-fetch/index.md)。
+> 接口的完整参数、搜索语法、错误码与重试策略，见仓库内独立束 [DeepSeek 网页搜索与抓取 API（Search / Fetch）](../../../ecosystems/deepseek-search-fetch/index.md)。
 
 ## 3. 计费倒计时
 

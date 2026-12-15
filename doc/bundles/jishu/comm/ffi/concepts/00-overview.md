@@ -93,8 +93,8 @@ FFI 位于 **ABI 之上**，直接操作二进制接口实现跨语言调用；I
 
 本教程与项目内其他 wiki 教程形成三阶段递进知识体系：
 
-- [interface-api-abi-protocol-wiki](../interface-api-abi-protocol-wiki/00-overview.md) — 接口/API/ABI/协议四概念基础，建议在阅读 FFI 教程前先建立 ABI 与 API 的基础认知
-- [idl-wiki](../idl-wiki/00-overview.md) — IDL（接口定义语言）教程，FFI 手动绑定与 IDL 代码生成是跨语言互操作的两种互补路径
+- [interface-api-abi-protocol-wiki](00-overview.md) — 接口/API/ABI/协议四概念基础，建议在阅读 FFI 教程前先建立 ABI 与 API 的基础认知
+- [idl-wiki](00-overview.md) — IDL（接口定义语言）教程，FFI 手动绑定与 IDL 代码生成是跨语言互操作的两种互补路径
 
 ---
 

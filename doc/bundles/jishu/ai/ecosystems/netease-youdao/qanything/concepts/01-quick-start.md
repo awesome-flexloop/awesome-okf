@@ -18,7 +18,7 @@ sources:
 
 # 部署与最小问答闭环
 
-本文带领读者从 docker-compose 启动一路走到第一次成功的知识库问答，重点说明两件事：如何确认六进程全部就绪，以及如何观察文件从上传到可检索的完整生命周期。开始前建议先读 [/concepts/00-overview.md](/concepts/00-overview.md) 建立系统全景。
+本文带领读者从 docker-compose 启动一路走到第一次成功的知识库问答，重点说明两件事：如何确认六进程全部就绪，以及如何观察文件从上传到可检索的完整生命周期。开始前建议先读 [/concepts/00-overview.md](00-overview.md) 建立系统全景。
 
 ## 启动与就绪判定
 
@@ -68,7 +68,7 @@ sources:
 
 ## 相关概念
 
-- [00 QAnything 全景](/concepts/00-overview.md)
-- [02 LocalDocQA 问答编排链与硬编码阈值](/concepts/02-rag-pipeline.md)
-- [06 API 层、Bot 配置与知识库运维](/concepts/06-api-ops.md)
-- 示例：[最小问答闭环](/examples/minimal-qa-loop.md)、[API 流式问答调用](/examples/api-streaming-chat.md)
+- [00 QAnything 全景](00-overview.md)
+- [02 LocalDocQA 问答编排链与硬编码阈值](02-rag-pipeline.md)
+- [06 API 层、Bot 配置与知识库运维](06-api-ops.md)
+- 示例：[最小问答闭环](../examples/minimal-qa-loop.md)、[API 流式问答调用](../examples/api-streaming-chat.md)

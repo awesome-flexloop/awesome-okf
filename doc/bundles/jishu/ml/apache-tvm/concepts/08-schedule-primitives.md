@@ -387,7 +387,7 @@ Python 层约 80 个 FFI 函数通过 `_ffi_api` 模块自动绑定 [F-249~F-256
 
 ## 相关概念
 
-- [SBlock 声明式调度](/concepts/07-sblock-schedule.md)
-- [TIRx 中间表示](/concepts/05-tirx-ir.md)
-- [MetaSchedule 自动调度](/concepts/09-meta-schedule.md)
-- [Arith 整数分析器](/concepts/10-arith-analyzer.md)
+- [SBlock 声明式调度](07-sblock-schedule.md)
+- [TIRx 中间表示](05-tirx-ir.md)
+- [MetaSchedule 自动调度](09-meta-schedule.md)
+- [Arith 整数分析器](10-arith-analyzer.md)

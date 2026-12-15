@@ -64,22 +64,22 @@ flowchart TD
 
 ## 文档导航
 
-本文档按单一职责原则原子化为12个独立章节文件，存放于 [agent-communication-protocols/](agent-communication-protocols/README.md) 目录：
+本文档按单一职责原则原子化为12个独立章节文件，存放于 [agent-communication-protocols/](../../../../../../../../README.md) 目录：
 
 | 序号 | 章节 | 文件 | 内容概要 |
 |------|------|------|---------|
-| 00 | 概述与背景 | [00-overview.md](agent-communication-protocols/00-overview.md) | 多Agent系统发展现状、协议生态时间线、N×M集成问题分析、四层协议栈定位 |
-| 01 | MCP协议详解 | [01-mcp.md](agent-communication-protocols/01-mcp.md) | Model Context Protocol：定义、Anthropic发起/2024.11、Client-Server架构、Tools/Resources/Prompts三原语、JSON-RPC 2.0、stdio/HTTP/SSE传输、OAuth2.1认证 |
-| 02 | ACP协议详解 | [02-acp.md](agent-communication-protocols/02-acp.md) | Agent Communication Protocol：定义、IBM/BeeAI发起/2025.03、REST原生、零SDK、本地优先、mDNS发现、MIME内容协商、多传输支持、离线发现 |
-| 03 | A2A协议详解 | [03-a2a.md](agent-communication-protocols/03-a2a.md) | Agent-to-Agent Protocol：定义、Google发起/2025.04、Agent Card、Task状态机、SSE流式、Well-Known URI发现、Push Notification、OAuth2/mTLS、生态现状 |
-| 04 | ANP协议概述 | [04-anp.md](agent-communication-protocols/04-anp.md) | Agent Network Protocol：去中心化Agent网络、W3C DID、JSON-LD、早期发展阶段说明 |
-| 05 | 协议对比与分层架构 | [05-comparison.md](agent-communication-protocols/05-comparison.md) | 四层分层架构图、多维度技术对比表、ACP vs A2A深度对比、互补关系说明、选型决策树、分阶段采用路线图 |
-| 06 | 交互流程与协作模式 | [06-flows.md](agent-communication-protocols/06-flows.md) | MCP工具调用时序图、A2A任务委派时序图、ACP本地协同时序图、混合场景端到端时序图、任务状态机、协作模式分类 |
-| 07 | 技术实现要点与代码示例 | [07-implementation.md](agent-communication-protocols/07-implementation.md) | Agent Card JSON示例、MCP/A2A/ACP核心API示例、curl命令、Python最小代码片段、消息结构详解、最佳实践 |
-| 08 | 典型应用场景 | [08-scenarios.md](agent-communication-protocols/08-scenarios.md) | 企业数字员工团队、跨组织SaaS协作、边缘IoT/机器人、去中心化Agent市场、AI编码助手场景分析与协议推荐 |
-| 09 | 术语表 | [09-glossary.md](agent-communication-protocols/09-glossary.md) | 关键术语解释（JSON-RPC/SSE/Agent Card/Task/Artifact/DID/mDNS等≥15个术语） |
-| 10 | 资源与参考链接 | [10-resources.md](agent-communication-protocols/10-resources.md) | 官方规范、GitHub仓库、学术论文、SDK工具、相关文章资源分类汇总 |
-| 11 | 快速参考卡 | [11-quick-reference.md](agent-communication-protocols/11-quick-reference.md) | 协议快速对比表、选型CheckList、API速查表、Agent Card模板、FAQ |
+| 00 | 概述与背景 | [00-overview.md](00-overview.md) | 多Agent系统发展现状、协议生态时间线、N×M集成问题分析、四层协议栈定位 |
+| 01 | MCP协议详解 | [01-mcp.md](01-mcp.md) | Model Context Protocol：定义、Anthropic发起/2024.11、Client-Server架构、Tools/Resources/Prompts三原语、JSON-RPC 2.0、stdio/HTTP/SSE传输、OAuth2.1认证 |
+| 02 | ACP协议详解 | [02-acp.md](02-acp.md) | Agent Communication Protocol：定义、IBM/BeeAI发起/2025.03、REST原生、零SDK、本地优先、mDNS发现、MIME内容协商、多传输支持、离线发现 |
+| 03 | A2A协议详解 | [03-a2a.md](03-a2a.md) | Agent-to-Agent Protocol：定义、Google发起/2025.04、Agent Card、Task状态机、SSE流式、Well-Known URI发现、Push Notification、OAuth2/mTLS、生态现状 |
+| 04 | ANP协议概述 | [04-anp.md](04-anp.md) | Agent Network Protocol：去中心化Agent网络、W3C DID、JSON-LD、早期发展阶段说明 |
+| 05 | 协议对比与分层架构 | [05-comparison.md](05-comparison.md) | 四层分层架构图、多维度技术对比表、ACP vs A2A深度对比、互补关系说明、选型决策树、分阶段采用路线图 |
+| 06 | 交互流程与协作模式 | [06-flows.md](06-flows.md) | MCP工具调用时序图、A2A任务委派时序图、ACP本地协同时序图、混合场景端到端时序图、任务状态机、协作模式分类 |
+| 07 | 技术实现要点与代码示例 | [07-implementation.md](07-implementation.md) | Agent Card JSON示例、MCP/A2A/ACP核心API示例、curl命令、Python最小代码片段、消息结构详解、最佳实践 |
+| 08 | 典型应用场景 | [08-scenarios.md](08-scenarios.md) | 企业数字员工团队、跨组织SaaS协作、边缘IoT/机器人、去中心化Agent市场、AI编码助手场景分析与协议推荐 |
+| 09 | 术语表 | [09-glossary.md](09-glossary.md) | 关键术语解释（JSON-RPC/SSE/Agent Card/Task/Artifact/DID/mDNS等≥15个术语） |
+| 10 | 资源与参考链接 | [10-resources.md](10-resources.md) | 官方规范、GitHub仓库、学术论文、SDK工具、相关文章资源分类汇总 |
+| 11 | 快速参考卡 | [11-quick-reference.md](11-quick-reference.md) | 协议快速对比表、选型CheckList、API速查表、Agent Card模板、FAQ |
 
 ---
 

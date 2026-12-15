@@ -23,7 +23,7 @@
 03 WSL2 GPU 环境（动手环境）
 ```
 
-四篇文档相互独立，可按需阅读；与 [Autoware / Autoware.Auto](../autoware/index.md) 配套阅读可获得搭建环境的完整视角。
+四篇文档相互独立，可按需阅读；与 [Autoware / Autoware.Auto](../../autoware/index.md) 配套阅读可获得搭建环境的完整视角。
 
 ```{toctree}
 :hidden:

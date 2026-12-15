@@ -13,7 +13,7 @@ sources:
     title: scrapli2 源码信源登记
 ---
 
-`scrapli/definitions/` 目录以纯 YAML 承载全部平台适配——目录中共 44 个 YAML 文件（含 `default.yaml` 兜底定义），另有 `__init__.py` 使其成为可被 `importlib.resources` 加载的包资源。本文给出 44 个定义的厂商分类全景、共性结构与复杂度谱系；字段语义与模式层级详见[平台定义系统](/concepts/06-platform-definitions.md)。
+`scrapli/definitions/` 目录以纯 YAML 承载全部平台适配——目录中共 44 个 YAML 文件（含 `default.yaml` 兜底定义），另有 `__init__.py` 使其成为可被 `importlib.resources` 加载的包资源。本文给出 44 个定义的厂商分类全景、共性结构与复杂度谱系；字段语义与模式层级详见[平台定义系统](06-platform-definitions.md)。
 
 ## 完整平台清单
 
@@ -66,7 +66,7 @@ sources:
 | `ntc_templates_platform` | ntc-templates 平台名（TextFSM 解析用） |
 | `genie_platform` | genie 平台名（Genie 解析用） |
 
-并非每个平台都用齐全部字段——`mikrotik_routeros.yaml` 只用前三个加关闭指令，`ntc_templates_platform`/`genie_platform` 也只在部分平台（如 cisco_iosxe、cisco_nxos、juniper_junos、huawei_vrp）中出现。指令类型（`send_input`/`send_prompted_input`/`enter_mode`/`write`）与 `__lookup::` 模板变量的语义见[平台定义系统](/concepts/06-platform-definitions.md)。
+并非每个平台都用齐全部字段——`mikrotik_routeros.yaml` 只用前三个加关闭指令，`ntc_templates_platform`/`genie_platform` 也只在部分平台（如 cisco_iosxe、cisco_nxos、juniper_junos、huawei_vrp）中出现。指令类型（`send_input`/`send_prompted_input`/`enter_mode`/`write`）与 `__lookup::` 模板变量的语义见[平台定义系统](06-platform-definitions.md)。
 
 ## 复杂度谱系
 
@@ -141,7 +141,7 @@ SR Linux 的 bash 模式与 exec/configuration 提示符形状相近，bash 模�
 3. 内置未命中时，把入参当作文件路径尝试加载
 4. 以上均失败抛出 `OptionsException`
 
-不传 `definition_file_or_name` 时落到 `default.yaml`——只有一条 `'^.*[>#$]\s?+$'` 提示符正则、单 `cli` 模式和 `exit` 关闭指令的通用兜底。迁移自旧版 scrapli 时，旧的 scrapli community 平台定制已由这套 YAML definitions 取代（详见[迁移指南](/concepts/11-migration.md)）。
+不传 `definition_file_or_name` 时落到 `default.yaml`——只有一条 `'^.*[>#$]\s?+$'` 提示符正则、单 `cli` 模式和 `exit` 关闭指令的通用兜底。迁移自旧版 scrapli 时，旧的 scrapli community 平台定制已由这套 YAML definitions 取代（详见[迁移指南](11-migration.md)）。
 
 ## 平台专属 Python 钩子
 
@@ -157,6 +157,6 @@ def mikrotik_routeros_post_init(c: Cli) -> None:
 
 ## 相关概念
 
-- [平台定义系统](/concepts/06-platform-definitions.md) — YAML 字段语义、模式层级与指令类型详解
-- [自定义驱动示例](/examples/custom-driver.md) — 用自定义 YAML 接入未内置平台的实践
-- [迁移指南](/concepts/11-migration.md) — scrapli community 被 definitions 取代的背景
+- [平台定义系统](06-platform-definitions.md) — YAML 字段语义、模式层级与指令类型详解
+- [自定义驱动示例](../examples/custom-driver.md) — 用自定义 YAML 接入未内置平台的实践
+- [迁移指南](11-migration.md) — scrapli community 被 definitions 取代的背景

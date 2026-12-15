@@ -129,6 +129,6 @@ subtitle-animation
 
 ## 相关概念
 
-- [/concepts/05-create-parameter-space.md](/concepts/05-create-parameter-space.md) —— create 参数域与正交组合
-- [/concepts/06-preset-contract.md](/concepts/06-preset-contract.md) —— preset 的允许/拒绝清单
-- [/concepts/07-subtitle-style-and-work-edit.md](/concepts/07-subtitle-style-and-work-edit.md) —— 字幕样式与作品修改
+- [/concepts/05-create-parameter-space.md](../concepts/05-create-parameter-space.md) —— create 参数域与正交组合
+- [/concepts/06-preset-contract.md](../concepts/06-preset-contract.md) —— preset 的允许/拒绝清单
+- [/concepts/07-subtitle-style-and-work-edit.md](../concepts/07-subtitle-style-and-work-edit.md) —— 字幕样式与作品修改

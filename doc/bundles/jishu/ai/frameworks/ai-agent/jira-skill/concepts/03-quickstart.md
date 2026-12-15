@@ -136,7 +136,7 @@ uv run scripts/utility/jira-link.py create PROJ-123 PROJ-456 --type "Blocks" --d
 
 ## 相关概念
 
-- [jira-communication 技能](/concepts/04-jira-communication.md)：深入了解API操作
-- [JQL 查询语言](/concepts/06-jql.md)：高级搜索技巧
-- [最佳实践](/concepts/07-best-practices.md)：工程经验总结
-- [CLI API 参考](/references/api-reference.md)：完整命令参考
+- [jira-communication 技能](04-jira-communication.md)：深入了解API操作
+- [JQL 查询语言](06-jql.md)：高级搜索技巧
+- [最佳实践](07-best-practices.md)：工程经验总结
+- [CLI API 参考](../references/api-reference.md)：完整命令参考

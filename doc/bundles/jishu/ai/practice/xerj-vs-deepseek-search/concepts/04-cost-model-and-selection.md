@@ -139,4 +139,4 @@ flowchart LR
 - [01 语料归属](01-corpus-ownership.md)：第一决策轴
 - [03 失败语义与可诊断性](03-failure-semantics-and-boundaries.md)：误重试的成本
 - [01 组合检索回路实战](../examples/01-composed-retrieval-pipeline.md)：端到端示例
-- 事实来源：[对比事实清单](/references/facts.md)
+- 事实来源：[对比事实清单](../references/facts.md)

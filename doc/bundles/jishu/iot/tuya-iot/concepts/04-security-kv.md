@@ -293,8 +293,8 @@ AP 配网二维码可选宏 `TUYA_NETCFG_PINCODE`，用于 PBKDF2 派生 TLS-PSK
 
 ## 相关概念
 
-- [TAL 抽象层架构](/concepts/01-tal-architecture.md)
-- [系统服务](/concepts/02-system-services.md)
-- [网络栈](/concepts/03-network-stack.md)
-- [第三方库集成](/concepts/05-third-party-libs.md)
-- [IoT 开发完整工作流](/concepts/14-iot-workflow.md)
+- [TAL 抽象层架构](01-tal-architecture.md)
+- [系统服务](02-system-services.md)
+- [网络栈](03-network-stack.md)
+- [第三方库集成](05-third-party-libs.md)
+- [IoT 开发完整工作流](14-iot-workflow.md)

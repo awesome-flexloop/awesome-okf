@@ -16,7 +16,7 @@ sources:
     title: MAI-UI 信源登记
 ---
 
-`cookbook/grounding.ipynb` 是仓库内最小、最快的"跑一遍"素材：单图、单轮、无基类依赖，只需一个已启动的 vLLM 服务（[/concepts/01-quickstart-installation.md](/concepts/01-quickstart-installation.md)）和仓库自带的示例图。notebook 共 6 个 cell，完整流程为"加载示例图 → 建 Agent → predict → 坐标换算 → 可视化"（F-049）。
+`cookbook/grounding.ipynb` 是仓库内最小、最快的"跑一遍"素材：单图、单轮、无基类依赖，只需一个已启动的 vLLM 服务（[/concepts/01-quickstart-installation.md](../concepts/01-quickstart-installation.md)）和仓库自带的示例图。notebook 共 6 个 cell，完整流程为"加载示例图 → 建 Agent → predict → 坐标换算 → 可视化"（F-049）。
 
 ## 前置条件
 
@@ -93,12 +93,12 @@ display(result_image)
 | 现象 | 检查点 |
 |---|---|
 | 返回 `("llm client error", {"thinking": None, "coordinate": None})` | vLLM 服务是否已启动、model_name 是否与 `--served-model-name` 一致（F-020、F-004） |
-| 坐标落点系统性偏移 | 确认除数口径：src 归一化用 999（F-017），第三方环境若按 1000 约定须自行换算（[/concepts/05-prompt-action-space.md](/concepts/05-prompt-action-space.md)） |
+| 坐标落点系统性偏移 | 确认除数口径：src 归一化用 999（F-017），第三方环境若按 1000 约定须自行换算（[/concepts/05-prompt-action-space.md](../concepts/05-prompt-action-space.md)） |
 | 想换指令复测 | grounding 无状态，改 instruction 直接重跑 Cell 4 即可，无需 reset |
 
 ## 相关概念
 
-- [/concepts/03-grounding-agent.md](/concepts/03-grounding-agent.md)：predict 内部行为（重试、seed=42、消息结构）
-- [/concepts/02-base-agent-traj-memory.md](/concepts/02-base-agent-traj-memory.md)：utils 5 函数的完整清单（F-012）
-- [/concepts/05-prompt-action-space.md](/concepts/05-prompt-action-space.md)：grounding 输出协议与坐标口径对照表
-- [/examples/02-navigation-trajectory-notebook.md](/examples/02-navigation-trajectory-notebook.md)：多步导航版 notebook
+- [/concepts/03-grounding-agent.md](../concepts/03-grounding-agent.md)：predict 内部行为（重试、seed=42、消息结构）
+- [/concepts/02-base-agent-traj-memory.md](../concepts/02-base-agent-traj-memory.md)：utils 5 函数的完整清单（F-012）
+- [/concepts/05-prompt-action-space.md](../concepts/05-prompt-action-space.md)：grounding 输出协议与坐标口径对照表
+- [/examples/02-navigation-trajectory-notebook.md](02-navigation-trajectory-notebook.md)：多步导航版 notebook

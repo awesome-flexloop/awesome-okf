@@ -25,7 +25,7 @@ Core 是 OpenTUI 的直接编程入口。应用先创建一个 `CliRenderer`，�
 
 `createCliRenderer(config)` 是异步 factory，成功后返回 `CliRenderer`。推荐通过 factory 初始化终端；应用代码持有返回的 renderer，并在正常退出和失败路径中调用 `renderer.destroy()`。[源码签名](https://github.com/anomalyco/opentui/blob/f8f608e2b9a41685d613a1156708ff06c826c3ce/packages/core/src/renderer.ts#L847-L847) · [Quickstart](https://opentui.com/docs/getting-started/quickstart/)
 
-下面是核心关系的简化表达；可运行入口和完整关闭结构见 [Core hello-terminal 示例](/examples/01-core-hello-terminal.md)。
+下面是核心关系的简化表达；可运行入口和完整关闭结构见 [Core hello-terminal 示例](../examples/01-core-hello-terminal.md)。
 
 ```typescript
 import { TextRenderable, createCliRenderer } from "@opentui/core"
@@ -44,20 +44,20 @@ renderer.root.add(new TextRenderable(renderer, { content: "Hello" }))
 
 ## Renderer 生命周期
 
-renderer 拥有终端 session 与关联资源。`destroy()` 停止 renderer 工作并清理终端状态，调用它的责任属于创建 renderer 的应用层。不能只移除 renderable 或卸载框架 root，就认为终端 session 已关闭。详见[生命周期与资源所有权](/concepts/05-lifecycle-and-resource-ownership.md)。
+renderer 拥有终端 session 与关联资源。`destroy()` 停止 renderer 工作并清理终端状态，调用它的责任属于创建 renderer 的应用层。不能只移除 renderable 或卸载框架 root，就认为终端 session 已关闭。详见[生命周期与资源所有权](05-lifecycle-and-resource-ownership.md)。
 
 对于 React，root 的 `unmount()` 只清理 React tree，renderer 仍可继续工作；renderer 销毁会触发相应 React cleanup。Solid 也基于一个 renderer 管理其 renderable 目标，关闭时仍要遵循应用 renderer 的生命周期。
 
 ## 从 Core 继续
 
-1. 阅读 [布局与 native 渲染](/concepts/03-layout-and-native-rendering.md)，将对象树与终端 cell frame 联系起来。
-2. 阅读 [输入、焦点和 Keymap](/concepts/04-input-focus-and-keymap.md)，为 renderables 接入交互。
-3. 阅读 [测试](/concepts/08-testing.md)，用 test renderer 验证 frame 和用户输入。
-4. 需要声明式界面时再进入 [React](/concepts/06-react-binding.md) 或 [Solid](/concepts/07-solid-binding.md)。
+1. 阅读 [布局与 native 渲染](03-layout-and-native-rendering.md)，将对象树与终端 cell frame 联系起来。
+2. 阅读 [输入、焦点和 Keymap](04-input-focus-and-keymap.md)，为 renderables 接入交互。
+3. 阅读 [测试](08-testing.md)，用 test renderer 验证 frame 和用户输入。
+4. 需要声明式界面时再进入 [React](06-react-binding.md) 或 [Solid](07-solid-binding.md)。
 
 ## 相关概念
 
-- [包与入口](/concepts/01-packages-and-entrypoints.md)
-- [布局与 native 渲染](/concepts/03-layout-and-native-rendering.md)
-- [生命周期与资源所有权](/concepts/05-lifecycle-and-resource-ownership.md)
-- [Core hello-terminal 示例](/examples/01-core-hello-terminal.md)
+- [包与入口](01-packages-and-entrypoints.md)
+- [布局与 native 渲染](03-layout-and-native-rendering.md)
+- [生命周期与资源所有权](05-lifecycle-and-resource-ownership.md)
+- [Core hello-terminal 示例](../examples/01-core-hello-terminal.md)

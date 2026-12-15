@@ -147,4 +147,4 @@ CoT 在数学推理、逻辑推理等复杂任务上显著提升表现。
 - 前置：[预训练语言模型](pretrained-models.md)——BERT/GPT/T5 基础
 - 微调：[参数高效微调与人类对齐](finetuning-alignment.md)
 - 部署：[量化推理与服务部署](inference-deployment.md)
-- 示例代码：[C6 大模型架构代码](../examples/index.md#c6-大模型架构)
+- 示例代码：[C6 大模型架构代码](../examples/index.md#c6)

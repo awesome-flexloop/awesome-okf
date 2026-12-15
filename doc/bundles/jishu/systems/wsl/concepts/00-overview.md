@@ -120,4 +120,4 @@ WSL2 虽然使用了轻量级虚拟机技术，但与传统 VMware、VirtualBox 
 
 ---
 
-- ← [返回目录](README.md) | [下一章：安装与发行版管理](01-installation.md) →
+- ← [返回目录](../../../../../../README.md) | [下一章：安装与发行版管理](01-installation.md) →

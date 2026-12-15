@@ -77,7 +77,7 @@ flowchart TD
 
 辅助任务（标题生成、策展评审、画像抽取等不占主对话的 LLM 调用）统一走 `call_llm`（:4578）与 `async_call_llm`（:5001），响应文本提取由 `extract_content_or_reasoning`（:4945）兼容思维链内容；Codex/Anthropic 另有同步+异步四件套 `CodexAuxiliaryClient`/`AsyncCodexAuxiliaryClient`/`AnthropicAuxiliaryClient`/`AsyncAnthropicAuxiliaryClient`（:908-1091）（F-067）。`set_runtime_main(provider, model)`（:1679）/`clear_runtime_main`（:1692）记录"当前主运行时"，供辅助调用识别自己是否正服务于某个主供应商会话；`run_conversation` 入口会调用 `set_runtime_main(agent.provider, agent.model)`（F-067/F-025）。
 
-主调用失败后的故障转移也建立在路由之上：`agent/error_classifier.py` 的 `FailoverReason` 枚举列出 18 种失败原因（auth/billing/rate_limit/overloaded/server_error/timeout/context_overflow/model_not_found 等），`classify_api_error` 把厂商异常归入这些原因后，对话环才能决定"换凭证、换模型还是退避重试"，凭证池轮换正是 auth/额度类原因的下游动作（F-034/F-072）。重试退避与流式诊断的完整回路见 [02-agent-core-loop](/concepts/02-agent-core-loop.md)。
+主调用失败后的故障转移也建立在路由之上：`agent/error_classifier.py` 的 `FailoverReason` 枚举列出 18 种失败原因（auth/billing/rate_limit/overloaded/server_error/timeout/context_overflow/model_not_found 等），`classify_api_error` 把厂商异常归入这些原因后，对话环才能决定"换凭证、换模型还是退避重试"，凭证池轮换正是 auth/额度类原因的下游动作（F-034/F-072）。重试退避与流式诊断的完整回路见 [02-agent-core-loop](02-agent-core-loop.md)。
 
 ## 厂商适配与 OAuth
 
@@ -162,8 +162,8 @@ flowchart TD
 
 ## 相关概念
 
-- [02-agent-core-loop](/concepts/02-agent-core-loop.md)：对话环如何消费 NormalizedResponse 并按错误分类触发退避与故障转移
-- [04-tool-system](/concepts/04-tool-system.md)：工具 schema 经 convert_tools 进入各厂商报文
-- [06-skills-and-plugins](/concepts/06-skills-and-plugins.md)：PluginLlm 与 model-providers 插件目录的扩展路径
-- [07-memory-and-context](/concepts/07-memory-and-context.md)：上下文压缩如何依赖模型上下文长度元数据
+- [02-agent-core-loop](02-agent-core-loop.md)：对话环如何消费 NormalizedResponse 并按错误分类触发退避与故障转移
+- [04-tool-system](04-tool-system.md)：工具 schema 经 convert_tools 进入各厂商报文
+- [06-skills-and-plugins](06-skills-and-plugins.md)：PluginLlm 与 model-providers 插件目录的扩展路径
+- [07-memory-and-context](07-memory-and-context.md)：上下文压缩如何依赖模型上下文长度元数据
 - [hermes-agent 上游束](../../hermes-agent/index.md)：多供应商适配的 Hermes 血缘

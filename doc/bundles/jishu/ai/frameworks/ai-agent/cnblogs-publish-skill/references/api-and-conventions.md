@@ -96,6 +96,6 @@ sources:
 
 ## 相关文档
 
-- [发布流水线](/concepts/04-publishing-pipeline.md)
-- [可见性与审核](/concepts/05-visibility-and-review.md)
-- [源码登记](/references/source-code.md)
+- [发布流水线](../concepts/04-publishing-pipeline.md)
+- [可见性与审核](../concepts/05-visibility-and-review.md)
+- [源码登记](source-code.md)

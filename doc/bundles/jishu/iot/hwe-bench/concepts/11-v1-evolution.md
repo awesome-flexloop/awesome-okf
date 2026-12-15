@@ -45,13 +45,13 @@ F-100 特别注明：日志 fmax 是中位数值，与 README 取整表略有差
 
 ## 同一想法两度：r1s0 死，r6s0 成为突破
 
-九连胜中最大的一跳来自一个**先死后生**的想法（F-101）：r1s0 "Move DIV/REM off the single-cycle ALU path" 在 selftest cosim 就死了（L2），从未见到 FPGA；约两小时后，同一想法改写为 r6s0 "Cold Multi-Cycle DIV/REM Unit"——想法不变、实现修复——成为 +15.7% 的突破胜场（L17），还意外让 LUT 从约 10k 降到 5888（F-101）。作者评注：agent 事先并不知道这会同时砍掉一半 LUT，"It found out by doing it and watching the synthesizer."。完整故事见 [/examples/00-cold-div-reincarnation.md](/examples/00-cold-div-reincarnation.md)，落地 RTL 即 v1 的 div_unit.sv（见 [10-baseline-cpu](/concepts/10-baseline-cpu.md)）。
+九连胜中最大的一跳来自一个**先死后生**的想法（F-101）：r1s0 "Move DIV/REM off the single-cycle ALU path" 在 selftest cosim 就死了（L2），从未见到 FPGA；约两小时后，同一想法改写为 r6s0 "Cold Multi-Cycle DIV/REM Unit"——想法不变、实现修复——成为 +15.7% 的突破胜场（L17），还意外让 LUT 从约 10k 降到 5888（F-101）。作者评注：agent 事先并不知道这会同时砍掉一半 LUT，"It found out by doing it and watching the synthesizer."。完整故事见 [/examples/00-cold-div-reincarnation.md](../examples/00-cold-div-reincarnation.md)，落地 RTL 即 v1 的 div_unit.sv（见 [10-baseline-cpu](10-baseline-cpu.md)）。
 
 ## 拒绝分类学：64 个非胜场去了哪里
 
 机械解析 73 假设的结局分布为 **improvement 9、regression 51、broken 9、placement_failed 4**（F-099），类别分布 structural 25 / micro_opt 24 / predictor 24（memory/extension 未使用，F-099）。三类拒绝各有账本：
 
-- **51 条 regression**：门全过但分数不升。最差三条为 r24s2 −73.25%（154.53）、r9s1 −58.19%（166.23）、r5s0 −48.61%（166.75），formal_passed 与 cosim_passed 均为 True（F-104/F-105），拦截机制见 [09-accept-rule-outcomes](/concepts/09-accept-rule-outcomes.md)。
+- **51 条 regression**：门全过但分数不升。最差三条为 r24s2 −73.25%（154.53）、r9s1 −58.19%（166.23）、r5s0 −48.61%（166.75），formal_passed 与 cosim_passed 均为 True（F-104/F-105），拦截机制见 [09-accept-rule-outcomes](09-accept-rule-outcomes.md)。
 - **9 条 broken**：cosim selftest 4（L2/L8/L54/L66）、cosim coremark 1（L57 r19s1）、沙箱越权 3（L11/L26/L71，均为试图新增白名单外的 test/_helpers.py，F-044）、schema 1（L19 r6s2，fitness_delta_pct 填 1.5 违反 integer，F-102）。
 - **4 条 placement_failed**：全部是 structural 类存储结构尝试（r3s1/r15s1/r16s1/r24s1，F-103）。
 
@@ -68,12 +68,12 @@ F-100 特别注明：日志 fmax 是中位数值，与 README 取整表略有差
 ## 边界与读史方法
 
 - 本页全部计数与表内数字的正确读法是**用 Python json 全量解析 log.jsonl 复算**，不目测、不转引博客表；博客/README 与日志冲突时按 K 系列勘误裁决（本篇即 K-2）。
-- 本篇数字只描述 v1 历史运行（开源 timer、单 CoreMark、报最佳），与 V2 的 held-out 口径不可比（K-1，见 [14-v1-leaderboard](/concepts/14-v1-leaderboard.md)）。
-- 运行起点的 301.04 与排行榜对照基线 282.82 是两套口径，区别见 [10-baseline-cpu](/concepts/10-baseline-cpu.md)。
+- 本篇数字只描述 v1 历史运行（开源 timer、单 CoreMark、报最佳），与 V2 的 held-out 口径不可比（K-1，见 [14-v1-leaderboard](14-v1-leaderboard.md)）。
+- 运行起点的 301.04 与排行榜对照基线 282.82 是两套口径，区别见 [10-baseline-cpu](10-baseline-cpu.md)。
 
 ## 相关概念
 
-- [baseline CPU 走读：5 级按序 RV32IM 种子核与 bench 冻结夹具](/concepts/10-baseline-cpu.md)
-- [接受规则：严格大于、三结果类与搜索的单调形状](/concepts/09-accept-rule-outcomes.md)
-- [V1 排行榜：16 模型、失败模式谱与两个对照的崩溃](/concepts/14-v1-leaderboard.md)
-- [一个假设的生命周期：r1s0 失败到 r6s0 Cold DIV +15.7%](/examples/00-cold-div-reincarnation.md)
+- [baseline CPU 走读：5 级按序 RV32IM 种子核与 bench 冻结夹具](10-baseline-cpu.md)
+- [接受规则：严格大于、三结果类与搜索的单调形状](09-accept-rule-outcomes.md)
+- [V1 排行榜：16 模型、失败模式谱与两个对照的崩溃](14-v1-leaderboard.md)
+- [一个假设的生命周期：r1s0 失败到 r6s0 Cold DIV +15.7%](../examples/00-cold-div-reincarnation.md)

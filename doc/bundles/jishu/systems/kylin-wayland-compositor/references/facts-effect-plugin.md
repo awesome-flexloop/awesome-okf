@@ -16,14 +16,14 @@ sources:
     title: kywc 仓库自带文档登记
 ---
 
-> **发布说明（主会话 I 阶段）**：本文件为 R 阶段工作底稿原文发布，仅增加本 frontmatter 与说明段，事实正文与编号未改写。编号格式 F-Rx-NNN（x=簇号），全束 851 条事实中天然全局唯一；证据路径相对固定快照根（4df6562，见 [信源登记](/references/source-code-map.md)）。各节末「疑点与矛盾」为采集时发现的双源差异/疑似缺陷，上游未裁决前保留原文。
+> **发布说明（主会话 I 阶段）**：本文件为 R 阶段工作底稿原文发布，仅增加本 frontmatter 与说明段，事实正文与编号未改写。编号格式 F-Rx-NNN（x=簇号），全束 851 条事实中天然全局唯一；证据路径相对固定快照根（4df6562，见 [信源登记](source-code-map.md)）。各节末「疑点与矛盾」为采集时发现的双源差异/疑似缺陷，上游未裁决前保留原文。
 # R4 特效/插件/安全簇 — 源码事实采集
 
 ## 一、采集范围与计数总览
 
 ### F-R4-001 — 采集对象为固定提交上的只读源码树
 - 证据：仓库根（git rev-parse HEAD 输出）
-- 细节：仓库路径 kywc 仓库固定快照（远程地址见 [信源登记](/references/source-code-map.md)）（下文证据路径均相对该根）；HEAD = `4df656222427f3cd0101e41d828fb64805e66c15`；采集覆盖 src/effect（40 个 .c + shaders/）、src/plugin（含 security/）、src/security、include/kywc、include/effect、include/security、protocols/ 及相关 meson.build。
+- 细节：仓库路径 kywc 仓库固定快照（远程地址见 [信源登记](source-code-map.md)）（下文证据路径均相对该根）；HEAD = `4df656222427f3cd0101e41d828fb64805e66c15`；采集覆盖 src/effect（40 个 .c + shaders/）、src/plugin（含 security/）、src/security、include/kywc、include/effect、include/security、protocols/ 及相关 meson.build。
 - 备注：本次采集未对仓库做任何写操作；仅本事实文件为落盘产出物。
 
 ### F-R4-002 — src/effect 目录下共有 40 个 C 源文件

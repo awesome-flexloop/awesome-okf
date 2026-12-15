@@ -97,7 +97,7 @@ cargo 存在两条版本链，**刻意脱钩**：
 
 推导链（F-cargo-144）：非 bootstrap 构建时，`version()` 由 `CARGO_PKG_VERSION_MINOR - 1` 推导出 `1.{minor}.{patch}`（当前 `0.101.0` → `1.100.0`），或使用 bootstrap 注入的 `CFG_RELEASE`；commit 信息来自 build.rs 注入的 `CARGO_COMMIT_HASH`/`CARGO_COMMIT_SHORT_HASH`/`CARGO_COMMIT_DATE`。
 
-讨论 cargo 版本时必须始终区分两个语境：0.x 警示库用户"API 可发生重大变更"（F-cargo-009），1.x 服务工具链视角的版本同步。`cargo -vV` 的完整诊断输出（含 host、libgit2、libcurl、ssl、os 各行）见 [Crate 组织与 CLI 分发](/concepts/01-crate-organization-cli-dispatch.md)。
+讨论 cargo 版本时必须始终区分两个语境：0.x 警示库用户"API 可发生重大变更"（F-cargo-009），1.x 服务工具链视角的版本同步。`cargo -vV` 的完整诊断输出（含 host、libgit2、libcurl、ssl、os 各行）见 [Crate 组织与 CLI 分发](01-crate-organization-cli-dispatch.md)。
 
 ## 仓库目录地图
 
@@ -188,7 +188,7 @@ lib.rs 文档还声明了周边 crate 的分工：cargo-platform（"handles pars
 
 ## 相关概念
 
-- [Crate 组织与 CLI 分发](/concepts/01-crate-organization-cli-dispatch.md) — `cargo` 命令如何从进程入口走到子命令执行
-- [Workspace 与 Package 模型](/concepts/02-workspace-package-model.md) — Cargo.toml 解析后的数据模型
-- [ops 命令实现](/concepts/06-ops-command-implementation.md) — "thin wrapper" 宣言的另一端
-- [cargo 源码信源登记](/references/cargo-source-map.md) — 基线坐标与文档资产索引
+- [Crate 组织与 CLI 分发](01-crate-organization-cli-dispatch.md) — `cargo` 命令如何从进程入口走到子命令执行
+- [Workspace 与 Package 模型](02-workspace-package-model.md) — Cargo.toml 解析后的数据模型
+- [ops 命令实现](06-ops-command-implementation.md) — "thin wrapper" 宣言的另一端
+- [cargo 源码信源登记](../references/cargo-source-map.md) — 基线坐标与文档资产索引

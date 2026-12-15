@@ -15,7 +15,7 @@ sources:
 
 # 数字资产监管口径对照表
 
-> **本表不构成合规意见**，不构成投资建议。表中口径均取自本束 [事实清单](/facts.md) 的 F 编号，四方并列呈现、**不混同**。任何一格结论都不可脱离该法域单独引用；**禁止以「境外允许」推导「境内可行」，亦禁止以「境内禁止」描述境外制度**（勘误 1、勘误 5，F-090）。
+> **本表不构成合规意见**，不构成投资建议。表中口径均取自本束 [事实清单](../facts.md) 的 F 编号，四方并列呈现、**不混同**。任何一格结论都不可脱离该法域单独引用；**禁止以「境外允许」推导「境内可行」，亦禁止以「境内禁止」描述境外制度**（勘误 1、勘误 5，F-090）。
 
 ## 一、四方 7 主题对照表
 
@@ -52,6 +52,6 @@ sources:
 
 ## 相关文档
 
-- 配套概念：[09 风险与合规红线](/concepts/09-risks-and-redlines.md)、[05 稳定币与境外监管](/concepts/05-stablecoins.md)、[06 数字人民币 e-CNY](/concepts/06-ecny-digital-yuan.md)
-- 事实出处：[facts.md](/facts.md)
-- 信源索引：[references/01-sources-and-authorities.md](/references/01-sources-and-authorities.md)
+- 配套概念：[09 风险与合规红线](../concepts/09-risks-and-redlines.md)、[05 稳定币与境外监管](../concepts/05-stablecoins.md)、[06 数字人民币 e-CNY](../concepts/06-ecny-digital-yuan.md)
+- 事实出处：[facts.md](../facts.md)
+- 信源索引：[references/01-sources-and-authorities.md](../references/01-sources-and-authorities.md)

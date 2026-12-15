@@ -93,4 +93,4 @@ collection = zvec.create_and_open(path="./my_collection_data", schema=schema)
 
 - [索引类型](03-index-types.md)：向量索引六类选型
 - [全文检索与过滤](05-fts-and-filter.md)：倒排索引与 FTS 的分工
-- [快速上手示例](/examples/00-quickstart-python.md)
+- [快速上手示例](../examples/00-quickstart-python.md)

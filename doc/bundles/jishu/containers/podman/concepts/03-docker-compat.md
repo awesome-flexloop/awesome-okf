@@ -104,7 +104,7 @@ Swagger / OpenAPI 定义：
 - `https://docs.podman.io/en/v6.0.0/_static/swagger.yaml`（指定版本）
 
 ### Docker SDK for Python → podman-py 零修改迁移
-`podman-py` SDK 完全复刻 docker-py 的 API（见 [podman-py 知识包](../podman-py/index.md)）：
+`podman-py` SDK 完全复刻 docker-py 的 API（见 [podman-py 知识包](../../podman-py/index.md)）：
 
 ```python
 # Docker 用户原代码
@@ -176,5 +176,5 @@ podman-compose down
 
 ## 相关概念
 - [/concepts/02-rootless.md](02-rootless.md) — Rootless 迁移的核心前提
-- [../podman-py/index.md](../podman-py/index.md) — Python SDK 兼容性详解
+- [../podman-py/index.md](../../podman-py/index.md) — Python SDK 兼容性详解
 - [/examples/01-rootless-production.md](../examples/01-rootless-production.md) — 生产环境部署流程

@@ -87,11 +87,11 @@ flowchart LR
 - Docker/Modal/Fargate/Daytona 最终都通过 `RemoteRuntime` 连接容器内的 `LocalRuntime`。
 - `LocalDeployment` 是同进程直连；`RemoteDeployment` 是“环境已在别处启动，只连过去”的薄包装。
 
-详见 [部署矩阵](/concepts/04-deployments.md) 与 [运行时与执行语义](/concepts/05-runtimes-and-execution.md)。
+详见 [部署矩阵](04-deployments.md) 与 [运行时与执行语义](05-runtimes-and-execution.md)。
 
 ## 它不是什么
 
-1. **不是 agent 框架**。没有 LLM 调用、提示词、工具选择、规划循环。它只提供执行接口；agent 循环要自己写（见 [作为 Agent 执行后端](/concepts/09-agent-integration.md)）。
+1. **不是 agent 框架**。没有 LLM 调用、提示词、工具选择、规划循环。它只提供执行接口；agent 循环要自己写（见 [作为 Agent 执行后端](09-agent-integration.md)）。
 2. **不是 benchmark harness**。没有 SWE-bench 数据集加载、评测指标、补丁提取；这些在 SWE-agent / SWE-bench 侧。
 3. **不是容器编排平台**。Fargate/Modal/Daytona 部署做的是“创建单个沙箱并连上”，不是集群调度器。
 4. **不是安全边界本身**。`LocalDeployment` 明确在本机无沙箱执行（`docs/usage.md` 第8-10行警告）；隔离强度取决于你选的部署与镜像。
@@ -134,7 +134,7 @@ asyncio.run(main())
 
 ## 相关概念
 
-- [架构分层](/concepts/01-architecture.md)
-- [会话模型](/concepts/02-session-model.md)
-- [部署矩阵](/concepts/04-deployments.md)
-- [快速开始示例](/examples/01-local-hello-world.md)
+- [架构分层](01-architecture.md)
+- [会话模型](02-session-model.md)
+- [部署矩阵](04-deployments.md)
+- [快速开始示例](../examples/01-local-hello-world.md)

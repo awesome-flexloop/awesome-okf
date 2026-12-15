@@ -102,7 +102,7 @@ yay -S stably-orca-bin
 
 官方 first-session 文档对"一次开多个 worktree"的概括原文（F-083，官方文档描述，非实测输出）："**Three branches. Three diffs. Same prompt.**"
 
-想看多开后的对比与择优，见 [实操 2](01-parallel-worktrees-and-cli.md)；机制层解释见 [概念 01](/concepts/01-fleet-worktree-mechanism.md)。
+想看多开后的对比与择优，见 [实操 2](01-parallel-worktrees-and-cli.md)；机制层解释见 [概念 01](../concepts/01-fleet-worktree-mechanism.md)。
 
 ## 6. 安装后如何确认可用（检查表）
 

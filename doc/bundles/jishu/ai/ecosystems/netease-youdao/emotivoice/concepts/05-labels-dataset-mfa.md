@@ -35,9 +35,9 @@ sources:
 
 ## 数据集与风格嵌入缓存
 
-`models/prompt_tts_modified/prompt_dataset.py` 的 `Dataset_PromptTTS(torch.utils.data.Dataset)` 定义了 `get_style_embedding(self, uttid, prompt, dir)`（L106）：风格嵌入以 **npy 文件离线缓存**——存在则 `np.load` 直接读入，不存在则现场计算后 `np.save`（F-ev-026）。由于 StyleEncoder 在联合训练中是冻结的（见 [04](/concepts/04-jets-joint-training.md)），嵌入只与文本有关、与模型参数无关，离线缓存完全安全，避免了训练时反复跑 simbert。
+`models/prompt_tts_modified/prompt_dataset.py` 的 `Dataset_PromptTTS(torch.utils.data.Dataset)` 定义了 `get_style_embedding(self, uttid, prompt, dir)`（L106）：风格嵌入以 **npy 文件离线缓存**——存在则 `np.load` 直接读入，不存在则现场计算后 `np.save`（F-ev-026）。由于 StyleEncoder 在联合训练中是冻结的（见 [04](04-jets-joint-training.md)），嵌入只与文本有关、与模型参数无关，离线缓存完全安全，避免了训练时反复跑 simbert。
 
-collate 由 `TextMelCollate(self, data)` 完成（L179；另有一个同名方法在 `Dataset_Prompt_Pretrain` 的 L292）（F-ev-026）。batch 键含 `style_embedding` 与 `content_embedding`，分别由 prompt 与 original_text 计算（F-ev-026）——与推理侧的两路嵌入对称（见 [03 PromptTTS 风格条件注入](/concepts/03-style-conditioning.md)）。
+collate 由 `TextMelCollate(self, data)` 完成（L179；另有一个同名方法在 `Dataset_Prompt_Pretrain` 的 L292）（F-ev-026）。batch 键含 `style_embedding` 与 `content_embedding`，分别由 prompt 与 original_text 计算（F-ev-026）——与推理侧的两路嵌入对称（见 [03 PromptTTS 风格条件注入](03-style-conditioning.md)）。
 
 ## MFA 对齐流水线：八步脚本
 
@@ -56,7 +56,7 @@ collate 由 `TextMelCollate(self, data)` 完成（L179；另有一个同名方�
 
 两个关键实现细节：
 
-1. **特殊标记转换**：step1 把前端的 `cn_eng_sp` 等跨界标记规范为 `cnengsp` 形式（F-ev-038），与 [01 中英混合前端与 g2p 管线](/concepts/01-g2p-pipeline.md) 的输出约定对接；
+1. **特殊标记转换**：step1 把前端的 `cn_eng_sp` 等跨界标记规范为 `cnengsp` 形式（F-ev-038），与 [01 中英混合前端与 g2p 管线](01-g2p-pipeline.md) 的输出约定对接；
 2. **MFA 版本兼容**：step7 用 `praatio.textgrid.openTextgrid` 读 TextGrid，对 MFA 1.x / 2.x 的空标签行为差异做了显式兼容，并负责向对齐后的音素序列插入 special tokens（F-ev-038）。
 
 ## sp 标记家族：贯穿全链路的隐形契约
@@ -84,6 +84,6 @@ collate 由 `TextMelCollate(self, data)` 完成（L179；另有一个同名方�
 
 ## 相关概念
 
-- [01 中英混合前端与 g2p 管线](/concepts/01-g2p-pipeline.md)
-- [03 PromptTTS 风格条件注入](/concepts/03-style-conditioning.md)
-- [04 JETS 联合训练与 HiFiGAN 声码器](/concepts/04-jets-joint-training.md)
+- [01 中英混合前端与 g2p 管线](01-g2p-pipeline.md)
+- [03 PromptTTS 风格条件注入](03-style-conditioning.md)
+- [04 JETS 联合训练与 HiFiGAN 声码器](04-jets-joint-training.md)

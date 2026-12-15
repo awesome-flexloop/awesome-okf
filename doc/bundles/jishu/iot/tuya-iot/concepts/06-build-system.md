@@ -347,9 +347,9 @@ Arduino 模式入口文件为 `src/tuya_app_main.cpp`，使用 Arduino 风格的
 
 ## 相关概念
 
-- [TuyaOpen IoT 框架概览](/concepts/00-overview.md)
-- [TAL 抽象层架构](/concepts/01-tal-architecture.md)
-- [BSP 板级支持](/concepts/09-board-support.md)
-- [AI 开发技能体系](/concepts/11-dev-skills.md)
-- [IoT 开发完整工作流](/concepts/14-iot-workflow.md)
-- [TuyaOpen 固件快速入门](/examples/firmware-quickstart.md)
+- [TuyaOpen IoT 框架概览](00-overview.md)
+- [TAL 抽象层架构](01-tal-architecture.md)
+- [BSP 板级支持](09-board-support.md)
+- [AI 开发技能体系](11-dev-skills.md)
+- [IoT 开发完整工作流](14-iot-workflow.md)
+- [TuyaOpen 固件快速入门](../examples/firmware-quickstart.md)

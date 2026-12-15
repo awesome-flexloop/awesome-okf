@@ -22,7 +22,7 @@ sources:
 
 # create 参数域：四档视频类型与两档引擎的正交组合
 
-> **事实编号**：F-054~F-066（完整清单见 [/references/source-facts.md](/references/source-facts.md)）
+> **事实编号**：F-054~F-066（完整清单见 [/references/source-facts.md](../references/source-facts.md)）
 
 
 `vk create` 的参数看起来很多，实际上只有两个轴在决定「这条命令能不能跑」：**视频类型（`--mode`）** 与 **渲染引擎（`--engine`）**。其余旗标都是在这两个轴确定后的可选项，且大部分有明确的取值域。
@@ -119,7 +119,7 @@ preset 展开
 
 两者同时出现直接报校验失败（退出码 2）。`--export` 在预览快照之后执行，而 `--async` 在运行确认后就脱离，两者合并会让 `--export` 被静默丢弃却仍然退出 0——调用方要 MP4，拿到的是预览，而且没有任何信号能区分。
 
-详见 [/concepts/04-run-ledger-and-async.md](/concepts/04-run-ledger-and-async.md)。
+详见 [/concepts/04-run-ledger-and-async.md](04-run-ledger-and-async.md)。
 
 ## 实践建议
 
@@ -130,7 +130,7 @@ preset 展开
 
 ## 相关概念
 
-- [/concepts/06-preset-contract.md](/concepts/06-preset-contract.md) —— preset 如何填充这些参数
-- [/concepts/01-exit-code-contract.md](/concepts/01-exit-code-contract.md) —— 校验失败落在退出码 2
-- [/concepts/00-cli-overview.md](/concepts/00-cli-overview.md) —— create 在命令树中的位置
-- [/references/flag-inventory.md](/references/flag-inventory.md) —— 旗标全清单
+- [/concepts/06-preset-contract.md](06-preset-contract.md) —— preset 如何填充这些参数
+- [/concepts/01-exit-code-contract.md](01-exit-code-contract.md) —— 校验失败落在退出码 2
+- [/concepts/00-cli-overview.md](00-cli-overview.md) —— create 在命令树中的位置
+- [/references/flag-inventory.md](../references/flag-inventory.md) —— 旗标全清单

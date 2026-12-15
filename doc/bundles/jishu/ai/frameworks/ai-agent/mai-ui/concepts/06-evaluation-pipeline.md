@@ -87,13 +87,13 @@ README 声明 OSWorld-G、MMBench 已重排为 ScreenSpot-Pro 格式（F-048）�
 
 **MAI-UI 的必要参数**：README 显式 `--use_guide_text False`（guide text 特性对 MAI-UI 禁用以对齐标准推理模式），环境要求 conda python=3.12、VLLM==0.11.0，示例命令 `--model_name_or_path Tongyi-MAI/MAI-UI-8B --max_pixels 6553600`（F-046）。
 
-**三种评测方式互相印证**：README 附 MAI-UI-8B 结果表（UI-Vision / MMBench-GUI L2 / ScreenSpot-Pro / ScreenSpot-V2 / OSWorld-G / OSWorld-G Refine）——Tech Report 40.7/88.8/65.8/95.2/60.1/68.6、eval locally 40.9/88.9/66.1/95.1/60.9/68.7、eval by vllm api 40.3/88.7/67.0/94.9/61.7/69.5，六个数据集三行差距均 ≤1 点（F-047）。复现分数异常时，先查归一化口径（见 [/concepts/05-prompt-action-space.md](/concepts/05-prompt-action-space.md) 对照表）与 `--use_guide_text False` 是否就位。
+**三种评测方式互相印证**：README 附 MAI-UI-8B 结果表（UI-Vision / MMBench-GUI L2 / ScreenSpot-Pro / ScreenSpot-V2 / OSWorld-G / OSWorld-G Refine）——Tech Report 40.7/88.8/65.8/95.2/60.1/68.6、eval locally 40.9/88.9/66.1/95.1/60.9/68.7、eval by vllm api 40.3/88.7/67.0/94.9/61.7/69.5，六个数据集三行差距均 ≤1 点（F-047）。复现分数异常时，先查归一化口径（见 [/concepts/05-prompt-action-space.md](05-prompt-action-space.md) 对照表）与 `--use_guide_text False` 是否就位。
 
 ## 相关概念
 
-- [/concepts/01-quickstart-installation.md](/concepts/01-quickstart-installation.md)：根依赖与评估依赖两套环境的区分
-- [/concepts/03-grounding-agent.md](/concepts/03-grounding-agent.md)：评估 prompt 的同源模板（F-037）
-- [/concepts/05-prompt-action-space.md](/concepts/05-prompt-action-space.md)：999/1000 双口径对照表
-- [/references/source-registry.md](/references/source-registry.md)：evaluation/ 全部信源文件
+- [/concepts/01-quickstart-installation.md](01-quickstart-installation.md)：根依赖与评估依赖两套环境的区分
+- [/concepts/03-grounding-agent.md](03-grounding-agent.md)：评估 prompt 的同源模板（F-037）
+- [/concepts/05-prompt-action-space.md](05-prompt-action-space.md)：999/1000 双口径对照表
+- [/references/source-registry.md](../references/source-registry.md)：evaluation/ 全部信源文件
 - [MobileWorld 评测环境束](../../mobile-world/index.md)：端到端导航评测环境（MAI-UI 分数 41.7 的出处环境）
 - [MobilePA-Bench 规划基准束](../../mobilepa-bench/index.md)：GUI 之外的工具规划维度基准（互补层级）

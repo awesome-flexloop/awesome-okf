@@ -15,7 +15,7 @@ sources:
 
 # MAI-UI 信源登记
 
-本文件登记 mai-ui 束引用的全部信源文件。信源根为本地源码目录 `external/libs/tools/Tongyi-MAI/MAI-UI/MAI-UI`（下表"路径"均相对此根；伞仓 README 位于其上一级）。所有事实编号见 [/references/facts.md](/references/facts.md)。仓库对应的开源地址为 GitHub `Tongyi-MAI/MAI-UI`（技术报告 arXiv:2512.22047，见 F-001）。
+本文件登记 mai-ui 束引用的全部信源文件。信源根为本地源码目录 `external/libs/tools/Tongyi-MAI/MAI-UI/MAI-UI`（下表"路径"均相对此根；伞仓 README 位于其上一级）。所有事实编号见 [/references/facts.md](facts.md)。仓库对应的开源地址为 GitHub `Tongyi-MAI/MAI-UI`（技术报告 arXiv:2512.22047，见 F-001）。
 
 ## 伞仓层
 
@@ -82,6 +82,6 @@ sources:
 
 ## 相关概念
 
-- [/references/facts.md](/references/facts.md)：上述信源对应的 F-001~F-054 事实台账
-- [/concepts/00-project-overview.md](/concepts/00-project-overview.md)：仓库定位（引用伞仓与根文件信源）
-- [/concepts/06-evaluation-pipeline.md](/concepts/06-evaluation-pipeline.md)：评估管线（引用 evaluation/ 信源）
+- [/references/facts.md](facts.md)：上述信源对应的 F-001~F-054 事实台账
+- [/concepts/00-project-overview.md](../concepts/00-project-overview.md)：仓库定位（引用伞仓与根文件信源）
+- [/concepts/06-evaluation-pipeline.md](../concepts/06-evaluation-pipeline.md)：评估管线（引用 evaluation/ 信源）

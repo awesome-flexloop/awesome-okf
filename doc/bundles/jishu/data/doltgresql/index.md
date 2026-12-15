@@ -67,7 +67,7 @@ status: stable
 
 1. **入门**：[DoltgreSQL 概述](concepts/00-overview.md) → [三层架构](concepts/01-architecture.md) → [RootValue 扩展](concepts/02-rootvalue-and-collections.md)
 2. **深入**：[AST 转换机制](concepts/03-ast-conversion.md) → [类型系统](concepts/04-type-system.md) → [plpgsql 解释器](concepts/05-plpgsql-and-functions.md)
-3. **实操参考**：[examples/](examples/) 三篇源码对照示例
+3. **实操参考**：[examples/](examples/index.md) 三篇源码对照示例
 4. **溯源**：阅读 [references/source.md](references/source.md) 核对全部 F 编号（F-001~F-120）
 
 ## 骨架判定说明

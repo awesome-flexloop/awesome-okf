@@ -245,7 +245,7 @@ uv run scripts/workflow/jira-transition.py do PROJ-123 "Reopened" --resolution "
 
 ## 相关概念
 
-- [jira-communication 技能](/concepts/04-jira-communication.md)：意图动词机制详解
-- [最佳实践与反模式](/concepts/07-best-practices.md)：工作流使用建议
-- [基础 CLI 使用示例](/examples/basic-cli-usage.md)：基础命令参考
-- [CLI API 参考](/references/api-reference.md)：完整命令参考
+- [jira-communication 技能](../concepts/04-jira-communication.md)：意图动词机制详解
+- [最佳实践与反模式](../concepts/07-best-practices.md)：工作流使用建议
+- [基础 CLI 使用示例](basic-cli-usage.md)：基础命令参考
+- [CLI API 参考](../references/api-reference.md)：完整命令参考

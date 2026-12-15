@@ -21,7 +21,7 @@ sources:
 
 # skills-ref CLI 实战：validate / read-properties / to-prompt
 
-本例走通 skills-ref 参考实现的三个 CLI 子命令：`validate`（质量门禁）、`read-properties`（元数据读取）、`to-prompt`（Tier 1 目录生成）。三者共同覆盖了客户端集成指南中的全部程序化接触点（见 [/concepts/07-skills-ref-reference-implementation.md](/concepts/07-skills-ref-reference-implementation.md)）。
+本例走通 skills-ref 参考实现的三个 CLI 子命令：`validate`（质量门禁）、`read-properties`（元数据读取）、`to-prompt`（Tier 1 目录生成）。三者共同覆盖了客户端集成指南中的全部程序化接触点（见 [/concepts/07-skills-ref-reference-implementation.md](../concepts/07-skills-ref-reference-implementation.md)）。
 
 **定位先声明**：README 顶部 IMPORTANT 注记 "This library is intended for demonstration purposes only. It is not meant to be used in production."——它是架构样本，不是生产 SDK（F-054）。
 
@@ -52,7 +52,7 @@ skills-ref --version
 skills-ref --help   # docstring: Reference library for Agent Skills
 ```
 
-准备两个技能目录用于演练（可用 [/examples/01-first-skill-roll-dice.md](/examples/01-first-skill-roll-dice.md) 创建的 `roll-dice`）。
+准备两个技能目录用于演练（可用 [/examples/01-first-skill-roll-dice.md](01-first-skill-roll-dice.md) 创建的 `roll-dice`）。
 
 ## 子命令 1：validate（质量门禁）
 
@@ -84,7 +84,7 @@ $ echo $?
 skills-ref validate .agents/skills/roll-dice || echo "skill 格式不合格，阻断合并"
 ```
 
-校验内容对应 `validate()` 的完整规则链（路径存在 → 是目录 → 有 SKILL.md → frontmatter 可解析 → 六字段白名单 → name 五规则 + 目录匹配 → description/compatibility 上限），错误消息清单见 [/concepts/07-skills-ref-reference-implementation.md](/concepts/07-skills-ref-reference-implementation.md)。
+校验内容对应 `validate()` 的完整规则链（路径存在 → 是目录 → 有 SKILL.md → frontmatter 可解析 → 六字段白名单 → name 五规则 + 目录匹配 → description/compatibility 上限），错误消息清单见 [/concepts/07-skills-ref-reference-implementation.md](../concepts/07-skills-ref-reference-implementation.md)。
 
 ## 子命令 2：read-properties（读取元数据）
 
@@ -165,7 +165,7 @@ $ skills-ref to-prompt .agents/skills/roll-dice .agents/skills/pdf-tools
 
 ## 相关概念
 
-- [/concepts/07-skills-ref-reference-implementation.md](/concepts/07-skills-ref-reference-implementation.md) —— 三子命令背后的 API 与错误风格
-- [/concepts/02-frontmatter-fields.md](/concepts/02-frontmatter-fields.md) —— validate 检查的字段规则
-- [/concepts/06-client-integration.md](/concepts/06-client-integration.md) —— to-prompt 输出在披露层的角色
-- [/examples/01-first-skill-roll-dice.md](/examples/01-first-skill-roll-dice.md) —— 被校验对象 roll-dice 的创建过程
+- [/concepts/07-skills-ref-reference-implementation.md](../concepts/07-skills-ref-reference-implementation.md) —— 三子命令背后的 API 与错误风格
+- [/concepts/02-frontmatter-fields.md](../concepts/02-frontmatter-fields.md) —— validate 检查的字段规则
+- [/concepts/06-client-integration.md](../concepts/06-client-integration.md) —— to-prompt 输出在披露层的角色
+- [/examples/01-first-skill-roll-dice.md](01-first-skill-roll-dice.md) —— 被校验对象 roll-dice 的创建过程

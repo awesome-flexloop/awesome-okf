@@ -273,4 +273,4 @@ MyST 允许直接嵌入原生 HTML，实现 Markdown 无法覆盖的复杂布局
 
 ## 导航
 
-[« 上一章：MyST 简介与对比](01-introduction.md) | [返回目录](README.md) | [下一章：基础语法（下） »](03-basic-syntax-part2.md)
+[« 上一章：MyST 简介与对比](01-introduction.md) | [返回目录](../../../../../../../README.md) | [下一章：基础语法（下） »](03-basic-syntax-part2.md)

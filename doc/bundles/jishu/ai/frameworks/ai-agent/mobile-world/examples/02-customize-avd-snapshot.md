@@ -96,6 +96,6 @@ docker buildx build -t mobile_world:v1.2 -f docker/Dockerfile .
 
 ## 相关概念
 
-- [/concepts/07-docker-environment.md](/concepts/07-docker-environment.md)——镜像分层与 entrypoint 十步序列（快照在其中的位置）
-- [/concepts/04-tasks-registry.md](/concepts/04-tasks-registry.md)——initialize_task 如何消费 init_state 快照与冻结时钟
-- [/concepts/01-quickstart-installation.md](/concepts/01-quickstart-installation.md)——dev 模式与端口组
+- [/concepts/07-docker-environment.md](../concepts/07-docker-environment.md)——镜像分层与 entrypoint 十步序列（快照在其中的位置）
+- [/concepts/04-tasks-registry.md](../concepts/04-tasks-registry.md)——initialize_task 如何消费 init_state 快照与冻结时钟
+- [/concepts/01-quickstart-installation.md](../concepts/01-quickstart-installation.md)——dev 模式与端口组

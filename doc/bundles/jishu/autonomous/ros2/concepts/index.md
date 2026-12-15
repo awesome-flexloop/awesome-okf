@@ -16,7 +16,7 @@
 （通信底座详见 DDS 知识包）
 ```
 
-建议先读 [DDS 与 QoS](../dds/index.md) 理解通信底座，再读本文理解 ROS 2 应用框架层。
+建议先读 [DDS 与 QoS](../../dds/index.md) 理解通信底座，再读本文理解 ROS 2 应用框架层。
 
 ```{toctree}
 :hidden:

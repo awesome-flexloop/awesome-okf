@@ -115,7 +115,7 @@ LSP 子系统位于 `agent/lsp/`（11 个 py，Q-001），定位是 Agent 的"�
 
 ## 相关概念
 
-- [03-cli-and-tui](/concepts/03-cli-and-tui.md)：console_scripts 四个入口与 lsp/acp 等外挂子命令的注册方式。
-- [08-gateway-and-cron](/concepts/08-gateway-and-cron.md)：MCP 工具所暴露的 SessionDB、审批与频道目录的来源。
-- [04-tool-system](/concepts/04-tool-system.md)：mcp_tool.py 让 Agent 反向作为 MCP 客户端消费外部工具。
+- [03-cli-and-tui](03-cli-and-tui.md)：console_scripts 四个入口与 lsp/acp 等外挂子命令的注册方式。
+- [08-gateway-and-cron](08-gateway-and-cron.md)：MCP 工具所暴露的 SessionDB、审批与频道目录的来源。
+- [04-tool-system](04-tool-system.md)：mcp_tool.py 让 Agent 反向作为 MCP 客户端消费外部工具。
 - 上游协议适配可对照跨束的 [hermes-agent](../../hermes-agent/index.md) 文档。

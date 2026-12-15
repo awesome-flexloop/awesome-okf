@@ -132,7 +132,7 @@ Pipeline 聚合（`avg_bucket`、`max_bucket`、`min_bucket`、`sum_bucket`、`s
 }
 ```
 
-`size: 0` 是纯聚合请求的标准写法，它同时走上文的列式快速路径（见 [04 检索路径与响应裁剪](/concepts/04-search-query-path.md)）。
+`size: 0` 是纯聚合请求的标准写法，它同时走上文的列式快速路径（见 [04 检索路径与响应裁剪](04-search-query-path.md)）。
 
 ## 与 ES 的语义差异（查询面）
 
@@ -160,8 +160,8 @@ Pipeline 聚合（`avg_bucket`、`max_bucket`、`min_bucket`、`sum_bucket`、`s
 
 ## 相关概念
 
-- [04 检索路径与响应裁剪](/concepts/04-search-query-path.md)：查询执行链路与 `_passage`
-- [07 ES 兼容与基准诚实性](/concepts/07-es-compat-and-benchmarks.md)：一致性门禁与记分卡
-- [09 查询类型与聚合](/concepts/09-query-types-and-aggregations.md)：本文
-- 事实来源：[第二轮事实清单](/references/facts-docs.md)
-- 架构洞察：[第二轮洞察](/references/insights-docs.md)
+- [04 检索路径与响应裁剪](04-search-query-path.md)：查询执行链路与 `_passage`
+- [07 ES 兼容与基准诚实性](07-es-compat-and-benchmarks.md)：一致性门禁与记分卡
+- [09 查询类型与聚合](09-query-types-and-aggregations.md)：本文
+- 事实来源：[第二轮事实清单](../references/facts-docs.md)
+- 架构洞察：[第二轮洞察](../references/insights-docs.md)

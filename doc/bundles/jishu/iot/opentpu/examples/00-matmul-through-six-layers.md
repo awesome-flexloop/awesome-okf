@@ -133,7 +133,7 @@ y = F.mul(F.mul(F.i2f(acc), sw[None, :]),
 
 ## 相关概念
 
-- [/concepts/06-mm-and-mxu.md](/concepts/06-mm-and-mxu.md)：MM 字段、48-bit 累加界防护与四列脉动 MXU 的完整说明
-- [/concepts/08-quantization-unit.md](/concepts/08-quantization-unit.md)：QACT/QST、行尺度 Sa/da 与 q8 公式
-- [/concepts/11-ol-language-compiler.md](/concepts/11-ol-language-compiler.md)：ol 原语全集、仿射寻址与编译器融合
-- [/references/facts.md](/references/facts.md)：F-044、F-052、F-056、F-066、F-071 事实条目
+- [/concepts/06-mm-and-mxu.md](../concepts/06-mm-and-mxu.md)：MM 字段、48-bit 累加界防护与四列脉动 MXU 的完整说明
+- [/concepts/08-quantization-unit.md](../concepts/08-quantization-unit.md)：QACT/QST、行尺度 Sa/da 与 q8 公式
+- [/concepts/11-ol-language-compiler.md](../concepts/11-ol-language-compiler.md)：ol 原语全集、仿射寻址与编译器融合
+- [/references/facts.md](../references/facts.md)：F-044、F-052、F-056、F-066、F-071 事实条目

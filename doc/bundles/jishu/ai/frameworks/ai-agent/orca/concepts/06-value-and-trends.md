@@ -153,4 +153,4 @@ Orca 的核心兼容哲学是：**"Works with any CLI agent — if it runs in a 
 
 | 上一章 | 返回目录 | 下一章 |
 |--------|---------|--------|
-| ← [05 快速上手指南](05-quickstart.md) | [README](README.md) | → [07 FAQ 与术语表](07-faq-glossary.md) |
+| ← [05 快速上手指南](05-quickstart.md) | [README](../../../../../../../../README.md) | → [07 FAQ 与术语表](07-faq-glossary.md) |

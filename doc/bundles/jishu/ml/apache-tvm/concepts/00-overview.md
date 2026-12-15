@@ -129,7 +129,7 @@ TVM 版本号为 `0.26.dev0`，定义于 `include/tvm/runtime/base.h`。整个�
 
 ## 相关概念
 
-- [TVM-FFI 跨语言基础](/concepts/01-ffi-foundation.md)
-- [Object/Node/ObjectRef 对象系统](/concepts/02-object-system.md)
-- [Pass 基础设施](/concepts/03-pass-infrastructure.md)
-- [Target 与代码生成](/concepts/04-target-codegen.md)
+- [TVM-FFI 跨语言基础](01-ffi-foundation.md)
+- [Object/Node/ObjectRef 对象系统](02-object-system.md)
+- [Pass 基础设施](03-pass-infrastructure.md)
+- [Target 与代码生成](04-target-codegen.md)

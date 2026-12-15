@@ -112,6 +112,6 @@ python3 scripts/cnblogs.py forget --all
 
 ## 相关概念
 
-- [CLI 参考](/concepts/06-cli-reference.md)
-- [发布流水线](/concepts/04-publishing-pipeline.md)
-- [可见性与审核](/concepts/05-visibility-and-review.md)
+- [CLI 参考](../concepts/06-cli-reference.md)
+- [发布流水线](../concepts/04-publishing-pipeline.md)
+- [可见性与审核](../concepts/05-visibility-and-review.md)

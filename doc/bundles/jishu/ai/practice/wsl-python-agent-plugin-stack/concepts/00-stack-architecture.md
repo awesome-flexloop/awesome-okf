@@ -68,7 +68,7 @@ flowchart TD
 
 ## 与本库其他束的关系
 
-- WSL 安装与基础操作：[WSL 子系统中文教程](../../../systems/wsl/index.md)（systems 组）
+- WSL 安装与基础操作：[WSL 子系统中文教程](../../../../systems/wsl/index.md)（systems 组）
 - Windows 原生路线的 Agent 执行隔离：[microsoft-mxc-agent-containment](../../microsoft-mxc-agent-containment/index.md)（同组）
 - Agent Skills 渐进披露的工程解读：本束 [插件发现机制四谱](03-plugin-discovery.md)
 

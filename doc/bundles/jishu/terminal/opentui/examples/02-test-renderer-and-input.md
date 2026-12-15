@@ -62,6 +62,6 @@ try {
 
 ## 相关概念
 
-- [Test renderer 与交互测试](/concepts/08-testing.md)
-- [输入、焦点和 Keymap](/concepts/04-input-focus-and-keymap.md)
-- [生命周期与资源所有权](/concepts/05-lifecycle-and-resource-ownership.md)
+- [Test renderer 与交互测试](../concepts/08-testing.md)
+- [输入、焦点和 Keymap](../concepts/04-input-focus-and-keymap.md)
+- [生命周期与资源所有权](../concepts/05-lifecycle-and-resource-ownership.md)

@@ -91,6 +91,6 @@ sequenceDiagram
 
 ## 相关概念
 
-- [项目概览](/concepts/00-overview.md)
-- [发布流水线](/concepts/04-publishing-pipeline.md)
-- [跨平台与测试](/concepts/07-cross-platform-and-tests.md)
+- [项目概览](00-overview.md)
+- [发布流水线](04-publishing-pipeline.md)
+- [跨平台与测试](07-cross-platform-and-tests.md)

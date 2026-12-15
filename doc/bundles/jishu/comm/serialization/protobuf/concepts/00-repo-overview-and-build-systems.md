@@ -80,7 +80,7 @@ Bazel 侧正处于 WORKSPACE 到 bzlmod 的过渡期：`WORKSPACE` 声明 `works
 
 ## 相关概念
 
-- [/concepts/01-message-model.md](/concepts/01-message-model.md)——进入 src/ 后的第一个主题：Message 与 MessageLite 类层次。
-- [/concepts/02-wire-format.md](/concepts/02-wire-format.md)——二进制编码格式，理解 protobuf 的传输基础。
-- [/concepts/07-protoc-command-line.md](/concepts/07-protoc-command-line.md)——构建系统最终调用的编译器命令行。
-- [/concepts/15-editions-feature-system.md](/concepts/15-editions-feature-system.md)——editions/ 目录背后的特性系统设计。
+- [/concepts/01-message-model.md](01-message-model.md)——进入 src/ 后的第一个主题：Message 与 MessageLite 类层次。
+- [/concepts/02-wire-format.md](02-wire-format.md)——二进制编码格式，理解 protobuf 的传输基础。
+- [/concepts/07-protoc-command-line.md](07-protoc-command-line.md)——构建系统最终调用的编译器命令行。
+- [/concepts/15-editions-feature-system.md](15-editions-feature-system.md)——editions/ 目录背后的特性系统设计。

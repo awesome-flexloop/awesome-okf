@@ -246,7 +246,7 @@ h2. 指派说明
 
 ## 相关概念
 
-- [jira-syntax 技能详解](/concepts/05-jira-syntax.md)：完整语法参考
-- [jira-communication 技能](/concepts/04-jira-communication.md)：API 提交方式
-- [基础 CLI 使用示例](/examples/basic-cli-usage.md)：创建工单命令
-- [官方文档信源](/references/official-docs.md)：Wiki Markup 官方参考
+- [jira-syntax 技能详解](../concepts/05-jira-syntax.md)：完整语法参考
+- [jira-communication 技能](../concepts/04-jira-communication.md)：API 提交方式
+- [基础 CLI 使用示例](basic-cli-usage.md)：创建工单命令
+- [官方文档信源](../references/official-docs.md)：Wiki Markup 官方参考

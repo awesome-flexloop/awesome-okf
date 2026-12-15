@@ -31,7 +31,7 @@ FPGA 门是七门中最后、也最慢的一门：每个候选综合布局布线
 
 `SEEDS = [1, 2, 3]`：每候选跑 3 个 nextpnr 种子，Fmax 取三者中位数；README 原话是 **「One seed is a coin flip; three is comparable across rounds.」**（**作者报告**，[fpga.py L30](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/tools/eval/fpga.py#L30)、[README L202-L204](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/README.md#L202-L204)，F-068）。
 
-选中位数而不是最佳值，是因为单种子 Fmax 是掷硬币：取 max 等于奖励运气、放大布局噪声，中位数才使跨轮分数可比（F-068、F-073）。`MIN_SUCCESSFUL_SEEDS = 2`：3 个种子至少 2 个布局成功才给分，单幸存者的中位数不被承认，直接判 `placement_failed`（F-071）；nextpnr 非零退出（[nextpnr_run.sh L8](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/fpga/scripts/nextpnr_run.sh#L8) 开 `set -eo pipefail`，防 tee 掩盖非零退出）或解析不到 Fmax 也算失败，防止半成品运行打印的频率行计分（亲验 [fpga.py L89-L92](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/tools/eval/fpga.py#L89-L92)）。v1 运行的 4 个 placement_failed 全部是 structural 类存储结构尝试（F-103），见 [11-v1-evolution](/concepts/11-v1-evolution.md)。
+选中位数而不是最佳值，是因为单种子 Fmax 是掷硬币：取 max 等于奖励运气、放大布局噪声，中位数才使跨轮分数可比（F-068、F-073）。`MIN_SUCCESSFUL_SEEDS = 2`：3 个种子至少 2 个布局成功才给分，单幸存者的中位数不被承认，直接判 `placement_failed`（F-071）；nextpnr 非零退出（[nextpnr_run.sh L8](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/fpga/scripts/nextpnr_run.sh#L8) 开 `set -eo pipefail`，防 tee 掩盖非零退出）或解析不到 Fmax 也算失败，防止半成品运行打印的频率行计分（亲验 [fpga.py L89-L92](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/tools/eval/fpga.py#L89-L92)）。v1 运行的 4 个 placement_failed 全部是 structural 类存储结构尝试（F-103），见 [11-v1-evolution](11-v1-evolution.md)。
 
 ## CoreMark 自校：五 CRC 常量与固定 flags
 
@@ -47,7 +47,7 @@ FPGA 门是七门中最后、也最慢的一门：每个候选综合布局布线
 
 ## 解析失败大声报错：假失败优于假通过
 
-LUT4/DFF 从 nextpnr 日志正则解析；解析失败**永不替 0**（F-075，[fpga.py L277-L291](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/tools/eval/fpga.py#L277-L291)）。理由是非对称的：设了 LUT 目标时 0 LUT4 是最佳面积分，日志格式漂移若静默替 0，每个假设都会「获胜」——那是假通过；大声报 `fpga_report_unparsed` 只是假失败。这种「假失败优于假通过」的故障方向设计呼应 [洞察 I-6](/references/insights.md)，系统分析见 [16-harness-reliability](/concepts/16-harness-reliability.md)。
+LUT4/DFF 从 nextpnr 日志正则解析；解析失败**永不替 0**（F-075，[fpga.py L277-L291](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/tools/eval/fpga.py#L277-L291)）。理由是非对称的：设了 LUT 目标时 0 LUT4 是最佳面积分，日志格式漂移若静默替 0，每个假设都会「获胜」——那是假通过；大声报 `fpga_report_unparsed` 只是假失败。这种「假失败优于假通过」的故障方向设计呼应 [洞察 I-6](../references/insights.md)，系统分析见 [16-harness-reliability](16-harness-reliability.md)。
 
 ## core_bench.sv 的反常量折叠三件
 
@@ -63,13 +63,13 @@ LUT4/DFF 从 nextpnr 日志正则解析；解析失败**永不替 0**（F-075，
 
 实例是 Opus run 的 r9s1（已接受，fitness 695.16，commit ed49aaf）：一个 4096 项 I-side replay store 与 r7s0 网表等价——LUT4 3078 vs 3080、Fmax 222.1 vs 219.2 MHz（**作者报告**）。它不违反任何规则：只改了 rtl/ 与测试、全门通过；这是**每个模型都可利用的 fitness 契约缺口**，接受规则挡不住测量装置自身的漏洞（F-079）。
 
-值得注意的是发现方式：它不是被某道门拦下的，而是作者比对两次接受设计的网表等价性时从日记里挖出的，且作者明说任何分数中多少比例来自该缺口「unmeasured」（F-079）。这说明防作弊措施只能挡住已知攻击面，夹具自身的口径矛盾需要独立审计；接受规则的质量上界由测量契约决定（[洞察 I-2](/references/insights.md)），见 [09-accept-rule-outcomes](/concepts/09-accept-rule-outcomes.md)。
+值得注意的是发现方式：它不是被某道门拦下的，而是作者比对两次接受设计的网表等价性时从日记里挖出的，且作者明说任何分数中多少比例来自该缺口「unmeasured」（F-079）。这说明防作弊措施只能挡住已知攻击面，夹具自身的口径矛盾需要独立审计；接受规则的质量上界由测量契约决定（[洞察 I-2](../references/insights.md)），见 [09-accept-rule-outcomes](09-accept-rule-outcomes.md)。
 
 后续修复方向也有据可查：V2 的七项变更之一正是把停顿生成器纳入被计时电路，使周期收益与面积时序成本落在同一网表（F-124）；V1/V2 数字因此被官方明示不可比。
 
 ## 相关概念
 
-- [cosim 对拍：Verilator C++ 仿真器与 Python RV32IM ISS](/concepts/06-cosim-iss.md)
-- [CoreMark 评测口径](/concepts/08-coremark-measurement.md)
-- [接受规则与三结果类](/concepts/09-accept-rule-outcomes.md)
-- [harness 可靠性工程](/concepts/16-harness-reliability.md)
+- [cosim 对拍：Verilator C++ 仿真器与 Python RV32IM ISS](06-cosim-iss.md)
+- [CoreMark 评测口径](08-coremark-measurement.md)
+- [接受规则与三结果类](09-accept-rule-outcomes.md)
+- [harness 可靠性工程](16-harness-reliability.md)

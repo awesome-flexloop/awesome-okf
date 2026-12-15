@@ -15,7 +15,7 @@ sources:
 
 # 同一指标的三种口径：规模数据核对演练
 
-> 本文是教学演练：只消费本束 [事实清单](/facts.md) 已登记的 F 编号，不引入任何新数据；涉及数字演算处标注「教学算例」。不提供政策建议，不构成投资建议。
+> 本文是教学演练：只消费本束 [事实清单](../facts.md) 已登记的 F 编号，不引入任何新数据；涉及数字演算处标注「教学算例」。不提供政策建议，不构成投资建议。
 
 ## 一、演练目标：为什么单个数字不够用
 
@@ -66,6 +66,6 @@ sources:
 
 ## 相关文档
 
-- 配套概念：[02 测度框架与统计口径](/concepts/02-measurement-framework.md)、[07 规模与结构数据](/concepts/07-scale-and-structure.md)
-- 事实出处：[facts.md](/facts.md)
-- 信源索引：[references/01-sources-and-authorities.md](/references/01-sources-and-authorities.md)
+- 配套概念：[02 测度框架与统计口径](../concepts/02-measurement-framework.md)、[07 规模与结构数据](../concepts/07-scale-and-structure.md)
+- 事实出处：[facts.md](../facts.md)
+- 信源索引：[references/01-sources-and-authorities.md](../references/01-sources-and-authorities.md)

@@ -77,8 +77,8 @@ def encoding_name_for_model(model_name):
 
 ## 相关概念
 
-- [01 安装与快速上手](/concepts/01-getting-started.md)：`get_encoding`/`encoding_for_model` 的最小用法
-- [02 Encoding 对象核心 API](/concepts/02-encoding-api.md)：`Encoding(**constructor())` 的实例化协议
-- [00 整体架构](/concepts/00-overview.md)：公开 API 全貌
-- 编排总览：[架构洞察](/references/insights.md)
-- 事实来源：[Python 事实清单](/references/facts-python.md)
+- [01 安装与快速上手](01-getting-started.md)：`get_encoding`/`encoding_for_model` 的最小用法
+- [02 Encoding 对象核心 API](02-encoding-api.md)：`Encoding(**constructor())` 的实例化协议
+- [00 整体架构](00-overview.md)：公开 API 全貌
+- 编排总览：[架构洞察](../references/insights.md)
+- 事实来源：[Python 事实清单](../references/facts-python.md)

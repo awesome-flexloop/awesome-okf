@@ -54,7 +54,7 @@ forward 返回一个 dict，键含 `pooled_output`、`pitch_outputs`、`speed_ou
 
 **训练期**，4 个分类头对 simbert 表征施加有监督约束：pitch/speed/energy/emotion 四类风格因子各有标注数据，分类损失迫使 `pooled_output` 所在的表征空间把韵律与情感信息组织成可分的样子。README 的 ROADMAP 明确 style factors 仅用 pitch/speed/energy/emotion，**不使用 gender**（F-ev-042）。
 
-**推理期**，分类头被完全旁路。`inference_tts.py` 的 `get_style_embedding(prompt, tokenizer, style_encoder)` 只取 `output["pooled_output"].cpu().squeeze().numpy()`——返回的是投影前的池化向量（F-ev-025）。联合训练时 StyleEncoder 以冻结方式加载（`load_state_dict(..., strict=False)` 且 key 经 `key[7:]` 去 `module.` 前缀），不参与梯度更新（F-ev-031，训练细节见 [04](/concepts/04-jets-joint-training.md)）。
+**推理期**，分类头被完全旁路。`inference_tts.py` 的 `get_style_embedding(prompt, tokenizer, style_encoder)` 只取 `output["pooled_output"].cpu().squeeze().numpy()`——返回的是投影前的池化向量（F-ev-025）。联合训练时 StyleEncoder 以冻结方式加载（`load_state_dict(..., strict=False)` 且 key 经 `key[7:]` 去 `module.` 前缀），不参与梯度更新（F-ev-031，训练细节见 [04](04-jets-joint-training.md)）。
 
 换言之，分类头只是**训练期的监督脚手架**：它们塑造了嵌入空间，却在推理时零开销、零参与。
 
@@ -80,7 +80,7 @@ forward 返回一个 dict，键含 `pooled_output`、`pitch_outputs`、`speed_ou
 - **style_embedding**：prompt 文本（如 `Happy`）的嵌入，携带情感/韵律控制信号；
 - **content_embedding**：原始 content 文本的嵌入，提供内容语义上下文。
 
-二者在数据集侧也是对称设计：batch 键 `style_embedding` 与 `content_embedding` 分别由 prompt 与 original_text 计算（F-ev-026，数据工程见 [05](/concepts/05-labels-dataset-mfa.md)）。
+二者在数据集侧也是对称设计：batch 键 `style_embedding` 与 `content_embedding` 分别由 prompt 与 original_text 计算（F-ev-026，数据工程见 [05](05-labels-dataset-mfa.md)）。
 
 ## 实践含义
 
@@ -90,6 +90,6 @@ forward 返回一个 dict，键含 `pooled_output`、`pitch_outputs`、`speed_ou
 
 ## 相关概念
 
-- [00 整体架构与推理入口](/concepts/00-architecture.md)
-- [04 JETS 联合训练与 HiFiGAN 声码器](/concepts/04-jets-joint-training.md)
-- [05 标签体系、数据集与 MFA 对齐流水线](/concepts/05-labels-dataset-mfa.md)
+- [00 整体架构与推理入口](00-architecture.md)
+- [04 JETS 联合训练与 HiFiGAN 声码器](04-jets-joint-training.md)
+- [05 标签体系、数据集与 MFA 对齐流水线](05-labels-dataset-mfa.md)

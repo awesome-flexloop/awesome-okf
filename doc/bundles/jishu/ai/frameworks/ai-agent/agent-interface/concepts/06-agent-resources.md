@@ -111,8 +111,8 @@ sources:
 
 | 主题 | 链接 |
 |------|------|
-| 通用Interface/API/ABI/Protocol基础概念 | [interface-api-abi-protocol-wiki](../interface-api-abi-protocol-wiki/00-overview.md) |
-| Agent通信协议详解（MCP/A2A/ACP/ANP） | [agent-communication-protocols](../agent-communication-protocols/00-overview.md) |
+| 通用Interface/API/ABI/Protocol基础概念 | [interface-api-abi-protocol-wiki](00-overview.md) |
+| Agent通信协议详解（MCP/A2A/ACP/ANP） | [agent-communication-protocols](00-overview.md) |
 | Agent Skills开发指南 | agent-skills-wiki（请参考知识库索引） |
 
 ## 章节导航
@@ -122,8 +122,8 @@ sources:
 | 总览 | [00 - 总览](00-overview.md) |
 | 上一章 | [05 - 对比分析](05-agent-comparison.md) |
 | 对比分析 | [05 - 对比分析](05-agent-comparison.md) |
-| 通用概念参考 | [通用Wiki总览](../interface-api-abi-protocol-wiki/00-overview.md) |
-| 协议详解 | [agent-communication-protocols](../agent-communication-protocols/00-overview.md) |
+| 通用概念参考 | [通用Wiki总览](00-overview.md) |
+| 协议详解 | [agent-communication-protocols](00-overview.md) |
 
 ---
 

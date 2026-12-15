@@ -517,4 +517,4 @@ builder.mutationType({
 
 ---
 
-← 上一章：[5分钟快速上手](01-quickstart.md) | [目录](README.md) | 下一章：[最佳实践与FAQ](03-best-practices.md) →
+← 上一章：[5分钟快速上手](01-quickstart.md) | [目录](../../../../../../../../README.md) | 下一章：[最佳实践与FAQ](03-best-practices.md) →

@@ -53,7 +53,7 @@ embedding 输入还经过专门的文本净化：`YouDaoEmbeddings._process_quer
 
 ES 侧由 `StoreElasticSearchClient` 包装 LangChain `ElasticsearchStore`，strategy 为 `ElasticsearchStore.BM25RetrievalStrategy()`，即经典 BM25 关键词检索（F-qa-015）。向量侧 top_k 默认 30（`VECTOR_SEARCH_TOP_K=30`），ES 侧同样为 30（`ES_TOP_K=30`）（F-qa-023）。BM25 与向量相似度互补：前者擅长精确术语、型号、编号，后者擅长语义改写与同义表达。
 
-命中 child 后经 `MysqlStore.mget()` 回填 parent 全文进入上下文，再由编排链的 rerank 与 prompt 组装继续处理（见 [/concepts/02-rag-pipeline.md](/concepts/02-rag-pipeline.md)）。rerank 由 `YouDaoRerank` 请求本地 `http://{LOCAL_RERANK_SERVICE_URL}/rerank` 完成，`arerank_documents()` 按 `LOCAL_RERANK_BATCH` 分批，分数四舍五入保留 2 位小数并降序排序（F-qa-019）。
+命中 child 后经 `MysqlStore.mget()` 回填 parent 全文进入上下文，再由编排链的 rerank 与 prompt 组装继续处理（见 [/concepts/02-rag-pipeline.md](02-rag-pipeline.md)）。rerank 由 `YouDaoRerank` 请求本地 `http://{LOCAL_RERANK_SERVICE_URL}/rerank` 完成，`arerank_documents()` 按 `LOCAL_RERANK_BATCH` 分批，分数四舍五入保留 2 位小数并降序排序（F-qa-019）。
 
 ## 删除的一致性
 
@@ -68,6 +68,6 @@ ES 侧由 `StoreElasticSearchClient` 包装 LangChain `ElasticsearchStore`，str
 
 ## 相关概念
 
-- [02 LocalDocQA 问答编排链与硬编码阈值](/concepts/02-rag-pipeline.md)
-- [04 Milvus 分区多租户与三存储分层](/concepts/04-storage-multitenancy.md)
-- [05 依赖服务化：五个本地推理/解析进程](/concepts/05-dependent-servers.md)
+- [02 LocalDocQA 问答编排链与硬编码阈值](02-rag-pipeline.md)
+- [04 Milvus 分区多租户与三存储分层](04-storage-multitenancy.md)
+- [05 依赖服务化：五个本地推理/解析进程](05-dependent-servers.md)

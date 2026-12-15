@@ -76,4 +76,4 @@ generated: { by: process:learning-to-okf-migration, at: 2026-09-02 }
 
 | 上一章 | 返回目录 | 下一章 |
 |--------|---------|--------|
-| ← [02 技术架构深度解析](02-architecture.md) | [README](README.md) | → [04 四大核心场景](04-core-scenarios.md) |
+| ← [02 技术架构深度解析](02-architecture.md) | [README](../../../../../../../README.md) | → [04 四大核心场景](04-core-scenarios.md) |

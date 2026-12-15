@@ -114,6 +114,6 @@ docker buildx build -t mobile_world:v1.2 -f docker/Dockerfile .
 
 ## 相关概念
 
-- [/concepts/01-quickstart-installation.md](/concepts/01-quickstart-installation.md)——宿主侧启动命令与 WSL/KVM 前置
-- [/concepts/04-tasks-registry.md](/concepts/04-tasks-registry.md)——init_state 快照与冻结时钟如何被任务初始化消费
-- [/examples/02-customize-avd-snapshot.md](/examples/02-customize-avd-snapshot.md)——八步流程的逐步实操解读
+- [/concepts/01-quickstart-installation.md](01-quickstart-installation.md)——宿主侧启动命令与 WSL/KVM 前置
+- [/concepts/04-tasks-registry.md](04-tasks-registry.md)——init_state 快照与冻结时钟如何被任务初始化消费
+- [/examples/02-customize-avd-snapshot.md](../examples/02-customize-avd-snapshot.md)——八步流程的逐步实操解读

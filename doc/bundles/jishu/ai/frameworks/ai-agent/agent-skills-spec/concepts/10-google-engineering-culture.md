@@ -128,5 +128,5 @@ sources:
 
 ## 相关概念
 
-- [/concepts/09-osmani-agent-skills-practice.md](/concepts/09-osmani-agent-skills-practice.md) —— 这些术语在生产级技能库中的具体落位
-- [/concepts/03-authoring-principles.md](/concepts/03-authoring-principles.md) —— 开放标准视角的创作原则
+- [/concepts/09-osmani-agent-skills-practice.md](09-osmani-agent-skills-practice.md) —— 这些术语在生产级技能库中的具体落位
+- [/concepts/03-authoring-principles.md](03-authoring-principles.md) —— 开放标准视角的创作原则

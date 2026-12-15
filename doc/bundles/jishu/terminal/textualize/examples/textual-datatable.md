@@ -181,6 +181,6 @@ if __name__ == "__main__":
 
 ## 相关概念
 
-- [16 · DOMNode、Widget 与内置组件剖析（Button/Input/DataTable/TextArea）](/concepts/16-textual-dom-widget-builtin.md)
-- [14 · 消息系统：Message / MessagePump 与派发约定](/concepts/14-textual-message-system.md)
-- [17 · 事件体系、按键绑定与 @on 装饰器](/concepts/17-textual-events-bindings.md)
+- [16 · DOMNode、Widget 与内置组件剖析（Button/Input/DataTable/TextArea）](../concepts/16-textual-dom-widget-builtin.md)
+- [14 · 消息系统：Message / MessagePump 与派发约定](../concepts/14-textual-message-system.md)
+- [17 · 事件体系、按键绑定与 @on 装饰器](../concepts/17-textual-events-bindings.md)

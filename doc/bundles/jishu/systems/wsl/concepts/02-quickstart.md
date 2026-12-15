@@ -430,4 +430,4 @@ sudo -v
 
 ---
 
-- ← [上一章：安装与发行版管理](01-installation.md) | [返回目录](README.md) | [下一章：CLI 完整命令参考](03-cli-reference.md) →
+- ← [上一章：安装与发行版管理](01-installation.md) | [返回目录](../../../../../../README.md) | [下一章：CLI 完整命令参考](03-cli-reference.md) →

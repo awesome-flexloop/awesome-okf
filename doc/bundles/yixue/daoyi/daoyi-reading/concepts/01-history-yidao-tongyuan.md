@@ -18,7 +18,7 @@ sources:
 
 # 医道同源史——分期、制度与人物
 
-![古卷山水行旅水墨意境图](/_static/bundles/yixue/daoyi/daoyi-reading/images/history-yidao.jpg)
+![古卷山水行旅水墨意境图](../../../../../_static/bundles/yixue/daoyi/daoyi-reading/images/history-yidao.jpg)
 *AI 生成意境图，非历史图像，仅作阅读氛围辅助*
 
 ## 命题："医·道同源"

@@ -332,4 +332,4 @@ flowchart TD
 
 ---
 
-- [← 上一章：扩展与开发](/concepts/09-extension-development.md) | [下一章：总结与资源](/references/11-summary-resources.md) →
+- [← 上一章：扩展与开发](../concepts/09-extension-development.md) | [下一章：总结与资源](11-summary-resources.md) →

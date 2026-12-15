@@ -134,7 +134,7 @@ minitest支持从多个地方触发运行，选择团队最习惯的方式：
 
 #### 实践11：理解能力边界，设置合理预期
 
-在使用前阅读[能力范围文档](minitest-docs/05-reference/01-capabilities.md)，了解：
+在使用前阅读[能力范围文档](05-reference/01-capabilities.md)，了解：
 - ✅ Mini能做什么
 - 🔄 即将推出什么
 - ❌ Mini目前不能做什么

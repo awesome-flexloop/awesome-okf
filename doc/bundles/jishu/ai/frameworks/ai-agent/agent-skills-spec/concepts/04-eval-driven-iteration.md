@@ -115,7 +115,7 @@ csv-analyzer-workspace/
 
 ## 相关概念
 
-- [/concepts/03-authoring-principles.md](/concepts/03-authoring-principles.md) —— 评估发现问题的三个落点（gotchas/指令/脚本）
-- [/concepts/05-description-optimization.md](/concepts/05-description-optimization.md) —— 同族方法学：触发维度的 60/40 切分实验
-- [/concepts/01-progressive-disclosure.md](/concepts/01-progressive-disclosure.md) —— timing.json 反映三层加载的成本
-- [/concepts/07-skills-ref-reference-implementation.md](/concepts/07-skills-ref-reference-implementation.md) —— 评估前的格式门禁
+- [/concepts/03-authoring-principles.md](03-authoring-principles.md) —— 评估发现问题的三个落点（gotchas/指令/脚本）
+- [/concepts/05-description-optimization.md](05-description-optimization.md) —— 同族方法学：触发维度的 60/40 切分实验
+- [/concepts/01-progressive-disclosure.md](01-progressive-disclosure.md) —— timing.json 反映三层加载的成本
+- [/concepts/07-skills-ref-reference-implementation.md](07-skills-ref-reference-implementation.md) —— 评估前的格式门禁

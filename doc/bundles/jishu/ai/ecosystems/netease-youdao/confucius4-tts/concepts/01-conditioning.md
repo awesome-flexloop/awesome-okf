@@ -56,7 +56,7 @@ S2A 模块 `MaskedDiffWithXvec` 的组件清单（F-c4t-022）揭示了条件注
 
 ## 风格编码器：CAMPPlus
 
-风格条件来自 CAMPPlus：`style_encoder` 段声明 target=external.campplus.CAMPPlus、feat_dim=80、embedding_size=192、checkpoint=campplus_cn_common.bin（F-c4t-060），S2A 训练配置同样含此段，checkpoint 指向 ./pretrained/campplus/campplus_cn_common.bin（F-c4t-049）。值得注意的是 CAMPPlus 在 S2A 训练时被冻结（详见下文与 [06 两阶段训练](/concepts/06-training.md)）。
+风格条件来自 CAMPPlus：`style_encoder` 段声明 target=external.campplus.CAMPPlus、feat_dim=80、embedding_size=192、checkpoint=campplus_cn_common.bin（F-c4t-060），S2A 训练配置同样含此段，checkpoint 指向 ./pretrained/campplus/campplus_cn_common.bin（F-c4t-049）。值得注意的是 CAMPPlus 在 S2A 训练时被冻结（详见下文与 [06 两阶段训练](06-training.md)）。
 
 ## T2S 侧的条件化：文本与位置
 
@@ -70,6 +70,6 @@ T2S 的文本侧条件化由 `TextEmbeddingProjector` 承担（F-c4t-017）：�
 
 ## 相关概念
 
-- [00 仓库全景与推理链路总览](/concepts/00-overview.md)
-- [03 声学生成：flow matching 与 DiT 估计器](/concepts/03-flow-matching.md)
-- [06 两阶段训练与微调体系](/concepts/06-training.md)
+- [00 仓库全景与推理链路总览](00-overview.md)
+- [03 声学生成：flow matching 与 DiT 估计器](03-flow-matching.md)
+- [06 两阶段训练与微调体系](06-training.md)

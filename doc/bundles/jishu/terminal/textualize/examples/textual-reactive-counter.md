@@ -93,5 +93,5 @@ python textual-reactive-counter.md  # 实际使用时把示例代码另存为 .p
 
 ## 相关概念
 
-- [15-textual-reactive.md](/concepts/15-textual-reactive.md) — validate → watcher → compute → refresh 完整链路
-- [13-textual-app-entry.md](/concepts/13-textual-app-entry.md) — App 入口与 compose 装配
+- [15-textual-reactive.md](../concepts/15-textual-reactive.md) — validate → watcher → compute → refresh 完整链路
+- [13-textual-app-entry.md](../concepts/13-textual-app-entry.md) — App 入口与 compose 装配

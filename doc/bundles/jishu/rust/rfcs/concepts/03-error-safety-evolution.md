@@ -85,11 +85,11 @@ raw handle（原始句柄）类比 raw pointer——**获取（obtain）安全�
 2. **机制迁移**（243→1859→2388）：? 从宏惯例到 Try trait 到 edition 关键字——错误处理逐步「类型系统化」
 3. **边界迁移**（3128）：从内存安全（raw pointer）到 I/O 安全（raw handle），安全论证的模式可复用
 
-I/O 安全一篇中「不限制 as_raw_fd 返回值」的漏洞模式与 [类型系统演进](/concepts/02-type-system-evolution.md) 中 0401-coercions 的 receiver 强制漏洞模式互为镜像——类型系统每一次「隐式转换放行」都可能是下一个安全 RFC 的动机。
+I/O 安全一篇中「不限制 as_raw_fd 返回值」的漏洞模式与 [类型系统演进](02-type-system-evolution.md) 中 0401-coercions 的 receiver 强制漏洞模式互为镜像——类型系统每一次「隐式转换放行」都可能是下一个安全 RFC 的动机。
 
 ## 相关概念
 
-- [语言演进：表达式与模式](/concepts/01-lang-evolution-expr-pattern.md) — let-else 与 ? 同为「错误路径语法」，常在同一函数中配合使用
-- [类型系统演进](/concepts/02-type-system-evolution.md) — Try trait 与 From 转换是类型系统在错误路径上的应用
-- [异步与借用](/concepts/04-async-and-borrowing.md) — Try 的 Motivation 直接引用 futures 的 Poll 三态设计
-- [RFC 生命周期与团队治理](/concepts/07-rfc-lifecycle-governance.md) — 0243 与 1859 共享 tracking issue 的继承关系
+- [语言演进：表达式与模式](01-lang-evolution-expr-pattern.md) — let-else 与 ? 同为「错误路径语法」，常在同一函数中配合使用
+- [类型系统演进](02-type-system-evolution.md) — Try trait 与 From 转换是类型系统在错误路径上的应用
+- [异步与借用](04-async-and-borrowing.md) — Try 的 Motivation 直接引用 futures 的 Poll 三态设计
+- [RFC 生命周期与团队治理](07-rfc-lifecycle-governance.md) — 0243 与 1859 共享 tracking issue 的继承关系

@@ -72,7 +72,7 @@ EmotiVoice 面对的核心文本场景是**中英混合**：一句话里可能�
 - 由英文切到中文时插入 `eng_cn_sp`；
 - 由中文切到英文时插入 `cn_eng_sp`（F-ev-004）。
 
-跨界标记与 `sp0`/`sp1`/`sp3`/`engsp1`/`engsp4` 同属 sp 标记家族，由联合模型在训练中自行学习跨界处的声学表现；前端本身无状态、无对齐决策。训练数据侧的 MFA 流水线会把 `cn_eng_sp` 进一步规范为 `cnengsp`（F-ev-038），保证前端输出与训练数据约定一致——这是串联前端与数据工程的隐形契约，详见 [05 标签体系、数据集与 MFA 对齐流水线](/concepts/05-labels-dataset-mfa.md)。
+跨界标记与 `sp0`/`sp1`/`sp3`/`engsp1`/`engsp4` 同属 sp 标记家族，由联合模型在训练中自行学习跨界处的声学表现；前端本身无状态、无对齐决策。训练数据侧的 MFA 流水线会把 `cn_eng_sp` 进一步规范为 `cnengsp`（F-ev-038），保证前端输出与训练数据约定一致——这是串联前端与数据工程的隐形契约，详见 [05 标签体系、数据集与 MFA 对齐流水线](05-labels-dataset-mfa.md)。
 
 ### ⑤ sos/eos 包裹
 
@@ -86,7 +86,7 @@ EmotiVoice 面对的核心文本场景是**中英混合**：一句话里可能�
 python frontend.py data/my_text.txt > data/my_text_for_tts.txt
 ```
 
-诊断混读发音错误时，正确做法是先在这一步确认跨界标记位置与音素内容，再排查模型侧。动手演练见 [中英混读文本处理示例](/examples/mixed-lingual-g2p.md)。
+诊断混读发音错误时，正确做法是先在这一步确认跨界标记位置与音素内容，再排查模型侧。动手演练见 [中英混读文本处理示例](../examples/mixed-lingual-g2p.md)。
 
 ## 模块导出关系
 
@@ -94,11 +94,11 @@ python frontend.py data/my_text.txt > data/my_text_for_tts.txt
 
 ## 常见误区
 
-- **「需要双语模型才能混读」**：实际是单管线 + 跨界标记。扩展新语言或改韵律粒度的正确切口是符号表与 sp 标记体系（见 [02 符号表与文本清洗](/concepts/02-symbols-text-cleaning.md)），而非替换 g2p 引擎。
+- **「需要双语模型才能混读」**：实际是单管线 + 跨界标记。扩展新语言或改韵律粒度的正确切口是符号表与 sp 标记体系（见 [02 符号表与文本清洗](02-symbols-text-cleaning.md)），而非替换 g2p 引擎。
 - **「数字按英文读」**：`g2p_cn_en` 对任意文本都**无条件**先调用 `tn_chinese`（frontend.py 第 24 行），数字一律被转成中文数字并按中文路径发音，不存在"含中文才转换"的条件分流（F-ev-004、F-ev-007）。
 
 ## 相关概念
 
-- [00 整体架构与推理入口](/concepts/00-architecture.md)
-- [02 符号表与文本清洗](/concepts/02-symbols-text-cleaning.md)
-- [05 标签体系、数据集与 MFA 对齐流水线](/concepts/05-labels-dataset-mfa.md)
+- [00 整体架构与推理入口](00-architecture.md)
+- [02 符号表与文本清洗](02-symbols-text-cleaning.md)
+- [05 标签体系、数据集与 MFA 对齐流水线](05-labels-dataset-mfa.md)

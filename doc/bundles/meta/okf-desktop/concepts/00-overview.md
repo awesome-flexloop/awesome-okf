@@ -30,7 +30,7 @@ OKF 生态可分为四层，okf-desktop 位于**消费层**：
 
 | 层次 | 代表 | 作用 |
 |------|------|------|
-| **规范层** | [OKF 格式规范](../okf-wiki/README.md) | 定义 bundle/概念/frontmatter 的极简格式 |
+| **规范层** | [OKF 格式规范](../../../../../README.md) | 定义 bundle/概念/frontmatter 的极简格式 |
 | **工具链层** | okf-kit CLI（`okf serve`/`get`/`chat`） | bundle 的发布、注册、服务、检索 |
 | **消费层** | **okf-desktop** | 面向最终用户的图形界面 |
 | **知识层** | 各个 OKF bundle + `~/.okf` | 被消费的知识本体 |
@@ -163,4 +163,4 @@ okf-desktop/
 
 | 上一章 | 目录 | 下一章 |
 |--------|------|--------|
-| （无，是第一章） | [README](README.md) | [01 架构深度解析](01-architecture.md) |
+| （无，是第一章） | [README](../../../../../README.md) | [01 架构深度解析](01-architecture.md) |

@@ -75,4 +75,4 @@ DSH Mobile 的演进路线（F-034，作者观点）：
 - 想理解传输与协议层 → [02-dsh-host-protocol](02-dsh-host-protocol.md) + [03-connection-and-reconnect](03-connection-and-reconnect.md)
 - 想上手体验 → [examples/00-local-scan-connect](../examples/00-local-scan-connect.md)
 - 想扩展开发 → [examples/01-extend-dsh-mobile](../examples/01-extend-dsh-mobile.md)
-- 与 DeepSeek Harness 源码级机制对照 → 同分组 [deepseek-harness](../deepseek-harness/index.md)（Cordis 插件架构/ACP/MCP 源码教程）
+- 与 DeepSeek Harness 源码级机制对照 → 同分组 [deepseek-harness](../../deepseek-harness/index.md)（Cordis 插件架构/ACP/MCP 源码教程）

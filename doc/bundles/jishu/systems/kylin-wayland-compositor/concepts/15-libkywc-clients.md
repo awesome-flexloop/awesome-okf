@@ -22,13 +22,13 @@ sources:
     title: kywc 源码信源登记与固定快照
 ---
 
-> **本篇在数据流中的位置**：如果说 [11 插件](/concepts/11-plugin-system.md)是「进程内、ABI 1.0、偏 security 的薄面」，libkywc 就是 I-4 三层 ABI 中唯一面向外部进程、有版本承诺的稳定面——截图、录屏、窗口/工作区/输出管理等合成器能力，经它到达普通客户端、portal（[14](/concepts/14-security-portal.md)）与自带工具。
+> **本篇在数据流中的位置**：如果说 [11 插件](11-plugin-system.md)是「进程内、ABI 1.0、偏 security 的薄面」，libkywc 就是 I-4 三层 ABI 中唯一面向外部进程、有版本承诺的稳定面——截图、录屏、窗口/工作区/输出管理等合成器能力，经它到达普通客户端、portal（[14](14-security-portal.md)）与自带工具。
 
 ## 定位：把不稳定的 wlroots 面关在进程内
 
 libkywc 构建为共享库 `libkywc.so`（soname 随项目版本 1.3.0），**只安装一个公共头 libkywc.h**，并生成 pkg-config 文件 kywc.pc（描述 "Kylin wayland compositor client library"）；运行时依赖只有 wayland-client 与 libm（F-R5-063，libkywc/meson.build:48-65）。
 
-设计意图体现在隔离上：合成器主程序全局 `-DWLR_USE_UNSTABLE`、钉死 wlroots 0.17（I-2），40 个特效全部静态编在主二进制内（F-R4-005），但 libkywc 不链接 wlroots，对外只暴露以快照为单位的 `kywc_*` 数据模型——内部 wlroots 结构升级不需要重编客户端。它与主程序的关系是「同一个自研协议的两端」：主程序手写 `wl_global_create` 注册 kywc 私有协议 global（[12](/concepts/12-protocols.md)），libkywc 是这些协议的 client 端封装。
+设计意图体现在隔离上：合成器主程序全局 `-DWLR_USE_UNSTABLE`、钉死 wlroots 0.17（I-2），40 个特效全部静态编在主二进制内（F-R4-005），但 libkywc 不链接 wlroots，对外只暴露以快照为单位的 `kywc_*` 数据模型——内部 wlroots 结构升级不需要重编客户端。它与主程序的关系是「同一个自研协议的两端」：主程序手写 `wl_global_create` 注册 kywc 私有协议 global（[12](12-protocols.md)），libkywc 是这些协议的 client 端封装。
 
 ## provider 机制：7 能力位、静态表、双 roundtrip
 
@@ -61,7 +61,7 @@ libkywc/ 共 17 个 C/H：12 个 `.c` 入共享库 + buffer.c 单独成静态库
 
 ### 快照与多平面：THUMBNAIL_EXT
 
-缩略图缓冲描述 `kywc_thumbnail_buffer` 同时支持 memfd 与 dmabuf（最多 4 plane）：fd、DRM fourcc format、width/height、offset/stride/modifier、flags（IS_DMABUF=1<<0、IS_REUSED=1<<1）、planes[4]（F-R5-078，libkywc.h:304-330）。来源类型枚举 OUTPUT/TOPLEVEL/WORKSPACE（:292-296）。cursor 模型携带 seat 与 thumbnail，回调 position/hotspot/enter/leave/destroy；stream 模型携带 cursor_mode（HIDDEN/EMBEDDED/METADATA，:424-428），ready 回调直接给出 PipeWire node id（F-R5-079、F-R5-074）——这正是 [14 portal](/concepts/14-security-portal.md) 不链 libpipewire 仍能回传 node 的原因。
+缩略图缓冲描述 `kywc_thumbnail_buffer` 同时支持 memfd 与 dmabuf（最多 4 plane）：fd、DRM fourcc format、width/height、offset/stride/modifier、flags（IS_DMABUF=1<<0、IS_REUSED=1<<1）、planes[4]（F-R5-078，libkywc.h:304-330）。来源类型枚举 OUTPUT/TOPLEVEL/WORKSPACE（:292-296）。cursor 模型携带 seat 与 thumbnail，回调 position/hotspot/enter/leave/destroy；stream 模型携带 cursor_mode（HIDDEN/EMBEDDED/METADATA，:424-428），ready 回调直接给出 PipeWire node id（F-R5-079、F-R5-074）——这正是 [14 portal](14-security-portal.md) 不链 libpipewire 仍能回传 node 的原因。
 
 ### kywc_buffer 静态库：9 个像素辅助函数
 
@@ -77,7 +77,7 @@ libkywc 只链 5 个 kywc 协议的 client 生成码：capture/output/toplevel/w
 { global: kywc_*; local: *; };
 ```
 
-仓根还有一份内容**完全相同**的 src/wlcom.syms（F-R5-010），配合主程序 `executable('kylin-wlcom', …, export_dynamic: true, link_args: '-Wl,--version-script,…/wlcom.syms')`（meson.build:311-325，F-R5-009）。两份脚本一个面向外部客户端、一个面向 dlopen 插件，导出命名空间同为 `kywc_*`——这是三层 ABI 共享同一套头文件（include/kywc/，见 [11](/concepts/11-plugin-system.md)）但稳定性承诺不同的符号学注脚。
+仓根还有一份内容**完全相同**的 src/wlcom.syms（F-R5-010），配合主程序 `executable('kylin-wlcom', …, export_dynamic: true, link_args: '-Wl,--version-script,…/wlcom.syms')`（meson.build:311-325，F-R5-009）。两份脚本一个面向外部客户端、一个面向 dlopen 插件，导出命名空间同为 `kywc_*`——这是三层 ABI 共享同一套头文件（include/kywc/，见 [11](11-plugin-system.md)）但稳定性承诺不同的符号学注脚。
 
 context 还接受一个 `kywc_context_interface` 回调表（libkywc.h:32-39）：create/destroy/new_output/new_toplevel/new_workspace，初始枚举结束与后续增量变化都经它通知，配合 state_mask 做最小更新；私有头 libkywc_p.h 定义了内部 `_kywc_context`（display/registry/own_display/capabilities/providers/pending_providers 加六个 manager 指针）与各组 ky_* 内部结构（F-R5-075）。事件驱动有两种用法：自己持 fd 用 kywc_context_process/dispatch（如 monitor 的阻塞 dispatch，F-R5-120），或把 kywc_context_get_fd 挂进现成循环（portal 的自研 event_loop、QML 侧的 QSocketNotifier，F-R5-129）。
 
@@ -99,9 +99,9 @@ examples/ 下 34 个 C/CPP/H：根目录 **9 个独立 `.c` 程序**、lib/ 下 
 
 三篇走读已分别覆盖，本节只做地图：
 
-- **插件与特效协议侧**：simple_plugin（shared_module、非可执行，导出 simple_plugin_data，注册 6 快捷键 + 7 手势绑定，F-R5-126）、ukui-effect-test、kde_keystate、alpha_modifier —— 见 [示例走读 01](/examples/01-effect-plugin-walkthrough.md)；
-- **wlu 工具库与裸协议客户端**：libwlu 静态库（5 源：buffer/display/input/window/wlu，3 协议 xdg-shell/xdg-decoration/linux-dmabuf，F-R5-114~117）支撑 output-doctor（1039+ 行，kde output 管理全家桶，F-R5-118）、virtual-desktop（F-R5-119）、pipewire（消费 stream node，F-R5-125）等 —— 见 [示例走读 02](/examples/02-wlu-utilities-walkthrough.md)；
-- **libkywc 与 QML**：monitor（仅依赖 libkywc，打印 output/toplevel/workspace，F-R5-120）、thumbnail（libkywc + kywc_buffer + EGL，F-R5-122）、kywc-gui（QMainWindow 三表 + 全套 toplevel 操作槽，F-R5-128，Context 类以 QSocketNotifier 挂入 Qt 事件循环）、thumbnail QML 查看器（EGLImage/GL 纹理路径，F-R5-131、F-R5-135）——见 [示例走读 03](/examples/03-libkywc-qml-thumbnail.md)。
+- **插件与特效协议侧**：simple_plugin（shared_module、非可执行，导出 simple_plugin_data，注册 6 快捷键 + 7 手势绑定，F-R5-126）、ukui-effect-test、kde_keystate、alpha_modifier —— 见 [示例走读 01](../examples/01-effect-plugin-walkthrough.md)；
+- **wlu 工具库与裸协议客户端**：libwlu 静态库（5 源：buffer/display/input/window/wlu，3 协议 xdg-shell/xdg-decoration/linux-dmabuf，F-R5-114~117）支撑 output-doctor（1039+ 行，kde output 管理全家桶，F-R5-118）、virtual-desktop（F-R5-119）、pipewire（消费 stream node，F-R5-125）等 —— 见 [示例走读 02](../examples/02-wlu-utilities-walkthrough.md)；
+- **libkywc 与 QML**：monitor（仅依赖 libkywc，打印 output/toplevel/workspace，F-R5-120）、thumbnail（libkywc + kywc_buffer + EGL，F-R5-122）、kywc-gui（QMainWindow 三表 + 全套 toplevel 操作槽，F-R5-128，Context 类以 QSocketNotifier 挂入 Qt 事件循环）、thumbnail QML 查看器（EGLImage/GL 纹理路径，F-R5-131、F-R5-135）——见 [示例走读 03](../examples/03-libkywc-qml-thumbnail.md)。
 
 gui/ 另有 children、ukui-blur、security（kywc-security 协议客户端）、ukui-background 四个不安装目标；缺 C++/Qt5 时整个 gui/ 与 wldialog/magnifier 一样 subdir_done 跳过（F-R5-127、F-R1-161）。示例默认只构建不安装，仅 kywc-gui 与 thumbnail install:true（F-R1-160）。
 
@@ -111,15 +111,15 @@ tools/ 由 meson 选项 tools 门控，固定进入 3 个子目录（F-R1-141）
 
 ### wlcctrl：42 个子命令的纯 C 控制 CLI
 
-wlcctrl 11 个 C 源，链接 libkywc + 虚拟输入两协议（virtual-keyboard、wlr-virtual-pointer，F-R1-142）。commands.c 命令表 **42 条**，按命令声明的 caps/needs 惰性初始化运行时（F-R1-143）：列表类 3、窗口操作 18、工作区 4、截图/几何 4（fullscreencapture/setarea/getpixelcolor/getdisplaygeometry）、鼠标 6、键盘 4（keystring/key/keydown/keyup）、exec/sleep。特性包括：短参 `-o/-x/-y/-w/-h/-l/-v`、长选项按命令动态生成、命令按出现顺序执行、任一失败即停（F-R1-144、F-R1-145）。它也是虚拟键盘/指针协议的主要存在理由（[12](/concepts/12-protocols.md)，F-R5-144）——这两个协议的 meson 键挂在 have_tools 下，不装工具就不进代码生成。
+wlcctrl 11 个 C 源，链接 libkywc + 虚拟输入两协议（virtual-keyboard、wlr-virtual-pointer，F-R1-142）。commands.c 命令表 **42 条**，按命令声明的 caps/needs 惰性初始化运行时（F-R1-143）：列表类 3、窗口操作 18、工作区 4、截图/几何 4（fullscreencapture/setarea/getpixelcolor/getdisplaygeometry）、鼠标 6、键盘 4（keystring/key/keydown/keyup）、exec/sleep。特性包括：短参 `-o/-x/-y/-w/-h/-l/-v`、长选项按命令动态生成、命令按出现顺序执行、任一失败即停（F-R1-144、F-R1-145）。它也是虚拟键盘/指针协议的主要存在理由（[12](12-protocols.md)，F-R5-144）——这两个协议的 meson 键挂在 have_tools 下，不装工具就不进代码生成。
 
 ### wldialog：portal 与 killer 的对话框后端
 
-wldialog 是 Qt5(C++/QML) 工具，9 个 cpp，协议 xdg-dialog/xdg-foreign-v2/xdg-shell，经 socket fd 收发 JSON（DialogSocket.json 标注 protocol_version "1.0"，control/dialog 互斥、对话框一次性）；缺 C++ 或 Qt5 私有头静默跳过构建（F-R1-147、F-R1-146）。它有两类消费者：portal 的 spawn_dialog（[14](/concepts/14-security-portal.md)）与合成器内 view/killer.c 的关闭确认（F-R1-148）。
+wldialog 是 Qt5(C++/QML) 工具，9 个 cpp，协议 xdg-dialog/xdg-foreign-v2/xdg-shell，经 socket fd 收发 JSON（DialogSocket.json 标注 protocol_version "1.0"，control/dialog 互斥、对话框一次性）；缺 C++ 或 Qt5 私有头静默跳过构建（F-R1-147、F-R1-146）。它有两类消费者：portal 的 spawn_dialog（[14](14-security-portal.md)）与合成器内 view/killer.c 的关闭确认（F-R1-148）。
 
 ### kylin-magnifier：放大镜的 Qt5 前台
 
-zoom 特效（[10](/concepts/10-effects-framework.md)）暴露 org.ukui.Magnifier D-Bus 8 方法，kylin-magnifier 是其 Qt5 Widgets/DBus 前端，两个 D-Bus XML 经 qdbusxml2cpp 生成代码（StartZoom(mode,scale) 等，F-R1-149、F-R1-150）。
+zoom 特效（[10](10-effects-framework.md)）暴露 org.ukui.Magnifier D-Bus 8 方法，kylin-magnifier 是其 Qt5 Widgets/DBus 前端，两个 D-Bus XML 经 qdbusxml2cpp 生成代码（StartZoom(mode,scale) 等，F-R1-149、F-R1-150）。
 
 另值得一句的构建期生成器：src/config/qtkey_mapper.c 是约 900 行的**宿主端代码生成程序**（main 位于 :894），内嵌完整 Qt::Key 枚举表（273 条有效 XKB↔Qt 映射、29 条注释项），构建时执行并捕获输出为 qtkey_map_table.h，供 KDE 全局快捷键组件做 keysym/Qt key 互转（F-R1-086、F-R1-087）。
 
@@ -135,15 +135,15 @@ zoom 特效（[10](/concepts/10-effects-framework.md)）暴露 org.ukui.Magnifie
 ## 开发者选型：何时 link libkywc，何时裸连协议
 
 1. **需要输出/窗口/工作区的查询与控制、缩略图、光标捕获、PipeWire 流** → 直接 link libkywc（pkg-config kywc）：快照模型与状态掩码帮你屏蔽协议增量细节，portal、monitor、kywc-gui 都是这样做的；
-2. **目标协议 libkywc 没封装**（xdg-shell 窗口、kde output 管理、alpha-modifier 等）→ 裸连 Wayland 协议，可链 libwlu 拿 display/window/buffer 脚手架——output-doctor 与 [示例走读 02](/examples/02-wlu-utilities-walkthrough.md) 给出了边界结论；
-3. **要给合成器进程内部加行为** → 那不是本篇范畴，回到 [11 插件](/concepts/11-plugin-system.md)与 [10 特效](/concepts/10-effects-framework.md)评估三层 ABI；
-4. 任何路径都要做 global 缺失防御，理由见 [12 的三态裁剪](/concepts/12-protocols.md)。
+2. **目标协议 libkywc 没封装**（xdg-shell 窗口、kde output 管理、alpha-modifier 等）→ 裸连 Wayland 协议，可链 libwlu 拿 display/window/buffer 脚手架——output-doctor 与 [示例走读 02](../examples/02-wlu-utilities-walkthrough.md) 给出了边界结论；
+3. **要给合成器进程内部加行为** → 那不是本篇范畴，回到 [11 插件](11-plugin-system.md)与 [10 特效](10-effects-framework.md)评估三层 ABI；
+4. 任何路径都要做 global 缺失防御，理由见 [12 的三态裁剪](12-protocols.md)。
 
 ## 相关概念
 
-- [12 协议全景：34 个 XML 与编译期裁剪](/concepts/12-protocols.md)
-- [14 安全模型与 xdg-desktop-portal-wlcom](/concepts/14-security-portal.md)
-- [11 插件系统：ABI 1.0、dlopen 加载器](/concepts/11-plugin-system.md)
-- [01 构建与运行](/concepts/01-build-run.md)
-- [示例走读 02：wlu 工具集](/examples/02-wlu-utilities-walkthrough.md)
-- [示例走读 03：libkywc 与 QML 缩略图](/examples/03-libkywc-qml-thumbnail.md)
+- [12 协议全景：34 个 XML 与编译期裁剪](12-protocols.md)
+- [14 安全模型与 xdg-desktop-portal-wlcom](14-security-portal.md)
+- [11 插件系统：ABI 1.0、dlopen 加载器](11-plugin-system.md)
+- [01 构建与运行](01-build-run.md)
+- [示例走读 02：wlu 工具集](../examples/02-wlu-utilities-walkthrough.md)
+- [示例走读 03：libkywc 与 QML 缩略图](../examples/03-libkywc-qml-thumbnail.md)

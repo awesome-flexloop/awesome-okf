@@ -17,26 +17,26 @@ sources:
 
 # 数据与安全
 
-OpenCreator 强调**本地优先的安全与隐私纪律**，官方归为「Local Security」：默认数据、附件、日志都留在本机 [F-006](references/facts.md)[F-041](references/facts.md)。
+OpenCreator 强调**本地优先的安全与隐私纪律**，官方归为「Local Security」：默认数据、附件、日志都留在本机 [F-006](../references/facts.md)[F-041](../references/facts.md)。
 
 ## 本地数据
 
-- 博文声称数据、附件、日志默认全在本机 **`.runtime/`** 目录，用 **SQLite** 存项目、会话与记忆 [F-041](references/facts.md)。
+- 博文声称数据、附件、日志默认全在本机 **`.runtime/`** 目录，用 **SQLite** 存项目、会话与记忆 [F-041](../references/facts.md)。
   > ⚠️ `.runtime/` 目录与 SQLite 为博文细节，官方只确认「数据本地」，本包未实测确认（single-source）。
 - 模型任务走用户自己配置的服务，额度属用户自己。
 
 ## 网络与鉴权
 
-- 本地服务**只监听 127.0.0.1**，不暴露到局域网；除健康检查外每个接口都要 **token** 鉴权 [F-042](references/facts.md)。
+- 本地服务**只监听 127.0.0.1**，不暴露到局域网；除健康检查外每个接口都要 **token** 鉴权 [F-042](../references/facts.md)。
   > 与官方 Local Security 叙事一致；「逐接口 token」为博文细节（single-source）。
 
 ## 密钥与日志
 
-- 模型密钥走**系统凭据存储**，日志输出前会**脱敏**（redacted diagnostics）[F-043](references/facts.md)。
+- 模型密钥走**系统凭据存储**，日志输出前会**脱敏**（redacted diagnostics）[F-043](../references/facts.md)。
 
 ## 组件更新治理
 
-- `yt-dlp` 等组件会周期性检查更新，但**要你手动确认**才安装；更新失败仍保留当前可用版本供回退 [F-044](references/facts.md)。
+- `yt-dlp` 等组件会周期性检查更新，但**要你手动确认**才安装；更新失败仍保留当前可用版本供回退 [F-044](../references/facts.md)。
 - 博文称更新检查周期为 7 天（官方仅言「periodically」，周期为博文细节）。
 
 ## 工程纪律可借鉴点

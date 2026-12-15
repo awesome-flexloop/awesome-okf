@@ -17,7 +17,7 @@ XERJ 是一个用 Rust 从零实现的 AI 原生搜索引擎，同时覆盖向�
 >
 > 1. **ES 兼容是传输层，不是产品身份。** 先跑旗舰回路（`autoindex` → `autoindex map` → 查询），再谈 DSL 覆盖度。
 > 2. **默认嵌入模式是词法，不是神经。** `semantic` 是字段类型与检索形状的名字，不是模型能力的承诺。
-> 3. **人读文档会滞后，机器可读面不会。** 工具清单以 `landing/docs/agents/schemas/mcp-tools.json` 为准（实际 17 个，README 写 13 个）；官方文档站同一发布版内部亦有四处自相矛盾（见 [05 官方文档地图与选型](/examples/05-official-docs-map.md)）。
+> 3. **人读文档会滞后，机器可读面不会。** 工具清单以 `landing/docs/agents/schemas/mcp-tools.json` 为准（实际 17 个，README 写 13 个）；官方文档站同一发布版内部亦有四处自相矛盾（见 [05 官方文档地图与选型](examples/05-official-docs-map.md)）。
 
 ## 概念文档
 

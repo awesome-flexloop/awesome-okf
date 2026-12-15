@@ -250,6 +250,6 @@ Linux 包最大（约 140 MB）主要因为包含 GTK、ICU 和 Python 运行时
 
 ## 相关概念
 
-- [MCP/Chat/HTTP 三模服务架构](/concepts/04-service-modes.md)
-- [OKF 知识包生态概览](/concepts/00-okf-overview.md)
-- [CLI 使用示例](/examples/cli-usage.md)
+- [MCP/Chat/HTTP 三模服务架构](04-service-modes.md)
+- [OKF 知识包生态概览](00-okf-overview.md)
+- [CLI 使用示例](../examples/cli-usage.md)

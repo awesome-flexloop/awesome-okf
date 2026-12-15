@@ -16,7 +16,7 @@ sources:
     title: MAI-UI 信源登记
 ---
 
-`MAIUINaivigationAgent` 是 MAI-UI 的多步任务执行者，`class MAIUINaivigationAgent(BaseAgent)` 继承 [/concepts/02-base-agent-traj-memory.md](/concepts/02-base-agent-traj-memory.md) 的抽象契约（F-026）。类名拼写 "Naivigation" 在 README、源码、notebook 标题（"# Run Naivagation"，F-050）中一贯如此，是检索代码的关键签名；类 docstring 写的是 "MAIMobileAgent"，与类名不一致属代码现状（F-026）。本篇核心是它的上下文工程：**文本全量回放、图像滑动窗口、回放文本再合成**。
+`MAIUINaivigationAgent` 是 MAI-UI 的多步任务执行者，`class MAIUINaivigationAgent(BaseAgent)` 继承 [/concepts/02-base-agent-traj-memory.md](02-base-agent-traj-memory.md) 的抽象契约（F-026）。类名拼写 "Naivigation" 在 README、源码、notebook 标题（"# Run Naivagation"，F-050）中一贯如此，是检索代码的关键签名；类 docstring 写的是 "MAIMobileAgent"，与类名不一致属代码现状（F-026）。本篇核心是它的上下文工程：**文本全量回放、图像滑动窗口、回放文本再合成**。
 
 ## 构造与配置
 
@@ -40,7 +40,7 @@ def __init__(self, llm_base_url: str, model_name: str,
 
 ## system_prompt：按 mcp_tools 切换模板
 
-`@property def system_prompt`：若 `self.mcp_tools` 非空，把每个 tool dict 以 `json.dumps(tool, ensure_ascii=False)` 逐行 join 后传入 `MAI_MOBILE_SYS_PROMPT_ASK_USER_MCP.render(tools=mcp_tools_str)`（动作空间扩到 12 种，含 ask_user/double_click，F-014）；否则返回 `MAI_MOBILE_SYS_PROMPT`（10 种动作，F-014）。模板机制见 [/concepts/05-prompt-action-space.md](/concepts/05-prompt-action-space.md)（F-027）。
+`@property def system_prompt`：若 `self.mcp_tools` 非空，把每个 tool dict 以 `json.dumps(tool, ensure_ascii=False)` 逐行 join 后传入 `MAI_MOBILE_SYS_PROMPT_ASK_USER_MCP.render(tools=mcp_tools_str)`（动作空间扩到 12 种，含 ask_user/double_click，F-014）；否则返回 `MAI_MOBILE_SYS_PROMPT`（10 种动作，F-014）。模板机制见 [/concepts/05-prompt-action-space.md](05-prompt-action-space.md)（F-027）。
 
 ## 上下文工程三原则
 
@@ -106,8 +106,8 @@ def predict(self, instruction: str, obs: Dict[str, Any], **kwargs: Any) -> Tuple
 
 ## 相关概念
 
-- [/concepts/02-base-agent-traj-memory.md](/concepts/02-base-agent-traj-memory.md)：继承的基类与 TrajStep 字段
-- [/concepts/03-grounding-agent.md](/concepts/03-grounding-agent.md)：predict 签名对照（F-032 vs F-020）
-- [/concepts/05-prompt-action-space.md](/concepts/05-prompt-action-space.md)：system prompt 两模板与坐标口径
-- [/examples/02-navigation-trajectory-notebook.md](/examples/02-navigation-trajectory-notebook.md)：5 图循环的最小复现
+- [/concepts/02-base-agent-traj-memory.md](02-base-agent-traj-memory.md)：继承的基类与 TrajStep 字段
+- [/concepts/03-grounding-agent.md](03-grounding-agent.md)：predict 签名对照（F-032 vs F-020）
+- [/concepts/05-prompt-action-space.md](05-prompt-action-space.md)：system prompt 两模板与坐标口径
+- [/examples/02-navigation-trajectory-notebook.md](../examples/02-navigation-trajectory-notebook.md)：5 图循环的最小复现
 - [MobileWorld 评测环境束](../../mobile-world/index.md)：`mai_ui_agent` 注册名与 ask_user_response/mcp_response 回填宿主

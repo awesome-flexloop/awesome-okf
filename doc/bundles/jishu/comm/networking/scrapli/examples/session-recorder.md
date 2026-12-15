@@ -96,6 +96,6 @@ with Cli(
 
 ## 相关概念
 
-- [/concepts/03-auth-session.md](/concepts/03-auth-session.md) — SessionOptions 全部字段与认证、会话配置
-- [/concepts/12-repository-examples.md](/concepts/12-repository-examples.md) — 官方示例体系与可观测性两件套的定位
-- [/examples/custom-driver.md](/examples/custom-driver.md) — 自定义平台定义示例中的会话录制速览
+- [/concepts/03-auth-session.md](../concepts/03-auth-session.md) — SessionOptions 全部字段与认证、会话配置
+- [/concepts/12-repository-examples.md](../concepts/12-repository-examples.md) — 官方示例体系与可观测性两件套的定位
+- [/examples/custom-driver.md](custom-driver.md) — 自定义平台定义示例中的会话录制速览

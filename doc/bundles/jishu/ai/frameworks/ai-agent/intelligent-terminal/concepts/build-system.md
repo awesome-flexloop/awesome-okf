@@ -492,17 +492,17 @@ powershell -File build\scripts\assemble-msix-zip.ps1 -Version 0.X.X.X -Arch ARM6
 
 | 来源 | 内容 |
 |------|------|
-| [`AGENTS.md:323-403 Build 章节`](../../../../../external/libs/intelligent-terminal/AGENTS.md#L323-L403) | 双构建系统说明、--target 参数原因、包身份与 COM 要求、标准开发循环 |
-| [`doc/building.md`](../../../../../external/libs/intelligent-terminal/doc/building.md) | OpenConsole 构建指南、razzle/bcz 命令、PowerShell 模块函数、DEP0700 错误排查、MSBuild 命令行参数 |
-| [`doc/quick-start-local-dev.md`](../../../../../external/libs/intelligent-terminal/doc/quick-start-local-dev.md) | 快速开始指南、首次环境要求、F5 配置、改代码后的操作速查表 |
-| [`doc/building-installer.md`](../../../../../external/libs/intelligent-terminal/doc/building-installer.md) | MSIX 打包完整步骤、版本号升级、自解压 EXE 构建流程、两种格式对比 |
-| [`build/scripts/Invoke-IntelligentTerminalDebugDeployment.ps1`](../../../../../external/libs/intelligent-terminal/build/scripts/Invoke-IntelligentTerminalDebugDeployment.ps1) | 安全 Debug 部署脚本实现、进程匹配逻辑、参数说明 |
-| [`tools/wta/src/runtime_paths.rs:1-101`](../../../../../external/libs/intelligent-terminal/tools/wta/src/runtime_paths.rs#L1-L101) | 包身份检测、0x80073D54 错误处理逻辑、运行时路径回退机制 |
+| [`AGENTS.md:323-403 Build 章节`](../../../../../../../../AGENTS.md#L323-L403) | 双构建系统说明、--target 参数原因、包身份与 COM 要求、标准开发循环 |
+| `doc/building.md` | OpenConsole 构建指南、razzle/bcz 命令、PowerShell 模块函数、DEP0700 错误排查、MSBuild 命令行参数 |
+| `doc/quick-start-local-dev.md` | 快速开始指南、首次环境要求、F5 配置、改代码后的操作速查表 |
+| `doc/building-installer.md` | MSIX 打包完整步骤、版本号升级、自解压 EXE 构建流程、两种格式对比 |
+| `build/scripts/Invoke-IntelligentTerminalDebugDeployment.ps1` | 安全 Debug 部署脚本实现、进程匹配逻辑、参数说明 |
+| `tools/wta/src/runtime_paths.rs:1-101` | 包身份检测、0x80073D54 错误处理逻辑、运行时路径回退机制 |
 
 ---
 
 ## 本章导航
 
 - [上一章：Autofix 自动错误检测与修复](09-autofix.md)
-- [返回目录](README.md)
+- [返回目录](../../../../../../../../README.md)
 - [下一章：日志与调试](11-logging-debugging.md)

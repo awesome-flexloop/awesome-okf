@@ -39,9 +39,9 @@ createRoot(renderer).render(<App />)
 
 ## 组件与 hooks
 
-React 包提供 OpenTUI JSX elements、hooks 和扩展组件 API。通用 keyboard/focus 语义仍由 Core interaction contract 决定；React hooks 是访问 renderer 与终端事件的框架层封装，并不改变 Core 的焦点或终端能力模型。遇到键盘事件处理顺序、Tab traversal 或 terminal-window focus，应回到 [输入、焦点和 Keymap](/concepts/04-input-focus-and-keymap.md) 核对。
+React 包提供 OpenTUI JSX elements、hooks 和扩展组件 API。通用 keyboard/focus 语义仍由 Core interaction contract 决定；React hooks 是访问 renderer 与终端事件的框架层封装，并不改变 Core 的焦点或终端能力模型。遇到键盘事件处理顺序、Tab traversal 或 terminal-window focus，应回到 [输入、焦点和 Keymap](04-input-focus-and-keymap.md) 核对。
 
-自定义 renderable 可通过 React binding 提供的扩展方式纳入 JSX catalogue。类型声明、组件注册 API 与 package subpath 会随版本变化，使用前应查阅当前版本的官方 React 文档和 [entrypoint 清单](/references/package-surface.md)。
+自定义 renderable 可通过 React binding 提供的扩展方式纳入 JSX catalogue。类型声明、组件注册 API 与 package subpath 会随版本变化，使用前应查阅当前版本的官方 React 文档和 [entrypoint 清单](../references/package-surface.md)。
 
 ## Root 与 renderer 的关闭
 
@@ -60,7 +60,7 @@ try {
 }
 ```
 
-上面的关闭次序显式让 React cleanup 先于 renderer shutdown。实际程序还需包含应用自己的退出信号和异步资源清理；可运行的端到端版本见 [React entrypoint 示例](/examples/03-react-entrypoint.md)。
+上面的关闭次序显式让 React cleanup 先于 renderer shutdown。实际程序还需包含应用自己的退出信号和异步资源清理；可运行的端到端版本见 [React entrypoint 示例](../examples/03-react-entrypoint.md)。
 
 ## 何时选择 React binding
 
@@ -68,7 +68,7 @@ try {
 
 ## 相关概念
 
-- [Core renderer 与 renderables](/concepts/02-core-renderer-and-renderables.md)
-- [Solid binding](/concepts/07-solid-binding.md)
-- [生命周期与资源所有权](/concepts/05-lifecycle-and-resource-ownership.md)
-- [React entrypoint 示例](/examples/03-react-entrypoint.md)
+- [Core renderer 与 renderables](02-core-renderer-and-renderables.md)
+- [Solid binding](07-solid-binding.md)
+- [生命周期与资源所有权](05-lifecycle-and-resource-ownership.md)
+- [React entrypoint 示例](../examples/03-react-entrypoint.md)

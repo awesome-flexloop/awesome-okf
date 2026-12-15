@@ -383,15 +383,15 @@ Unit 3 is <u>longer than</u> Unit 4.（第三课比第四课长。）
 
 ### 前置知识
 
-- [10 副词](/concepts/10-adverbs.md) — 副词比较级与程度副词（as、more）的用法
-- [20 对等连词](/concepts/20-coordinate-conjunctions.md) — 对等从句的对称要求与省略，与比较句法特色相通（软依赖，建议先读）
+- [10 副词](10-adverbs.md) — 副词比较级与程度副词（as、more）的用法
+- [20 对等连词](20-coordinate-conjunctions.md) — 对等从句的对称要求与省略，与比较句法特色相通（软依赖，建议先读）
 
 ### 进阶拓展
 
-- [21 复合句](/concepts/21-compound-sentences.md) — 比较句法视为主要从句加从属从句的复杂句结构，复合句总论深化
-- [23 副词从句](/concepts/23-adverb-clauses.md) — as/than 引导的比较从句属于副词从句的完整体系
-- [24 关系从句](/concepts/24-relative-clauses.md) — 准关系代词与关系代词的辨析基础
-- [26 倒装句](/concepts/26-inversion.md) — 比较从句可选择倒装以增加清楚性
+- [21 复合句](21-compound-sentences.md) — 比较句法视为主要从句加从属从句的复杂句结构，复合句总论深化
+- [23 副词从句](23-adverb-clauses.md) — as/than 引导的比较从句属于副词从句的完整体系
+- [24 关系从句](24-relative-clauses.md) — 准关系代词与关系代词的辨析基础
+- [26 倒装句](26-inversion.md) — 比较从句可选择倒装以增加清楚性
 
 ### 关联参考
 

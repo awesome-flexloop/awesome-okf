@@ -35,7 +35,7 @@ Motivation 先盘点现状三机制（F-rfcs-132）：nightly/stable 发布通�
 
 1. 演化故事缺乏清晰「章节」（chapters）
 2. 缺乏社区集结点（rallying points）
-3. 角落案例的破坏性变更——例证：`catch` 关键字因不能加入而被迫写成 `do catch` 语法（这正是 [错误处理与安全演进](/concepts/03-error-safety-evolution.md) 中 RFC 2388 最终解决的历史遗留）
+3. 角落案例的破坏性变更——例证：`catch` 关键字因不能加入而被迫写成 `do catch` 语法（这正是 [错误处理与安全演进](03-error-safety-evolution.md) 中 RFC 2388 最终解决的历史遗留）
 
 > 跨知识包呼应：cargo 源码中 features.rs 的 Edition 枚举是该机制在工具链侧的落地——Edition 由 RFC 定义语义、由 rustc 与 cargo 共同实现。
 
@@ -63,7 +63,7 @@ os/windows/...
 1. 经 "lowering" 促进互操作——如 `AsRawFd` 扩展 trait 从 `File`/`TcpStream` 等 std 类型提取底层表示
 2. 提供高级但平台特定、风格与 std 其余部分一致的 API
 
-这个「lowering」概念后来成为 [错误处理与安全演进](/concepts/03-error-safety-evolution.md) 中 RFC 3128（I/O 安全）的直接基础：`AsRawFd` 提取原始句柄、3128 为其补上安全边界——两篇 RFC 相隔六年构成同一主题的接力。
+这个「lowering」概念后来成为 [错误处理与安全演进](03-error-safety-evolution.md) 中 RFC 3128（I/O 安全）的直接基础：`AsRawFd` 提取原始句柄、3128 为其补上安全边界——两篇 RFC 相隔六年构成同一主题的接力。
 
 ## 家族视角：兼容性与分层的双重治理
 
@@ -78,8 +78,8 @@ Edition 机制解决了「语言演化 vs 生态稳定」的矛盾——新关�
 
 ## 相关概念
 
-- [错误处理与安全演进](/concepts/03-error-safety-evolution.md) — 3128-io-safety 的 AsRawFd 漏洞正是 1044 lowering 愿景的安全补丁
-- [RFC 流程与模板](/concepts/00-rfc-process-and-template.md) — 2052 引入新关键字的能力依赖 Edition 的 opt-in 机制
-- [类型系统演进](/concepts/02-type-system-evolution.md) — 1044 的 AsRawFd 扩展 trait 是 std trait 表面的组成部分
-- [RFC 生命周期与团队治理](/concepts/07-rfc-lifecycle-governance.md) — std 新 API 的 RFC 门槛见 libs 团队准则
-- [rust-lang/rfcs 信源登记](/references/rfcs-source-map.md) — 两篇 RFC 的文件路径与元数据
+- [错误处理与安全演进](03-error-safety-evolution.md) — 3128-io-safety 的 AsRawFd 漏洞正是 1044 lowering 愿景的安全补丁
+- [RFC 流程与模板](00-rfc-process-and-template.md) — 2052 引入新关键字的能力依赖 Edition 的 opt-in 机制
+- [类型系统演进](02-type-system-evolution.md) — 1044 的 AsRawFd 扩展 trait 是 std trait 表面的组成部分
+- [RFC 生命周期与团队治理](07-rfc-lifecycle-governance.md) — std 新 API 的 RFC 门槛见 libs 团队准则
+- [rust-lang/rfcs 信源登记](../references/rfcs-source-map.md) — 两篇 RFC 的文件路径与元数据

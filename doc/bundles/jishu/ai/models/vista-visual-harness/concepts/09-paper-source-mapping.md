@@ -118,9 +118,9 @@ ARC-AGI-3 技术报告 §2.3.2 原文 [F-126]：
 ## 七、下一步
 
 - 论文体系与其余基准的关系 → [10 论文谱系与口径边界](10-paper-lineage.md)
-- 核验与勘误全表 → [references/verification.md](/references/verification.md)
+- 核验与勘误全表 → [references/verification.md](../references/verification.md)
 
 ## 相关
 
 - [06 源码架构总览](06-source-architecture.md) · [07 工具与记忆实现](07-tooling-and-memory-implementation.md) · [08 复现与运维](08-reproduction-and-operations.md)
-- [源码快照登记](/references/source-code-map.md) · [论文谱系](/references/paper-reading-map.md)
+- [源码快照登记](../references/source-code-map.md) · [论文谱系](../references/paper-reading-map.md)

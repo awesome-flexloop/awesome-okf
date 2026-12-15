@@ -58,13 +58,13 @@ sources:
 
 ## 行动清单
 
-- 以本仓库为改造对象时，将 0.28/0.5/0.9/300 等硬编码阈值提取为配置项（见 [/concepts/02-rag-pipeline.md](/concepts/02-rag-pipeline.md)）；
+- 以本仓库为改造对象时，将 0.28/0.5/0.9/300 等硬编码阈值提取为配置项（见 [/concepts/02-rag-pipeline.md](02-rag-pipeline.md)）；
 - 自行部署时不要直接使用仓库自带 compose 的镜像 tag，核对镜像内容与 git 基线的一致性（F-qa-058）；
 - 存储 schema 命名（集合名/索引名）一旦携带业务流量即成为事实标准，初期命名应预留演进空间（F-qa-023）；
 - 引用本项目版本号时须注明口径（git tag / 镜像 tag / 前端版本），三者不可混用。
 
 ## 相关概念
 
-- [02 LocalDocQA 问答编排链与硬编码阈值](/concepts/02-rag-pipeline.md)
-- [04 Milvus 分区多租户与三存储分层](/concepts/04-storage-multitenancy.md)
-- [信源登记与基线说明](/references/sources.md)
+- [02 LocalDocQA 问答编排链与硬编码阈值](02-rag-pipeline.md)
+- [04 Milvus 分区多租户与三存储分层](04-storage-multitenancy.md)
+- [信源登记与基线说明](../references/sources.md)

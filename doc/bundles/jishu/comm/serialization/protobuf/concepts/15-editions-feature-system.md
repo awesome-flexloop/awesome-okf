@@ -165,7 +165,7 @@ codegen_tests/ 下 56 个 proto 按文件名前缀分组（F-REPO-055 / F-TST-07
 
 ## 相关概念
 
-- [/concepts/03-descriptors-and-reflection.md](/concepts/03-descriptors-and-reflection.md)——descriptor.proto 单一事实源：FeatureSet/FeatureSetDefaults 所在的 23 个顶层 message
-- [/concepts/07-protoc-command-line.md](/concepts/07-protoc-command-line.md)——`--edition_defaults_*` flag 与编译管线全景
-- [/concepts/09-code-generators.md](/concepts/09-code-generators.md)——九个生成器的目录结构与特色组件（本篇矩阵的生成器清单来源）
-- [/concepts/16-wkt-conformance-benchmarks.md](/concepts/16-wkt-conformance-benchmarks.md)——conformance 测试如何以 maximum_edition 参数接入 editions 协商
+- [/concepts/03-descriptors-and-reflection.md](03-descriptors-and-reflection.md)——descriptor.proto 单一事实源：FeatureSet/FeatureSetDefaults 所在的 23 个顶层 message
+- [/concepts/07-protoc-command-line.md](07-protoc-command-line.md)——`--edition_defaults_*` flag 与编译管线全景
+- [/concepts/09-code-generators.md](09-code-generators.md)——九个生成器的目录结构与特色组件（本篇矩阵的生成器清单来源）
+- [/concepts/16-wkt-conformance-benchmarks.md](16-wkt-conformance-benchmarks.md)——conformance 测试如何以 maximum_edition 参数接入 editions 协商

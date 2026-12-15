@@ -160,9 +160,9 @@ autoindex 创建的索引带有完整显式 schema，所以那里可以放心严
 
 ## 相关概念
 
-- [00 整体架构](/concepts/00-overview.md)：整体 crate 图
-- [02 autoindex 零配置流水线](/concepts/02-autoindex-pipeline.md)：数据集与字段从哪来
-- [03 MCP 智能体接口](/concepts/03-mcp-agent-surface.md)：五个检索工具的入口
-- [05 向量、嵌入与混合检索](/concepts/05-vector-and-hybrid.md)：`knn` 与 `hybrid` 的执行细节
-- [07 ES 兼容与基准诚实性](/concepts/07-es-compat-and-benchmarks.md)：一致性门禁与记分卡
-- 事实来源：[事实清单](/references/facts.md)
+- [00 整体架构](00-overview.md)：整体 crate 图
+- [02 autoindex 零配置流水线](02-autoindex-pipeline.md)：数据集与字段从哪来
+- [03 MCP 智能体接口](03-mcp-agent-surface.md)：五个检索工具的入口
+- [05 向量、嵌入与混合检索](05-vector-and-hybrid.md)：`knn` 与 `hybrid` 的执行细节
+- [07 ES 兼容与基准诚实性](07-es-compat-and-benchmarks.md)：一致性门禁与记分卡
+- 事实来源：[事实清单](../references/facts.md)

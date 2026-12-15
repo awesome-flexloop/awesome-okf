@@ -34,7 +34,7 @@ okf_version: "0.2"
 
 下图以一张多媒介工作台，意象化呈现表达性艺术治疗在模态间流动的跨模态工作方式。
 
-![暖灰纸感编辑插画：暖木工作桌上错落摆放颜料盘与画笔、铃鼓与小手鼓、带抽象墨迹的松散纸页、一双软舞鞋，呈现跨媒介创作工作台](/_static/bundles/yishu/liaoyu/expressive-arts/images/expressive-arts-intermodal-table.jpg)
+![暖灰纸感编辑插画：暖木工作桌上错落摆放颜料盘与画笔、铃鼓与小手鼓、带抽象墨迹的松散纸页、一双软舞鞋，呈现跨媒介创作工作台](../../../../_static/bundles/yishu/liaoyu/expressive-arts/images/expressive-arts-intermodal-table.jpg)
 
 ## 📚 快速导航
 

@@ -262,5 +262,5 @@ sources:
 
 ## 相关 Bundle
 
-- [《了凡四训》原文 Bundle](../yuan-liaofan-sijun/index.md) — 古典层原文，需对照阅读
+- [《了凡四训》原文 Bundle](../../yuan-liaofan-sijun/index.md) — 古典层原文，需对照阅读
 - [六思行为层落地](07-liusi-behavior-layer.md) — 六思方法对照

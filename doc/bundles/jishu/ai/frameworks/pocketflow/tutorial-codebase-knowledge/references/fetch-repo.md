@@ -47,8 +47,8 @@ class FetchRepo(Node):
 
 根据 `prep_res["repo_url"]` 是否存在，选择不同的爬虫：
 
-- **有 repo_url**：调用 [crawl_github_files()](utility-functions.md#crawl_github_files) 通过 GitHub API 或 SSH 克隆抓取
-- **无 repo_url（有 local_dir）**：调用 [crawl_local_files()](utility-functions.md#crawl_local_files) 遍历本地目录
+- **有 repo_url**：调用 [crawl_github_files()](utility-functions.md#crawl-github-files) 通过 GitHub API 或 SSH 克隆抓取
+- **无 repo_url（有 local_dir）**：调用 [crawl_local_files()](utility-functions.md#crawl-local-files) 遍历本地目录
 
 **返回值**：`files_list` —— `[(path, content), ...]` 元组列表，即文件名到源码内容的映射转换后的列表。
 
@@ -87,8 +87,8 @@ shared["files"] = [
 
 ## 依赖的工具函数
 
-- [crawl_github_files()](utility-functions.md#crawl_github_files) — GitHub 仓库文件爬取
-- [crawl_local_files()](utility-functions.md#crawl_local_files) — 本地目录文件遍历
+- [crawl_github_files()](utility-functions.md#crawl-github-files) — GitHub 仓库文件爬取
+- [crawl_local_files()](utility-functions.md#crawl-local-files) — 本地目录文件遍历
 
 ## 源码位置
 

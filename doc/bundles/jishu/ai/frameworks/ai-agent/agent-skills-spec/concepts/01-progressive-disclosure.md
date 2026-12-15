@@ -33,7 +33,7 @@ sources:
 
 关键收益：装了 20 个技能的智能体不必预付 20 套完整指令的 token 成本——只付当次会话实际用到的（F-043）。
 
-这一契约把"技能是否被使用"的决定权完全压在 Metadata 层：`description` 是唯一常驻上下文的技能表面，它写得不好，技能等于不存在（详见 [/concepts/05-description-optimization.md](/concepts/05-description-optimization.md)）。
+这一契约把"技能是否被使用"的决定权完全压在 Metadata 层：`description` 是唯一常驻上下文的技能表面，它写得不好，技能等于不存在（详见 [/concepts/05-description-optimization.md](05-description-optimization.md)）。
 
 ## 技能生命周期三阶段
 
@@ -53,7 +53,7 @@ sequenceDiagram
     E->>E: 按正文指令执行，按请求适配命令参数（Tier 3 按需）
 ```
 
-1. **Discovery（发现）**：会话启动时扫描默认技能目录，只读 `name` 与 `description`（F-017）。发现位置与扫描规则见 [/concepts/06-client-integration.md](/concepts/06-client-integration.md)。
+1. **Discovery（发现）**：会话启动时扫描默认技能目录，只读 `name` 与 `description`（F-017）。发现位置与扫描规则见 [/concepts/06-client-integration.md](06-client-integration.md)。
 2. **Activation（激活）**：用户请求与 description 匹配后，加载完整 SKILL.md 正文（F-017）。规范同面声明："the agent will load this entire file once it's decided to activate a skill"（F-010）。
 3. **Execution（执行）**：按正文指令执行，按请求适配命令参数（F-017）。
 
@@ -80,8 +80,8 @@ Resources 层的开销由作者间接控制：
 
 ## 相关概念
 
-- [/concepts/00-skill-anatomy.md](/concepts/00-skill-anatomy.md) —— 三层各自的物理载体
-- [/concepts/03-authoring-principles.md](/concepts/03-authoring-principles.md) —— 上下文经济学：在预算内决定放什么
-- [/concepts/05-description-optimization.md](/concepts/05-description-optimization.md) —— 第一层唯一的文本如何优化
-- [/concepts/06-client-integration.md](/concepts/06-client-integration.md) —— 三层契约的客户端实现面
-- [/concepts/04-eval-driven-iteration.md](/concepts/04-eval-driven-iteration.md) —— 用评估验证预算分配是否有效
+- [/concepts/00-skill-anatomy.md](00-skill-anatomy.md) —— 三层各自的物理载体
+- [/concepts/03-authoring-principles.md](03-authoring-principles.md) —— 上下文经济学：在预算内决定放什么
+- [/concepts/05-description-optimization.md](05-description-optimization.md) —— 第一层唯一的文本如何优化
+- [/concepts/06-client-integration.md](06-client-integration.md) —— 三层契约的客户端实现面
+- [/concepts/04-eval-driven-iteration.md](04-eval-driven-iteration.md) —— 用评估验证预算分配是否有效

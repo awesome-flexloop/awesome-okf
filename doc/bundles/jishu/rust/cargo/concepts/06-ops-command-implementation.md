@@ -52,7 +52,7 @@ ops/cargo_compile/mod.rs 的公开入口（F-cargo-060）：
 - `pub fn compile<'a>(ws: &Workspace<'a>, options: &CompileOptions) -> CargoResult<Compilation<'a>>` — build/check/rustc 的共同终点
 - `pub fn compile_with_exec<'a>(...)` — run/test 等"编译后执行"命令的变体
 - `pub fn print<'a>(...)` — 输出编译信息
-- `pub fn create_bcx<'a, 'gctx>(...)` — 构造 BuildContext（进入 compiler 子系统的交界，见[编译调度与 unit 图](/concepts/07-build-scheduling-unit-graph.md)）
+- `pub fn create_bcx<'a, 'gctx>(...)` — 构造 BuildContext（进入 compiler 子系统的交界，见[编译调度与 unit 图](07-build-scheduling-unit-graph.md)）
 - `pub fn resolve_all_features(...)` — 全特征解析
 
 compiler/mod.rs 文档把 `ops::cargo_compile::compile` 类比为 rustc 侧的 driver（F-cargo-107）——这是 cargo 与 rustc 的官方结构类比，rustc 架构知识可以直接迁移到 cargo 阅读。
@@ -109,7 +109,7 @@ lib.rs 官方自述：`ops::lockfile` 是 "where Cargo.lock files are loaded and
 
 ## 相关概念
 
-- [简介与架构总览](/concepts/00-intro-architecture-overview.md) — thin-wrapper 宣言的出处
-- [依赖解析 resolver](/concepts/04-dependency-resolver.md) — resolve_ws 家族调用的算法本体
-- [编译调度与 unit 图](/concepts/07-build-scheduling-unit-graph.md) — create_bcx 之后的编译世界
-- [cargo new 源码路径追踪](/examples/cargo-new-source-trace.md) — 从薄壳到 ops::new 的完整实走
+- [简介与架构总览](00-intro-architecture-overview.md) — thin-wrapper 宣言的出处
+- [依赖解析 resolver](04-dependency-resolver.md) — resolve_ws 家族调用的算法本体
+- [编译调度与 unit 图](07-build-scheduling-unit-graph.md) — create_bcx 之后的编译世界
+- [cargo new 源码路径追踪](../examples/cargo-new-source-trace.md) — 从薄壳到 ops::new 的完整实走

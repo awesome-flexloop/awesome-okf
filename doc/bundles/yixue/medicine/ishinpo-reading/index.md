@@ -14,7 +14,7 @@ okf_version: "0.2"
 
 # 《医心方》阅读教程
 
-![平安时代书库中堆积的汉文卷子本与油灯暖光](/_static/bundles/yixue/medicine/ishinpo-reading/images/hero-heian-scroll-library.png)
+![平安时代书库中堆积的汉文卷子本与油灯暖光](../../../../_static/bundles/yixue/medicine/ishinpo-reading/images/hero-heian-scroll-library.png)
 
 *AI 生成意境图，非历史图像，仅作阅读氛围辅助*
 

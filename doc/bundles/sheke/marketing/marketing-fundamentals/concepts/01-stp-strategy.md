@@ -17,7 +17,7 @@ sources:
 
 # STP 战略：市场细分、目标选择与定位
 
-![人群被分成若干不同颜色的群组，一枚飞镖正中靶心红心，寓意选定目标市场。](/_static/bundles/sheke/marketing/marketing-fundamentals/images/stp-target-bullseye.jpg)
+![人群被分成若干不同颜色的群组，一枚飞镖正中靶心红心，寓意选定目标市场。](../../../../../_static/bundles/sheke/marketing/marketing-fundamentals/images/stp-target-bullseye.jpg)
 
 ## 是什么
 

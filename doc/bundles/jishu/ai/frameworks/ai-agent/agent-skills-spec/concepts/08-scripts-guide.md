@@ -240,6 +240,6 @@ my-service  running   2025-01-15
 
 ## 相关概念
 
-- [/concepts/00-skill-anatomy.md](/concepts/00-skill-anatomy.md) —— scripts/ 目录在技能解剖中的位置与文件引用约定
-- [/concepts/03-authoring-principles.md](/concepts/03-authoring-principles.md) —— 脚本之外 SKILL.md 正文的设计原则
-- [/references/quick-reference.md](/references/quick-reference.md) —— 脚本设计与 SKILL.md 模板速查
+- [/concepts/00-skill-anatomy.md](00-skill-anatomy.md) —— scripts/ 目录在技能解剖中的位置与文件引用约定
+- [/concepts/03-authoring-principles.md](03-authoring-principles.md) —— 脚本之外 SKILL.md 正文的设计原则
+- [/references/quick-reference.md](../references/quick-reference.md) —— 脚本设计与 SKILL.md 模板速查

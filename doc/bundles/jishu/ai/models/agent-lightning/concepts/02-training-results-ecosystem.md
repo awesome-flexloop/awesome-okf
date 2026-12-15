@@ -44,7 +44,7 @@ sources:
 
 Agent Lightning 首创的 harnessed agentic RL 范式（通过 LLM endpoint proxy 解耦 agent 执行与训练）已被 **verl Uni-Agent、AReaL 2.0、slime、Polar** 等框架采纳 [F-048]。
 
-在 [AReaL 知识包](../areal/index.md) 中记录的 **AReaL 2.0 自演进 Agent 强化学习基础设施**，正属于同一条技术路线——两者共同构成"Agent 强化学习基础设施"主题簇，可互为对照：
+在 [AReaL 知识包](../../areal/index.md) 中记录的 **AReaL 2.0 自演进 Agent 强化学习基础设施**，正属于同一条技术路线——两者共同构成"Agent 强化学习基础设施"主题簇，可互为对照：
 
 - **AReaL 2.0**：聚焦自演进式 Agent RL，含 Agent-compute 微服务架构与 Online RL 工作流
 - **Agent Lightning v1.0**：聚焦轻量化（约 3,500 行）训练控制层，通过 harness 直接参与训练

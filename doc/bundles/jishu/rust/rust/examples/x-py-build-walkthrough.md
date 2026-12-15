@@ -14,7 +14,7 @@ sources:
 
 # x.py 构建流程剖析
 
-本篇是 [bootstrap 构建系统](/concepts/01-bootstrap-build-system.md) 的实操走读：沿用户敲下的一条命令，逐层观察它触发的每个环节。前置阅读：[简介与仓库导航](/concepts/00-intro-repo-navigation.md)。
+本篇是 [bootstrap 构建系统](../concepts/01-bootstrap-build-system.md) 的实操走读：沿用户敲下的一条命令，逐层观察它触发的每个环节。前置阅读：[简介与仓库导航](../concepts/00-intro-repo-navigation.md)。
 
 ## 第 0 步：你敲的是哪个入口
 
@@ -71,6 +71,6 @@ README「Build phases」的三步在此落地：
 
 ## 相关概念
 
-- [bootstrap 构建系统](/concepts/01-bootstrap-build-system.md) — 本篇的概念基础
-- [简介与仓库导航](/concepts/00-intro-repo-navigation.md) — 构建域的三个世界划分
-- [rustdoc 与工具链](/concepts/10-rustdoc-toolchain.md) — `x test` 背后的 compiletest 与 22 套件
+- [bootstrap 构建系统](../concepts/01-bootstrap-build-system.md) — 本篇的概念基础
+- [简介与仓库导航](../concepts/00-intro-repo-navigation.md) — 构建域的三个世界划分
+- [rustdoc 与工具链](../concepts/10-rustdoc-toolchain.md) — `x test` 背后的 compiletest 与 22 套件

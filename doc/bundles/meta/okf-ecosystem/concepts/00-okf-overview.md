@@ -98,7 +98,7 @@ okf-kit 使用 `OKF_HOME` 环境变量配置主目录，默认为 `~/.okf/` [F-2
 
 ## 相关概念
 
-- [Bundle 数据模型与语义边](/concepts/01-bundle-data-model.md)
-- [网站爬取与 Bundle 构建流水线](/concepts/02-crawl-build-pipeline.md)
-- [MCP/Chat/HTTP 三模服务架构](/concepts/04-service-modes.md)
-- [桌面应用同进程架构与打包](/concepts/05-desktop-architecture.md)
+- [Bundle 数据模型与语义边](01-bundle-data-model.md)
+- [网站爬取与 Bundle 构建流水线](02-crawl-build-pipeline.md)
+- [MCP/Chat/HTTP 三模服务架构](04-service-modes.md)
+- [桌面应用同进程架构与打包](05-desktop-architecture.md)

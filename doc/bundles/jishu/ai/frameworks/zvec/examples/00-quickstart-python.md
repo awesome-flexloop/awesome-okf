@@ -113,6 +113,6 @@ collection.delete_by_filter(filter="publish_year < 1900")    # 按条件删除
 
 ## 相关概念
 
-- [数据模型](/concepts/02-data-modeling.md)：Schema 与 DataType 全集
-- [存储与配置](/concepts/08-storage-and-config.md)：optimize 的后台合并机制
+- [数据模型](../concepts/02-data-modeling.md)：Schema 与 DataType 全集
+- [存储与配置](../concepts/08-storage-and-config.md)：optimize 的后台合并机制
 - [混合检索实战](01-hybrid-search.md)

@@ -14,7 +14,7 @@ sources:
 ---
 # ROS 2 概念总览
 
-本文基于 2020 年前后教程，介绍 ROS 2 的核心概念体系：发布订阅中间件、节点/话题/消息/发现四要素、基于 DDS/RTPS 的通信底座，以及 QoS 与 Topic Statistics 等行为控制机制（F-324~F-332）。ROS 2 的通信底座 [DDS 与 QoS](../dds/index.md) 由独立知识包详解。
+本文基于 2020 年前后教程，介绍 ROS 2 的核心概念体系：发布订阅中间件、节点/话题/消息/发现四要素、基于 DDS/RTPS 的通信底座，以及 QoS 与 Topic Statistics 等行为控制机制（F-324~F-332）。ROS 2 的通信底座 [DDS 与 QoS](../../dds/index.md) 由独立知识包详解。
 
 ## 发布订阅中间件与 ROS graph
 

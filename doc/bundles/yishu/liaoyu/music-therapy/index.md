@@ -30,7 +30,7 @@ okf_version: "0.2"
 
 下图以竖琴与安静聆听的场景，意象化呈现音乐治疗以音乐为媒介的专业气质。
 
-![暖灰纸感编辑插画：窗边立着一架竖琴，椅上放着一副柔软耳机，暖色绸带般的抽象音形在午后柔光中流动，呈现安静聆听的氛围](/_static/bundles/yishu/liaoyu/music-therapy/images/music-therapy-harp-listening.jpg)
+![暖灰纸感编辑插画：窗边立着一架竖琴，椅上放着一副柔软耳机，暖色绸带般的抽象音形在午后柔光中流动，呈现安静聆听的氛围](../../../../_static/bundles/yishu/liaoyu/music-therapy/images/music-therapy-harp-listening.jpg)
 
 ## 📚 快速导航
 

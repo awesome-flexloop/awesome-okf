@@ -85,7 +85,7 @@ message AddressBook {
 
 ## 文件头：syntax、package 与 import
 
-文件声明 `syntax = "proto3"`，package 为 `tutorial`（F-TST-050）。package 在生成代码中映射为各语言的命名空间骨架：C++ 侧生成 `tutorial::Person`，Ruby 侧生成 `Tutorial::Person` 模块（见本目录 [02-cpp-tutorial.md](/examples/02-cpp-tutorial.md) 与 [04-java-ruby-dart-tutorials.md](/examples/04-java-ruby-dart-tutorials.md)）。
+文件声明 `syntax = "proto3"`，package 为 `tutorial`（F-TST-050）。package 在生成代码中映射为各语言的命名空间骨架：C++ 侧生成 `tutorial::Person`，Ruby 侧生成 `Tutorial::Person` 模块（见本目录 [02-cpp-tutorial.md](02-cpp-tutorial.md) 与 [04-java-ruby-dart-tutorials.md](04-java-ruby-dart-tutorials.md)）。
 
 `import "google/protobuf/timestamp.proto"` 引入了 Well-Known Types 家族中的 Timestamp 消息——这是 schema 引用 `google.protobuf.Timestamp last_updated` 字段的前提（F-TST-050）。在仓库构建体系中，examples/BUILD.bazel 的 `proto_library` 目标以 `deps = ["@com_google_protobuf//:timestamp_proto"]` 显式声明该依赖（F-TST-065 目录内文件）。
 
@@ -125,6 +125,6 @@ C++/Python/Ruby 不需要 option：C++ 直接沿用 `tutorial` 命名空间，Py
 
 ## 相关概念
 
-- [消息模型基础：Message 与 MessageLite](/concepts/01-message-model.md)——本 schema 生成代码所依赖的 C++ 类层次。
-- [Editions 特性系统](/concepts/15-editions-feature-system.md)——proto3 语法在 v37 编译器中被定位为 Edition 预设的背景。
-- [Descriptor 体系与运行时反射](/concepts/03-descriptors-and-reflection.md)——`.proto` 源文件被解析为 FileDescriptorProto 后进入编译管线。
+- [消息模型基础：Message 与 MessageLite](../concepts/01-message-model.md)——本 schema 生成代码所依赖的 C++ 类层次。
+- [Editions 特性系统](../concepts/15-editions-feature-system.md)——proto3 语法在 v37 编译器中被定位为 Edition 预设的背景。
+- [Descriptor 体系与运行时反射](../concepts/03-descriptors-and-reflection.md)——`.proto` 源文件被解析为 FileDescriptorProto 后进入编译管线。

@@ -6,28 +6,28 @@ okf_version: "0.2"
 
 本知识包是 [rust-lang/rfcs](https://github.com/rust-lang/rfcs)（Rust 语言变更提案仓库）的系统化中文教程，基于 **master @ 354518a8c9025f40be6f730452c1bfe71a12dc22**（2026-08-15 基线）的深度阅读生成。仓库 `text/` 目录现存 639 个 RFC 文件（递归 648 个，含 3 个多章节子目录），编号横跨 0001~3984；其中 26 篇被精读（每篇 3~6 条事实）、7 篇抽样浏览，共提取 177 条可验证事实（F-rfcs-001~177）。
 
-本知识包的核心透镜是**「RFC 编号 = PR 编号」机制**：仓库没有独立编号机构，提交时不预先分配编号，PR 被接受时文件以 PR 编号重命名（F-rfcs-006）——639 个文件对 3984 个编号位，约 84% 的空洞本身就是提案存活率的化石记录。所有内容遵循 [OKF v0.2 规范](https://github.com/awesome-flexloop/awesome-okf)，事实编号（F-rfcs-xxx）可逐条溯源至 [信源登记簿](/references/rfcs-source-map.md)。
+本知识包的核心透镜是**「RFC 编号 = PR 编号」机制**：仓库没有独立编号机构，提交时不预先分配编号，PR 被接受时文件以 PR 编号重命名（F-rfcs-006）——639 个文件对 3984 个编号位，约 84% 的空洞本身就是提案存活率的化石记录。所有内容遵循 [OKF v0.2 规范](https://github.com/awesome-flexloop/awesome-okf)，事实编号（F-rfcs-xxx）可逐条溯源至 [信源登记簿](references/rfcs-source-map.md)。
 
 ## 流程与治理（concepts/）
 
-* [RFC 流程与模板](/concepts/00-rfc-process-and-template.md) — 提交流程、编号即 PR 编号、FCP 机制、9 章双解释文体、目录统计与头部格式演变。
-* [RFC 生命周期与团队治理](/concepts/07-rfc-lifecycle-governance.md) — active 只是入场券、修正案规则、postponed 重开、lang/compiler/libs 三团队分流准则、关键字保留、库团队重组。
+* [RFC 流程与模板](concepts/00-rfc-process-and-template.md) — 提交流程、编号即 PR 编号、FCP 机制、9 章双解释文体、目录统计与头部格式演变。
+* [RFC 生命周期与团队治理](concepts/07-rfc-lifecycle-governance.md) — active 只是入场券、修正案规则、postponed 重开、lang/compiler/libs 三团队分流准则、关键字保留、库团队重组。
 
 ## 语言演进主题家族（concepts/）
 
-* [语言演进：表达式与模式](/concepts/01-lang-evolution-expr-pattern.md) — 闭包与 Fn trait 统一（0114）、if let（0160）、while let（0214）、let-else（3137）与链式 if let（2497 抽样）。
-* [类型系统演进](/concepts/02-type-system-evolution.md) — trait 系统清理（0048）、UFCS（0132）、where 子句（0135）、coercions（0401）、const fn（0911）、union（1444）、ADT 种类（1506）、复合赋值（0953）、impl Trait 与 tagged unions（抽样）。
-* [错误处理与安全演进](/concepts/03-error-safety-evolution.md) — panic 术语三分（0221）、Try trait（1859）、try 关键字（2388）、I/O 安全（3128）、debug_assert（0050）、? 与 catch 的起源（0243 抽样）。
-* [异步与借用：NLL、Pin 与 futures](/concepts/04-async-and-borrowing.md) — 非词法生命周期（2094）、Pin/Unpin（2349）、futures API 稳定化（2592）、async/await（2394 抽样）。
+* [语言演进：表达式与模式](concepts/01-lang-evolution-expr-pattern.md) — 闭包与 Fn trait 统一（0114）、if let（0160）、while let（0214）、let-else（3137）与链式 if let（2497 抽样）。
+* [类型系统演进](concepts/02-type-system-evolution.md) — trait 系统清理（0048）、UFCS（0132）、where 子句（0135）、coercions（0401）、const fn（0911）、union（1444）、ADT 种类（1506）、复合赋值（0953）、impl Trait 与 tagged unions（抽样）。
+* [错误处理与安全演进](concepts/03-error-safety-evolution.md) — panic 术语三分（0221）、Try trait（1859）、try 关键字（2388）、I/O 安全（3128）、debug_assert（0050）、? 与 catch 的起源（0243 抽样）。
+* [异步与借用：NLL、Pin 与 futures](concepts/04-async-and-borrowing.md) — 非词法生命周期（2094）、Pin/Unpin（2349）、futures API 稳定化（2592）、async/await（2394 抽样）。
 
 ## 架构与生态（concepts/）
 
-* [编译器架构演进：HIR、MIR 与 dyno](/concepts/05-compiler-arch-evolution.md) — HIR 引入（1191）、MIR 中层表示（1211）、基于类型的数据访问（3192）与「先批准后部分拒绝」案例。
-* [标准库与生态演进](/concepts/06-std-ecosystem-evolution.md) — Edition 机制（2052）、std::fs 扩展与 std::os 平台层级愿景（1044）。
+* [编译器架构演进：HIR、MIR 与 dyno](concepts/05-compiler-arch-evolution.md) — HIR 引入（1191）、MIR 中层表示（1211）、基于类型的数据访问（3192）与「先批准后部分拒绝」案例。
+* [标准库与生态演进](concepts/06-std-ecosystem-evolution.md) — Edition 机制（2052）、std::fs 扩展与 std::os 平台层级愿景（1044）。
 
 ## 信源登记簿（references/）
 
-* [rust-lang/rfcs 信源登记](/references/rfcs-source-map.md) — 基线 commit、仓库根文件清单、text/ 目录统计、RFC Book 构建工具链（generate-book.py/book.toml/部署流程）、26 篇精读与 7 篇抽样 RFC 清单。
+* [rust-lang/rfcs 信源登记](references/rfcs-source-map.md) — 基线 commit、仓库根文件清单、text/ 目录统计、RFC Book 构建工具链（generate-book.py/book.toml/部署流程）、26 篇精读与 7 篇抽样 RFC 清单。
 
 ## 信任与生命周期说明
 

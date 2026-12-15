@@ -70,5 +70,5 @@ python textual-minimal-app.md  # 实际使用时把示例代码另存为 .py 文
 
 ## 相关概念
 
-- [13-textual-app-entry.md](/concepts/13-textual-app-entry.md) — App 入口、run/run_async 与生命周期
-- [16-textual-dom-widget-builtin.md](/concepts/16-textual-dom-widget-builtin.md) — Widget 基类、compose 与内置组件（Button/Static）
+- [13-textual-app-entry.md](../concepts/13-textual-app-entry.md) — App 入口、run/run_async 与生命周期
+- [16-textual-dom-widget-builtin.md](../concepts/16-textual-dom-widget-builtin.md) — Widget 基类、compose 与内置组件（Button/Static）

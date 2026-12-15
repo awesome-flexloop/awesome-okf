@@ -15,7 +15,7 @@ sources:
 
 # dolt-mcp 工具全景与安全注解
 
-> 本文给出 45 工具的完整分类、参数与安全注解参考。对应 [F-100~F-147](/references/source.md)。
+> 本文给出 45 工具的完整分类、参数与安全注解参考。对应 [F-100~F-147](../references/source.md)。
 > 数据/库表工具未单列时均需 `working_database`（+`working_branch`）参数；两参数语义："调用前先切换到该库/检出该分支"（F-101、F-118）。
 
 ## 安全注解四元组速读
@@ -137,7 +137,7 @@ sources:
 
 ## 相关概念
 
-* [架构分层](/concepts/01-architecture.md)
-* [SQL 安全机制](/concepts/04-sql-safety.md)
-* [DoltLite 内嵌模式](/concepts/06-doltlite-mode.md)
+* [架构分层](01-architecture.md)
+* [SQL 安全机制](04-sql-safety.md)
+* [DoltLite 内嵌模式](06-doltlite-mode.md)
 * 实操见 [examples/01-branch-commit-merge-workflow](../examples/01-branch-commit-merge-workflow.md)

@@ -131,7 +131,7 @@ def policy(task, history):
     return parse_bash_command(response)  # 返回字符串或 None
 ```
 
-工具 schema 见 [Agent 集成](/concepts/09-agent-integration.md#工具调用映射)。SWE-ReX 不提供 `my_llm`，也不解析模型输出——这是刻意留给上层的。
+工具 schema 见 [Agent 集成](../concepts/09-agent-integration.md#工具调用映射)。SWE-ReX 不提供 `my_llm`，也不解析模型输出——这是刻意留给上层的。
 
 ## 变体：用 DummyRuntime 单测策略
 
@@ -150,6 +150,6 @@ deployment.runtime.run_in_session_outputs = [
 
 ## 相关文档
 
-- [Agent 集成](/concepts/09-agent-integration.md)
-- [会话模型](/concepts/02-session-model.md)
-- [并行部署示例](/examples/05-parallel-deployments.md)
+- [Agent 集成](../concepts/09-agent-integration.md)
+- [会话模型](../concepts/02-session-model.md)
+- [并行部署示例](05-parallel-deployments.md)

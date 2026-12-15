@@ -57,7 +57,7 @@ QAnything（Question and Answer based on Anything）是网易有道开源的本�
 | pdf_parser_server | 9009 | `POST /pdfparser` | PDF 转 Markdown 解析 |
 | insert_files_server | 8110 | 无对外业务路由 | 后台轮询 MySQL，执行文件入库流水线 |
 
-这五个服务的接口契约、推理后端与运维要点详见 [/concepts/05-dependent-servers.md](/concepts/05-dependent-servers.md)。需要注意它们是**共享单机生命周期的进程组**：服务间是裸 HTTP + localhost 的紧耦合，进程编排完全依赖 `scripts/entrypoint.sh` 以 nohup 拉起并记录 PID，没有服务发现与进程守护（F-qa-045）。
+这五个服务的接口契约、推理后端与运维要点详见 [/concepts/05-dependent-servers.md](05-dependent-servers.md)。需要注意它们是**共享单机生命周期的进程组**：服务间是裸 HTTP + localhost 的紧耦合，进程编排完全依赖 `scripts/entrypoint.sh` 以 nohup 拉起并记录 PID，没有服务发现与进程守护（F-qa-045）。
 
 ## 存储分层：三库各司其职
 
@@ -67,7 +67,7 @@ QAnything 将数据按访问模式分配到三种存储中：
 - **Elasticsearch**（文本索引，容器端口映射 9210:9200）：存储文档文本，承担 BM25 关键词检索，`hybrid_search` 开启时与 Milvus 结果合并去重；
 - **MySQL**（结构化数据，容器端口映射 3316:3306）：管理文件元数据与状态机、parent 文档全文、FAQ 内容、问答日志（QALog）与 Bot 配置，由 `KnowledgeBaseManager` 统一访问（57 个方法，F-qa-022）。
 
-三库的职责划分与多租户隔离设计详见 [/concepts/04-storage-multitenancy.md](/concepts/04-storage-multitenancy.md)。
+三库的职责划分与多租户隔离设计详见 [/concepts/04-storage-multitenancy.md](04-storage-multitenancy.md)。
 
 ## 一次问答请求的通路
 
@@ -81,23 +81,23 @@ QAnything 将数据按访问模式分配到三种存储中：
 6. 检索文档以 `<reference>` 标签包裹拼入 prompt 模板，调用 LLM 生成回答；
 7. 以 SSE（Server-Sent Events）逐帧返回增量输出，末帧 `[DONE]` 后附完整 `response`、`source_documents` 等字段（F-qa-039）。
 
-这条链路的逐帧拆解与其中散布的硬编码阈值，是 [/concepts/02-rag-pipeline.md](/concepts/02-rag-pipeline.md) 的主题。
+这条链路的逐帧拆解与其中散布的硬编码阈值，是 [/concepts/02-rag-pipeline.md](02-rag-pipeline.md) 的主题。
 
 ## 部署形态
 
 三个 docker-compose 文件（linux/mac/win）的基础设施服务组成一致：Elasticsearch 8.13.2、etcd v3.5.5、minio、Milvus v2.4.8 standalone、MySQL 8.4 与 `qanything_local` 主服务；差异仅在主镜像名（三平台分别为 `xixihahaliu01/qanything-{linux,mac,win}:v1.5.1`）与网络模式（linux 用 host 网络，mac/win 用端口映射）（F-qa-057、F-qa-058）。compose 数据卷默认落盘于 `${DOCKER_VOLUME_DIRECTORY:-.}/volumes/` 下各服务子目录（F-qa-060）。
 
-> ⚠️ 注意版本口径：git 基线为 v2.0.0 之后的 HEAD，但 compose 主镜像 tag 仍为 v1.5.1、前端版本为 2.0.4，三者不一致。版本错位现象及其成因见 [/concepts/07-evolution-traces.md](/concepts/07-evolution-traces.md)。
+> ⚠️ 注意版本口径：git 基线为 v2.0.0 之后的 HEAD，但 compose 主镜像 tag 仍为 v1.5.1、前端版本为 2.0.4，三者不一致。版本错位现象及其成因见 [/concepts/07-evolution-traces.md](07-evolution-traces.md)。
 
 ## 学习路径建议
 
-- 想尽快跑起来并调用 API：读 [/concepts/01-quick-start.md](/concepts/01-quick-start.md) 与 [/concepts/06-api-ops.md](/concepts/06-api-ops.md)；
-- 想理解问答行为与调参：读 [/concepts/02-rag-pipeline.md](/concepts/02-rag-pipeline.md)；
+- 想尽快跑起来并调用 API：读 [/concepts/01-quick-start.md](01-quick-start.md) 与 [/concepts/06-api-ops.md](06-api-ops.md)；
+- 想理解问答行为与调参：读 [/concepts/02-rag-pipeline.md](02-rag-pipeline.md)；
 - 想做二次开发或架构借鉴：沿 02 → 03 → 04 → 05 → 07 完整走一遍。
 
 ## 相关概念
 
-- [01 部署与最小问答闭环](/concepts/01-quick-start.md)
-- [02 LocalDocQA 问答编排链与硬编码阈值](/concepts/02-rag-pipeline.md)
-- [05 依赖服务化：五个本地推理/解析进程](/concepts/05-dependent-servers.md)
-- [06 API 层、Bot 配置与知识库运维](/concepts/06-api-ops.md)
+- [01 部署与最小问答闭环](01-quick-start.md)
+- [02 LocalDocQA 问答编排链与硬编码阈值](02-rag-pipeline.md)
+- [05 依赖服务化：五个本地推理/解析进程](05-dependent-servers.md)
+- [06 API 层、Bot 配置与知识库运维](06-api-ops.md)

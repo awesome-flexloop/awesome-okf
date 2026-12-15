@@ -22,7 +22,7 @@ sources:
 
 # VibeKnow CLI 整体形态
 
-> **事实编号**：F-001~F-006、F-086~F-094（完整清单见 [/references/source-facts.md](/references/source-facts.md)）
+> **事实编号**：F-001~F-006、F-086~F-094（完整清单见 [/references/source-facts.md](../references/source-facts.md)）
 
 
 VibeKnow CLI 是一个基于 Cobra 的 Go 命令行工具，附带 npm 分发包装。它把「文档 / URL / 本地文件 → 短视频」这件事拆成两个阶段：第一阶段生成预览（分享页 + 封面图），第二阶段导出 MP4（计费）。中间的每一次状态转移都由退出码承载。
@@ -128,7 +128,7 @@ CLI 通过 `client/` 下的四个客户端访问后端，共 39 个去重端点�
 
 ## 相关概念
 
-- [/concepts/01-exit-code-contract.md](/concepts/01-exit-code-contract.md) —— 退出码契约（下一步必读）
-- [/concepts/02-paid-action-gate.md](/concepts/02-paid-action-gate.md) —— 付费动作的授权门
-- [/concepts/05-create-parameter-space.md](/concepts/05-create-parameter-space.md) —— create 的参数域
-- [/references/source-code-map.md](/references/source-code-map.md) —— 源码结构地图
+- [/concepts/01-exit-code-contract.md](01-exit-code-contract.md) —— 退出码契约（下一步必读）
+- [/concepts/02-paid-action-gate.md](02-paid-action-gate.md) —— 付费动作的授权门
+- [/concepts/05-create-parameter-space.md](05-create-parameter-space.md) —— create 的参数域
+- [/references/source-code-map.md](../references/source-code-map.md) —— 源码结构地图

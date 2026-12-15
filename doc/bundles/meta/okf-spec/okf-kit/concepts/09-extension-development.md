@@ -435,4 +435,4 @@ okf-kit 是 [calknowledge](https://github.com/vinodborole/calknowledge) 生态�
 
 ---
 
-- [← 上一章：Registry 与可视化](/concepts/08-registry-visualize.md) | [下一章：FAQ 与排错](/references/10-faq-troubleshooting.md) →
+- [← 上一章：Registry 与可视化](08-registry-visualize.md) | [下一章：FAQ 与排错](../references/10-faq-troubleshooting.md) →

@@ -90,11 +90,11 @@ any(.messages[].content[]; .type == "tool_use" and .name == "Skill" and .input.s
 
 ## 与 eval 驱动迭代的关系
 
-本文的方法与 [/concepts/04-eval-driven-iteration.md](/concepts/04-eval-driven-iteration.md) 同属实验方法学，但对象不同：eval 驱动迭代针对技能**输出质量**（执行维度），本文针对技能**路由行为**（发现维度）。两者共享"干净对照、证据驱动、防过拟合"的治理姿态。
+本文的方法与 [/concepts/04-eval-driven-iteration.md](04-eval-driven-iteration.md) 同属实验方法学，但对象不同：eval 驱动迭代针对技能**输出质量**（执行维度），本文针对技能**路由行为**（发现维度）。两者共享"干净对照、证据驱动、防过拟合"的治理姿态。
 
 ## 相关概念
 
-- [/concepts/02-frontmatter-fields.md](/concepts/02-frontmatter-fields.md) —— description 字段的格式约束（1024 字符）
-- [/concepts/01-progressive-disclosure.md](/concepts/01-progressive-disclosure.md) —— 为什么 description 是路由函数
-- [/concepts/04-eval-driven-iteration.md](/concepts/04-eval-driven-iteration.md) —— 执行维度的姊妹方法学
-- [/concepts/03-authoring-principles.md](/concepts/03-authoring-principles.md) —— "宁可 pushy" 与写作四原则的来源语境
+- [/concepts/02-frontmatter-fields.md](02-frontmatter-fields.md) —— description 字段的格式约束（1024 字符）
+- [/concepts/01-progressive-disclosure.md](01-progressive-disclosure.md) —— 为什么 description 是路由函数
+- [/concepts/04-eval-driven-iteration.md](04-eval-driven-iteration.md) —— 执行维度的姊妹方法学
+- [/concepts/03-authoring-principles.md](03-authoring-principles.md) —— "宁可 pushy" 与写作四原则的来源语境

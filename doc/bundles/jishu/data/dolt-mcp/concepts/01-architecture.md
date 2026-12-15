@@ -15,7 +15,7 @@ sources:
 
 # dolt-mcp 架构分层
 
-> 本文剖析 dolt-mcp 的代码组织与请求执行链路。对应 [F-010~F-016、F-040~F-053](/references/source.md)。
+> 本文剖析 dolt-mcp 的代码组织与请求执行链路。对应 [F-010~F-016、F-040~F-053](../references/source.md)。
 
 ## 五层架构总览
 
@@ -166,6 +166,6 @@ func RegisterQueryTool(server pkg.Server) {
 
 ## 相关概念
 
-* [工具全景](/concepts/03-tools-overview.md)
-* [SQL 安全机制](/concepts/04-sql-safety.md)
-* [方言设计](/concepts/05-dialect-design.md)
+* [工具全景](03-tools-overview.md)
+* [SQL 安全机制](04-sql-safety.md)
+* [方言设计](05-dialect-design.md)

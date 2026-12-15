@@ -28,7 +28,7 @@ sources:
 
 # 丹波康赖与《医心方》：一部宫廷医书的诞生
 
-![老年平安朝医官在书斋伏案书写卷子](/_static/bundles/yixue/medicine/ishinpo-reading/images/tanba-yasuyori-writing-scroll.png)
+![老年平安朝医官在书斋伏案书写卷子](../../../../../_static/bundles/yixue/medicine/ishinpo-reading/images/tanba-yasuyori-writing-scroll.png)
 
 *AI 生成意境图，非历史图像，仅作阅读氛围辅助*
 

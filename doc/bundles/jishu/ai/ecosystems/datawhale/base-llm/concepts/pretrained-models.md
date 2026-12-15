@@ -151,4 +151,4 @@ Hugging Face 模型默认缓存到本地（`~/.cache/huggingface/`）。Bucket I
 - 前置：[Transformer 架构](transformer.md)——三条路线的共同基础
 - 后续：[大模型架构深入](llm-architecture.md)——Decoder-only 路线的现代演进
 - 微调：[参数高效微调与人类对齐](finetuning-alignment.md)
-- 示例代码：[C5 预训练模型代码](../examples/index.md#c5-预训练模型)
+- 示例代码：[C5 预训练模型代码](../examples/index.md#c5)

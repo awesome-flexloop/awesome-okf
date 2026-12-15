@@ -97,14 +97,14 @@ sources:
 
 ## 六、经典层引用索引
 
-- [R-006](../yuan-liaofan-sijun/concepts/04-qiande.md#R-006)：《周易·谦卦·彖传》"劳谦虚己，则附之者众"
-- [R-007](../yuan-liaofan-sijun/concepts/04-qiande.md#R-007)：《尚书·大禹谟》"满招损，谦受益"
-- [R-008](../yuan-liaofan-sijun/concepts/01-li-ming.md#R-008)：《周易·乾卦·文言》"积善之家，必有余庆；积不善之家，必有余殃"
+- [R-006](../../yuan-liaofan-sijun/concepts/04-qiande.md#R-006)：《周易·谦卦·彖传》"劳谦虚己，则附之者众"
+- [R-007](../../yuan-liaofan-sijun/concepts/04-qiande.md#R-007)：《尚书·大禹谟》"满招损，谦受益"
+- [R-008](../../yuan-liaofan-sijun/concepts/01-li-ming.md#R-008)：《周易·乾卦·文言》"积善之家，必有余庆；积不善之家，必有余殃"
 
 ---
 
 ## 相关概念
 
 - [《了凡生意经》全书概述](00-overview.md) — 五讲结构总览
-- [《谦德之效》原文精读](../yuan-liaofan-sijun/concepts/04-qiande.md) — 古典层原文完整呈现
+- [《谦德之效》原文精读](../../yuan-liaofan-sijun/concepts/04-qiande.md) — 古典层原文完整呈现
 - [立命九法详解](09-li-ming-jiufa.md) — 立命实践方法论

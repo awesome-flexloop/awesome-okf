@@ -71,7 +71,7 @@ sources:
 
 节点侧 `[fts] default_analyzer` 被接受但**未接线**——改离默认值只会在启动时打一条警告，行为不变（F-221、F-260）。要改默认分析器，**在创建索引时的 mapping 里按字段或按索引声明**。
 
-> 这正是洞察 7 的一个最小实例：一个看起来是全局开关的键，实际是无效的。查证判据见 [12 配置与环境变量](/concepts/12-config-and-environment.md)。
+> 这正是洞察 7 的一个最小实例：一个看起来是全局开关的键，实际是无效的。查证判据见 [12 配置与环境变量](12-config-and-environment.md)。
 
 ### `english` 与 turbo 路径
 
@@ -136,7 +136,7 @@ curl -sX POST http://localhost:8080/v1/indices/traces/otlp \
 | memtable 接近 `flush_size_mb` | **写入器开始阻塞**，而不是 OOM |
 | WAL 滚动快于 segment flush | `turbo-ingest` 返回 **429** 并带 `Retry-After` 头 |
 
-429 这一条与 autoindex 客户端的语义是同一套（见 [02 autoindex 零配置流水线](/concepts/02-autoindex-pipeline.md)）：429 是节点内存断路器短时卸荷，客户端应降低并发、退避后**只重发被拒条目**并继续，而不是当作失败中止。
+429 这一条与 autoindex 客户端的语义是同一套（见 [02 autoindex 零配置流水线](02-autoindex-pipeline.md)）：429 是节点内存断路器短时卸荷，客户端应降低并发、退避后**只重发被拒条目**并继续，而不是当作失败中止。
 
 ## 四条路径的选型
 
@@ -146,12 +146,12 @@ curl -sX POST http://localhost:8080/v1/indices/traces/otlp \
 | 原始 Web/代理访问日志 | `logs` | 自动识别时间戳与格式，零配置 |
 | 网络设备 syslog | `syslog` | RFC-5424 信封解析 |
 | OpenTelemetry 导出 | `otlp` | 无 collector，trace 保留图结构 |
-| 混合格式文件夹 | `xerj autoindex` | 见 [02](/concepts/02-autoindex-pipeline.md) |
+| 混合格式文件夹 | `xerj autoindex` | 见 [02](02-autoindex-pipeline.md) |
 
 ## 相关概念
 
-- [02 autoindex 零配置流水线](/concepts/02-autoindex-pipeline.md)：文件夹摄取与 429 背压语义
-- [10 分析器与摄取管线](/concepts/10-analyzers-and-ingest.md)：本文
-- [12 配置与环境变量](/concepts/12-config-and-environment.md)：未接线键的完整清单
-- [13 生产运维与排障](/concepts/13-operations-and-troubleshooting.md)：摄入吞吐下降的排障路径
-- 事实来源：[第二轮事实清单](/references/facts-docs.md)
+- [02 autoindex 零配置流水线](02-autoindex-pipeline.md)：文件夹摄取与 429 背压语义
+- [10 分析器与摄取管线](10-analyzers-and-ingest.md)：本文
+- [12 配置与环境变量](12-config-and-environment.md)：未接线键的完整清单
+- [13 生产运维与排障](13-operations-and-troubleshooting.md)：摄入吞吐下降的排障路径
+- 事实来源：[第二轮事实清单](../references/facts-docs.md)

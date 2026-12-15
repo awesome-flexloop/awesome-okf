@@ -776,4 +776,4 @@ load_module("./mylib.so")  # 会查找 __tvm_ffi_mylibInit 符号
 **本章导航：**
 - 上一章：[12-完整实战示例](12-examples.md)
 - 下一章：[14-常见问题解答](14-faq.md)
-- [返回目录](README.md)
+- [返回目录](../../../../../../README.md)

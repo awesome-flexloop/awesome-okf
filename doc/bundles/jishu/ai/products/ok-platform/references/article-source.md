@@ -22,7 +22,7 @@ stale_after: 2026-12-31
 
 # 文章事实清单（F-001~F-060）
 
-> 参考 [frontmatter.md](../../../.agents/rules/frontmatter.md)：本文为 `type: Reference` 信源登记。
+> 参考 [frontmatter.md](../../../../../../../.agents/rules/frontmatter.md)：本文为 `type: Reference` 信源登记。
 > `page_fact` = 页面可核验的结构/署名事实；`author_claim` = 作者的观点、因果断言、价值判断或解释。**执行者解读不入本文**（解读统一入 `knowledge-map.md` 机制层）。
 
 ## 信源登记

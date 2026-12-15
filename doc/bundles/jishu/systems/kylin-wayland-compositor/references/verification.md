@@ -104,4 +104,4 @@ E 撰写与 V 核验中发现 7 处事实清单偏差，均**以源码为最终�
 - R1 fresh-context 全面审查判 **fail**（3 actionable + 6 advisory）：绑定类型 19→20、shared_module 1→2 处、scene 角色 22→23 等，全部修复并在 facts 留勘误；修复中另自查出 MulanPSL 协议文件数量错误（实为 14 个：13 个私有 XML + security.xml）并更正。
 - R2 复审确认 9 项 fixed，但新发现 3 个 C0 控制字符（U+0008/U+001B，PowerShell here-string 反引号转义引入）损坏勘误文本，窄口径再判 **fail**；已用字节级脚本清除并还原吞字。
 - R3 窄口径终审判 **pass**（7/7）：控制字符 NONE、393 链接 0 断链、门禁 rc0、dummy 本束 0 error/0 warning；AC-7/AC-8 两个 rubric 均 4/5。
-- 完整三轮检查点、证据与 finding 台账见 spec 工作目录 `.trae/specs/okf-wiki-ecosystem/kylin-wlcom-okf-wiki/review.md`；变更过程亦摘要于束根 [log.md](/log.md)。
+- 完整三轮检查点、证据与 finding 台账见 spec 工作目录 `.trae/specs/okf-wiki-ecosystem/kylin-wlcom-okf-wiki/review.md`；变更过程亦摘要于束根 [log.md](../log.md)。

@@ -21,9 +21,9 @@ description: LangSmith 自托管部署的生产级 Terraform 模块——支持 
 
 | 提供商 | 路径 | 集群 | 状态 | 子模块数 |
 |---|---|---|---|---|
-| AWS | [`modules/aws/`](references/module-structure.md#aws-子模块详情) | EKS | GA | 14 |
-| Azure | [`modules/azure/`](references/module-structure.md#azure-子模块详情) | AKS | GA | 11 |
-| GCP | [`modules/gcp/`](references/module-structure.md#gcp-子模块详情) | GKE | GA | 12 |
+| AWS | [`modules/aws/`](references/module-structure.md#aws) | EKS | GA | 14 |
+| Azure | [`modules/azure/`](references/module-structure.md#azure) | AKS | GA | 11 |
+| GCP | [`modules/gcp/`](references/module-structure.md#gcp) | GKE | GA | 12 |
 | OpenShift | `modules/ocp/` | OCP/ROSA | Preview | stub |
 
 另有 BYOC（Bring Your Own Cloud）IAM 角色模块 `modules/byoc/aws/langsmith-byoc-role/`，为 LangChain 运维侧创建最小权限 IAM 角色和 break-glass 角色。

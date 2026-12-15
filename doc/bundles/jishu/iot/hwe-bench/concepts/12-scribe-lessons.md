@@ -38,7 +38,7 @@ prompt 本身（[L67-L130](https://github.com/FeSens/auto-arch-tournament/blob/4
 
 ## 触发时机：每槽 append_log 之后
 
-scribe 在**每个槽位 append_log 之后**被调用，运行在 orchestrator 的 `_LOG_LOCK` 之内（scribe.py 文件头 docstring 亲述，[L4-L7](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/tools/agents/scribe.py#L4-L7)；编排侧 append_log+scribe 步骤见源码地图 orchestrator 条目）。即教训的写入与账本行的写入在同一事务附近完成，先有结局行、再有教训句，下一轮 hypothesis 才能读到历史。一轮编排中四角色的相对位置见 [02-round-orchestration](/concepts/02-round-orchestration.md)。
+scribe 在**每个槽位 append_log 之后**被调用，运行在 orchestrator 的 `_LOG_LOCK` 之内（scribe.py 文件头 docstring 亲述，[L4-L7](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/tools/agents/scribe.py#L4-L7)；编排侧 append_log+scribe 步骤见源码地图 orchestrator 条目）。即教训的写入与账本行的写入在同一事务附近完成，先有结局行、再有教训句，下一轮 hypothesis 才能读到历史。一轮编排中四角色的相对位置见 [02-round-orchestration](02-round-orchestration.md)。
 
 它拿到的输入严格限定为该槽日志条目加 diff（函数 docstring 列明，[L143-L149](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/tools/agents/scribe.py#L143-L149)）：id/title/category/outcome/delta_pct/error、嵌套 hypothesis 对象、implement 角色的 implementation_notes，以及 `_capture_slot_diff` 抓到的 RTL diff；hypothesis-gen 失败、没有 worktree 时 diff 为空字符串。它不读 formal 报告、不读 FPGA 日志，因此教训的视野本就被设计成「结局 + 代码改动」，而不是全量评测证据。
 
@@ -53,7 +53,7 @@ scribe 在**每个槽位 append_log 之后**被调用，运行在 orchestrator �
 
 ## 为什么克隆时要主动剥离：防训练泄漏
 
-第二条规则中的「剥离」由 bench runner 机械执行（F-116）：克隆时剥离成果/研究目录、删 tag、造无父根提交并 gc（runner.py L267-L398），fixture 为 orphan 提交+tag 成对重建，遥测则从 git 全引用+reflog 事后重建 log.jsonl。这样每个被测模型拿到的起跑线都不含前人（含更聪明模型）留下的 LESSONS 与成果文件，「读历史」不构成跨模型信息泄漏。完整可靠性设计见 [16-harness-reliability](/concepts/16-harness-reliability.md)。
+第二条规则中的「剥离」由 bench runner 机械执行（F-116）：克隆时剥离成果/研究目录、删 tag、造无父根提交并 gc（runner.py L267-L398），fixture 为 orphan 提交+tag 成对重建，遥测则从 git 全引用+reflog 事后重建 log.jsonl。这样每个被测模型拿到的起跑线都不含前人（含更聪明模型）留下的 LESSONS 与成果文件，「读历史」不构成跨模型信息泄漏。完整可靠性设计见 [16-harness-reliability](16-harness-reliability.md)。
 
 ## V2 lessons 消融：1.02x 与它的解读边界
 
@@ -65,7 +65,7 @@ scribe 在**每个槽位 append_log 之后**被调用，运行在 orchestrator �
 - 6 runs 只能分辨约 20% 差距、分辨不了层内 6-10%（F-119），CI 0.91-1.14 与小效应相容，它排除的是「>14% 的大增益」而非任何效应；
 - 它不能泛化为「经验积累无用」，更不能否定两条运维规则的价值——它们防的是 harness 事故与训练泄漏，本来就不直接产生分数。
 
-V2 排名口径的整体变化见 [15-v2-holdout](/concepts/15-v2-holdout.md)。
+V2 排名口径的整体变化见 [15-v2-holdout](15-v2-holdout.md)。
 
 ## 边界
 
@@ -74,6 +74,6 @@ V2 排名口径的整体变化见 [15-v2-holdout](/concepts/15-v2-holdout.md)。
 
 ## 相关概念
 
-- [一轮编排：N 槽锦标赛、四个角色与门的短路顺序](/concepts/02-round-orchestration.md)
-- [V2 演进：6×6 几何均值、holdout 主榜与三门正确性缺口](/concepts/15-v2-holdout.md)
-- [自治 harness 可靠性工程：故障方向、误删事故与遥测重建](/concepts/16-harness-reliability.md)
+- [一轮编排：N 槽锦标赛、四个角色与门的短路顺序](02-round-orchestration.md)
+- [V2 演进：6×6 几何均值、holdout 主榜与三门正确性缺口](15-v2-holdout.md)
+- [自治 harness 可靠性工程：故障方向、误删事故与遥测重建](16-harness-reliability.md)

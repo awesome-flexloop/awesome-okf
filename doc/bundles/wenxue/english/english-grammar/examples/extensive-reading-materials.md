@@ -60,4 +60,4 @@ CDLP 代表 California Distance Learning Project，由加州政府教育部出�
 
 ### 前置知识
 
-- [03 引：广读学英语](/concepts/03-extensive-reading-method.md) — 本材料清单是广读方法论的具体资源落地
+- [03 引：广读学英语](../concepts/03-extensive-reading-method.md) — 本材料清单是广读方法论的具体资源落地

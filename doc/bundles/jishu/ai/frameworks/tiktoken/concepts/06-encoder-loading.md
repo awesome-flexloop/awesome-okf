@@ -105,6 +105,6 @@ sources:
 
 ## 相关概念
 
-- [/concepts/07-openai-vocabularies.md](/concepts/07-openai-vocabularies.md)：具体公开编码（`gpt2`/`r50k_base`/`cl100k_base`/`o200k_base` 等）如何调用本文件解析词表。
-- [/concepts/05-registry-model.md](/concepts/05-registry-model.md)：`get_encoding` 触发构造函数、进而触发本文件加载的上游流程。
-- [/concepts/02-encoding-api.md](/concepts/02-encoding-api.md)：加载产物 `mergeable_ranks`/`special_tokens` 如何进入 `Encoding` 对象。
+- [/concepts/07-openai-vocabularies.md](07-openai-vocabularies.md)：具体公开编码（`gpt2`/`r50k_base`/`cl100k_base`/`o200k_base` 等）如何调用本文件解析词表。
+- [/concepts/05-registry-model.md](05-registry-model.md)：`get_encoding` 触发构造函数、进而触发本文件加载的上游流程。
+- [/concepts/02-encoding-api.md](02-encoding-api.md)：加载产物 `mergeable_ranks`/`special_tokens` 如何进入 `Encoding` 对象。

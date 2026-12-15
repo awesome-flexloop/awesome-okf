@@ -105,8 +105,8 @@ NETCONF 侧建议路径：**get_operations**（读操作全家桶）→ **edit_c
 
 ## 相关概念
 
-- [/examples/basic-connect.md](/examples/basic-connect.md) — 基础连接示例
-- [/examples/proxy-jump.md](/examples/proxy-jump.md) — proxy jump 示例详解
-- [/examples/output-parsing.md](/examples/output-parsing.md) — 输出解析示例详解
-- [/examples/session-recorder.md](/examples/session-recorder.md) — 会话录制示例详解
-- [/concepts/09-testing-system.md](/concepts/09-testing-system.md) — 测试体系与示例的联动
+- [/examples/basic-connect.md](../examples/basic-connect.md) — 基础连接示例
+- [/examples/proxy-jump.md](../examples/proxy-jump.md) — proxy jump 示例详解
+- [/examples/output-parsing.md](../examples/output-parsing.md) — 输出解析示例详解
+- [/examples/session-recorder.md](../examples/session-recorder.md) — 会话录制示例详解
+- [/concepts/09-testing-system.md](09-testing-system.md) — 测试体系与示例的联动

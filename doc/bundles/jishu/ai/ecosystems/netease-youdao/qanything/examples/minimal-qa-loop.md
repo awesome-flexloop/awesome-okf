@@ -22,7 +22,7 @@ sources:
 
 ## 前置条件
 
-按 [/concepts/01-quick-start.md](/concepts/01-quick-start.md) 完成部署，确认 `entrypoint.sh` 拉起的 6 个进程全部就绪（日志中出现 `"Starting worker"`，180 秒超时即失败，F-qa-045）。接口路径与 `docs/API.md` 一一对应（F-qa-043）。
+按 [/concepts/01-quick-start.md](../concepts/01-quick-start.md) 完成部署，确认 `entrypoint.sh` 拉起的 6 个进程全部就绪（日志中出现 `"Starting worker"`，180 秒超时即失败，F-qa-045）。接口路径与 `docs/API.md` 一一对应（F-qa-043）。
 
 ## 第一步：新建知识库
 
@@ -107,7 +107,7 @@ send_request("这份文档的主要结论是什么？")
 
 ## 相关概念
 
-- [01 部署与最小问答闭环](/concepts/01-quick-start.md)
-- [06 API 层、Bot 配置与知识库运维](/concepts/06-api-ops.md)
-- [05 依赖服务化：五个本地推理/解析进程](/concepts/05-dependent-servers.md)
-- 示例：[知识库上传与检索流程](/examples/kb-upload-and-retrieval.md)、[API 流式问答调用](/examples/api-streaming-chat.md)
+- [01 部署与最小问答闭环](../concepts/01-quick-start.md)
+- [06 API 层、Bot 配置与知识库运维](../concepts/06-api-ops.md)
+- [05 依赖服务化：五个本地推理/解析进程](../concepts/05-dependent-servers.md)
+- 示例：[知识库上传与检索流程](kb-upload-and-retrieval.md)、[API 流式问答调用](api-streaming-chat.md)

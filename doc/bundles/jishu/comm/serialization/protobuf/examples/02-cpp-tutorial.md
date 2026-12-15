@@ -15,7 +15,7 @@ sources:
 
 examples/ 目录为 C++ 提供一对教程程序（F-REPO-060）：`add_person.cc` 负责从通讯录文件读入 `tutorial::AddressBook`、提示用户输入一个新联系人并写回；`list_people.cc` 负责读入并打印全部联系人。二者合起来完整演示了 C++ 生成代码的消息 API、二进制文件 IO 与库生命周期管理（F-TST-054、F-TST-055）。
 
-两个源文件都包含 `"addressbook.pb.h"`（由 protoc `--cpp_out` 从 [addressbook.proto](/examples/01-addressbook-proto.md) 生成）与 `<google/protobuf/util/time_util.h>`，并 `using google::protobuf::util::TimeUtil;`。
+两个源文件都包含 `"addressbook.pb.h"`（由 protoc `--cpp_out` 从 [addressbook.proto](01-addressbook-proto.md) 生成）与 `<google/protobuf/util/time_util.h>`，并 `using google::protobuf::util::TimeUtil;`。
 
 ## add_person.cc：写入路径
 
@@ -125,10 +125,10 @@ C++ 示例有两条官方构建入口（F-TST-062、F-TST-064）：
 - **Makefile + pkg-config**：`make cpp` 依赖 `protoc_middleman`（执行 `protoc --cpp_out=. --java_out=. --python_out=. addressbook.proto`）后，以 `c++ add_person.cc addressbook.pb.cc -o add_person_cpp \`pkg-config --cflags --libs protobuf\`` 编译，产物为 `add_person_cpp` 与 `list_people_cpp`（F-TST-062）。README 记录的运行方式为 `./add_person_cpp addressbook.data`。
 - **CMake**：examples/CMakeLists.txt 以 `find_package(protobuf CONFIG REQUIRED)` 定位安装，`foreach(example add_person list_people)` 循环生成 `add_person_cpp` / `list_people_cpp` 可执行目标，非 legacy 模式下链接 `protobuf::libprotobuf` 并调用 `protobuf_generate(TARGET ${executable_name})` 完成代码生成（F-TST-061）。
 
-Bazel 路径（`bazel build :all`）见 [05-examples-build-systems.md](/examples/05-examples-build-systems.md)。
+Bazel 路径（`bazel build :all`）见 [05-examples-build-systems.md](05-examples-build-systems.md)。
 
 ## 相关概念
 
-- [Wire Format 二进制编码](/concepts/02-wire-format.md)——`ParseFromIstream`/`SerializeToOstream` 背后的 varint 与 tag 编码机制。
-- [消息模型基础：Message 与 MessageLite](/concepts/01-message-model.md)——`tutorial::Person` 继承的 Message 类层次与序列化接口。
-- [公共契约层：Well-Known Types、Conformance 与 Benchmarks](/concepts/16-wkt-conformance-benchmarks.md)——`TimeUtil` 所服务的 Timestamp 等 WKT 家族。
+- [Wire Format 二进制编码](../concepts/02-wire-format.md)——`ParseFromIstream`/`SerializeToOstream` 背后的 varint 与 tag 编码机制。
+- [消息模型基础：Message 与 MessageLite](../concepts/01-message-model.md)——`tutorial::Person` 继承的 Message 类层次与序列化接口。
+- [公共契约层：Well-Known Types、Conformance 与 Benchmarks](../concepts/16-wkt-conformance-benchmarks.md)——`TimeUtil` 所服务的 Timestamp 等 WKT 家族。

@@ -292,4 +292,4 @@ plugins:
 
 ## 导航
 
-[« 上一章：学术论文与书籍](15-case-study-academic.md) | [返回目录](README.md) | [下一章：附录：速查表 »](appendix/cheat-sheet.md)
+[« 上一章：学术论文与书籍](15-case-study-academic.md) | [返回目录](../../../../../../../README.md) | [下一章：附录：速查表 »](appendix/cheat-sheet.md)

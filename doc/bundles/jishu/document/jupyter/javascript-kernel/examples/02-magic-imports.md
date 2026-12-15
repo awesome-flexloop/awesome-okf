@@ -257,6 +257,6 @@ import { myFunc } from './my-module.js';
 
 ## 相关文档
 
-- [03-执行模型](../concepts/03-execution-model.md#magic-imports-_rewriteimportstatements) — Magic Imports 转换原理
-- [09-常见问题](../concepts/09-faq-limitations.md#magic-imports-相关) — Magic Imports 常见问题
+- [03-执行模型](../concepts/03-execution-model.md#magic-imports-rewriteimportstatements) — Magic Imports 转换原理
+- [09-常见问题](../concepts/09-faq-limitations.md#magic-imports) — Magic Imports 常见问题
 - [05-IFrame DOM 操作](05-iframe-dom.md) — IFrame 模式下的 DOM 库使用

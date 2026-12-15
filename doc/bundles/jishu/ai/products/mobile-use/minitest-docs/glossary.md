@@ -46,7 +46,7 @@ generated: { by: process:learning-to-okf-migration, at: 2026-09-02 }
 
 | 术语 | 中文翻译 | 定义 | 适用模块 |
 |---|---|---|---|
-| **Capability** | 能力范围 | 产品能做什么和不能做什么的边界说明。参考[能力范围文档](minitest-docs/05-reference/01-capabilities.md)。 | minitest |
+| **Capability** | 能力范围 | 产品能做什么和不能做什么的边界说明。参考[能力范围文档](05-reference/01-capabilities.md)。 | minitest |
 | **CI/CD (Continuous Integration/Continuous Deployment)** | 持续集成/持续部署 | 自动化软件构建、测试和部署的实践。minitest可以集成到CI/CD流程中，在PR上显示检查标记。 | 两者 |
 | **CLI (Command Line Interface)** | 命令行界面 | `minitest`命令行工具，可用于与minitest交互、触发运行、配置Mini's Memory等。 | minitest |
 | **Contextor** | 上下文收集器 | mobile-use多Agent架构中的组件，负责收集设备上下文、执行应用锁约束。需要快速文本模型。 | mobile-use SDK |
@@ -124,7 +124,7 @@ generated: { by: process:learning-to-okf-migration, at: 2026-09-02 }
 | **max_steps** | 最大步数 | mobile-use中任务执行的最大步骤数限制，默认400。复杂任务可适当增加，但过大可能导致循环。 | mobile-use SDK |
 | **MCP (Model Context Protocol)** | 模型上下文协议 | 一种协议，允许AI模型与外部工具和数据源交互。minitest提供MCP服务器，支持Cursor、Claude Code等MCP客户端。 | minitest |
 | **MCP server** | MCP服务器 | Cursor、Claude Code和其他MCP客户端连接到的Model Context Protocol界面。 | minitest |
-| **MCP tools** | MCP工具 | MCP服务器暴露的各个调用接口，允许AI编辑器与minitest交互。参考[MCP工具文档](minitest-docs/05-reference/04-mcp-tools.md)。 | minitest |
+| **MCP tools** | MCP工具 | MCP服务器暴露的各个调用接口，允许AI编辑器与minitest交互。参考[MCP工具文档](05-reference/04-mcp-tools.md)。 | minitest |
 | **Memory (Mini's memory)** | Mini的记忆 | Mini在每次运行前读取的关于应用的额外上下文。通过MCP服务器或CLI设置。 | minitest |
 | **Mini** | Mini（迷你） | 驱动设备、编写用户故事和分类问题的AI代理。产品名是**minitest**（小写m，大写T），AI代理名叫**Mini**。 | minitest |
 | **minitest** | minitest | 产品名称。注意拼写：小写m，大写T。CLI二进制文件是`minitest`（全小写）。是完全自主的AI QA工程师产品。 | minitest |

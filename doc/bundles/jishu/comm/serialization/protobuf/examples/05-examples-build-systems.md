@@ -16,7 +16,7 @@ sources:
     title: "protobuf 仓库结构与构建系统信源"
 ---
 
-examples/ 目录（F-REPO-060）在约二十个源文件里并排放置了四套互相独立的构建入口：CMakeLists.txt、Makefile、Bazel（BUILD.bazel + MODULE.bazel + WORKSPACE + WORKSPACE.bzlmod + .bazelrc），以及 Dart（pubspec.yaml）与 Go（go/ 子目录）的各自包管理文件。这不是冗余，而是同一份 [addressbook.proto](/examples/01-addressbook-proto.md) 在"安装态 protoc + 手写构建"与"仓库态 Bazel 规则"两种世界里的完整对照（F-TST-061 ~ F-TST-065）。
+examples/ 目录（F-REPO-060）在约二十个源文件里并排放置了四套互相独立的构建入口：CMakeLists.txt、Makefile、Bazel（BUILD.bazel + MODULE.bazel + WORKSPACE + WORKSPACE.bzlmod + .bazelrc），以及 Dart（pubspec.yaml）与 Go（go/ 子目录）的各自包管理文件。这不是冗余，而是同一份 [addressbook.proto](01-addressbook-proto.md) 在"安装态 protoc + 手写构建"与"仓库态 Bazel 规则"两种世界里的完整对照（F-TST-061 ~ F-TST-065）。
 
 README.md 对目录的定位原句为："This directory contains example code that uses Protocol Buffers to manage an address book. Two programs are provided for each supported language."（F-TST-063）。
 
@@ -137,10 +137,10 @@ Go 侧代码位于 go/ 子目录（`go/cmd/add_person/add_person.go`、`go/cmd/l
 
 > The examples use the exact same format in all three languages, so you can, for example, use add_person_java to create an address book and then use list_people_python to read it.
 
-即"用 add_person_java 创建通讯录，再用 list_people_python 读取"。这依赖两点：[addressbook.proto](/examples/01-addressbook-proto.md) 中按语言定制的文件级 option 让各语言生成代码落到各自的命名空间，而编码本身由统一的 [wire format](/concepts/02-wire-format.md) 保证与语言无关——这也正是 [C++](/examples/02-cpp-tutorial.md)、[Python](/examples/03-python-tutorial.md)、[Java/Ruby/Dart](/examples/04-java-ruby-dart-tutorials.md) 三篇教程可以互相读写 `addressbook.data` 的原因。
+即"用 add_person_java 创建通讯录，再用 list_people_python 读取"。这依赖两点：[addressbook.proto](01-addressbook-proto.md) 中按语言定制的文件级 option 让各语言生成代码落到各自的命名空间，而编码本身由统一的 [wire format](../concepts/02-wire-format.md) 保证与语言无关——这也正是 [C++](02-cpp-tutorial.md)、[Python](03-python-tutorial.md)、[Java/Ruby/Dart](04-java-ruby-dart-tutorials.md) 三篇教程可以互相读写 `addressbook.data` 的原因。
 
 ## 相关概念
 
-- [仓库总览与双构建系统](/concepts/00-repo-overview-and-build-systems.md)——examples 的四套入口在主仓 Bazel/CMake 双一等公民构建体系中的位置。
-- [protoc 命令行与编译管线](/concepts/07-protoc-command-line.md)——`--cpp_out`/`--go_opt` 等 flag 的解析与输出指令机制。
-- [代码生成器体系与各语言实现](/concepts/09-code-generators.md)——`--*_out` 背后的内置生成器家族。
+- [仓库总览与双构建系统](../concepts/00-repo-overview-and-build-systems.md)——examples 的四套入口在主仓 Bazel/CMake 双一等公民构建体系中的位置。
+- [protoc 命令行与编译管线](../concepts/07-protoc-command-line.md)——`--cpp_out`/`--go_opt` 等 flag 的解析与输出指令机制。
+- [代码生成器体系与各语言实现](../concepts/09-code-generators.md)——`--*_out` 背后的内置生成器家族。

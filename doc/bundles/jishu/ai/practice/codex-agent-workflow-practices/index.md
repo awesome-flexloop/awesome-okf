@@ -52,9 +52,9 @@ log
 
 ## 主题关联
 
-- 与 [`planning-with-files`](../../planning-with-files/index.md) 互补：后者讲 3-File Pattern 文件系统外存，本篇讲 Spec+Plan 文档组合与垂直切片
-- 与 [`context-optimization`](../../context-optimization/index.md) 互补：后者讲 Token 优化技术，本篇讲上下文管理的工作流策略
-- 与 [`token-economy-explosion`](../../token-economy-explosion/index.md) 关联：本篇为个人视角 token 消耗实践，上篇为宏观 Token 经济规模分析
+- 与 [`planning-with-files`](../planning-with-files/index.md) 互补：后者讲 3-File Pattern 文件系统外存，本篇讲 Spec+Plan 文档组合与垂直切片
+- 与 [`context-optimization`](../context-optimization/index.md) 互补：后者讲 Token 优化技术，本篇讲上下文管理的工作流策略
+- 与 [`token-economy-explosion`](../token-economy-explosion/index.md) 关联：本篇为个人视角 token 消耗实践，上篇为宏观 Token 经济规模分析
 
 ## 已知边界
 

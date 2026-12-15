@@ -57,9 +57,9 @@ SpecWeave 可供暴露的能力资产包括：
 
 在深入阅读前，建议先了解以下基础（交叉引用项目内 wiki）：
 
-- [Hermes OKF Wiki 教程](../../../01-agent-protocols-interfaces/okf-wiki/README.md) — hermes-okf 基础概念、五层架构、CLI、Agent 集成
-- [OKF 开放知识格式指南](../../../01-agent-protocols-interfaces/okf-wiki/README.md) — OKF 规范、Bundle/Concept/Frontmatter
-- [SpecWeave 能力注册中心](../../../../../../.agents/capability-registry.md) — SpecWeave 全量能力索引
+- [Hermes OKF Wiki 教程](../../../../../../../../README.md) — hermes-okf 基础概念、五层架构、CLI、Agent 集成
+- [OKF 开放知识格式指南](../../../../../../../../README.md) — OKF 规范、Bundle/Concept/Frontmatter
+- [SpecWeave 能力注册中心](../../../../../../../../../../.agents/capability-registry.md) — SpecWeave 全量能力索引
 - [SpecWeave skills 索引](../../../../../../.agents/skills/README.md) — SpecWeave Skill 分类与触发词
 
 ## 0.4 章节导航与阅读路径
@@ -75,7 +75,7 @@ SpecWeave 可供暴露的能力资产包括：
 | [07 常见问题及解决方案](07-troubleshooting.md) | 未发现/未启用/schema/单实例/Windows | 快速接入 |
 | [08 AGENTS.md 与 .agents/ 的自动加载机制](08-agents-md-autoload.md) | 原生加载 AGENTS.md、不加载 .agents/、三法落地 | 深度集成 |
 
-三条阅读路径见 [README](README.md) 的“阅读建议”。
+三条阅读路径见 [README](../../../../../../../../README.md) 的“阅读建议”。
 
 ## 0.5 关键概念速查
 

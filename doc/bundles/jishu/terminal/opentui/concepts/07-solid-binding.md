@@ -43,15 +43,15 @@ Solid hooks 源码使用 Solid 的 `createSignal`、`createEffect` 等原语，O
 
 官方文档的 `render()` 会等待初始 mount，但这不代表应用外部资源和终端 renderer 已自动关闭。文档区分传入现有 renderer 与由 render config 创建 renderer 等情形，也要求应用在 shutdown 时调用 `renderer.destroy()`。精确的 render options 和返回约定须按所用版本的 [Solid lifecycle guide](https://opentui.com/docs/bindings/solid/) 核实。
 
-要把 Solid cleanup 放入完整应用退出流程，需同时考虑组件 cleanup 与 renderer 所有权；示例见 [Solid entrypoint](/examples/04-solid-entrypoint.md)。示例明确初始化和销毁，不用一个未经核实的返回值来推导 dispose API。
+要把 Solid cleanup 放入完整应用退出流程，需同时考虑组件 cleanup 与 renderer 所有权；示例见 [Solid entrypoint](../examples/04-solid-entrypoint.md)。示例明确初始化和销毁，不用一个未经核实的返回值来推导 dispose API。
 
 ## 与 React 的区别
 
-React 通过 `createRoot(renderer).render(node)` 显式挂接已有 renderer；Solid 以 `render(node)` 为主要入口，并有自己的 JSX transform、响应式模型和测试 API。两者共享 OpenTUI Core/native rendering 与 terminal interaction，不代表其初始化、root teardown 或 package subpath 相同。[React binding](/concepts/06-react-binding.md)
+React 通过 `createRoot(renderer).render(node)` 显式挂接已有 renderer；Solid 以 `render(node)` 为主要入口，并有自己的 JSX transform、响应式模型和测试 API。两者共享 OpenTUI Core/native rendering 与 terminal interaction，不代表其初始化、root teardown 或 package subpath 相同。[React binding](06-react-binding.md)
 
 ## 相关概念
 
-- [Core renderer 与 renderables](/concepts/02-core-renderer-and-renderables.md)
-- [React binding](/concepts/06-react-binding.md)
-- [生命周期与资源所有权](/concepts/05-lifecycle-and-resource-ownership.md)
-- [Solid entrypoint 示例](/examples/04-solid-entrypoint.md)
+- [Core renderer 与 renderables](02-core-renderer-and-renderables.md)
+- [React binding](06-react-binding.md)
+- [生命周期与资源所有权](05-lifecycle-and-resource-ownership.md)
+- [Solid entrypoint 示例](../examples/04-solid-entrypoint.md)

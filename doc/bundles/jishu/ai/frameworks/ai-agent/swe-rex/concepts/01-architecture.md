@@ -145,8 +145,8 @@ server 捕获所有非 HTTP 异常，序列化为 `_ExceptionTransfer`（message
 
 ## 相关概念
 
-- [会话模型](/concepts/02-session-model.md)
-- [HTTP 协议](/concepts/03-http-protocol.md)
-- [部署矩阵](/concepts/04-deployments.md)
-- [运行时与执行语义](/concepts/05-runtimes-and-execution.md)
-- [源码地图](/concepts/08-source-map.md)
+- [会话模型](02-session-model.md)
+- [HTTP 协议](03-http-protocol.md)
+- [部署矩阵](04-deployments.md)
+- [运行时与执行语义](05-runtimes-and-execution.md)
+- [源码地图](08-source-map.md)

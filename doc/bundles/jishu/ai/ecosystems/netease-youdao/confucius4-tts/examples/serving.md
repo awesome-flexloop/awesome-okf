@@ -103,7 +103,7 @@ with open("stream.pcm", "wb") as out:
 python webui.py
 ```
 
-webui.py 基于 Gradio Blocks（theme Soft），走 **HF 后端**：`build_demo` 内新建 event loop 驱动 async `model.generate`（F-c4t-044）。适合调参与人工试听；注意它与 server.py 是两个后端实现，输出可能有系统性差异（F-c4t-035~039，详见 [05 vLLM 加速路径与服务化](/concepts/05-vllm-serving.md)）。
+webui.py 基于 Gradio Blocks（theme Soft），走 **HF 后端**：`build_demo` 内新建 event loop 驱动 async `model.generate`（F-c4t-044）。适合调参与人工试听；注意它与 server.py 是两个后端实现，输出可能有系统性差异（F-c4t-035~039，详见 [05 vLLM 加速路径与服务化](../concepts/05-vllm-serving.md)）。
 
 ## 选型速查
 
@@ -115,5 +115,5 @@ webui.py 基于 Gradio Blocks（theme Soft），走 **HF 后端**：`build_demo`
 
 ## 相关概念
 
-- [05 vLLM 加速路径与服务化](/concepts/05-vllm-serving.md)
-- [02 长度调节与时长启发式](/concepts/02-length-regulation.md)
+- [05 vLLM 加速路径与服务化](../concepts/05-vllm-serving.md)
+- [02 长度调节与时长启发式](../concepts/02-length-regulation.md)

@@ -57,7 +57,7 @@ claude-opus-5_5_xhigh rep1: 282.8 → 983.2   Δ = +248%
            + 1 formal_failed（r13s2，真实反例）
 ```
 
-日记记载该 rep 从 282.82 起步、终值/最佳 983.24（+247.7%），round 14 达峰，9 个接受提交全部 confined to `cores/bench/rtl/` 与 cocotb 测试（F-112，[diary 2026-09-26 L42-L48](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/research/diary/2026-09-26.md#L42-L48)）。逐轮拆解见 [/examples/01-opus-983-rep.md](/examples/01-opus-983-rep.md)。
+日记记载该 rep 从 282.82 起步、终值/最佳 983.24（+247.7%），round 14 达峰，9 个接受提交全部 confined to `cores/bench/rtl/` 与 cocotb 测试（F-112，[diary 2026-09-26 L42-L48](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/research/diary/2026-09-26.md#L42-L48)）。逐轮拆解见 [/examples/01-opus-983-rep.md](../examples/01-opus-983-rep.md)。
 
 ## 失败模式谱
 
@@ -70,14 +70,14 @@ Failure modes 节按 orchestrator 的 broken-class 标签分组计数（F-114，
 
 配对表把每个模型与 static 按共享 rep 编号配对做双侧 Wilcoxon，但 **n_pairs 只有 1-2，p 值列全部为「—」**（[LEADERBOARD.md L35-L53](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/bench/LEADERBOARD.md#L35-L53)，F-111）。方法学的纪律是 n<5 不报 p（F-083）：表只呈现效应量（如 Opus vs static mean Δ +700.42、random 0/2 wins 且 Δ=+0.00），把「功效不足」本身如实暴露，而非用稀疏样本硬算一个 p。
 
-数据底盘 `bench/results.jsonl` 共 **41 行 = 37 done + 4 failed**、27 字段；但 provenance（fixture_ref / fixture_commit 等）**只有最后两行 L40/L41 携带**——早期 rep 跑在 provenance 机制上线之前（F-115）。这一时序缺口也应计入对 V1 数据的解读；runner 侧的 provenance 记录与克隆剥离机制见 F-116，其故障处置详见 [16-harness-reliability](/concepts/16-harness-reliability.md)。
+数据底盘 `bench/results.jsonl` 共 **41 行 = 37 done + 4 failed**、27 字段；但 provenance（fixture_ref / fixture_commit 等）**只有最后两行 L40/L41 携带**——早期 rep 跑在 provenance 机制上线之前（F-115）。这一时序缺口也应计入对 V1 数据的解读；runner 侧的 provenance 记录与克隆剥离机制见 F-116，其故障处置详见 [16-harness-reliability](16-harness-reliability.md)。
 
 ## K-6：random 135 的播种污染
 
 V1 的 random 对照「135 次 formal_failed」存在播种 bug：135 次尝试实为 **3 个 draws 各重复 45 次**，并非 135 次独立变异（F-124、K-6）。因此：
 
 - 「随机盲改全部首败 formal」这一定性观察成立（3 个变异各自复现 45 次同样失败）；
-- 但「135 次独立盲改零接受」的独立样本结论**不能沿用 V1 这个数**；V2 修复播种后改跑 135 次独立抽取（117 formal / 12 cosim / 6 全门但 no-op，0 接受，F-121），独立样本口径以 V2 为准，见 [15-v2-holdout](/concepts/15-v2-holdout.md)。
+- 但「135 次独立盲改零接受」的独立样本结论**不能沿用 V1 这个数**；V2 修复播种后改跑 135 次独立抽取（117 formal / 12 cosim / 6 全门但 no-op，0 接受，F-121），独立样本口径以 V2 为准，见 [15-v2-holdout](15-v2-holdout.md)。
 
 ## 边界与口径
 
@@ -87,7 +87,7 @@ V1 的 random 对照「135 次 formal_failed」存在播种 bug：135 次尝试�
 
 ## 相关概念
 
-- [V1 基准方法学：预注册 15×3、成本门限与参照核政策](/concepts/13-v1-bench-methodology.md)
-- [V2 演进：6×6 几何均值、holdout 主榜与三门正确性缺口](/concepts/15-v2-holdout.md)
-- [自治 harness 可靠性工程：故障方向、误删事故与遥测重建](/concepts/16-harness-reliability.md)
-- [示例：Opus 983 rep 拆解](/examples/01-opus-983-rep.md)
+- [V1 基准方法学：预注册 15×3、成本门限与参照核政策](13-v1-bench-methodology.md)
+- [V2 演进：6×6 几何均值、holdout 主榜与三门正确性缺口](15-v2-holdout.md)
+- [自治 harness 可靠性工程：故障方向、误删事故与遥测重建](16-harness-reliability.md)
+- [示例：Opus 983 rep 拆解](../examples/01-opus-983-rep.md)

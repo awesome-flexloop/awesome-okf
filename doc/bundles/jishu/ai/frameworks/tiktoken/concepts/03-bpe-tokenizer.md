@@ -25,9 +25,9 @@ BPE（Byte Pair Encoding，字节对编码）分词由两个阶段组成：**正
 
 ## BPE 算法原理
 
-BPE 是一种贪心子词算法，反复执行一个操作：找到当前序列中**秩（rank）最低的相邻 token 对**，将其合并为一个 token，直到不能再合并（[背景调研](/references/background-research.md)）。tiktoken 采用字节级 BPE（byte-level BPE），基础 token 是 256 个字节，因此对任意 Unicode 输入都不会出现未登录词。
+BPE 是一种贪心子词算法，反复执行一个操作：找到当前序列中**秩（rank）最低的相邻 token 对**，将其合并为一个 token，直到不能再合并（[背景调研](../references/background-research.md)）。tiktoken 采用字节级 BPE（byte-level BPE），基础 token 是 256 个字节，因此对任意 Unicode 输入都不会出现未登录词。
 
-任何一个 `Encoding` 的 token 空间由三元组刻画（[02 Encoding 对象核心 API](/concepts/02-encoding-api.md)）：
+任何一个 `Encoding` 的 token 空间由三元组刻画（[02 Encoding 对象核心 API](02-encoding-api.md)）：
 
 - `pat_str`：正则，定义预分词规则；
 - `mergeable_ranks: dict[bytes, int]`：可合并的 BPE 字节 token 到秩（rank）的映射；
@@ -46,7 +46,7 @@ BPE 是一种贪心子词算法，反复执行一个操作：找到当前序列�
 '(?:[sdmt]|ll|ve|re)| ?\p{L}++| ?\p{N}++| ?[^\s\p{L}\p{N}]++|\s++$|\s+(?!\S)|\s
 ```
 
-而 `cl100k_base` 使用独立定义的一行正则，`o200k_base`/`o200k_harmony` 则由 7 个子正则 `"|".join` 拼成，覆盖大写字母/数字/标点/换行/空白等分支（F-090/F-091，详见 [05 Registry 对应的词表演进](/concepts/05-registry-model.md)）。
+而 `cl100k_base` 使用独立定义的一行正则，`o200k_base`/`o200k_harmony` 则由 7 个子正则 `"|".join` 拼成，覆盖大写字母/数字/标点/换行/空白等分支（F-090/F-091，详见 [05 Registry 对应的词表演进](05-registry-model.md)）。
 
 ## 阶段二：字节级 BPE 合并
 
@@ -58,7 +58,7 @@ BPE 是一种贪心子词算法，反复执行一个操作：找到当前序列�
 
 合并的贪心准则体现在 `Merge` 结构的 `Ord` 实现：先按 rank 升序、平局再按 start 升序弹出（facts-rust F-005），直至遇到 `Rank::MAX` 哨兵（facts-rust F-008）。字节级看法：`_byte_pair_merge` 按 `piece[i..i+2]` 的字节切片查表（facts-rust F-009），而非 token 序号对。
 
-> 教学对照：`_educational.py` 的 `SimpleBytePairEncoding`（非公开 API，F-003）用纯 Python 复现了这一贪心合并（`bpe_encode`，F-078），并支持逐步可视化，是理解 BPE 算法本体的最佳入门（[00 整体架构](/concepts/00-overview.md)）。
+> 教学对照：`_educational.py` 的 `SimpleBytePairEncoding`（非公开 API，F-003）用纯 Python 复现了这一贪心合并（`bpe_encode`，F-078），并支持逐步可视化，是理解 BPE 算法本体的最佳入门（[00 整体架构](00-overview.md)）。
 
 ## 特殊 token 双轨处理
 
@@ -78,8 +78,8 @@ enc.encode("<|endoftext|>", disallowed_special=())   # 特殊 token 不进入结
 
 ## 相关概念
 
-- [02 Encoding 对象核心 API](/concepts/02-encoding-api.md)：`encode` 与特殊 token 参数的接口签名
-- [04 Rust 核心 CoreBPE 与性能](/concepts/04-rust-core.md)：`byte_pair_encode`/`_byte_pair_merge` 的底层实现
-- [05 注册表与模型映射](/concepts/05-registry-model.md)：各编码 `pat_str` 的定义来源
-- 外部背景：[BPE 技术背景](/references/background-research.md)
-- 事实来源：[Python 事实清单](/references/facts-python.md)、[Rust 事实清单](/references/facts-rust.md)
+- [02 Encoding 对象核心 API](02-encoding-api.md)：`encode` 与特殊 token 参数的接口签名
+- [04 Rust 核心 CoreBPE 与性能](04-rust-core.md)：`byte_pair_encode`/`_byte_pair_merge` 的底层实现
+- [05 注册表与模型映射](05-registry-model.md)：各编码 `pat_str` 的定义来源
+- 外部背景：[BPE 技术背景](../references/background-research.md)
+- 事实来源：[Python 事实清单](../references/facts-python.md)、[Rust 事实清单](../references/facts-rust.md)

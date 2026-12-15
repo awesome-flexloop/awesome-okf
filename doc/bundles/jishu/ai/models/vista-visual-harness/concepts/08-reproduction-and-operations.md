@@ -238,10 +238,10 @@ retry_boundary.pending
 
 ## 九、下一步
 
-- 可直接照做的步骤 → [examples 目录](/examples/index.md)
+- 可直接照做的步骤 → [examples 目录](../examples/index.md)
 - 论文每一节的源码落点 → [09 论文与源码映射](09-paper-source-mapping.md)
 
 ## 相关
 
 - [06 源码架构总览](06-source-architecture.md) · [07 工具与记忆实现](07-tooling-and-memory-implementation.md)
-- [源码快照登记](/references/source-code-map.md) · [事实登记](/references/article-source.md)
+- [源码快照登记](../references/source-code-map.md) · [事实登记](../references/article-source.md)

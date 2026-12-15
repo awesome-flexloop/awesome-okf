@@ -189,4 +189,4 @@ rustc_span、rustc_errors、rustc_error_codes、rustc_error_messages、rustc_que
 
 ## 与标准库域的分界
 
-编译器域（`compiler/` + 根 workspace）与标准库域（`library/` 独立 workspace）的分界、标准库信源坐标见 [标准库信源登记](/references/std-source-map.md)。仓库整体导航见 [简介与仓库导航](/concepts/00-intro-repo-navigation.md)。
+编译器域（`compiler/` + 根 workspace）与标准库域（`library/` 独立 workspace）的分界、标准库信源坐标见 [标准库信源登记](std-source-map.md)。仓库整体导航见 [简介与仓库导航](../concepts/00-intro-repo-navigation.md)。

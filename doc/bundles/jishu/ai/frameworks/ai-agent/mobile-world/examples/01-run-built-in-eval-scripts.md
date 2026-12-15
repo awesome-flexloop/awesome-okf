@@ -80,6 +80,6 @@ sudo mw eval --agent_type <X> --task ALL --max_round 50 --step_wait_time 3 \
 
 ## 相关概念
 
-- [/concepts/02-architecture-layers.md](/concepts/02-architecture-layers.md)——eval 子命令参数体系与报告格式
-- [/concepts/03-agent-registry.md](/concepts/03-agent-registry.md)——planner_executor/general_e2e/uiins 的注册与怪癖分支
-- [/concepts/06-eval-server-mcp.md](/concepts/06-eval-server-mcp.md)——5 容器不够时的大规模编排
+- [/concepts/02-architecture-layers.md](../concepts/02-architecture-layers.md)——eval 子命令参数体系与报告格式
+- [/concepts/03-agent-registry.md](../concepts/03-agent-registry.md)——planner_executor/general_e2e/uiins 的注册与怪癖分支
+- [/concepts/06-eval-server-mcp.md](../concepts/06-eval-server-mcp.md)——5 容器不够时的大规模编排

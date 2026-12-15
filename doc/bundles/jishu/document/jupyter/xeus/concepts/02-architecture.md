@@ -127,16 +127,16 @@ TypeScript端采用严格的三层抽象，每层职责明确：
 
 定义**与具体通信机制无关**的核心契约：
 
-- [WebWorkerKernelBase](../references/kernel-base-source.md#webworkerkernelbase-类)：主线程内核基类，实现通用的消息转发、Worker生命周期管理，声明抽象方法 `initWorker()` 和 `createRemote()`
-- [XeusRemoteKernelBase](../references/kernel-base-source.md#xeusremotekernelbase-类)：Worker端内核基类，实现通用的初始化流程（initialize()），声明8个抽象方法（initializeModule/FileSystem/Interpreter/Stdin/mount/install/uninstall/listInstalledPackages）
-- [IXeusWorkerKernel](../references/kernel-base-source.md#ixeusworkerkernel-接口)：Worker端接口，定义所有Worker必须实现的方法签名
+- [WebWorkerKernelBase](../references/kernel-base-source.md#webworkerkernelbase)：主线程内核基类，实现通用的消息转发、Worker生命周期管理，声明抽象方法 `initWorker()` 和 `createRemote()`
+- [XeusRemoteKernelBase](../references/kernel-base-source.md#xeusremotekernelbase)：Worker端内核基类，实现通用的初始化流程（initialize()），声明8个抽象方法（initializeModule/FileSystem/Interpreter/Stdin/mount/install/uninstall/listInstalledPackages）
+- [IXeusWorkerKernel](../references/kernel-base-source.md#ixeusworkerkernel)：Worker端接口，定义所有Worker必须实现的方法签名
 - XeusWorkerLoggerBase：基于BroadcastChannel的日志基类
 
 ### Layer 2: xeus（empack具体实现）
 
 基于xeus-core抽象层，实现empack+mambajs方案：
 
-- [WebWorkerKernel](../references/kernel-impl-source.md#webworkerkernel-类)：实现 `initWorker()`（根据crossOriginIsolated选择coincident/comlink Worker）和 `createRemote()`（创建coincident或comlink代理）
+- [WebWorkerKernel](../references/kernel-impl-source.md#webworkerkernel)：实现 `initWorker()`（根据crossOriginIsolated选择coincident/comlink Worker）和 `createRemote()`（创建coincident或comlink代理）
 - [EmpackedXeusRemoteKernel](../references/kernel-impl-source.md#empackedxuesremoterkernel-类)：实现所有8个抽象方法——WASM模块加载、empack环境bootstrap、Python解释器初始化、双模式挂载/stdlib（由子类实现mount/initializeStdin）、mambajs包管理
 - XeusCoincidentKernel / XeusComlinkKernel：继承EmpackedXeusRemoteKernel，仅实现差异部分（mount、initializeStdin、storeAsGlobal、callGlobalReceiver）
 

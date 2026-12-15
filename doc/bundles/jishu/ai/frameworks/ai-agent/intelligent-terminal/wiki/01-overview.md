@@ -25,7 +25,7 @@ Intelligent Terminal 是 [Windows Terminal](https://github.com/microsoft/termina
 - 默认集成 GitHub Copilot CLI，用户只需在 PC 上安装偏好的 Agent CLI 即可使用
 - Agent 具备 Shell 输出上下文感知能力，无需手动复制粘贴即可理解终端环境
 
-> 来源：[README.md §What is Intelligent Terminal?](../../../../../external/libs/intelligent-terminal/README.md#L39-L48)
+> 来源：[README.md §What is Intelligent Terminal?](../../../../../../../../README.md#L39-L48)
 
 ## 1.2 核心特性详解
 
@@ -37,7 +37,7 @@ Agent Pane 是一个上下文感知的可停靠窗格，集成用户选择的 Ag
 - Agent 需要执行多个或复杂任务时，会在新标签页中启动后台任务，保持当前活跃 Shell 专注
 - 内置 Slash Commands（斜杠命令）支持快速操作
 
-> 来源：[README.md §Agent Pane](../../../../../external/libs/intelligent-terminal/README.md#L135-L169)
+> 来源：[README.md §Agent Pane](../../../../../../../../README.md#L135-L169)
 
 ### Autofix（自动修复）
 
@@ -57,7 +57,7 @@ Autofix 功能可检测其他窗格中的命令失败，并通过 Agent 自动�
 
 > 注意：窗格无需可见——每个标签页预启动的 helper 使得 Autofix 可在隐藏窗格上工作。
 
-> 来源：[AGENTS.md §Autofix](../../../../../external/libs/intelligent-terminal/AGENTS.md#L111-L130)、[README.md §Error Detection](../../../../../external/libs/intelligent-terminal/README.md#L179-L185)
+> 来源：[AGENTS.md §Autofix](../../../../../../../../AGENTS.md#L111-L130)、[README.md §Error Detection](../../../../../../../../README.md#L179-L185)
 
 ### wtcli
 
@@ -66,7 +66,7 @@ WTCLI 是一个命令行客户端，通过 `CoCreateInstance(CLSCTX_LOCAL_SERVER
 - `wtcli capture-pane` - 捕获窗格内容
 - `wtcli listen --json` - 监听事件（JSON 格式）
 
-> 来源：[AGENTS.md §Core Components](../../../../../external/libs/intelligent-terminal/AGENTS.md#L7-L13)
+> 来源：[AGENTS.md §Core Components](../../../../../../../../AGENTS.md#L7-L13)
 
 ### Session Management（会话管理）
 
@@ -78,7 +78,7 @@ Agent Management 面板允许用户：
 
 点击状态栏中的 Agent 管理图标或按 `Ctrl+Shift+/` 即可打开。
 
-> 来源：[README.md §Agent Management](../../../../../external/libs/intelligent-terminal/README.md#L171-L177)
+> 来源：[README.md §Agent Management](../../../../../../../../README.md#L171-L177)
 
 ### wt-agent-hooks
 
@@ -91,7 +91,7 @@ wt-agent-hooks 是随 Intelligent Terminal 打包的插件，需要安装到用�
 - **仅 opt-in（选择加入）**：即使缓存未命中，未安装 wt-agent-hooks 的 CLI 会被跳过，自动升级永远不会安装到用户未接受的 CLI 中
 - 支持的 CLI：Copilot、Claude、Gemini，各自有对应的升级策略
 
-> 来源：[AGENTS.md §Hooks plugin auto-upgrade](../../../../../external/libs/intelligent-terminal/AGENTS.md#L132-L176)
+> 来源：[AGENTS.md §Hooks plugin auto-upgrade](../../../../../../../../AGENTS.md#L132-L176)
 
 ## 1.3 安装方式
 
@@ -101,7 +101,7 @@ wt-agent-hooks 是随 Intelligent Terminal 打包的插件，需要安装到用�
 
 从 [Microsoft Store](https://apps.microsoft.com/detail/9NMQC2SSJX24) 安装 Intelligent Terminal。此方式支持自动升级，始终保持最新版本。
 
-> 来源：[README.md §Microsoft Store](../../../../../external/libs/intelligent-terminal/README.md#L56-L60)
+> 来源：[README.md §Microsoft Store](../../../../../../../../README.md#L56-L60)
 
 ### WinGet 命令
 
@@ -111,7 +111,7 @@ wt-agent-hooks 是随 Intelligent Terminal 打包的插件，需要安装到用�
 winget install --id Microsoft.IntelligentTerminal -e
 ```
 
-> 来源：[README.md §WinGet](../../../../../external/libs/intelligent-terminal/README.md#L62-L70)
+> 来源：[README.md §WinGet](../../../../../../../../README.md#L62-L70)
 
 ### 手动下载
 
@@ -119,7 +119,7 @@ winget install --id Microsoft.IntelligentTerminal -e
 |---------|:----:|------|
 | App Installer | x64, arm64, x86 | [下载](https://github.com/microsoft/intelligent-terminal/releases/latest) |
 
-> 来源：[README.md §Downloads](../../../../../external/libs/intelligent-terminal/README.md#L72-L77)
+> 来源：[README.md §Downloads](../../../../../../../../README.md#L72-L77)
 
 ## 1.4 首次使用指南
 
@@ -134,7 +134,7 @@ winget install --id Microsoft.IntelligentTerminal -e
 > Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
 > ```
 
-> 来源：[README.md §Get Started](../../../../../external/libs/intelligent-terminal/README.md#L81-L92)
+> 来源：[README.md §Get Started](../../../../../../../../README.md#L81-L92)
 
 ## 1.5 键盘快捷键速查表
 
@@ -167,7 +167,7 @@ winget install --id Microsoft.IntelligentTerminal -e
 | `/agent [id]` | 选择此标签页的 Agent 源；在 WSL 窗格中，选择器包含 Windows 和该 WSL 发行版中安装的 Agent |
 | `/model [id]` | 选择此窗格的模型；不带参数的 `/model` 打开选择器，`/model <id>` 直接切换 |
 
-> 来源：[README.md §Keyboard Shortcuts](../../../../../external/libs/intelligent-terminal/README.md#L96-L108)、[README.md §Slash Commands](../../../../../external/libs/intelligent-terminal/README.md#L149-L163)
+> 来源：[README.md §Keyboard Shortcuts](../../../../../../../../README.md#L96-L108)、[README.md §Slash Commands](../../../../../../../../README.md#L149-L163)
 
 ## 1.6 配置项概览
 
@@ -199,7 +199,7 @@ winget install --id Microsoft.IntelligentTerminal -e
 - **Error suggestions**：允许 Intelligent Terminal 自动将检测到的错误发送给 Agent 获取修复建议
 - **Agent session tracking (hooks)**：允许 Intelligent Terminal 在会话管理 UI 中跟踪活跃 Agent 会话及其状态
 
-> 来源：[AGENTS.md §Settings](../../../../../external/libs/intelligent-terminal/AGENTS.md#L26-L45)、[README.md §Configuration](../../../../../external/libs/intelligent-terminal/README.md#L111-L122)
+> 来源：[AGENTS.md §Settings](../../../../../../../../AGENTS.md#L26-L45)、[README.md §Configuration](../../../../../../../../README.md#L111-L122)
 
 ## 1.7 数据隐私说明
 
@@ -230,11 +230,11 @@ Intelligent Terminal 是一个**本地传输层**。它通过 stdio/ACP 将用�
 
 Intelligent Terminal 仅收集使用数据并发送给 Microsoft 以帮助改进产品和服务。请阅读[隐私声明](https://go.microsoft.com/fwlink/?LinkID=824704)了解更多信息。有关如何禁用遥测的详细信息和说明，请参阅 PRIVACY.md。
 
-> 来源：[README.md §Data & Privacy](../../../../../external/libs/intelligent-terminal/README.md#L197-L229)
+> 来源：[README.md §Data & Privacy](../../../../../../../../README.md#L197-L229)
 
 ---
 
 ## 本章导航
 
-- [返回目录](README.md)
+- [返回目录](../../../../../../../../README.md)
 - [下一章：整体架构设计](02-architecture.md)

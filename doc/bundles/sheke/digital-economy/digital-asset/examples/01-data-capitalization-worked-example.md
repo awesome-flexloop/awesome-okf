@@ -15,7 +15,7 @@ sources:
 
 # 企业数据资源入表：教学算例
 
-> 本文是**教学算例**：文中金额一律为**教学假设**数字，仅用于演示财政部《企业数据资源相关会计处理暂行规定》（财会〔2023〕11 号，自 2024-01-01 起施行，F-022）的确认与列示逻辑。**本文不构成会计实务意见**，不替代会计师事务所与主管机关的专业判断。制度表述均可回溯本束 [事实清单](/facts.md) 的 F 编号。
+> 本文是**教学算例**：文中金额一律为**教学假设**数字，仅用于演示财政部《企业数据资源相关会计处理暂行规定》（财会〔2023〕11 号，自 2024-01-01 起施行，F-022）的确认与列示逻辑。**本文不构成会计实务意见**，不替代会计师事务所与主管机关的专业判断。制度表述均可回溯本束 [事实清单](../facts.md) 的 F 编号。
 
 ## 一、教学假设情境
 
@@ -83,6 +83,6 @@ sources:
 
 ## 相关文档
 
-- 配套概念：[01 数据资产与入表](/concepts/01-data-asset-capitalization.md)、[02 数据确权与三权分置](/concepts/02-data-rights.md)
-- 事实出处：[facts.md](/facts.md)
-- 信源索引：[references/01-sources-and-authorities.md](/references/01-sources-and-authorities.md)
+- 配套概念：[01 数据资产与入表](../concepts/01-data-asset-capitalization.md)、[02 数据确权与三权分置](../concepts/02-data-rights.md)
+- 事实出处：[facts.md](../facts.md)
+- 信源索引：[references/01-sources-and-authorities.md](../references/01-sources-and-authorities.md)

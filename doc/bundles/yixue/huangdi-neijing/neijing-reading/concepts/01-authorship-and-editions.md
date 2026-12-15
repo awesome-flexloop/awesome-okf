@@ -27,7 +27,7 @@ sources:
 
 《内经》文本最初即以简帛形态传抄，下以汉代书案上竹简、帛书与文具并陈的静物，想见其早期流传的物质形态。
 
-![汉代竹简、帛书、青铜灯台与砚台并陈于旧木案的静物](/_static/bundles/yixue/huangdi-neijing/images/editions-slips.jpg)
+![汉代竹简、帛书、青铜灯台与砚台并陈于旧木案的静物](../../../../../_static/bundles/yixue/huangdi-neijing/images/editions-slips.jpg)
 
 ## 二、作者与成书年代
 

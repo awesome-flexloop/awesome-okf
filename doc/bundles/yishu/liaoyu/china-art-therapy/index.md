@@ -32,7 +32,7 @@ okf_version: "0.2"
 
 下图以古琴、水墨与宣纸，意象化呈现本束传统中医情志话语与乐教文献的文雅底色。
 
-![暖灰纸感水墨插画：案头一张古琴置于长幅宣纸之上，旁有墨碟，纸上淡墨山水留白，暖米与柔灰色调，传统文人书斋氛围](/_static/bundles/yishu/liaoyu/china-art-therapy/images/china-guqin-inkwash.jpg)
+![暖灰纸感水墨插画：案头一张古琴置于长幅宣纸之上，旁有墨碟，纸上淡墨山水留白，暖米与柔灰色调，传统文人书斋氛围](../../../../_static/bundles/yishu/liaoyu/china-art-therapy/images/china-guqin-inkwash.jpg)
 
 ## 📚 快速导航
 

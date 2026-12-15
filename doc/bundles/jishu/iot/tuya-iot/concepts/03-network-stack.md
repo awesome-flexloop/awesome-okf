@@ -329,9 +329,9 @@ LwIP 通过 `CONFIG_ENABLE_LIBLWIP` 选项控制编译：
 
 ## 相关概念
 
-- [TAL 抽象层架构](/concepts/01-tal-architecture.md)
-- [系统服务](/concepts/02-system-services.md)
-- [安全与 KV 存储](/concepts/04-security-kv.md)
-- [P2P 通信](/concepts/07-p2p-communication.md)
-- [第三方库集成](/concepts/05-third-party-libs.md)
-- [OpenClaw 云 API](/concepts/12-openclaw-api.md)
+- [TAL 抽象层架构](01-tal-architecture.md)
+- [系统服务](02-system-services.md)
+- [安全与 KV 存储](04-security-kv.md)
+- [P2P 通信](07-p2p-communication.md)
+- [第三方库集成](05-third-party-libs.md)
+- [OpenClaw 云 API](12-openclaw-api.md)

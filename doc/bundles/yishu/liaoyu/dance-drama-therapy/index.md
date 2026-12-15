@@ -31,7 +31,7 @@ okf_version: "0.2"
 
 下图以舒展舞姿与戏剧面具，意象化呈现舞动与戏剧治疗两大分支的身体与行动取向。
 
-![暖灰纸感编辑插画：一个舒展的抽象舞者扬起长绸带做开放拉伸姿态，旁置支架上的喜剧与悲剧双面具，暖赭与柔玫瑰色调，呈现自由表达感](/_static/bundles/yishu/liaoyu/dance-drama-therapy/images/dance-drama-movement-masks.jpg)
+![暖灰纸感编辑插画：一个舒展的抽象舞者扬起长绸带做开放拉伸姿态，旁置支架上的喜剧与悲剧双面具，暖赭与柔玫瑰色调，呈现自由表达感](../../../../_static/bundles/yishu/liaoyu/dance-drama-therapy/images/dance-drama-movement-masks.jpg)
 
 ## 📚 快速导航
 

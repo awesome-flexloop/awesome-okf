@@ -163,6 +163,6 @@ with Cli(
 
 ## 相关概念
 
-- [/concepts/08-advanced-patterns.md](/concepts/08-advanced-patterns.md) — 结果解析等高级模式
-- [/concepts/12-repository-examples.md](/concepts/12-repository-examples.md) — 官方示例体系与 output_parsing 的位置
-- [/examples/send-commands.md](/examples/send-commands.md) — TextFSM/Genie 解析速览与批量命令发送
+- [/concepts/08-advanced-patterns.md](../concepts/08-advanced-patterns.md) — 结果解析等高级模式
+- [/concepts/12-repository-examples.md](../concepts/12-repository-examples.md) — 官方示例体系与 output_parsing 的位置
+- [/examples/send-commands.md](send-commands.md) — TextFSM/Genie 解析速览与批量命令发送

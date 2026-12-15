@@ -35,7 +35,7 @@ WTA 日志系统有三个核心设计原则：
 
 WTA 运行时数据全部存放在**包私有存储**（package-private store）中，卸载时自动清理，开发侧载包（dev-sideload）和商店包（store）之间完全隔离。
 
-两个数据根目录均在 [`runtime_paths.rs`](../../../../../external/libs/intelligent-terminal/tools/wta/src/runtime_paths.rs) 中解析，无包身份时（开发构建直接从 cargo target 运行、测试）回退到同一个传统裸路径。
+两个数据根目录均在 `runtime_paths.rs` 中解析，无包身份时（开发构建直接从 cargo target 运行、测试）回退到同一个传统裸路径。
 
 ---
 
@@ -49,7 +49,7 @@ WTA 运行时数据全部存放在**包私有存储**（package-private store）
 - 打包环境：`…\Packages\&lt;PackageFamilyName&gt;\LocalState\IntelligentTerminal\`
 - 非打包环境：`%LOCALAPPDATA%\IntelligentTerminal\`
 
-**对应函数**：[`intelligent_terminal_root()`](../../../../../external/libs/intelligent-terminal/tools/wta/src/runtime_paths.rs#L30-L33)
+**对应函数**：`intelligent_terminal_root()`
 
 **存储内容**（必须持久化、包私有）：
 
@@ -68,7 +68,7 @@ STATE root 位于 `LocalState`，与 WT 应用自身的 `settings.json`/`state.j
 - 打包环境：`…\Packages\&lt;PackageFamilyName&gt;\LocalCache\Local\IntelligentTerminal\`
 - 非打包环境：`%LOCALAPPDATA%\IntelligentTerminal\`（与 STATE 回退到同一路径）
 
-**对应函数**：[`intelligent_terminal_local_root()`](../../../../../external/libs/intelligent-terminal/tools/wta/src/runtime_paths.rs#L41-L45)
+**对应函数**：`intelligent_terminal_local_root()`
 
 **存储内容**（可重新生成的临时诊断数据）：
 
@@ -89,7 +89,7 @@ LOCAL/cache root 位于 `LocalCache\Local`，这是**不漫游、不备份**的�
 | 开发侧载（Dev-sideload） | `IntelligentTerminal_rd9vj3e6a2mbr` |
 | 商店正式版（Store） | `Microsoft.IntelligentTerminal_8wekyb3d8bbwe` |
 
-通过 Windows API [`GetCurrentPackageFamilyName`](../../../../../external/libs/intelligent-terminal/tools/wta/src/runtime_paths.rs#L74-L101) 运行时获取，无需编译时同步版本。
+通过 Windows API `GetCurrentPackageFamilyName` 运行时获取，无需编译时同步版本。
 
 ---
 
@@ -97,7 +97,7 @@ LOCAL/cache root 位于 `LocalCache\Local`，这是**不漫游、不备份**的�
 
 **所有三个写入器共享同一个按版本划分的日志子目录**，版本号是**包版本**（`GetCurrentPackageId`，例如 `0.8.0.2`）：
 
-- Rust 进程：通过 [`logging::log_dir()`](../../../../../external/libs/intelligent-terminal/tools/wta/src/logging.rs#L68-L74) 解析
+- Rust 进程：通过 `logging::log_dir()` 解析
 - C++ 端：通过 `IntelligentTerminal::PackageVersionDir()` 解析
 - PowerShell hooks：通过 C++/Rust 设置的 `WTA_HOOK_LOG_DIR` 环境变量传入
 
@@ -194,7 +194,7 @@ LOCAL/cache root 位于 `LocalCache\Local`，这是**不漫游、不备份**的�
 
 ### 11.7.2 默认级别
 
-默认级别由构建类型决定（[`default_filter_directive()`](../../../../../external/libs/intelligent-terminal/tools/wta/src/logging.rs#L29-L53)）：
+默认级别由构建类型决定（`default_filter_directive()`）：
 
 | 构建类型 | 默认级别 | 说明 |
 |---------|---------|------|
@@ -224,7 +224,7 @@ $env:WTA_LOG="info,master=debug,helper=trace"
 
 ### 11.7.4 日志初始化时机
 
-日志在 [`logging::init()`](../../../../../external/libs/intelligent-terminal/tools/wta/src/logging.rs#L76-L137) 中初始化，时机是：
+日志在 `logging::init()` 中初始化，时机是：
 
 1. **main() 入口参数解析之后立即执行**
 2. **在 locale/ETW 设置之前**
@@ -234,24 +234,24 @@ $env:WTA_LOG="info,master=debug,helper=trace"
 
 ### 11.7.5 退出时日志刷新
 
-非阻塞 appender 的 `WorkerGuard` 保存在全局 `OnceLock&lt;Mutex&lt;Option&lt;WorkerGuard&gt;&gt;&gt;` 中，通过 [`shutdown_flush()`](../../../../../external/libs/intelligent-terminal/tools/wta/src/logging.rs#L184-L190) 在每个退出路径显式 drop：
+非阻塞 appender 的 `WorkerGuard` 保存在全局 `OnceLock&lt;Mutex&lt;Option&lt;WorkerGuard&gt;&gt;&gt;` 中，通过 `shutdown_flush()` 在每个退出路径显式 drop：
 
 - 正常 main() 结束
 - 所有 `std::process::exit` 调用之前
 - Console control handler 中（CTRL_CLOSE/CTRL_LOGOFF/CTRL_SHUTDOWN）
 - Panic hook 中（额外同步写 panic.log 作为 backstop）
 
-**Console control handler**（[`install_ctrl_handler()`](../../../../../external/libs/intelligent-terminal/tools/wta/src/logging.rs#L231-L295)）专门处理 helper 作为 ConPTY 子进程被关闭的场景——此时 OS 会先发控制事件再终止进程，handler 记录是哪个事件导致关闭并刷新日志，避免“helper 突然没反应但日志没记录最后状态”的诊断盲区。
+**Console control handler**（`install_ctrl_handler()`）专门处理 helper 作为 ConPTY 子进程被关闭的场景——此时 OS 会先发控制事件再终止进程，handler 记录是哪个事件导致关闭并刷新日志，避免“helper 突然没反应但日志没记录最后状态”的诊断盲区。
 
 ---
 
 ## 11.8 日志 retention 策略
 
-日志清理由 [`housekeeping()`](../../../../../external/libs/intelligent-terminal/tools/wta/src/logging.rs#L374-L385) 在每次进程启动、打开 appender **之前**执行：
+日志清理由 `housekeeping()` 在每次进程启动、打开 appender **之前**执行：
 
 ### 11.8.1 按版本目录清理（Per-version cleanup）
 
-[`prune_old_version_dirs()`](../../../../../external/libs/intelligent-terminal/tools/wta/src/logging.rs#L395-L411)：
+`prune_old_version_dirs()`：
 
 - **只保留当前版本的目录**
 - 删除 `logs\` 下所有其他版本子目录（整体 `remove_dir_all`）
@@ -260,7 +260,7 @@ $env:WTA_LOG="info,master=debug,helper=trace"
 
 ### 11.8.2 3天轮转策略
 
-1. **Per-PID helper 日志**：[`prune_stale_helper_logs()`](../../../../../external/libs/intelligent-terminal/tools/wta/src/logging.rs#L417-L441)
+1. **Per-PID helper 日志**：`prune_stale_helper_logs()`
    - 只在 `main_master` 或 `main_helper*` 进程启动时扫描（高频 `cli` 路径不扫描，避免每次命令都扫目录）
    - 删除 mtime 超过 **3天**（`HELPER_RETENTION_DAYS = 3`）的 `wta-main_helper-{pid}.log` 文件
    - 因为 helper 是 per-tab 的，标签页打开/关闭会不断累积新 PID 文件
@@ -407,7 +407,7 @@ explorer /select,$zipPath
 | `wta-panic.log` | 如果有 panic 发生的话 |
 | (设置) `settings.json` | 可选，有助于复现配置相关问题 |
 
-&gt; **UI 入口**：Intelligent Terminal 设置界面应该有 "Report a bug" 或 "Collect logs" 按钮，会自动打包所有版本的日志（使用无版本的 `LogDir()` 根目录，而不是单个版本目录），见 [`IntelligentTerminal::LogDir()`](../../../../../external/libs/intelligent-terminal/src/cascadia/inc/IntelligentTerminalPaths.h)。
+&gt; **UI 入口**：Intelligent Terminal 设置界面应该有 "Report a bug" 或 "Collect logs" 按钮，会自动打包所有版本的日志（使用无版本的 `LogDir()` 根目录，而不是单个版本目录），见 `IntelligentTerminal::LogDir()`。
 
 ---
 
@@ -531,13 +531,13 @@ A: 不需要。只需要：
 
 | 功能 | 文件 | 关键函数/行 |
 |------|------|-----------|
-| 路径解析（STATE/LOCAL root） | [`runtime_paths.rs`](../../../../../external/libs/intelligent-terminal/tools/wta/src/runtime_paths.rs) | `intelligent_terminal_root()`、`intelligent_terminal_local_root()`、`resolve_root()` |
-| 日志初始化与 appender 配置 | [`logging.rs`](../../../../../external/libs/intelligent-terminal/tools/wta/src/logging.rs) | `init()`、`log_dir()`、`package_version()` |
-| 日志级别默认值 | [`logging.rs`](../../../../../external/libs/intelligent-terminal/tools/wta/src/logging.rs#L29-L53) | `default_filter_directive()` |
-| Retention/清理策略 | [`logging.rs`](../../../../../external/libs/intelligent-terminal/tools/wta/src/logging.rs#L367-L441) | `housekeeping()`、`prune_old_version_dirs()`、`prune_stale_helper_logs()` |
-| 退出 flush 与 panic hook | [`logging.rs`](../../../../../external/libs/intelligent-terminal/tools/wta/src/logging.rs#L175-L365) | `shutdown_flush()`、`install_ctrl_handler()`、`install_panic_hook()` |
-| C++ Agent 窗格日志 | [`AgentPaneLog.h`](../../../../../external/libs/intelligent-terminal/src/cascadia/TerminalApp/AgentPaneLog.h) | C++ 侧日志写入 |
-| C++ 路径定义 | [`IntelligentTerminalPaths.h`](../../../../../external/libs/intelligent-terminal/src/cascadia/inc/IntelligentTerminalPaths.h) | `LogDir()`、`LogDirVersioned()`、`PackageVersionDir()` |
+| 路径解析（STATE/LOCAL root） | `runtime_paths.rs` | `intelligent_terminal_root()`、`intelligent_terminal_local_root()`、`resolve_root()` |
+| 日志初始化与 appender 配置 | `logging.rs` | `init()`、`log_dir()`、`package_version()` |
+| 日志级别默认值 | `logging.rs` | `default_filter_directive()` |
+| Retention/清理策略 | `logging.rs` | `housekeeping()`、`prune_old_version_dirs()`、`prune_stale_helper_logs()` |
+| 退出 flush 与 panic hook | `logging.rs` | `shutdown_flush()`、`install_ctrl_handler()`、`install_panic_hook()` |
+| C++ Agent 窗格日志 | `AgentPaneLog.h` | C++ 侧日志写入 |
+| C++ 路径定义 | `IntelligentTerminalPaths.h` | `LogDir()`、`LogDirVersioned()`、`PackageVersionDir()` |
 
 ---
 
@@ -545,16 +545,16 @@ A: 不需要。只需要：
 
 | 来源 | 内容 |
 |------|------|
-| [`AGENTS.md:178-321 Logs &amp; runtime data layout 章节`](../../../../../external/libs/intelligent-terminal/AGENTS.md#L178-L321) | 双根目录分离、per-version 日志目录、日志文件清单、target grep 表、端到端 trace 示例、日志级别控制 |
-| [`runtime_paths.rs:1-183`](../../../../../external/libs/intelligent-terminal/tools/wta/src/runtime_paths.rs#L1-L183) | STATE/LOCAL 双根路径解析、包身份检测、无包身份回退逻辑、log 路径拼接 |
-| [`logging.rs:1-519`](../../../../../external/libs/intelligent-terminal/tools/wta/src/logging.rs#L1-L519) | 日志初始化、非阻塞 appender、级别默认值、daily 轮转、housekeeping 清理、per-version 目录删除、3天 helper 日志清理、shutdown flush、ctrl handler、panic hook、单元测试 |
-| [`AgentPaneLog.h`](../../../../../external/libs/intelligent-terminal/src/cascadia/TerminalApp/AgentPaneLog.h) | C++ 侧 terminal-agent-pane.log 写入实现 |
-| [`IntelligentTerminalPaths.h`](../../../../../external/libs/intelligent-terminal/src/cascadia/inc/IntelligentTerminalPaths.h) | C++ 侧日志路径定义、包版本读取 |
+| [`AGENTS.md:178-321 Logs &amp; runtime data layout 章节`](../../../../../../../../AGENTS.md#L178-L321) | 双根目录分离、per-version 日志目录、日志文件清单、target grep 表、端到端 trace 示例、日志级别控制 |
+| `runtime_paths.rs:1-183` | STATE/LOCAL 双根路径解析、包身份检测、无包身份回退逻辑、log 路径拼接 |
+| `logging.rs:1-519` | 日志初始化、非阻塞 appender、级别默认值、daily 轮转、housekeeping 清理、per-version 目录删除、3天 helper 日志清理、shutdown flush、ctrl handler、panic hook、单元测试 |
+| `AgentPaneLog.h` | C++ 侧 terminal-agent-pane.log 写入实现 |
+| `IntelligentTerminalPaths.h` | C++ 侧日志路径定义、包版本读取 |
 
 ---
 
 ## 本章导航
 
 - [上一章：构建系统与开发环境](10-build-system.md)
-- [返回目录](README.md)
+- [返回目录](../../../../../../../../README.md)
 - [下一章：配置系统](12-configuration.md)

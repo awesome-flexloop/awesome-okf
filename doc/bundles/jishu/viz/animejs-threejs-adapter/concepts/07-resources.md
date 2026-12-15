@@ -51,7 +51,7 @@ generated: { by: process:learning-to-okf-migration, at: 2026-09-02 }
 
 ## 项目内相关 Wiki 交叉引用
 
-- [**返回上级目录**](README.md) — 本教程 Wiki 首页
+- [**返回上级目录**](../../../../../../README.md) — 本教程 Wiki 首页
 - [**返回教程总览**](00-overview.md) — 第 00 章，教程全貌与章节导航
 - [**原始学习分析文档**](08-article-analysis.md) — 本教程的前置学习分析，包含六大痛点、五大核心功能、代码对比与价值分析
 - **其他前端相关教程** — 请关注 [05-ai-multimodal-content](..) 目录下其他内容，该目录收录了 AI 多模态与前端创意开发相关的各类 Wiki 教程
@@ -70,7 +70,7 @@ generated: { by: process:learning-to-okf-migration, at: 2026-09-02 }
 | 05 | 最佳实践与常见陷阱 | [05-best-practices.md](05-best-practices.md) |
 | 06 | 常见问题解答 | [06-faq.md](06-faq.md) |
 | 07 | 资源与术语表 | [07-resources.md](07-resources.md) |
-| — | 教程首页 | [README.md](README.md) |
+| — | 教程首页 | [README.md](../../../../../../README.md) |
 
 ---
 
@@ -79,4 +79,4 @@ generated: { by: process:learning-to-okf-migration, at: 2026-09-02 }
 ---
 
 > **上一章**：[第 06 章 — 常见问题解答 ←](06-faq.md)  
-> **返回**：[教程首页 README](README.md)
+> **返回**：[教程首页 README](../../../../../../README.md)

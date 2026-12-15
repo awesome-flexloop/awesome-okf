@@ -6,9 +6,9 @@
 
 | 文件 | 内容 |
 |------|------|
-| [source-code.md](/references/source-code.md) | 源码目录结构、模块划分、版本信息 |
-| [api-reference.md](/references/api-reference.md) | 所有CLI脚本的子命令、选项和参数完整登记 |
-| [official-docs.md](/references/official-docs.md) | Jira REST API、Agent Skills标准、Wiki Markup官方文档 |
+| [source-code.md](source-code.md) | 源码目录结构、模块划分、版本信息 |
+| [api-reference.md](api-reference.md) | 所有CLI脚本的子命令、选项和参数完整登记 |
+| [official-docs.md](official-docs.md) | Jira REST API、Agent Skills标准、Wiki Markup官方文档 |
 
 ## 信任级别说明
 

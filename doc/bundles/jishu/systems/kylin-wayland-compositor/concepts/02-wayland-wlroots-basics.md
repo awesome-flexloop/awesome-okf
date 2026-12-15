@@ -19,7 +19,7 @@ sources:
     title: kywc 源码信源登记与固定快照
 ---
 
-> **本篇在数据流中的位置**：本篇横切主线——「协议」是客户端与合成器之间唯一的跨进程接触面，后端、渲染、场景、输入、视图各篇都会反复出现 wlroots 类型与协议对象。前置阅读 [01 构建运行](/concepts/01-build-run.md)；本篇只讲通用机制，kywc 私有协议族（kywc/ukui/kde/wlr 全表）留给 [12 协议全景](/concepts/12-protocols.md)。
+> **本篇在数据流中的位置**：本篇横切主线——「协议」是客户端与合成器之间唯一的跨进程接触面，后端、渲染、场景、输入、视图各篇都会反复出现 wlroots 类型与协议对象。前置阅读 [01 构建运行](01-build-run.md)；本篇只讲通用机制，kywc 私有协议族（kywc/ukui/kde/wlr 全表）留给 [12 协议全景](12-protocols.md)。
 
 ## Wayland 三方模型：客户端、合成器、内核
 
@@ -27,9 +27,9 @@ Wayland 把 X11 时代「服务器既管窗口策略又管绘制」的单体拆�
 
 - **客户端（client）**：应用程序链接 libwayland-client，连接 `WAYLAND_DISPLAY` 指定的 socket，提交自己的表面内容（buffer）并接收输入事件；
 - **合成器（compositor）**：kywc 链接 libwayland-server，是协议的服务端。它持有 DRM/KMS 输出与 libinput 输入，决定每个表面的位置、层级与是否可见，把各表面合成为一帧后送到硬件；
-- **内核**：DRM/KMS 提供显示与 buffer 共享（dmabuf），evdev/libinput 提供输入设备。合成器经 logind 会话取得设备 fd（见 [04 后端层](/concepts/04-backends.md)）。
+- **内核**：DRM/KMS 提供显示与 buffer 共享（dmabuf），evdev/libinput 提供输入设备。合成器经 logind 会话取得设备 fd（见 [04 后端层](04-backends.md)）。
 
-与 X11 不同，Wayland 客户端**不能**自行决定屏幕位置或直接向输出画线：一切呈现都以「提交 buffer 给一个表面（surface）」为单位，是否上屏、上屏到哪里由合成器裁决。这个模型决定了后续所有代码的形态——场景树是合成器内部的裁决结果（[06](/concepts/06-scene-graph.md)），协议 global 是裁决能力对外的暴露面（[12](/concepts/12-protocols.md)）。
+与 X11 不同，Wayland 客户端**不能**自行决定屏幕位置或直接向输出画线：一切呈现都以「提交 buffer 给一个表面（surface）」为单位，是否上屏、上屏到哪里由合成器裁决。这个模型决定了后续所有代码的形态——场景树是合成器内部的裁决结果（[06](06-scene-graph.md)），协议 global 是裁决能力对外的暴露面（[12](12-protocols.md)）。
 
 ## 核心对象：compositor、surface、seat、output
 
@@ -45,7 +45,7 @@ Wayland core 协议定义了一组最基础的 global。docs/PROTOCOLS.md 的 co
 | `wl_subcompositor` | 子表面（subsurface）树 | 1 |
 | `wl_shell` | 旧版外壳接口 | 标 deprecated |
 
-kywc 侧的接合点在 wlroots 初始化段：`wlr_compositor_create(server->display, 6, server->renderer)` 与 `wlr_subcompositor_create(server->display)`（F-R1-054，src/server.c:269-270，`wlr_compositor_create` 为 wlroots 符号），版本参数 6 与文档矩阵一致。`wl_output`/`wl_seat` 的具体实例由输出/输入管理器在设备就绪时创建，分别见 [07](/concepts/07-output-management.md) 与 [08 输入](/concepts/08-input.md)。
+kywc 侧的接合点在 wlroots 初始化段：`wlr_compositor_create(server->display, 6, server->renderer)` 与 `wlr_subcompositor_create(server->display)`（F-R1-054，src/server.c:269-270，`wlr_compositor_create` 为 wlroots 符号），版本参数 6 与文档矩阵一致。`wl_output`/`wl_seat` 的具体实例由输出/输入管理器在设备就绪时创建，分别见 [07](07-output-management.md) 与 [08 输入](08-input.md)。
 
 > 说明：PROTOCOLS.md 中 wl_seat 行「支持 6、说明 9」是文档双列口径（F-R5-060），本教程不替上游解释差异；以代码创建时实际 bind 的版本为准。
 
@@ -106,7 +106,7 @@ wlr_layer_shell_v1_create(server->display, 4);
 
 外层包装函数为 wlr_layer_shell_manager_create（src/view/wlr_layer_shell.c:557，F-R5-041）。wlr 助手在内部完成 global 创建与 bind，版本 4 作为参数传入。同类还有 `wlr_virtual_pointer_manager_v1_create`、`wlr_output_power_manager_v1_create`、`wlr_foreign_toplevel_manager_v1_create`、`wlr_viewporter_create`、`wlr_fractional_scale_manager_v1_create` 等十余个（F-R5-050）。
 
-这个区分有实际意义：读代码时看到 `wl_global_create`，bind 行为（版本、资源实现）就在本文件里；看到 wlr 助手，行为要去对应 wlroots 版本的头文件与实现里查。另外注意「XML 存在 ≠ 编进二进制 ≠ 运行时 global 存在」的三层裁剪（meson 选项 → HAVE_* 宏 → 运行时注册），详见 [12 协议全景](/concepts/12-protocols.md) 与洞察 I-1。
+这个区分有实际意义：读代码时看到 `wl_global_create`，bind 行为（版本、资源实现）就在本文件里；看到 wlr 助手，行为要去对应 wlroots 版本的头文件与实现里查。另外注意「XML 存在 ≠ 编进二进制 ≠ 运行时 global 存在」的三层裁剪（meson 选项 → HAVE_* 宏 → 运行时注册），详见 [12 协议全景](12-protocols.md) 与洞察 I-1。
 
 ## wlroots 的角色与 WLR_USE_UNSTABLE
 
@@ -132,7 +132,7 @@ meson 要求 `wlroots >=0.17.0,<0.18.0`（F-R1-008），Debian 包进一步要�
 - **staging**：正在固化的协议，接口名已去掉 unstable 前缀但仍可能修订，如 xdg-toplevel-icon-v1、xdg-toplevel-tag-v1（F-R5-045、F-R5-046）；
 - **unstable**：试验性协议，接口名带 `z` 前缀与版本号，如 zwlr_layer_shell_v1、zwp_text_input_v2，版本演进时允许破坏式变更。
 
-PROTOCOLS.md 按 core/stable/staging/unstable/wlr/kde/weston/external/ukui/kywc 十个分节登记（F-R5-008）。kywc 同时自带了大量 vendored XML（kde 族来自 plasma-wayland-protocols，ukui/kywc 族为 openKylin/自研），所以「支持某协议」在本项目有 XML 来源（上游包或 protocols/ 目录）与注册点双重含义，完整对账是 [12 协议全景](/concepts/12-protocols.md) 的任务。
+PROTOCOLS.md 按 core/stable/staging/unstable/wlr/kde/weston/external/ukui/kywc 十个分节登记（F-R5-008）。kywc 同时自带了大量 vendored XML（kde 族来自 plasma-wayland-protocols，ukui/kywc 族为 openKylin/自研），所以「支持某协议」在本项目有 XML 来源（上游包或 protocols/ 目录）与注册点双重含义，完整对账是 [12 协议全景](12-protocols.md) 的任务。
 
 ## 版本协商：bind 时取最小值
 
@@ -153,8 +153,8 @@ uint32_t version_to_bind = version <= 1 ? version : 1;
 
 ## 相关概念
 
-- 前导：[01 构建、运行与打包](/concepts/01-build-run.md)
-- 后继：[03 启动序列与 server 总体架构](/concepts/03-startup-architecture.md) — 看 wlroots backend/renderer/compositor 在启动链中如何被创建
-- [04 后端层](/concepts/04-backends.md) — `wlr_backend` 的 kywc 自动选择与 multi backend 组装
-- [12 协议全景](/concepts/12-protocols.md) — 34 个 XML 全表、注册点对账与 PROTOCOLS.md 差异
-- 信源：[R5 协议事实清单](/references/facts-protocols-clients.md)、[R1 构建事实清单](/references/facts-build-startup.md)、[源码信源登记](/references/source-code-map.md)
+- 前导：[01 构建、运行与打包](01-build-run.md)
+- 后继：[03 启动序列与 server 总体架构](03-startup-architecture.md) — 看 wlroots backend/renderer/compositor 在启动链中如何被创建
+- [04 后端层](04-backends.md) — `wlr_backend` 的 kywc 自动选择与 multi backend 组装
+- [12 协议全景](12-protocols.md) — 34 个 XML 全表、注册点对账与 PROTOCOLS.md 差异
+- 信源：[R5 协议事实清单](../references/facts-protocols-clients.md)、[R1 构建事实清单](../references/facts-build-startup.md)、[源码信源登记](../references/source-code-map.md)

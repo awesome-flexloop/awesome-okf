@@ -110,4 +110,4 @@ GRU 参数量更少（少一个门的权重），训练更快，在许多任务�
 
 - 前置：[NLP 基础与发展历程](nlp-basics.md)
 - 后续：[Transformer 架构](transformer.md)——RNN 的替代者
-- 示例代码：[C3 RNN/LSTM 代码](../examples/index.md#c3-循环神经网络)
+- 示例代码：[C3 RNN/LSTM 代码](../examples/index.md#c3)

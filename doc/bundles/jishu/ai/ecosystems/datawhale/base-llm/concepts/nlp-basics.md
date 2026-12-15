@@ -77,4 +77,4 @@ NLP 技术体系是层层递进的金字塔：
 
 - 下一篇：[词向量与循环神经网络](word-vectors-rnn.md)
 - 核心枢纽：[Transformer 架构](transformer.md)
-- 示例代码：[C2 词向量代码](../examples/index.md#c2-词向量)
+- 示例代码：[C2 词向量代码](../examples/index.md#c2)

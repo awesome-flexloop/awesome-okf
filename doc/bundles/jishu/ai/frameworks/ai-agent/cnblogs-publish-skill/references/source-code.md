@@ -92,6 +92,6 @@ OK (skipped=1)
 
 ## 相关文档
 
-- [MetaWeblog 接口与博客园约定](/references/api-and-conventions.md)
-- [凭据安全设计](/references/security-design.md)
-- [项目概览](/concepts/00-overview.md)
+- [MetaWeblog 接口与博客园约定](api-and-conventions.md)
+- [凭据安全设计](security-design.md)
+- [项目概览](../concepts/00-overview.md)

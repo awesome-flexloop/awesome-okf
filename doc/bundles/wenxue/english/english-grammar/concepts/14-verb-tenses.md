@@ -447,14 +447,14 @@ Experts estimate that the last of our oil reserves <u>will have been</u> deplete
 
 ### 前置知识
 
-- [13 分词](/concepts/13-participles.md) — 「视be为动词、分词为形容词补语」的简化诠释法，是本章时态简约化的基础
+- [13 分词](13-participles.md) — 「视be为动词、分词为形容词补语」的简化诠释法，是本章时态简约化的基础
 
 ### 进阶拓展
 
-- [15 语态](/concepts/15-voice.md) — 各完成时被动态（过去完成/现在完成/将来完成被动态）的系统分析
-- [17 语气](/concepts/17-moods.md) — 「表示时间或条件的副词从句用现在时代替未来时」本质上是语气问题
-- [22 名词从句](/concepts/22-noun-clauses.md) — when/if 引导名词从句与副词从句的辨析基础
-- [23 副词从句](/concepts/23-adverb-clauses.md) — 时间与条件副词从句的完整体系
+- [15 语态](15-voice.md) — 各完成时被动态（过去完成/现在完成/将来完成被动态）的系统分析
+- [17 语气](17-moods.md) — 「表示时间或条件的副词从句用现在时代替未来时」本质上是语气问题
+- [22 名词从句](22-noun-clauses.md) — when/if 引导名词从句与副词从句的辨析基础
+- [23 副词从句](23-adverb-clauses.md) — 时间与条件副词从句的完整体系
 
 ### 关联参考
 

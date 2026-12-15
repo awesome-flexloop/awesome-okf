@@ -107,4 +107,4 @@ DeepSeek 的 `count`（1～50，默认 10）控制返回条数，**不影响价�
 - [03 失败语义与可诊断性](03-failure-semantics-and-boundaries.md)：错误码作为契约
 - [04 成本曲线与选型](04-cost-model-and-selection.md)：决策树
 - [XERJ 04 检索路径与响应裁剪](../../../frameworks/xerj/concepts/04-search-query-path.md)：`_passage` 与 `_xerj.hints` 细节
-- 事实来源：[对比事实清单](/references/facts.md)
+- 事实来源：[对比事实清单](../references/facts.md)

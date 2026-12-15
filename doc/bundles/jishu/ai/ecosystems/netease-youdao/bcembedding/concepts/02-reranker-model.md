@@ -115,6 +115,6 @@ np.argsort 降序 → rerank_passages / rerank_scores / rerank_ids
 
 ## 相关概念
 
-- [/concepts/01-embedding-model.md](/concepts/01-embedding-model.md) — EmbeddingModel（xpu 支持的对照）
-- [/concepts/03-query-instruction.md](/concepts/03-query-instruction.md) — 跨语种检索与 query 长度约束的关系
-- [/concepts/04-framework-integrations.md](/concepts/04-framework-integrations.md) — 框架集成层如何消费 rerank
+- [/concepts/01-embedding-model.md](01-embedding-model.md) — EmbeddingModel（xpu 支持的对照）
+- [/concepts/03-query-instruction.md](03-query-instruction.md) — 跨语种检索与 query 长度约束的关系
+- [/concepts/04-framework-integrations.md](04-framework-integrations.md) — 框架集成层如何消费 rerank

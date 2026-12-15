@@ -172,6 +172,6 @@ if __name__ == "__main__":
 
 ## 相关概念
 
-- [19 · CSS 引擎、Worker 后台任务与 Driver 驱动层](/concepts/19-textual-css-worker-driver.md)
-- [14 · 消息系统：Message / MessagePump 与派发约定](/concepts/14-textual-message-system.md)
-- [15 · Reactive：validate → watcher → compute → refresh 链路](/concepts/15-textual-reactive.md)
+- [19 · CSS 引擎、Worker 后台任务与 Driver 驱动层](../concepts/19-textual-css-worker-driver.md)
+- [14 · 消息系统：Message / MessagePump 与派发约定](../concepts/14-textual-message-system.md)
+- [15 · Reactive：validate → watcher → compute → refresh 链路](../concepts/15-textual-reactive.md)

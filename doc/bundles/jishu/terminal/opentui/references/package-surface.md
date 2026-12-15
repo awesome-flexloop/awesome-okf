@@ -52,6 +52,6 @@ Core workspace manifest 的 `exports` 是固定 commit 的源码视图；官方 
 
 ## 相关概念
 
-- [包生态与入口](/concepts/01-packages-and-entrypoints.md)
-- [OpenTUI 生态包](/concepts/09-ecosystem-packages.md)
-- [Core renderer 与 renderables](/concepts/02-core-renderer-and-renderables.md)
+- [包生态与入口](../concepts/01-packages-and-entrypoints.md)
+- [OpenTUI 生态包](../concepts/09-ecosystem-packages.md)
+- [Core renderer 与 renderables](../concepts/02-core-renderer-and-renderables.md)

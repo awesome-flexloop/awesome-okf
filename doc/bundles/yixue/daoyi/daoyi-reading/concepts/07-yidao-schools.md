@@ -23,7 +23,7 @@ sources:
 
 宋以后，内丹学的身体观（坎离、铅汞、命门、水火）深度渗入医学话语，形成一批"以道论医"的医家与流派。他们都是正统医家，著作都在医部，但理论语法与道家道教共享。
 
-![古籍书斋砚台药钵水墨意境图](/_static/bundles/yixue/daoyi/daoyi-reading/images/yidao-schools.jpg)
+![古籍书斋砚台药钵水墨意境图](../../../../../_static/bundles/yixue/daoyi/daoyi-reading/images/yidao-schools.jpg)
 *AI 生成意境图，非历史图像，仅作阅读氛围辅助*
 
 ## 窦材《扁鹊心书》：扶阳重灸

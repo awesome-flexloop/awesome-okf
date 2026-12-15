@@ -101,7 +101,7 @@ sequenceDiagram
 - **shim 层** `tools/computer_use_tool.py`：模块 docstring 自述"Shim for tool discovery"，只负责以 `registry.register(name="computer_use", toolset="computer_use", handler=lambda...)` 把工具挂进发现链，handler 转发到子包（computer_use_tool.py:19-32）；
 - **实现层** `tools/computer_use/` 子包：抽象基类 `ComputerUseBackend`（backend.py:71）与数据类 `UIElement`/`CaptureResult`/`ActionResult`（backend.py:16/34/58）；CUA（computer-use agent）驱动实现 `CuaDriverBackend(ComputerUseBackend)`（cua_backend.py:319）；执行入口 `handle_computer_use`（tool.py:208）与 schema 提供方 `get_computer_use_schema`（schema.py:189）（F-055）。
 
-这种切分让重依赖的图形自动化栈不进入所有进程的导入路径——shim 永远可被发现，真实后端在 `check_fn` 与运行时按需加载（F-055）。openKylin 侧另有 `kylin-cua` 技能（skills/kylin-cua/version = 0.9.8，F-016）与桌面直接控制技能 `ukui-direct-control`（F-098）作为该工具的麒麟增量配套，技能与工具的装配关系见 [06-skills-and-plugins](/concepts/06-skills-and-plugins.md)。
+这种切分让重依赖的图形自动化栈不进入所有进程的导入路径——shim 永远可被发现，真实后端在 `check_fn` 与运行时按需加载（F-055）。openKylin 侧另有 `kylin-cua` 技能（skills/kylin-cua/version = 0.9.8，F-016）与桌面直接控制技能 `ukui-direct-control`（F-098）作为该工具的麒麟增量配套，技能与工具的装配关系见 [06-skills-and-plugins](06-skills-and-plugins.md)。
 
 ## 终端环境：BaseEnvironment 与 8 个实现
 
@@ -133,20 +133,20 @@ sequenceDiagram
 
 ## MCP 外部工具的动态入口
 
-发现链显式跳过 `mcp_tool.py`（glob 排除清单三项之一，F-047），因为 MCP（Model Context Protocol，模型上下文协议）工具不是静态自注册：该文件内有两个 `register` 调用（mcp_tool.py:3105、:3142），分别承载 MCP 服务连接后把外部工具动态挂入同一 `registry` 单例的入口（F-054）。这意味着外部 MCP 工具与内置工具在消费侧无差别——同样经过 `get_tool_definitions` 导出、`handle_function_call` 分发（F-049）；差别只在注册时机：内置工具在进程导入时注册，MCP 工具在服务连接/刷新时注册，注册表也因此需要支持运行期变更（F-046/F-054）。MCP 服务端如何把 Hermes 工具反向暴露给外部，见 [09-acp-mcp-protocols](/concepts/09-acp-mcp-protocols.md)。
+发现链显式跳过 `mcp_tool.py`（glob 排除清单三项之一，F-047），因为 MCP（Model Context Protocol，模型上下文协议）工具不是静态自注册：该文件内有两个 `register` 调用（mcp_tool.py:3105、:3142），分别承载 MCP 服务连接后把外部工具动态挂入同一 `registry` 单例的入口（F-054）。这意味着外部 MCP 工具与内置工具在消费侧无差别——同样经过 `get_tool_definitions` 导出、`handle_function_call` 分发（F-049）；差别只在注册时机：内置工具在进程导入时注册，MCP 工具在服务连接/刷新时注册，注册表也因此需要支持运行期变更（F-046/F-054）。MCP 服务端如何把 Hermes 工具反向暴露给外部，见 [09-acp-mcp-protocols](09-acp-mcp-protocols.md)。
 
 ## 工具护栏在核心环的位置
 
-工具调用在对话环内由两个执行器承接：`execute_tool_calls_concurrent`（agent/tool_executor.py:355，并发）与 `execute_tool_calls_sequential`（:819，串行），中断时为每个 tool call 补写 "Tool execution cancelled"（F-031）。护栏层用两个 frozenset 给工具定性：`IDEMPOTENT_TOOL_NAMES`（16 项，read_file/search_files/web_search/browser_* 等只读工具）与 `MUTATING_TOOL_NAMES`（15 项，terminal/write_file/patch/delegate_task 等写操作工具）（F-032）；`ToolCallGuardrailController` 以 `before_call`/`after_call`/`reset_for_turn` 介入每次调用，阈值配置 `ToolCallGuardrailConfig` 对"同一错误连续出现 2 次警告/5 次阻断""同一工具失败 3 次警告/8 次终止""无进展 2 次警告/5 次阻断"等情形设限（F-033）。护栏与迭代预算、错误分类退避共同构成核心环的工具执行安全面，其在对话环中的完整位置见 [02-agent-core-loop](/concepts/02-agent-core-loop.md)。
+工具调用在对话环内由两个执行器承接：`execute_tool_calls_concurrent`（agent/tool_executor.py:355，并发）与 `execute_tool_calls_sequential`（:819，串行），中断时为每个 tool call 补写 "Tool execution cancelled"（F-031）。护栏层用两个 frozenset 给工具定性：`IDEMPOTENT_TOOL_NAMES`（16 项，read_file/search_files/web_search/browser_* 等只读工具）与 `MUTATING_TOOL_NAMES`（15 项，terminal/write_file/patch/delegate_task 等写操作工具）（F-032）；`ToolCallGuardrailController` 以 `before_call`/`after_call`/`reset_for_turn` 介入每次调用，阈值配置 `ToolCallGuardrailConfig` 对"同一错误连续出现 2 次警告/5 次阻断""同一工具失败 3 次警告/8 次终止""无进展 2 次警告/5 次阻断"等情形设限（F-033）。护栏与迭代预算、错误分类退避共同构成核心环的工具执行安全面，其在对话环中的完整位置见 [02-agent-core-loop](02-agent-core-loop.md)。
 
 ## 设计对照：开放注册 vs 平台硬连
 
-工具体系是本仓库"扩展哲学"的开放一侧：新增内置工具只需在 `tools/` 放置一个含顶层 `registry.register(...)` 的模块，发现链自动收录，无需改动任何枚举或工厂（F-047）。与之形成对照的是消息网关的内置平台——22 个平台在 `Platform` 枚举中固定、适配器由 `GatewayRunner._create_adapter` 的 if/elif 链逐个硬连（F-108/F-103）；名为 `platform_registry` 的注册表只服务插件平台。这种"工具零样板自发现、内置平台双点硬连"的同库反差是架构洞察 I-2 的核心，平台侧机制见 [08-gateway-and-cron](/concepts/08-gateway-and-cron.md)。
+工具体系是本仓库"扩展哲学"的开放一侧：新增内置工具只需在 `tools/` 放置一个含顶层 `registry.register(...)` 的模块，发现链自动收录，无需改动任何枚举或工厂（F-047）。与之形成对照的是消息网关的内置平台——22 个平台在 `Platform` 枚举中固定、适配器由 `GatewayRunner._create_adapter` 的 if/elif 链逐个硬连（F-108/F-103）；名为 `platform_registry` 的注册表只服务插件平台。这种"工具零样板自发现、内置平台双点硬连"的同库反差是架构洞察 I-2 的核心，平台侧机制见 [08-gateway-and-cron](08-gateway-and-cron.md)。
 
 ## 相关概念
 
-- [02-agent-core-loop](/concepts/02-agent-core-loop.md)：工具调用在对话环中的迭代、并发执行与护栏拦截
-- [05-model-providers](/concepts/05-model-providers.md)：工具 schema 如何经传输层转换为各厂商的工具协议
-- [06-skills-and-plugins](/concepts/06-skills-and-plugins.md)：技能工具与插件如何挂载到同一注册表体系
-- [09-acp-mcp-protocols](/concepts/09-acp-mcp-protocols.md)：MCP 外部工具的两个动态注册入口
+- [02-agent-core-loop](02-agent-core-loop.md)：工具调用在对话环中的迭代、并发执行与护栏拦截
+- [05-model-providers](05-model-providers.md)：工具 schema 如何经传输层转换为各厂商的工具协议
+- [06-skills-and-plugins](06-skills-and-plugins.md)：技能工具与插件如何挂载到同一注册表体系
+- [09-acp-mcp-protocols](09-acp-mcp-protocols.md)：MCP 外部工具的两个动态注册入口
 - [hermes-agent 上游束](../../hermes-agent/index.md)：本机制的 Hermes 血缘说明

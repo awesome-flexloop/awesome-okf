@@ -235,7 +235,7 @@ sources:
 
 ## 相关概念
 
-- [《改过之法》原文精读](../yuan-liaofan-sijun/concepts/02-gai-guo.md) — 古典层原文
+- [《改过之法》原文精读](../../yuan-liaofan-sijun/concepts/02-gai-guo.md) — 古典层原文
 - [《了凡生意经》全书概述](00-overview.md) — 五讲结构总览
 - [立命九法详解](09-li-ming-jiufa.md) — 立命实践方法论
 - [第六讲：六思行为层](07-liusi-behavior-layer.md) — 思改命之道

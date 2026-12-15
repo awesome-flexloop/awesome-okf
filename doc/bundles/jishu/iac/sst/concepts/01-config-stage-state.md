@@ -50,6 +50,6 @@ Basics 页面展示了 monorepo 中把配置拆到 `infra/` 等位置的组织�
 
 ## 相关概念
 
-- [SST 应用模型与阅读边界](/concepts/00-application-model.md)
-- [CLI 到项目执行生命周期](/concepts/02-cli-project-lifecycle.md)
-- [最小应用与组件示例](/examples/01-minimal-component-app.md)
+- [SST 应用模型与阅读边界](00-application-model.md)
+- [CLI 到项目执行生命周期](02-cli-project-lifecycle.md)
+- [最小应用与组件示例](../examples/01-minimal-component-app.md)

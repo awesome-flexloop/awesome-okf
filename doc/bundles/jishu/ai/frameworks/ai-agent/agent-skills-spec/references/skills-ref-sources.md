@@ -141,7 +141,7 @@ click 命令行接口。骨架：`@click.group()` + `@click.version_option()` �
 
 ## 相关概念
 
-- [/concepts/07-skills-ref-reference-implementation.md](/concepts/07-skills-ref-reference-implementation.md) —— 本登记表源码的架构解读
-- [/concepts/02-frontmatter-fields.md](/concepts/02-frontmatter-fields.md) —— validator 校验规则与规范约束的双栏对照
-- [/references/spec-sources.md](/references/spec-sources.md) —— 规范文档类信源登记
-- [/examples/02-skills-ref-cli.md](/examples/02-skills-ref-cli.md) —— 三个 CLI 子命令的实战演练
+- [/concepts/07-skills-ref-reference-implementation.md](../concepts/07-skills-ref-reference-implementation.md) —— 本登记表源码的架构解读
+- [/concepts/02-frontmatter-fields.md](../concepts/02-frontmatter-fields.md) —— validator 校验规则与规范约束的双栏对照
+- [/references/spec-sources.md](spec-sources.md) —— 规范文档类信源登记
+- [/examples/02-skills-ref-cli.md](../examples/02-skills-ref-cli.md) —— 三个 CLI 子命令的实战演练

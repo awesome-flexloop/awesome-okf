@@ -183,6 +183,6 @@ jobs:
 
 ## 相关概念
 
-- [传输层](/concepts/02-transport-layer.md) — TransportKind.TEST 的位置与四种 transport 的选型
-- [CLI 驱动](/concepts/04-cli-driver.md) — 被测的 send_input/enter_mode 等核心 API
-- [仓库示例](/concepts/12-repository-examples.md) — functional 测试床与 examples 共用的 containerlab 拓扑
+- [传输层](02-transport-layer.md) — TransportKind.TEST 的位置与四种 transport 的选型
+- [CLI 驱动](04-cli-driver.md) — 被测的 send_input/enter_mode 等核心 API
+- [仓库示例](12-repository-examples.md) — functional 测试床与 examples 共用的 containerlab 拓扑

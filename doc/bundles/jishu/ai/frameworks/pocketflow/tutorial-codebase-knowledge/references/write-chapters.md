@@ -40,7 +40,7 @@ class WriteChapters(BatchNode):
    - 章节链接字符串 `{num}. [{chapter_name}]({filename})`
 3. **构建 chapter_filenames 映射**：`{abstraction_index: {"num": int, "name": str, "filename": str}}`，用于章节间交叉链接
 4. **为每个章节准备任务项**：
-   - 调用 [get_content_for_indices()](identify-abstractions.md#get_content_for_indicesfiles_data-indices) 获取相关代码片段
+   - 调用 [get_content_for_indices()](identify-abstractions.md#get-content-for-indices-files-data-indices) 获取相关代码片段
    - 查找前一章和后一章信息（用于过渡段落和链接）
    - 将所有信息打包为字典加入 items_to_process 列表
 

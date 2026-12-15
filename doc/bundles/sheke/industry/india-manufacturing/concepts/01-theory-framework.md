@@ -228,4 +228,4 @@ flowchart TB
 
 ---
 
-**上一章**：[Wiki教程首页](README.md) | **下一章**：[事件分析](02-event-analysis.md)
+**上一章**：[Wiki教程首页](../../../../../../README.md) | **下一章**：[事件分析](02-event-analysis.md)

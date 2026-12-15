@@ -41,11 +41,11 @@ sources:
 
 ### 前置知识
 
-- [01 序：我学英语的经验](/concepts/01-preface.md) — 作者背景与学习方法
+- [01 序：我学英语的经验](01-preface.md) — 作者背景与学习方法
 
 ### 进阶拓展
 
-- [27 简化从句](/concepts/27-reduced-clauses-introduction.md) — 全书最终目标：简化从句总论
+- [27 简化从句](27-reduced-clauses-introduction.md) — 全书最终目标：简化从句总论
 
 ### 关联参考
 

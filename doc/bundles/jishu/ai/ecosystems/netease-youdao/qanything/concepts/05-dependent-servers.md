@@ -74,7 +74,7 @@ Sanic 应用 `"pdf_parser_server"`，路由 `POST /pdfparser`，入参 `filename
 
 ## 相关概念
 
-- [00 QAnything 全景](/concepts/00-overview.md)
-- [04 Milvus 分区多租户与三存储分层](/concepts/04-storage-multitenancy.md)
-- [06 API 层、Bot 配置与知识库运维](/concepts/06-api-ops.md)
-- 示例：[知识库上传与检索流程](/examples/kb-upload-and-retrieval.md)
+- [00 QAnything 全景](00-overview.md)
+- [04 Milvus 分区多租户与三存储分层](04-storage-multitenancy.md)
+- [06 API 层、Bot 配置与知识库运维](06-api-ops.md)
+- 示例：[知识库上传与检索流程](../examples/kb-upload-and-retrieval.md)

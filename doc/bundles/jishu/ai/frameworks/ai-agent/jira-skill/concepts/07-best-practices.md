@@ -111,7 +111,7 @@ jira-transition.py path PROJ-123 Closed --dry-run   # 预览第一步
 
 ## 相关概念
 
-- [jira-communication 技能](/concepts/04-jira-communication.md)：意图动词详解
-- [JQL 查询语言](/concepts/06-jql.md)：高效查询技巧
-- [故障排查](/concepts/08-troubleshooting.md)：问题解决指南
-- [工作流自动化示例](/examples/workflow-automation.md)：实操示例
+- [jira-communication 技能](04-jira-communication.md)：意图动词详解
+- [JQL 查询语言](06-jql.md)：高效查询技巧
+- [故障排查](08-troubleshooting.md)：问题解决指南
+- [工作流自动化示例](../examples/workflow-automation.md)：实操示例

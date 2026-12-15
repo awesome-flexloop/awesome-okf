@@ -48,6 +48,6 @@ v4.17.2 的 Mosaic dev 服务注册 `/stream`、`/api/deploy`、`/api/env`、`/a
 
 ## 相关概念
 
-- [CLI 到项目执行生命周期](/concepts/02-cli-project-lifecycle.md)
-- [运行时、RPC 与平台程序](/concepts/04-runtime-server-architecture.md)
-- [本地开发到部署示例](/examples/03-local-development-and-deployment.md)
+- [CLI 到项目执行生命周期](02-cli-project-lifecycle.md)
+- [运行时、RPC 与平台程序](04-runtime-server-architecture.md)
+- [本地开发到部署示例](../examples/03-local-development-and-deployment.md)

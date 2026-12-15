@@ -258,4 +258,4 @@ if ($content -match '#Requires\s+-Version\s+5\.1') {
 
 ---
 
-下一章：[07-checklists.md](07-checklists.md) | 上一章：[05-defense-patterns.md](05-defense-patterns.md) | 返回[目录](README.md)
+下一章：[07-checklists.md](07-checklists.md) | 上一章：[05-defense-patterns.md](05-defense-patterns.md) | 返回[目录](../../../../../../README.md)

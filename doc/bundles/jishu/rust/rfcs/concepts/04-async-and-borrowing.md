@@ -76,11 +76,11 @@ Guide-level explanation（F-rfcs-111）：`Future` trait 表示异步惰性计�
 2. **Pin 是钥匙**：自引用类型的「不能安全移动」问题被库抽象（而非类型系统改动）解决，futures 的跨 yield 借用因此无需 unsafe
 3. **futures 是收口**：API 先于语法稳定，语法（2394）与库（2592）分轨、pinning（2349）独立成篇——异步三件套的解耦设计使每部分可独立演进与评审
 
-Pin 的 `Deref`/`DerefMut` 拆分与 [错误处理与安全演进](/concepts/03-error-safety-evolution.md) 中 I/O 安全的 Owned/Borrowed 拆分同构：**把「能做什么」编码进类型，把不安全操作赶到 unsafe 边界外**。
+Pin 的 `Deref`/`DerefMut` 拆分与 [错误处理与安全演进](03-error-safety-evolution.md) 中 I/O 安全的 Owned/Borrowed 拆分同构：**把「能做什么」编码进类型，把不安全操作赶到 unsafe 边界外**。
 
 ## 相关概念
 
-- [错误处理与安全演进](/concepts/03-error-safety-evolution.md) — Try trait 的 Motivation 直接引用 futures 的 Poll 三态
-- [类型系统演进](/concepts/02-type-system-evolution.md) — Unpin 是 auto trait，其语义框架源自 0048-traits 的 trait 系统清理
-- [编译器架构演进](/concepts/05-compiler-arch-evolution.md) — NLL 的控制流图分析以 MIR 为载体落地
-- [RFC 生命周期与团队治理](/concepts/07-rfc-lifecycle-governance.md) — 2592 对 2418 的「推迟-重提」关系是 postponed 机制实例
+- [错误处理与安全演进](03-error-safety-evolution.md) — Try trait 的 Motivation 直接引用 futures 的 Poll 三态
+- [类型系统演进](02-type-system-evolution.md) — Unpin 是 auto trait，其语义框架源自 0048-traits 的 trait 系统清理
+- [编译器架构演进](05-compiler-arch-evolution.md) — NLL 的控制流图分析以 MIR 为载体落地
+- [RFC 生命周期与团队治理](07-rfc-lifecycle-governance.md) — 2592 对 2418 的「推迟-重提」关系是 postponed 机制实例

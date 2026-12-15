@@ -22,7 +22,7 @@ sources:
 
 # preset 契约：只描述长相与声音，输入与授权永远留在命令行
 
-> **事实编号**：F-067~F-072（完整清单见 [/references/source-facts.md](/references/source-facts.md)）
+> **事实编号**：F-067~F-072（完整清单见 [/references/source-facts.md](../references/source-facts.md)）
 
 
 `--preset` 允许把「每次都一样的那些参数」写进一个文件，避免在命令行重复敲一长串。它同时也是一条安全边界：**preset 能设什么、不能设什么，是被显式枚举出来的，不是靠"没在白名单里就报错"兜底。**
@@ -130,7 +130,7 @@ preset 参与之后，「这次运行实际用了哪些参数」就不能只看�
 - 事件通道开启时，发 `preset.applied` 事件，带 `preset` 名、`path` 与实际生效的 `keys` 列表
 - 事件通道关闭时，向 stderr 打印一行说明；一个键都没生效时打印的是「没有应用任何键」那一档
 
-这与 [01-exit-code-contract.md](/concepts/01-exit-code-contract.md) 里「JSON 只是载荷补充」是同一条主张的延伸：**能显式说明的事情，不要让使用者去猜。**
+这与 [01-exit-code-contract.md](01-exit-code-contract.md) 里「JSON 只是载荷补充」是同一条主张的延伸：**能显式说明的事情，不要让使用者去猜。**
 
 ## 实践建议
 
@@ -141,7 +141,7 @@ preset 参与之后，「这次运行实际用了哪些参数」就不能只看�
 
 ## 相关概念
 
-- [/concepts/05-create-parameter-space.md](/concepts/05-create-parameter-space.md) —— preset 填充的参数取值域
-- [/concepts/02-paid-action-gate.md](/concepts/02-paid-action-gate.md) —— 为什么授权类键必须留在命令行
-- [/concepts/03-output-and-events.md](/concepts/03-output-and-events.md) —— `preset.applied` 事件的通道
-- [/references/flag-inventory.md](/references/flag-inventory.md) —— 旗标全清单
+- [/concepts/05-create-parameter-space.md](05-create-parameter-space.md) —— preset 填充的参数取值域
+- [/concepts/02-paid-action-gate.md](02-paid-action-gate.md) —— 为什么授权类键必须留在命令行
+- [/concepts/03-output-and-events.md](03-output-and-events.md) —— `preset.applied` 事件的通道
+- [/references/flag-inventory.md](../references/flag-inventory.md) —— 旗标全清单

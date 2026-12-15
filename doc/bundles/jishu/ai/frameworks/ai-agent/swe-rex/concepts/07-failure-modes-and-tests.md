@@ -161,7 +161,7 @@ asyncio.run(main())
 
 ## 相关概念
 
-- [会话模型](/concepts/02-session-model.md)
-- [HTTP 协议](/concepts/03-http-protocol.md)
-- [源码地图](/concepts/08-source-map.md)
-- [验证报告](/references/verification.md)
+- [会话模型](02-session-model.md)
+- [HTTP 协议](03-http-protocol.md)
+- [源码地图](08-source-map.md)
+- [验证报告](../references/verification.md)

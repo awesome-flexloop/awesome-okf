@@ -15,7 +15,7 @@ sources:
 
 # AI 驱动的分支-提交-合并版本控制工作流
 
-> 本文把 [工具全景](../concepts/03-tools-overview.md) 的分支/暂存/提交/合并工具串成一条 AI 可执行的工作流，每个步骤给出真实 `tools/call` 请求。事实依据 [F-117~F-136](/references/source.md)。
+> 本文把 [工具全景](../concepts/03-tools-overview.md) 的分支/暂存/提交/合并工具串成一条 AI 可执行的工作流，每个步骤给出真实 `tools/call` 请求。事实依据 [F-117~F-136](../references/source.md)。
 
 ## 工作流场景
 
@@ -175,7 +175,7 @@ flowchart TD
 
 ## 相关概念
 
-* [工具全景](/concepts/03-tools-overview.md)
-* [SQL 安全机制](/concepts/04-sql-safety.md)
-* [DoltLite 内嵌模式](/concepts/06-doltlite-mode.md)
+* [工具全景](../concepts/03-tools-overview.md)
+* [SQL 安全机制](../concepts/04-sql-safety.md)
+* [DoltLite 内嵌模式](../concepts/06-doltlite-mode.md)
 * 上一个实操见 [examples/00-query-and-exec.md](00-query-and-exec.md)

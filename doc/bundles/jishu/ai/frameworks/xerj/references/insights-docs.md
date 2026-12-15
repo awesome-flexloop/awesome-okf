@@ -69,12 +69,12 @@ sources:
 
 | 概念文档 | 覆盖的第二轮事实编号 | 主题 |
 |---|---|---|
-| [09 查询类型与聚合](/concepts/09-query-types-and-aggregations.md) | F-209～F-217 | 50 种查询、2 种显式拒绝、62 种聚合、精确性与采样例外 |
-| [10 分析器与摄取管线](/concepts/10-analyzers-and-ingest.md) | F-218～F-224 | 4 个内置分析器、4 条摄取路径、端到端背压 |
-| [11 存储、压缩与集群现状](/concepts/11-storage-compression-clustering.md) | F-225～F-255 | 三文件 segment、WAL 三档、9 种列编码、Zstd 三档、集群四项「不提供」、磁盘格式标记 |
-| [12 配置与环境变量](/concepts/12-config-and-environment.md) | F-256～F-292 | 24 段配置面、16 个未接线键、环境变量优先级不统一、认证与 TLS、WAL tap 与 rerank 的写一次语义 |
-| [13 生产运维与排障](/concepts/13-operations-and-troubleshooting.md) | F-293～F-317 | systemd、就绪探针、SIGHUP 热加载、容量三数字、三文件 fd、备份四式、升级、6 类症状 |
-| [05 官方文档地图与选型](/examples/05-official-docs-map.md) | F-318～F-358 | 46 页导航地图、ES 兼容边界与 4 处漂移、Corpus Hub 两条通道、10 recipe + 5 playbook 选型 |
+| [09 查询类型与聚合](../concepts/09-query-types-and-aggregations.md) | F-209～F-217 | 50 种查询、2 种显式拒绝、62 种聚合、精确性与采样例外 |
+| [10 分析器与摄取管线](../concepts/10-analyzers-and-ingest.md) | F-218～F-224 | 4 个内置分析器、4 条摄取路径、端到端背压 |
+| [11 存储、压缩与集群现状](../concepts/11-storage-compression-clustering.md) | F-225～F-255 | 三文件 segment、WAL 三档、9 种列编码、Zstd 三档、集群四项「不提供」、磁盘格式标记 |
+| [12 配置与环境变量](../concepts/12-config-and-environment.md) | F-256～F-292 | 24 段配置面、16 个未接线键、环境变量优先级不统一、认证与 TLS、WAL tap 与 rerank 的写一次语义 |
+| [13 生产运维与排障](../concepts/13-operations-and-troubleshooting.md) | F-293～F-317 | systemd、就绪探针、SIGHUP 热加载、容量三数字、三文件 fd、备份四式、升级、6 类症状 |
+| [05 官方文档地图与选型](../examples/05-official-docs-map.md) | F-318～F-358 | 46 页导航地图、ES 兼容边界与 4 处漂移、Corpus Hub 两条通道、10 recipe + 5 playbook 选型 |
 
 ## 学习路径更新（两轮合并）
 

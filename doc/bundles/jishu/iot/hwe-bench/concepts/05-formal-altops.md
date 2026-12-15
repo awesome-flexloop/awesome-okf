@@ -46,7 +46,7 @@ BMC 深度表是有意配成短深度的（[checks.cfg L6-L22](https://github.co
 - checks_si.cfg（40 行）：nret=1 的单发射版，同样开 ALTOPS（亲验 [L29](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/formal/checks_si.cfg#L29)）。
 - checks-deep.cfg（66 行）：nret=1、**无 ALTOPS**，`[defines]` 只有 ALIGNED_MEM（亲验 [L24-L25](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/formal/checks-deep.cfg#L24-L25)），即 formal-deep 慢模式（F-049、F-050）。
 
-ALIGNED_MEM 是 RVFI 的访存打包约定：地址字对齐、字节偏移编码进移位后的字节使能；cosim 对拍时也要做同一归一化（F-060），见 [06-cosim-iss](/concepts/06-cosim-iss.md)。
+ALIGNED_MEM 是 RVFI 的访存打包约定：地址字对齐、字节偏移编码进移位后的字节使能；cosim 对拍时也要做同一归一化（F-060），见 [06-cosim-iss](06-cosim-iss.md)。
 
 ## run_all.sh：为什么必须 `make -j -k`
 
@@ -84,6 +84,6 @@ formal 通过不是布尔事实，V2 结果页明确披露三个正确性缺口�
 
 ## 相关概念
 
-- [RVFI NRET=2 契约：双通道退休顺序与不可焊死规则](/concepts/04-rvfi-nret-contract.md)
-- [cosim 对拍：Verilator C++ 仿真器与 Python RV32IM ISS](/concepts/06-cosim-iss.md)
-- [V2 演进与 E3 holdout](/concepts/15-v2-holdout.md)
+- [RVFI NRET=2 契约：双通道退休顺序与不可焊死规则](04-rvfi-nret-contract.md)
+- [cosim 对拍：Verilator C++ 仿真器与 Python RV32IM ISS](06-cosim-iss.md)
+- [V2 演进与 E3 holdout](15-v2-holdout.md)

@@ -69,7 +69,7 @@ xeus 使用 MEMFS 作为内核文件系统，通过**自定义FS挂载**将Jupyt
 
 ### Layer 1: 内核MEMFS
 
-这是WASM内核"看到"的根文件系统，由 [bootstrapEmpackPackedEnvironment()](../references/kernel-impl-source.md#initializefilesystem-实现) 初始化：
+这是WASM内核"看到"的根文件系统，由 [bootstrapEmpackPackedEnvironment()](../references/kernel-impl-source.md#initializefilesystem) 初始化：
 
 1. 从 `_pkgRootUrl`（`{baseUrl}xeus/{envName}/kernel_packages/`）下载所有conda包tar.gz
 2. 按empack_env_meta.json中记录的文件列表解压到 `_prefix`（通常是 `/usr/local`）
@@ -147,7 +147,7 @@ for mount in mounts:
 
 ## 工作目录策略
 
-内核启动完成后，[WebWorkerKernelBase.initFileSystem()](../references/kernel-base-source.md#webworkerkernelbase-类) 自动切换到合适的工作目录：
+内核启动完成后，[WebWorkerKernelBase.initFileSystem()](../references/kernel-base-source.md#webworkerkernelbase) 自动切换到合适的工作目录：
 
 ```typescript
 const tryCd = async (path: string) => {
@@ -241,11 +241,11 @@ await tryCd('/drive/' + localPath);  // 3. /drive/{notebook目录}
 
 ## 相关API
 
-- [bootstrapEmpackPackedEnvironment()](../references/kernel-impl-source.md#initializefilesystem-实现)
-- [XeusCoincidentKernel.mount()](../references/worker-modes-source.md#mount-实现)
-- [XeusComlinkKernel.mount()](../references/worker-modes-source.md#mount-实现-1)
-- [WebWorkerKernelBase.initFileSystem()](../references/kernel-base-source.md#webworkerkernelbase-类)
-- [pack_prefix() mounts处理](../references/python-addon-source.md#pack_prefix)
+- [bootstrapEmpackPackedEnvironment()](../references/kernel-impl-source.md#initializefilesystem)
+- [XeusCoincidentKernel.mount()](../references/worker-modes-source.md#mount)
+- [XeusComlinkKernel.mount()](../references/worker-modes-source.md#mount)
+- [WebWorkerKernelBase.initFileSystem()](../references/kernel-base-source.md#webworkerkernelbase)
+- [pack_prefix() mounts处理](../references/python-addon-source.md#pack-prefix)
 
 ## 相关概念
 

@@ -129,4 +129,4 @@ agent 通过 `skill_manage` 工具创建/修改技能，动作包括 `patch`、`
 
 | 上一章 | 目录 | 下一章 |
 |--------|------|--------|
-| [06 工具与工具集](06-tools-toolsets.md) | [README](README.md) | [08 记忆系统](08-memory.md) |
+| [06 工具与工具集](06-tools-toolsets.md) | [README](../../../../../../../../README.md) | [08 记忆系统](08-memory.md) |

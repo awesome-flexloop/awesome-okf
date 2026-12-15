@@ -115,16 +115,16 @@ sources:
 
 ### 前置知识
 
-- [26 倒装句](/concepts/26-inversion.md) — 简化从句之前最后一种特殊句型，完成中高级句型的认识闭环
+- [26 倒装句](26-inversion.md) — 简化从句之前最后一种特殊句型，完成中高级句型的认识闭环
 
 ### 进阶拓展
 
-- [28 关系从句简化](/concepts/28-reduced-relative-clauses.md) — 关系从句省略关系词与 be 动词后剩余补语的五种形态
-- [29 名词从句简化](/concepts/29-reduced-noun-clauses.md) — 名词从句省略 that 后简化为动名词与不定式短语
-- [30 副词从句简化](/concepts/30-reduced-adverb-clauses.md) — 副词从句简化为分词构句、不定式短语等非限定结构
+- [28 关系从句简化](28-reduced-relative-clauses.md) — 关系从句省略关系词与 be 动词后剩余补语的五种形态
+- [29 名词从句简化](29-reduced-noun-clauses.md) — 名词从句省略 that 后简化为动名词与不定式短语
+- [30 副词从句简化](30-reduced-adverb-clauses.md) — 副词从句简化为分词构句、不定式短语等非限定结构
 
 ### 关联参考
 
-- [13 分词](/concepts/13-participles.md) — 现在分词与过去分词作形容词是非限定动词构件，此处深化为从句省略的产物
-- [18 动名词](/concepts/18-gerunds.md) — V-ing 作名词的用法是名词从句简化的构件基础
-- [19 不定式短语](/concepts/19-infinitives.md) — to V 的不定式语气与语气助动词的对应是简化从句的构件基础
+- [13 分词](13-participles.md) — 现在分词与过去分词作形容词是非限定动词构件，此处深化为从句省略的产物
+- [18 动名词](18-gerunds.md) — V-ing 作名词的用法是名词从句简化的构件基础
+- [19 不定式短语](19-infinitives.md) — to V 的不定式语气与语气助动词的对应是简化从句的构件基础

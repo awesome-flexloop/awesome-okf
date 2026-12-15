@@ -78,8 +78,8 @@ wecom-cli 的解析器不是一次性写死的 clap 树。它先壳后肉：首�
 
 ## 七、延伸阅读
 
-- 服务与业务范围：[/concepts/00-overview.md](/concepts/00-overview.md)
-- 解析器所在的 crate 与调用链：[/concepts/02-crate-architecture.md](/concepts/02-crate-architecture.md)
-- 鉴权失败与 853004 的处理：[/concepts/03-auth-session.md](/concepts/03-auth-session.md)
-- 分页、轮询与传输细节：[/concepts/04-transport-resilience.md](/concepts/04-transport-resilience.md)
-- 文件参数为何会被拒绝：[/concepts/05-sandbox-security.md](/concepts/05-sandbox-security.md)
+- 服务与业务范围：[/concepts/00-overview.md](00-overview.md)
+- 解析器所在的 crate 与调用链：[/concepts/02-crate-architecture.md](02-crate-architecture.md)
+- 鉴权失败与 853004 的处理：[/concepts/03-auth-session.md](03-auth-session.md)
+- 分页、轮询与传输细节：[/concepts/04-transport-resilience.md](04-transport-resilience.md)
+- 文件参数为何会被拒绝：[/concepts/05-sandbox-security.md](05-sandbox-security.md)

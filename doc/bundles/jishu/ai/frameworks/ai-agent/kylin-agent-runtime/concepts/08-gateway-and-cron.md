@@ -35,7 +35,7 @@ sources:
 
 ## 启动入口
 
-进程级入口是模块级协程 `start_gateway(config, replace, verbosity)`（run.py:17793）；`main()`（:18216）用 argparse 接 `--config/-c` 与 `--verbose/-v`，文件尾部 `__main__` 守卫在 :18248（F-104）。用户日常通常不直接调用它，而是走 CLI 的 `gateway` 二级命令或 systemd 服务（见 [示例 02](/examples/02-gateway-and-cron-usage.md)）。
+进程级入口是模块级协程 `start_gateway(config, replace, verbosity)`（run.py:17793）；`main()`（:18216）用 argparse 接 `--config/-c` 与 `--verbose/-v`，文件尾部 `__main__` 守卫在 :18248（F-104）。用户日常通常不直接调用它，而是走 CLI 的 `gateway` 二级命令或 systemd 服务（见 [示例 02](../examples/02-gateway-and-cron-usage.md)）。
 
 ## 网关配置对象
 
@@ -113,11 +113,11 @@ sources:
 
 作业是普通 **dict 记录**而非 ORM 对象（F-126，cron/jobs.py）：`create_job`（:509-527）的字段包括 `prompt` / `schedule` / `name` / `repeat` / `deliver` / `origin` / `skill` / `skills` / `model` / `provider` / `base_url` / `script` / `context_from` / `enabled_toolsets` / `workdir` / `profile` / `no_agent`；配套 `parse_schedule` / `compute_next_run` / `load_jobs` / `save_jobs` / `list_jobs` / `pause_job`，歧义引用抛 `AmbiguousJobReference`。其中 `script` 支持用脚本 stdout 喂给作业、`no_agent=True` 时可只跑脚本不调模型。桌面侧会话由 `reconcile_desktop_job_sessions(jobs, db)`（cron/desktop_sessions.py:15）对账（F-127）。
 
-CLI 侧提供 `gateway` 二级命令（run/start/stop/restart/status/install/uninstall/list/setup/migrate-legacy，F-136）与 `cron` 二级命令（list/create/edit/pause/resume/run/remove/status/tick，其中 tick 为"运行一次到期作业后退出"），具体操作见 [示例 02](/examples/02-gateway-and-cron-usage.md)。
+CLI 侧提供 `gateway` 二级命令（run/start/stop/restart/status/install/uninstall/list/setup/migrate-legacy，F-136）与 `cron` 二级命令（list/create/edit/pause/resume/run/remove/status/tick，其中 tick 为"运行一次到期作业后退出"），具体操作见 [示例 02](../examples/02-gateway-and-cron-usage.md)。
 
 ## 相关概念
 
-- [07-memory-and-context](/concepts/07-memory-and-context.md)：SessionDB（SessionStore 的 SQLite 后端）与 InsightsEngine 的 gateway 渲染。
-- [04-tool-system](/concepts/04-tool-system.md)：对照工具注册表的开放模型，理解平台双轨制。
-- [09-acp-mcp-protocols](/concepts/09-acp-mcp-protocols.md)：MCP 服务器把网关会话/事件暴露给外部客户端。
-- [示例 02：网关与 Cron 实操](/examples/02-gateway-and-cron-usage.md)
+- [07-memory-and-context](07-memory-and-context.md)：SessionDB（SessionStore 的 SQLite 后端）与 InsightsEngine 的 gateway 渲染。
+- [04-tool-system](04-tool-system.md)：对照工具注册表的开放模型，理解平台双轨制。
+- [09-acp-mcp-protocols](09-acp-mcp-protocols.md)：MCP 服务器把网关会话/事件暴露给外部客户端。
+- [示例 02：网关与 Cron 实操](../examples/02-gateway-and-cron-usage.md)

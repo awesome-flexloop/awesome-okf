@@ -66,8 +66,8 @@ sources:
 
 ## 四、对照阅读
 
-- 与 [qianwen-go-my-apps](../qianwen-go-my-apps/index.md)（千问Go!「我的应用」厂商公告解读）互参：前者是**应用生成能力**，本节是**电商交易链路**，同属阿里 AI 产品线。
-- 与 [ai-side-hustle-playbook](../ai-side-hustle-playbook/index.md)、[ai-monetization](../ai-monetization/index.md) 互参：前者讲个人侧变现，本节讲平台侧布局。
+- 与 [qianwen-go-my-apps](../../qianwen-go-my-apps/index.md)（千问Go!「我的应用」厂商公告解读）互参：前者是**应用生成能力**，本节是**电商交易链路**，同属阿里 AI 产品线。
+- 与 [ai-side-hustle-playbook](../../ai-side-hustle-playbook/index.md)、[ai-monetization](../../ai-monetization/index.md) 互参：前者讲个人侧变现，本节讲平台侧布局。
 
 ## 五、时效与边界
 

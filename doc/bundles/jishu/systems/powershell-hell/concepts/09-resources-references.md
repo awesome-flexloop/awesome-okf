@@ -135,7 +135,7 @@ Install-Module PSScriptAnalyzer -Scope CurrentUser -Force
    - 社区论坛、免费电子书、最佳实践文章
 
 ### 相关Wiki教程
-- **Git高级Wiki教程**：参见[git-advanced-wiki](../git-advanced-wiki/README.md)
+- **Git高级Wiki教程**：参见[git-advanced-wiki](../../../../../../README.md)
   - Git版本控制最佳实践，脚本开发必备
 
 ---
@@ -192,4 +192,4 @@ Install-Module PSScriptAnalyzer -Scope CurrentUser -Force
 
 ---
 
-本Wiki教程结束。返回[目录](README.md) | 上一章：[08-pitfalls-anti-patterns.md](08-pitfalls-anti-patterns.md)
+本Wiki教程结束。返回[目录](../../../../../../README.md) | 上一章：[08-pitfalls-anti-patterns.md](08-pitfalls-anti-patterns.md)

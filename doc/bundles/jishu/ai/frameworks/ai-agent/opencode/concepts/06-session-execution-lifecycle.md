@@ -17,7 +17,7 @@ sources:
 
 在 2.0.32 快照中，提交一条 prompt 与完成一次模型执行是不同阶段。读者可以沿着 `Server handler → Core Session service → admission → wake → session-key coordinator → runner → event projector` 追踪；每一段解决的问题不同，不应把一次 API 请求的结束直接等同于模型 turn 的结束。（F-093～F-100、F-114）
 
-本篇聚焦源码可证实的执行路径，不覆盖所有会话 API、所有消息状态或旧版 V2 会话语义。此前的 [会话与工具章节](/concepts/03-session-tools.md)属于 `1.18.21` 历史快照；它不应被当作本篇版本的实现依据。
+本篇聚焦源码可证实的执行路径，不覆盖所有会话 API、所有消息状态或旧版 V2 会话语义。此前的 [会话与工具章节](03-session-tools.md)属于 `1.18.21` 历史快照；它不应被当作本篇版本的实现依据。
 
 ## 从 handler 到接纳
 
@@ -35,7 +35,7 @@ prompt 实现准备输入并调用 `admission.admit`。默认情况下，当 `re
 
 LLM runner 的 drain 循环先准备 context、提升可处理的 inbox 项，再调用 `runStep` 并递增 step 序号。单个 step 将准备好的 request 和 options 传给 `llm.stream`。当流中出现非 provider 执行的 `tool-call` 事件时，runner 创建本地工具执行 fiber，并在流结束后等待这些工具 fiber。（F-096、F-097）
 
-因此，模型输出中的工具调用意图不等于工具副作用已经发生。需要继续确认该调用是否由 provider 执行，还是由 OpenCode 本地 runtime 执行；本篇会话路径描述后者的调度边界，工具输入输出和权限细节见[模型、工具与扩展机制](/concepts/07-model-tool-extensibility.md)。
+因此，模型输出中的工具调用意图不等于工具副作用已经发生。需要继续确认该调用是否由 provider 执行，还是由 OpenCode 本地 runtime 执行；本篇会话路径描述后者的调度边界，工具输入输出和权限细节见[模型、工具与扩展机制](07-model-tool-extensibility.md)。
 
 ## 事件与持久化投影
 
@@ -45,11 +45,11 @@ LLM runner 的 drain 循环先准备 context、提升可处理的 inbox 项，�
 
 ## 学习边界
 
-这里描述的是 commit `6ec56821d63100fe5bda45b759364f561c56b359` 中检查过的 prompt 主链。它没有枚举全部 endpoint，也没有证明所有存储状态、并发交错和 provider 适配器都已穷尽。若版本标签与源码不一致，以[固定源码地图](/references/source-code-map-2.0.32.md)记录的 commit 为准；关键事实编号汇总于[事实清单](/spec/facts-2.0.32.md)。
+这里描述的是 commit `6ec56821d63100fe5bda45b759364f561c56b359` 中检查过的 prompt 主链。它没有枚举全部 endpoint，也没有证明所有存储状态、并发交错和 provider 适配器都已穷尽。若版本标签与源码不一致，以[固定源码地图](../references/source-code-map-2.0.32.md)记录的 commit 为准；关键事实编号汇总于[事实清单](../spec/facts-2.0.32.md)。
 
 ## 相关概念
 
-- [OpenCode Monorepo 包地图](/concepts/05-monorepo-package-map.md)
-- [模型、工具与扩展机制](/concepts/07-model-tool-extensibility.md)
-- [Protocol、Server、Client 与 SDK 边界](/concepts/08-protocol-server-client-sdk.md)
-- [会话 Prompt 源码追踪示例](/examples/02-session-prompt-trace.md)
+- [OpenCode Monorepo 包地图](05-monorepo-package-map.md)
+- [模型、工具与扩展机制](07-model-tool-extensibility.md)
+- [Protocol、Server、Client 与 SDK 边界](08-protocol-server-client-sdk.md)
+- [会话 Prompt 源码追踪示例](../examples/02-session-prompt-trace.md)

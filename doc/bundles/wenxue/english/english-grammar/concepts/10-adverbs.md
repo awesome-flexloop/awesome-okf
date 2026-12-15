@@ -429,11 +429,11 @@ S V (adv.) （狗冲着邮差叫得很凶。）
 
 ### 进阶拓展
 
-- [11 介词](/concepts/11-prepositions.md) — 介副词与短语动词的问题将在介词章节详述
-- [12 比较句法](/concepts/12-comparative-patterns.md) — 程度副词（rather、fairly、quite）在比较结构中的应用
-- [23 副词从句](/concepts/23-adverb-clauses.md) — 分离副词的来源是简化的副词从句，完整结构见副词从句
-- [26 倒装句](/concepts/26-inversion.md) — 否定意味的频率副词移到句首加强语气时必须倒装
-- [30 副词从句简化](/concepts/30-reduced-adverb-clauses.md) — theoretically speaking 即副词从句简化的残留
+- [11 介词](11-prepositions.md) — 介副词与短语动词的问题将在介词章节详述
+- [12 比较句法](12-comparative-patterns.md) — 程度副词（rather、fairly、quite）在比较结构中的应用
+- [23 副词从句](23-adverb-clauses.md) — 分离副词的来源是简化的副词从句，完整结构见副词从句
+- [26 倒装句](26-inversion.md) — 否定意味的频率副词移到句首加强语气时必须倒装
+- [30 副词从句简化](30-reduced-adverb-clauses.md) — theoretically speaking 即副词从句简化的残留
 
 ### 关联参考
 

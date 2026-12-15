@@ -43,7 +43,7 @@ sources:
 
 ## 辑佚价值：失而复得的中华医籍渊薮
 
-![残破卷轴碎片在书案上重新拼合微光浮动](/_static/bundles/yixue/medicine/ishinpo-reading/images/lost-scroll-fragments-rejoined.png)
+![残破卷轴碎片在书案上重新拼合微光浮动](../../../../../_static/bundles/yixue/medicine/ishinpo-reading/images/lost-scroll-fragments-rejoined.png)
 
 *AI 生成意境图，非历史图像，仅作阅读氛围辅助*
 

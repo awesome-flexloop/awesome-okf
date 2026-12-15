@@ -66,17 +66,17 @@ Shell 脚本是 ScholarClaw 的**主交付物**：`install.sh` 把脚本安装�
 
 `package.json` 定义 14 个 npm scripts 别名，对应各 shell 脚本功能（F-sc-058）；`lobsterai` 元数据块含 skillType=`api`、requiresAuth=`false`、14 个 supportedCommands、defaultServerUrl 及环境变量声明（F-sc-059），把 shell 层桥接进宿主工具的命令生态。
 
-判断某个功能"是否存在"时，**shell 脚本集是更全的清单**：`blog.sh` 同步封装与 `health.sh` 简易模式均不在 supportedCommands 中，但 `sc-blog` 别名却指向 `blog.sh`（F-sc-064，详见 [/concepts/04-evolution-inconsistency.md](/concepts/04-evolution-inconsistency.md)）。
+判断某个功能"是否存在"时，**shell 脚本集是更全的清单**：`blog.sh` 同步封装与 `health.sh` 简易模式均不在 supportedCommands 中，但 `sc-blog` 别名却指向 `blog.sh`（F-sc-064，详见 [/concepts/04-evolution-inconsistency.md](04-evolution-inconsistency.md)）。
 
 ## 故障排查顺序
 
 1. 先用 `sc-health`（10s 超时，`-v` 追加详细检查）区分网络/服务端问题（F-sc-040）；
-2. 再查 apiKey 配置——401/403/429 判定为认证类错误（F-sc-020，见 [/concepts/01-server-client.md](/concepts/01-server-client.md)）；
+2. 再查 apiKey 配置——401/403/429 判定为认证类错误（F-sc-020，见 [/concepts/01-server-client.md](01-server-client.md)）；
 3. 自动化流水线消费输出时，显式检查 `jq` 是否存在并统一用 `jq -c` 归一化，不要直接 diff 原始输出。
 
 ## 相关概念
 
-- [/concepts/00-overview.md](/concepts/00-overview.md)
-- [/concepts/01-server-client.md](/concepts/01-server-client.md)
-- [/concepts/03-skill-contract.md](/concepts/03-skill-contract.md)
-- [/concepts/04-evolution-inconsistency.md](/concepts/04-evolution-inconsistency.md)
+- [/concepts/00-overview.md](00-overview.md)
+- [/concepts/01-server-client.md](01-server-client.md)
+- [/concepts/03-skill-contract.md](03-skill-contract.md)
+- [/concepts/04-evolution-inconsistency.md](04-evolution-inconsistency.md)

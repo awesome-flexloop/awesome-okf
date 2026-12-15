@@ -107,4 +107,4 @@ sources:
 - [《了凡生意经》全书概述](00-overview.md) — 五讲结构总览
 - [第三讲：连根养根](03-lian-gen-yang-gen.md) — 孝悌连根理论深度阐释
 - [立命九法详解](09-li-ming-jiufa.md) — 立命实践方法论
-- [谦德五案详解](../yuan-liaofan-sijun/concepts/04-qiande.md) — 谦德案例（经典层引用）
+- [谦德五案详解](../../yuan-liaofan-sijun/concepts/04-qiande.md) — 谦德案例（经典层引用）

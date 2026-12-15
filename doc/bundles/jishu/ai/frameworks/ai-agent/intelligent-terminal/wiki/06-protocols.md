@@ -36,7 +36,7 @@ Intelligent Terminal 采用三层协议栈架构，每一层解决不同的通�
 | 典型负载 | VT100/OSC 控制序列、ANSI 颜色 | session/new、session/prompt、AgentMessageChunk | list_panes JSON、SendInput 字符串 |
 | 是否流式 | 是（原始 TTY 流） | 是（chunked session/update 通知） | 否（同步方法调用 + 队列化事件） |
 
-> **来源**：[`AGENTS.md` 架构章节](../../../../../external/libs/intelligent-terminal/AGENTS.md#L47-L62)、[`TerminalProtocol.idl`](../../../../../external/libs/intelligent-terminal/src/cascadia/TerminalProtocol/TerminalProtocol.idl#L1-L135)
+> **来源**：[`AGENTS.md` 架构章节](../../../../../../../../AGENTS.md#L47-L62)、`TerminalProtocol.idl`
 
 ---
 
@@ -46,7 +46,7 @@ Intelligent Terminal 采用三层协议栈架构，每一层解决不同的通�
 
 ### 6.2.1 WinRT IDL 定义
 
-接口通过 WinRT IDL（Interface Definition Language）定义，位于 [`TerminalProtocol.idl`](../../../../../external/libs/intelligent-terminal/src/cascadia/TerminalProtocol/TerminalProtocol.idl)：
+接口通过 WinRT IDL（Interface Definition Language）定义，位于 `TerminalProtocol.idl`：
 
 ```idl
 // TerminalProtocol.idl:92-134
@@ -109,7 +109,7 @@ IDL 同时定义了多个结构化类型用于跨 COM 边界传递数据：
 
 ### 6.2.2 Out-of-Process COM Server 与 CLSCTX_LOCAL_SERVER
 
-[`TerminalProtocolComServer::s_StartListening()`](../../../../../external/libs/intelligent-terminal/src/cascadia/WindowsTerminal/TerminalProtocolComServer.cpp#L44-L94) 在专用 MTA（Multi-Threaded Apartment）线程上注册 COM 类工厂：
+`TerminalProtocolComServer::s_StartListening()` 在专用 MTA（Multi-Threaded Apartment）线程上注册 COM 类工厂：
 
 ```cpp
 // TerminalProtocolComServer.cpp:59-88
@@ -152,7 +152,7 @@ WT_COM_CLSID={A2E4F6B8-1C3D-4E5F-A6B7-C8D9E0F1A2B3}
 4. 调用 `GetCapabilities()` 获取支持的方法列表
 5. 开始正常方法调用或 `Subscribe()` 订阅事件
 
-> **来源**：[`tools/wta/README.md` 协议发现章节](../../../../../external/libs/intelligent-terminal/tools/wta/README.md#L95-L108)、[`OVERVIEW.md` WTA ↔ WT (COM)](../../../../../external/libs/intelligent-terminal/tools/wta/OVERVIEW.md#L164-L172)
+> **来源**：`tools/wta/README.md` 协议发现章节、`OVERVIEW.md` WTA ↔ WT (COM)
 
 ### 6.2.4 关键方法详解
 
@@ -194,7 +194,7 @@ COM 服务器采用**生产者-消费者模型**处理事件广播，解决 issu
 4. COM 服务器将事件 fan-out 到所有订阅者的有界队列
 5. 每个订阅者的投递线程同步调用 `OnEvent()` 回调
 
-> **来源**：[`TerminalProtocolComServer.cpp` 事件投递](../../../../../external/libs/intelligent-terminal/src/cascadia/WindowsTerminal/TerminalProtocolComServer.cpp#L368-L474)、[`TerminalProtocolComServer.h` BoundedDispatchQueue](../../../../../external/libs/intelligent-terminal/src/cascadia/WindowsTerminal/TerminalProtocolComServer.h#L78-L118)
+> **来源**：`TerminalProtocolComServer.cpp` 事件投递、`TerminalProtocolComServer.h` BoundedDispatchQueue
 
 ---
 
@@ -244,7 +244,7 @@ wta-master 的双重身份：
 - **连接方向**：helper 主动连接，带退避重试
 - **生命周期**：每个 helper 一个连接，helper 退出时连接关闭；master 崩溃时 helper 检测并重连
 
-连接建立流程（[`client.rs:1128-1226`](../../../../../external/libs/intelligent-terminal/tools/wta/src/protocol/acp/client.rs#L1128-L1226)）：
+连接建立流程（`client.rs:1128-1226`）：
 
 ```rust
 // client.rs:1184-1206 — 带退避重试的管道连接
@@ -294,7 +294,7 @@ ACP 消息分为三类：**Request（请求-响应）**、**Notification（通�
 | Server→Client | `read_text_file` / `write_text_file` | Request | 文件读写（经权限模型） |
 | Server→Client | `ext/notification` | Notification | 扩展命名空间通知（intellterm.wta/*） |
 
-> **来源**：[`conn.rs` ClientLink/AgentLink 方法定义](../../../../../external/libs/intelligent-terminal/tools/wta/src/protocol/acp/conn.rs#L108-L274)、[`client.rs` WtaClient 实现](../../../../../external/libs/intelligent-terminal/tools/wta/src/protocol/acp/client.rs#L501-L898)
+> **来源**：`conn.rs` ClientLink/AgentLink 方法定义、`client.rs` WtaClient 实现
 
 ---
 
@@ -343,7 +343,7 @@ wta-helper 选择 ConPTY 作为承载而非独立窗口或管道的原因：
 3. **统一 I/O 模型**：wta-helper 使用与普通终端程序相同的 stdio 模型，不需要特殊处理
 4. **Shell 集成**：wta-helper 内部可以再 spawn shell（如通过 `create_terminal` ACP 方法），形成终端嵌套
 
-> **来源**：[`AGENTS.md` Per-tab agent pane](../../../../../external/libs/intelligent-terminal/AGENTS.md#L56-L58)、[`05-cpp-integration.md` AgentPaneContent 章节](05-cpp-integration.md#56-agentpanecontentxaml-chrome-包裹)
+> **来源**：[`AGENTS.md` Per-tab agent pane](../../../../../../../../AGENTS.md#L56-L58)、[`05-cpp-integration.md` AgentPaneContent 章节](05-cpp-integration.md#56-agentpanecontentxaml-chrome-包裹)
 
 ---
 
@@ -527,7 +527,7 @@ sequenceDiagram
 5. **Turn 结束**（40-44步）：Agent 返回 `session/prompt` 响应，携带 `stop_reason`，helper 结束当前轮次，恢复输入状态
 6. **状态事件**（46-50步）：Agent 可随时通过 COM SendEvent 发送状态更新事件（如 agent_status、autofix_state_changed），驱动 UI 更新
 
-> **来源**：[`client.rs` complete_prompt_request](../../../../../external/libs/intelligent-terminal/tools/wta/src/protocol/acp/client.rs#L244-L304)、[`AGENTS.md` 端到端trace示例](../../../../../external/libs/intelligent-terminal/AGENTS.md#L306-L321)
+> **来源**：`client.rs` complete_prompt_request、[`AGENTS.md` 端到端trace示例](../../../../../../../../AGENTS.md#L306-L321)
 
 ---
 
@@ -605,7 +605,7 @@ async fn request_permission(
 | `Fetch` | % | 中 | 网络请求 |
 | `Think` / `SwitchMode` / `Other` | (无) | 低 | 内部思考/模式切换 |
 
-> **来源**：[`client.rs:478-488 tool_call_kind_label`](../../../../../external/libs/intelligent-terminal/tools/wta/src/protocol/acp/client.rs#L478-L488)
+> **来源**：`client.rs:478-488 tool_call_kind_label`
 
 ### 6.7.4 操作目标提取
 
@@ -633,5 +633,5 @@ async fn request_permission(
 ## 本章导航
 
 - [上一章：C++ 集成层](05-cpp-integration.md)
-- [返回目录](README.md)
+- [返回目录](../../../../../../../../README.md)
 - [下一章：wtcli 命令参考](07-wtcli-reference.md)

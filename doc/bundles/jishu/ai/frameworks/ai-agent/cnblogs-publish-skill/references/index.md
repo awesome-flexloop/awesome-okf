@@ -6,9 +6,9 @@
 
 | 文件 | 内容 |
 |---|---|
-| [source-code.md](/references/source-code.md) | 仓库/commit 固定、12 文件清单与 SHA256、模块结构、测试基线 |
-| [api-and-conventions.md](/references/api-and-conventions.md) | MetaWeblog 端点、9 个方法、Post/FileData、博客园四个约定、审核与 OpenAPI 边界 |
-| [security-design.md](/references/security-design.md) | 四种凭据后端、配置边界、输入/输出控制、威胁对照、平台注意事项 |
+| [source-code.md](source-code.md) | 仓库/commit 固定、12 文件清单与 SHA256、模块结构、测试基线 |
+| [api-and-conventions.md](api-and-conventions.md) | MetaWeblog 端点、9 个方法、Post/FileData、博客园四个约定、审核与 OpenAPI 边界 |
+| [security-design.md](security-design.md) | 四种凭据后端、配置边界、输入/输出控制、威胁对照、平台注意事项 |
 
 ## 信任级别
 

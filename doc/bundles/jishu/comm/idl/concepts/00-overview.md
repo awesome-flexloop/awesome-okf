@@ -19,7 +19,7 @@ sources:
 
 无论你是在写 gRPC 服务、Thrift RPC、CORBA 分布式对象，还是设计 OpenAPI 文档、GraphQL Schema，乃至为 AI Agent 定义工具调用接口，背后都离不开 IDL 的思想：**先声明契约，再生成实现**。
 
-本教程与项目内已有的 [`../interface-api-abi-protocol-wiki/00-overview.md`](../interface-api-abi-protocol-wiki/00-overview.md)（讲解 Interface/API/ABI/Protocol 四个概念本身）形成互补关系：
+本教程与项目内已有的 [`../interface-api-abi-protocol-wiki/00-overview.md`](00-overview.md)（讲解 Interface/API/ABI/Protocol 四个概念本身）形成互补关系：
 
 - **interface-api-abi-protocol-wiki** 关注"接口是什么"——接口的不同层次（Interface / API / ABI / Protocol）的本质区别
 - **idl-wiki（本教程）** 关注"接口怎么描述"——用什么样的语言/规范把接口写成可解析、可生成、可演进的契约
@@ -105,8 +105,8 @@ flowchart TD
 
 本教程聚焦 IDL 本身，若需扩展到接口概念与 AI 视角，推荐：
 
-- 接口概念基础：[`../interface-api-abi-protocol-wiki/00-overview.md`](../interface-api-abi-protocol-wiki/00-overview.md) ——理解 Interface / API / ABI / Protocol 四个概念的边界与联系
-- AI Agent 接口视角：[`../agent-interface-deep-dive/`](../agent-interface-deep-dive/README.md) ——从 AI Agent 角度重新审视工具接口、MCP、Function Calling 的设计
+- 接口概念基础：[`../interface-api-abi-protocol-wiki/00-overview.md`](00-overview.md) ——理解 Interface / API / ABI / Protocol 四个概念的边界与联系
+- AI Agent 接口视角：[`../agent-interface-deep-dive/`](../../../../../../README.md) ——从 AI Agent 角度重新审视工具接口、MCP、Function Calling 的设计
 
 ---
 

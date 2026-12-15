@@ -102,7 +102,7 @@ Orca 把"人给 Agent 提反馈"的三个入口都做进了界面（F-025~F-030�
 
 **移动端**（F-035~F-037，官方 mobile 文档 F-091）：iOS 与 Android 均有配套 App；与桌面端配对后，"**get notified when an agent finishes and send follow-ups from anywhere**"，且 "**Pairing is one-time**"（F-091）——即 Agent 跑完手机收通知（F-036），人不在电脑前也能发后续指令（F-037），配对为一次性。
 
-> 注意：移动端走 Relay 时要求登录同一 Orca 账号（F-079），详见 [00 事实篇的账号口径](/concepts/00-orca-overview.md)。
+> 注意：移动端走 Relay 时要求登录同一 Orca 账号（F-079），详见 [00 事实篇的账号口径](00-orca-overview.md)。
 
 ## 治理与自动化：用量显示、多账号热切换、Orca CLI
 
@@ -121,7 +121,7 @@ orca serve               # 无头 Linux
 
 ## 延伸阅读
 
-- [00 Orca 是什么](/concepts/00-orca-overview.md)——定位、ADE 口径、厂商背景与版本
-- [02 支持清单、成本真相与生态位](/concepts/02-ecosystem-and-fit.md)——机制落地的成本与适用边界
+- [00 Orca 是什么](00-orca-overview.md)——定位、ADE 口径、厂商背景与版本
+- [02 支持清单、成本真相与生态位](02-ecosystem-and-fit.md)——机制落地的成本与适用边界
 - [安装与首个会话实操](../examples/00-install-and-first-session.md)
 - [并行 worktree 与 CLI 实操](../examples/01-parallel-worktrees-and-cli.md)

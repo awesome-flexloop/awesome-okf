@@ -22,7 +22,7 @@ sources:
     title: kywc 固定快照 4df6562
 ---
 
-> **本篇在教程中的位置**：本篇是实战篇第 2 篇，跟读示例专用工具库 `examples/lib/`（wlu）和三个"观察/配置桌面状态"的小工具。前置概念建议先读 [12 协议全景](/concepts/12-protocols.md)（弄清 kywc 自研协议与 kde/plasma 协议族的边界）与 [15 libkywc 与客户端生态](/concepts/15-libkywc-clients.md)。所有行号锚定固定提交 `4df6562`。
+> **本篇在教程中的位置**：本篇是实战篇第 2 篇，跟读示例专用工具库 `examples/lib/`（wlu）和三个"观察/配置桌面状态"的小工具。前置概念建议先读 [12 协议全景](../concepts/12-protocols.md)（弄清 kywc 自研协议与 kde/plasma 协议族的边界）与 [15 libkywc 与客户端生态](../concepts/15-libkywc-clients.md)。所有行号锚定固定提交 `4df6562`。
 
 ## wlu 的定位：examples 私有、静态链接的客户端脚手架
 
@@ -139,7 +139,7 @@ wlu 在本仓只有两个消费者，它们恰好示范了两套标志组合（�
 
 ## 为什么 monitor 链 libkywc，而 output_doctor / virtual_desktop 不链
 
-这是 examples 目录里最值得对照的架构选择（对应洞察 I-4 的"客户端库稳定"层，见 [15 libkywc 与客户端生态](/concepts/15-libkywc-clients.md)）：
+这是 examples 目录里最值得对照的架构选择（对应洞察 I-4 的"客户端库稳定"层，见 [15 libkywc 与客户端生态](../concepts/15-libkywc-clients.md)）：
 
 | | monitor | output_doctor | virtual_desktop |
 |---|---|---|---|
@@ -152,8 +152,8 @@ wlu 在本仓只有两个消费者，它们恰好示范了两套标志组合（�
 
 ## 相关概念
 
-- [15 libkywc 与客户端生态](/concepts/15-libkywc-clients.md)：67 个稳定 API、provider 机制与两条客户端路线
-- [12 协议全景](/concepts/12-protocols.md)：kywc/ukui/kde/plasma 协议族与编译期门控
+- [15 libkywc 与客户端生态](../concepts/15-libkywc-clients.md)：67 个稳定 API、provider 机制与两条客户端路线
+- [12 协议全景](../concepts/12-protocols.md)：kywc/ukui/kde/plasma 协议族与编译期门控
 - [03 libkywc + QML 缩略图客户端走读](./03-libkywc-qml-thumbnail.md)
 - [01 跟写一个特效插件](./01-effect-plugin-walkthrough.md)
-- [R5 协议/libkywc/portal/示例事实清单](/references/facts-protocols-clients.md)
+- [R5 协议/libkywc/portal/示例事实清单](../references/facts-protocols-clients.md)

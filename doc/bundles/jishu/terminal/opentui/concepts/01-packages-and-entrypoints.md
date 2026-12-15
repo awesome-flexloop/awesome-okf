@@ -55,7 +55,7 @@ Core manifest 直接声明 `.`、`./testing`、`./yoga`、runtime plugin、Tree-
 
 本次源码基线 commit 为 `f8f608e2b9a41685d613a1156708ff06c826c3ce`。Core manifest 的 package version 和官方 `0.6.6` release notes 分别是版本字段；源码 checkout 没有精确匹配的 release tag。不要把三者合并成一句“本文就是某某 tag 源码”。
 
-根 README 的开发要求为 Bun 1.4.1+ 与 Zig 0.16.0；Core manifest engines 则声明 Bun `>=1.3.14` 与 Node `>=26.4.0`。前者是开发环境要求，后者是 Core package 的运行时声明，不能互相替代。[源码快照登记](/references/source-code-snapshot.md)
+根 README 的开发要求为 Bun 1.4.1+ 与 Zig 0.16.0；Core manifest engines 则声明 Bun `>=1.3.14` 与 Node `>=26.4.0`。前者是开发环境要求，后者是 Core package 的运行时声明，不能互相替代。[源码快照登记](../references/source-code-snapshot.md)
 
 ## 选型顺序
 
@@ -63,8 +63,8 @@ Core manifest 直接声明 `.`、`./testing`、`./yoga`、runtime plugin、Tree-
 
 ## 相关概念
 
-- [OpenTUI 生态总览](/concepts/00-ecosystem-overview.md)
-- [Core renderer 与 renderables](/concepts/02-core-renderer-and-renderables.md)
-- [React binding](/concepts/06-react-binding.md)
-- [Solid binding](/concepts/07-solid-binding.md)
-- [OpenTUI 生态包](/concepts/09-ecosystem-packages.md)
+- [OpenTUI 生态总览](00-ecosystem-overview.md)
+- [Core renderer 与 renderables](02-core-renderer-and-renderables.md)
+- [React binding](06-react-binding.md)
+- [Solid binding](07-solid-binding.md)
+- [OpenTUI 生态包](09-ecosystem-packages.md)

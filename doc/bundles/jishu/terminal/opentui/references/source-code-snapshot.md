@@ -50,6 +50,6 @@ sources:
 
 ## 相关概念
 
-- [OpenTUI 生态总览](/concepts/00-ecosystem-overview.md)
-- [Core renderer 与 renderables](/concepts/02-core-renderer-and-renderables.md)
-- [Native layout 与渲染](/concepts/03-layout-and-native-rendering.md)
+- [OpenTUI 生态总览](../concepts/00-ecosystem-overview.md)
+- [Core renderer 与 renderables](../concepts/02-core-renderer-and-renderables.md)
+- [Native layout 与渲染](../concepts/03-layout-and-native-rendering.md)

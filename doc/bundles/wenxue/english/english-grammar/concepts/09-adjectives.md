@@ -301,16 +301,16 @@ time immemorial     久远以前
 
 ### 前置知识
 
-- [08 代名词](/concepts/08-pronouns.md) — 上一章词类知识
-- [07 名词短语](/concepts/07-noun-phrases.md) — 名词短语构造（限定词+形容词+名词）；形容词在名词短语中的位置由第二章框架奠定
+- [08 代名词](08-pronouns.md) — 上一章词类知识
+- [07 名词短语](07-noun-phrases.md) — 名词短语构造（限定词+形容词+名词）；形容词在名词短语中的位置由第二章框架奠定
 
 ### 进阶拓展
 
-- [10 副词](/concepts/10-adverbs.md) — 形容词与副词的判断对照
-- [12 比较句法](/concepts/12-comparative-patterns.md) — 比较级与最高级形容词的句型
-- [13 分词](/concepts/13-participles.md) — 现在分词短语作形容词（如 crossing the street）的深入讨论
-- [28 关系从句简化](/concepts/28-reduced-relative-clauses.md) — 复合形容词与分词结构本质上源于关系从句简化
+- [10 副词](10-adverbs.md) — 形容词与副词的判断对照
+- [12 比较句法](12-comparative-patterns.md) — 比较级与最高级形容词的句型
+- [13 分词](13-participles.md) — 现在分词短语作形容词（如 crossing the street）的深入讨论
+- [28 关系从句简化](28-reduced-relative-clauses.md) — 复合形容词与分词结构本质上源于关系从句简化
 
 ### 关联参考
 
-- [04 两岸术语对照](/concepts/04-terminology-cross-strait.md#noun-phrase) — 「名词短语/名词片语」术语对照
+- [04 两岸术语对照](04-terminology-cross-strait.md#noun-phrase) — 「名词短语/名词片语」术语对照

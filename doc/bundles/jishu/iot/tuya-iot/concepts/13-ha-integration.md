@@ -172,7 +172,7 @@ OpenClaw 云 API 和 Smart Life HA 集成都基于涂鸦云端能力：
 
 ## 相关概念
 
-- [OpenClaw 云 API](/concepts/12-openclaw-api.md)
-- [网络栈](/concepts/03-network-stack.md)（MQTT 协议）
-- [IoT 开发完整工作流](/concepts/14-iot-workflow.md)
-- [TuyaOpen IoT 框架概览](/concepts/00-overview.md)
+- [OpenClaw 云 API](12-openclaw-api.md)
+- [网络栈](03-network-stack.md)（MQTT 协议）
+- [IoT 开发完整工作流](14-iot-workflow.md)
+- [TuyaOpen IoT 框架概览](00-overview.md)

@@ -54,7 +54,7 @@ Idle ──→ Detected ──→ Pending ──→ Review
 | **Pending** | LLM 正在分析中 | 底部显示“Analyzing…”加载状态 |
 | **Review** | 分析完成，修复建议已在 Agent 窗格中 | Agent 窗格关闭时显示“打开查看”提示；窗格已打开时回到 Idle |
 
-> **源码来源**：[`tools/wta/src/app/autofix.rs:54-82 AutofixBarSnapshot 枚举`](../../../../../external/libs/intelligent-terminal/tools/wta/src/app/autofix.rs#L54-L82)
+> **源码来源**：`tools/wta/src/app/autofix.rs:54-82 AutofixBarSnapshot 枚举`
 
 ---
 
@@ -89,7 +89,7 @@ TerminalPage 在注册到 TermControl 的回调中拦截 VT 序列：
 3. 构造 JSON 事件：`{method:"vt_sequence", params:{pane_id, tab_id, sequence:"osc:133;D;1"}}`
 4. 通过 `ProtocolVtSequenceReceived` 事件抛出
 
-> **源码来源**：[`src/cascadia/TerminalApp/TerminalPage.cpp:5884-5912 vt_sequence 事件构造`](../../../../../external/libs/intelligent-terminal/src/cascadia/TerminalApp/TerminalPage.cpp#L5884-L5912)
+> **源码来源**：`src/cascadia/TerminalApp/TerminalPage.cpp:5884-5912 vt_sequence 事件构造`
 
 **阶段 4：COM Server 桥接**
 
@@ -111,7 +111,7 @@ TerminalPage 在注册到 TermControl 的回调中拦截 VT 序列：
   - exit_code != 0 → Actionable，summary="Command failed (exit N)"
 - 其他 VT 序列 → 静默抑制
 
-> **源码来源**：[`tools/wta/src/app.rs:645-781 classify_wt_event`](../../../../../external/libs/intelligent-terminal/tools/wta/src/app.rs#L645-L781)
+> **源码来源**：`tools/wta/src/app.rs:645-781 classify_wt_event`
 
 **阶段 7：maybe_trigger_autofix 触发 Autofix**
 
@@ -228,7 +228,7 @@ Autofix 可靠工作依赖三个前置条件，缺一不可：
 - **含义**：helper 进程必须已与 ACP server 建立连接，能够发送 prompt 给 Agent
 - **连接状态来源**：通过 `connection_state: connected` WT 事件驱动
 
-> **源码来源**：[`tools/wta/src/app/autofix.rs:97-99 Connected 状态检查`](../../../../../external/libs/intelligent-terminal/tools/wta/src/app/autofix.rs#L97-L99)
+> **源码来源**：`tools/wta/src/app/autofix.rs:97-99 Connected 状态检查`
 
 ### 9.4.3 wtcli 在 PATH 上
 
@@ -272,7 +272,7 @@ deferred walk:
   └─ 若已有 → _UpdateBottomBarState（刷新已有缓存状态）
 ```
 
-关键代码逻辑（[`src/cascadia/TerminalApp/TabManagement.cpp:348-386`](../../../../../external/libs/intelligent-terminal/src/cascadia/TerminalApp/TabManagement.cpp#L348-L386)）：
+关键代码逻辑（`src/cascadia/TerminalApp/TabManagement.cpp:348-386`）：
 - `autoStash=true`：创建后立即 stash，用户看不到 Agent 窗格
 - helper 进程在后台启动，conpty 已连接
 - ACP session 建立，状态变为 Connected
@@ -316,7 +316,7 @@ deferred walk:
    - 行为：打 warn 日志后 return
    - 设计理由：没有 tab_id 无法路由到正确的 per-tab ACP session，回退到 self.tab_id 会把修复发送到 WTA 恰好聚焦的标签页（错误路由）
 
-> **源码来源**：[`tools/wta/src/app/autofix.rs:96-132 早期返回`](../../../../../external/libs/intelligent-terminal/tools/wta/src/app/autofix.rs#L96-L132)
+> **源码来源**：`tools/wta/src/app/autofix.rs:96-132 早期返回`
 
 ### 9.6.2 Cold start 时间窗口
 
@@ -372,7 +372,7 @@ deferred walk:
 | **tab_id** | notification.tab_id（事件携带） | self.tab_id（当前活动标签） |
 | **busy 处理** | 同 pane 重发 Pending / 不同 pane drop | 显示“请先用 /stop”系统消息，拒绝提交 |
 
-> **源码来源**：[`tools/wta/src/app.rs:4377-4448 cmd_fix 实现`](../../../../../external/libs/intelligent-terminal/tools/wta/src/app.rs#L4377-L4448)
+> **源码来源**：`tools/wta/src/app.rs:4377-4448 cmd_fix 实现`
 
 ### 9.7.3 Late-binding 机制
 
@@ -386,7 +386,7 @@ deferred walk:
 
 这确保了即使在 prompt 飞行期间用户切换了窗格，执行目标仍然是解析时的活动窗格（提交时的快照）。
 
-> **源码来源**：[`tools/wta/src/app.rs:4450-4501 apply_prompt_target_resolved`](../../../../../external/libs/intelligent-terminal/tools/wta/src/app.rs#L4450-L4501)
+> **源码来源**：`tools/wta/src/app.rs:4450-4501 apply_prompt_target_resolved`
 
 ### 9.7.4 Generation 机制
 
@@ -422,7 +422,7 @@ Autofix 状态变化通过 `autofix_state` 协议事件从 WTA 发送到 C++，�
 - `tab_id` 必填：C++ 用它路由到正确标签页的 AgentPaneContent
 - 缺少 `tab_id` 时事件 fan out 到所有标签页（last-write-wins，向后兼容）
 
-> **源码来源**：[`tools/wta/src/app/autofix.rs:509-565 send_bar_event`](../../../../../external/libs/intelligent-terminal/tools/wta/src/app/autofix.rs#L509-L565)
+> **源码来源**：`tools/wta/src/app/autofix.rs:509-565 send_bar_event`
 
 ### 9.8.2 Per-tab 投影规则
 
@@ -438,7 +438,7 @@ WTA 维护 per-tab 状态，但底部状态栏是**窗口级**UI，一次只显�
 
 ### 9.8.3 C++ 端接收与路由
 
-`TerminalPage::OnAutofixStateChanged`（[`TerminalPage.cpp:4497-4570`](../../../../../external/libs/intelligent-terminal/src/cascadia/TerminalApp/TerminalPage.cpp#L4497-L4570)）处理入站事件：
+`TerminalPage::OnAutofixStateChanged`（`TerminalPage.cpp:4497-4570`）处理入站事件：
 
 1. 解析 JSON，提取 state/pane_id/tab_id/summary 等字段
 2. 字符串 state 映射到 `AgentPaneContent::AutofixState` 枚举：
@@ -461,7 +461,7 @@ PowerShell 在每个 `OSC 133;D` 后约 1ms 立即发送 `OSC 133;A`（prompt st
    - 否：这是真正的用户前进，清除 Autofix 状态
 3. echo 标志在状态回到 Idle 时也清除
 
-> **源码来源**：[`tools/wta/src/app_events.rs:1694-1714 effective_prompt_start 计算`](../../../../../external/libs/intelligent-terminal/tools/wta/src/app_events.rs#L1694-L1714)
+> **源码来源**：`tools/wta/src/app_events.rs:1694-1714 effective_prompt_start 计算`
 
 ---
 
@@ -526,23 +526,23 @@ Autofix 相关的关键遥测：
 
 | 来源 | 内容 |
 |------|------|
-| [`tools/wta/src/app.rs:645-781 classify_wt_event`](../../../../../external/libs/intelligent-terminal/tools/wta/src/app.rs#L645-L781) | WT 事件分类函数，OSC 133;D 退出码解析 |
-| [`tools/wta/src/app/autofix.rs:87-288 trigger_autofix_inner`](../../../../../external/libs/intelligent-terminal/tools/wta/src/app/autofix.rs#L87-L288) | Autofix 核心触发逻辑，状态机，early return |
-| [`tools/wta/src/app/autofix.rs:302-503`](../../../../../external/libs/intelligent-terminal/tools/wta/src/app/autofix.rs#L302-L503) | emit_autofix_state_* 系列函数，状态发射 |
-| [`tools/wta/src/app/autofix.rs:509-565 send_bar_event`](../../../../../external/libs/intelligent-terminal/tools/wta/src/app/autofix.rs#L509-L565) | autofix_state 事件 JSON 构造 |
-| [`tools/wta/src/app_events.rs:1596-1730`](../../../../../external/libs/intelligent-terminal/tools/wta/src/app_events.rs#L1596-L1730) | WT 事件分发、跨标签过滤、trigger-echo 门控 |
-| [`tools/wta/src/app.rs:4377-4501 /fix 命令`](../../../../../external/libs/intelligent-terminal/tools/wta/src/app.rs#L4377-L4501) | cmd_fix 和 apply_prompt_target_resolved（手动触发 + late-binding） |
-| [`src/cascadia/TerminalApp/TerminalPage.cpp:5884-5912`](../../../../../external/libs/intelligent-terminal/src/cascadia/TerminalApp/TerminalPage.cpp#L5884-L5912) | vt_sequence 事件构造与 ProtocolVtSequenceReceived 抛出 |
-| [`src/cascadia/TerminalApp/TerminalPage.cpp:4497-4570 OnAutofixStateChanged`](../../../../../external/libs/intelligent-terminal/src/cascadia/TerminalApp/TerminalPage.cpp#L4497-L4570) | C++ 端 autofix_state 接收与路由 |
-| [`src/cascadia/TerminalApp/TabManagement.cpp:226-386`](../../../../../external/libs/intelligent-terminal/src/cascadia/TerminalApp/TabManagement.cpp#L226-L386) | Pre-warmed helper 创建（_InitializeTab deferred walk） |
-| [`src/cascadia/TerminalApp/AgentPaneContent.h/.cpp`](../../../../../external/libs/intelligent-terminal/src/cascadia/TerminalApp/AgentPaneContent.h) | per-tab AutofixState 缓存、ApplyAutofixState |
-| [`tools/wta/src/app/autofix.rs:1-82`](../../../../../external/libs/intelligent-terminal/tools/wta/src/app/autofix.rs#L1-L82) | 模块文档、TabAutofixState 和 AutofixBarSnapshot 类型定义 |
-| [`tools/wta/terminal-acp-shell-integration.md`](../../../../../external/libs/intelligent-terminal/tools/wta/terminal-acp-shell-integration.md) | OSC 133 shell integration 详细规范 |
+| `tools/wta/src/app.rs:645-781 classify_wt_event` | WT 事件分类函数，OSC 133;D 退出码解析 |
+| `tools/wta/src/app/autofix.rs:87-288 trigger_autofix_inner` | Autofix 核心触发逻辑，状态机，early return |
+| `tools/wta/src/app/autofix.rs:302-503` | emit_autofix_state_* 系列函数，状态发射 |
+| `tools/wta/src/app/autofix.rs:509-565 send_bar_event` | autofix_state 事件 JSON 构造 |
+| `tools/wta/src/app_events.rs:1596-1730` | WT 事件分发、跨标签过滤、trigger-echo 门控 |
+| `tools/wta/src/app.rs:4377-4501 /fix 命令` | cmd_fix 和 apply_prompt_target_resolved（手动触发 + late-binding） |
+| `src/cascadia/TerminalApp/TerminalPage.cpp:5884-5912` | vt_sequence 事件构造与 ProtocolVtSequenceReceived 抛出 |
+| `src/cascadia/TerminalApp/TerminalPage.cpp:4497-4570 OnAutofixStateChanged` | C++ 端 autofix_state 接收与路由 |
+| `src/cascadia/TerminalApp/TabManagement.cpp:226-386` | Pre-warmed helper 创建（_InitializeTab deferred walk） |
+| `src/cascadia/TerminalApp/AgentPaneContent.h/.cpp` | per-tab AutofixState 缓存、ApplyAutofixState |
+| `tools/wta/src/app/autofix.rs:1-82` | 模块文档、TabAutofixState 和 AutofixBarSnapshot 类型定义 |
+| `tools/wta/terminal-acp-shell-integration.md` | OSC 133 shell integration 详细规范 |
 
 ---
 
 ## 本章导航
 
 - [上一章：wt-agent-hooks Shell 集成](08-agent-hooks.md)
-- [返回目录](README.md)
+- [返回目录](../../../../../../../../README.md)
 - [下一章：构建系统](10-build-system.md)

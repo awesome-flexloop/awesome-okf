@@ -77,11 +77,11 @@ sources: [{ id: "textual", resource: "/references/textual.md", title: "Textual �
 
 `App.__init__(driver_class=None, ...)`（`app.py:572-578`）默认传入 `driver_class=None`，此时由 `App.get_driver_class()`（`:1573`）决定：先检查环境变量钩子——读取 `constants.DRIVER`（由 `TEXTUAL_DRIVER` 环境变量设定，`constants.py:113`），若非 `None` 则按 `module:Symbol` 形式导入（`importlib.import_module` 后取属性），并校验其为 `Driver` 子类，否则报错；未设置时按平台回退，Windows（`sys.platform == "win32"`）选 `WindowsDriver`，否则选 `LinuxDriver`。
 
-> 该 `TEXTUAL_DRIVER` 钩子可在不修改代码时强制指定任意 Driver 子类（例如 WebDriver / 无头驱动），是后续 Web/Serve 场景接入的预埋连接点，参见 [/concepts/25-textual-serve.md](/concepts/25-textual-serve.md) 与 [/concepts/26-textual-web.md](/concepts/26-textual-web.md)。
+> 该 `TEXTUAL_DRIVER` 钩子可在不修改代码时强制指定任意 Driver 子类（例如 WebDriver / 无头驱动），是后续 Web/Serve 场景接入的预埋连接点，参见 [/concepts/25-textual-serve.md](25-textual-serve.md) 与 [/concepts/26-textual-web.md](26-textual-web.md)。
 
 ## 相关概念
 
-- [/concepts/13-textual-app-entry.md](/concepts/13-textual-app-entry.md) — `App` 是 Worker/驱动/CSS 的宿主，构造签名与 `run()`/`run_async()` 入口
-- [/concepts/25-textual-serve.md](/concepts/25-textual-serve.md) — 待文档化：Serve 场景的 Driver 接入
-- [/concepts/26-textual-web.md](/concepts/26-textual-web.md) — 待文档化：`WebDriver` 与浏览器运行机制
-- [/references/textual.md](/references/textual.md) — Textual 仓库信源登记与模块清单
+- [/concepts/13-textual-app-entry.md](13-textual-app-entry.md) — `App` 是 Worker/驱动/CSS 的宿主，构造签名与 `run()`/`run_async()` 入口
+- [/concepts/25-textual-serve.md](25-textual-serve.md) — 待文档化：Serve 场景的 Driver 接入
+- [/concepts/26-textual-web.md](26-textual-web.md) — 待文档化：`WebDriver` 与浏览器运行机制
+- [/references/textual.md](../references/textual.md) — Textual 仓库信源登记与模块清单

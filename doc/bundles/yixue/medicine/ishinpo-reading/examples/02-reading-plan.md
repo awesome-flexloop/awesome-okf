@@ -19,7 +19,7 @@ sources:
 
 # 零基础分阶段阅读计划——《医心方》入门四阶段
 
-![书灯照亮层层展开的卷轴如山路径](/_static/bundles/yixue/medicine/ishinpo-reading/images/reading-path-unrolling-scrolls.png)
+![书灯照亮层层展开的卷轴如山路径](../../../../../_static/bundles/yixue/medicine/ishinpo-reading/images/reading-path-unrolling-scrolls.png)
 
 *AI 生成意境图，非历史图像，仅作阅读氛围辅助*
 

@@ -125,7 +125,7 @@ MCP 的工具描述会被宿主直接读进上下文，所以「描述里说了�
 
 `AGENTS.md` 与 `README.md` 都写「13 个工具」（F-200、F-201），而代码实际服务 **17 个**（F-060、F-062、F-063）。差别在于新增的 `xerj_field_report` 与三个 `xerj_hub_*` 工具。
 
-这不是随机错误，而是**定向的漂移**（详见 [架构洞察](/references/insights.md) 的洞察 3）：
+这不是随机错误，而是**定向的漂移**（详见 [架构洞察](../references/insights.md) 的洞察 3）：
 
 | 面 | 更新机制 | 状态 |
 |---|---|---|
@@ -150,9 +150,9 @@ MCP 的工具描述会被宿主直接读进上下文，所以「描述里说了�
 
 ## 相关概念
 
-- [00 整体架构](/concepts/00-overview.md)：MCP 在整体中的位置
-- [02 autoindex 零配置流水线](/concepts/02-autoindex-pipeline.md)：`xerj_map` 读的目录从哪来
-- [04 检索路径与响应裁剪](/concepts/04-search-query-path.md)：五个检索工具实际调用的表面
-- [05 向量、嵌入与混合检索](/concepts/05-vector-and-hybrid.md)：语义搜索工具的嵌入器真相
-- [08 参考编码与语料库](/concepts/08-reference-coding.md)：`xerj_code_search` 的完整契约
-- 事实来源：[事实清单](/references/facts.md)
+- [00 整体架构](00-overview.md)：MCP 在整体中的位置
+- [02 autoindex 零配置流水线](02-autoindex-pipeline.md)：`xerj_map` 读的目录从哪来
+- [04 检索路径与响应裁剪](04-search-query-path.md)：五个检索工具实际调用的表面
+- [05 向量、嵌入与混合检索](05-vector-and-hybrid.md)：语义搜索工具的嵌入器真相
+- [08 参考编码与语料库](08-reference-coding.md)：`xerj_code_search` 的完整契约
+- 事实来源：[事实清单](../references/facts.md)

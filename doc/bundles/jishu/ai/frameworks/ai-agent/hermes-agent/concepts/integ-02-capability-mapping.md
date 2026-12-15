@@ -14,7 +14,7 @@ generated: { by: process:learning-to-okf-migration, at: 2026-09-02 }
 
 ## 2.1 SpecWeave 能力盘点
 
-基于仓库真实目录盘点可暴露的能力资产（详见 [SpecWeave 能力注册中心](../../../../../../.agents/capability-registry.md) 与 [skills 索引](../../../../../../.agents/skills/README.md)）。
+基于仓库真实目录盘点可暴露的能力资产（详见 [SpecWeave 能力注册中心](../../../../../../../../../../.agents/capability-registry.md) 与 [skills 索引](../../../../../../.agents/skills/README.md)）。
 
 ### 2.1.1 Skills（19 个，分三类）
 

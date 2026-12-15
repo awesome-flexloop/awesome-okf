@@ -436,7 +436,7 @@ DoltgreSQL plpgsql 解释器支持 **23 种操作码**（F-105），按功能分
 
 ## 相关概念
 
-* [plpgsql 解释器与函数系统](/concepts/05-plpgsql-and-functions.md) — OpCode 23 种操作码与 InterpretedFunction 接口
-* [类型系统与 pg_type](/concepts/04-type-system.md) — 函数参数与返回类型系统
+* [plpgsql 解释器与函数系统](../concepts/05-plpgsql-and-functions.md) — OpCode 23 种操作码与 InterpretedFunction 接口
+* [类型系统与 pg_type](../concepts/04-type-system.md) — 函数参数与返回类型系统
 
 > **注意**：当前环境未安装 `doltgresql` 二进制，本文档以源码锚点形式呈现，供查阅实现细节。

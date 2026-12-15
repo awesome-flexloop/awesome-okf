@@ -300,4 +300,4 @@ cd my-docs && git diff    # 查看具体变更内容
 
 ---
 
-- [← 上一章：核心架构](/concepts/04-core-architecture.md) | [下一章：Chat 对话系统](/concepts/06-chat-system.md) →
+- [← 上一章：核心架构](04-core-architecture.md) | [下一章：Chat 对话系统](06-chat-system.md) →

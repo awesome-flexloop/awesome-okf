@@ -30,7 +30,7 @@ sources:
 
 *下图为朱墨两笔校书的意象：*
 
-![版本学章节配图：案头素页古籍与朱墨两笔](/_static/bundles/yixue/tcm/classics/tcm-overview/images/philology-red-ink-collation.jpg)
+![版本学章节配图：案头素页古籍与朱墨两笔](../../../../../../_static/bundles/yixue/tcm/classics/tcm-overview/images/philology-red-ink-collation.jpg)
 
 ## 底本与校本
 

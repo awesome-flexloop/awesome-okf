@@ -15,7 +15,7 @@ sources:
 
 # 仓库协作操作
 
-> 本文档介绍 `dh` 的数据库/分支/标签/Release/Pull Request 操作，以及仓库定位（`--db`）的解析规则。对应 [F-039~F-042、F-052、F-058](/references/source.md)。
+> 本文档介绍 `dh` 的数据库/分支/标签/Release/Pull Request 操作，以及仓库定位（`--db`）的解析规则。对应 [F-039~F-042、F-052、F-058](../references/source.md)。
 
 `dh` 复刻了 GitHub 的协作模型到数据领域：数据库仓库、分支、标签、Release、Pull Request 一一对应。
 
@@ -63,5 +63,5 @@ PR 模型区分 `PullSummary`（列表用，无 from/to 分支）与 `Pull`（�
 
 ## 相关概念
 
-* [SQL 查询与表导入](/concepts/03-sql-and-import.md)
-* [结构化输出与异步操作](/concepts/05-output-and-operations.md)
+* [SQL 查询与表导入](03-sql-and-import.md)
+* [结构化输出与异步操作](05-output-and-operations.md)

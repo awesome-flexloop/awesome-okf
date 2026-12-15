@@ -21,7 +21,7 @@ sources:
 
 # Rust 核心 CoreBPE 与性能
 
-tiktoken 的性能热点全部集中在 Rust 原生内核。其核心是结构体 `CoreBPE`（`src/lib.rs:318`）——Python 门面 `Encoding` 通过 `self._core_bpe = _tiktoken.CoreBPE(...)` 持有它的一个实例（facts-python F-011）。本文深入 Rust 层，讲清 `CoreBPE` 的数据结构、合并算法、性能机制与 PyO3 绑定，为理解 [02 Encoding 对象核心 API](/concepts/02-encoding-api.md) 提供底层支撑。
+tiktoken 的性能热点全部集中在 Rust 原生内核。其核心是结构体 `CoreBPE`（`src/lib.rs:318`）——Python 门面 `Encoding` 通过 `self._core_bpe = _tiktoken.CoreBPE(...)` 持有它的一个实例（facts-python F-011）。本文深入 Rust 层，讲清 `CoreBPE` 的数据结构、合并算法、性能机制与 PyO3 绑定，为理解 [02 Encoding 对象核心 API](02-encoding-api.md) 提供底层支撑。
 
 ## CoreBPE 的七个字段
 
@@ -92,8 +92,8 @@ decode_bytes  decode_single_token_bytes  token_byte_values
 
 ## 相关概念
 
-- [02 Encoding 对象核心 API](/concepts/02-encoding-api.md)：Python 侧各方法的完整语义
-- [03 BPE 分词与预切分](/concepts/03-bpe-tokenizer.md)：`byte_pair_encode` 的算法上下文
-- [00 整体架构](/concepts/00-overview.md)：双层架构与编译配置
-- 事实来源：[Rust 事实清单](/references/facts-rust.md)
-- 信源登记：[源码根目录](/references/source.md)
+- [02 Encoding 对象核心 API](02-encoding-api.md)：Python 侧各方法的完整语义
+- [03 BPE 分词与预切分](03-bpe-tokenizer.md)：`byte_pair_encode` 的算法上下文
+- [00 整体架构](00-overview.md)：双层架构与编译配置
+- 事实来源：[Rust 事实清单](../references/facts-rust.md)
+- 信源登记：[源码根目录](../references/source.md)

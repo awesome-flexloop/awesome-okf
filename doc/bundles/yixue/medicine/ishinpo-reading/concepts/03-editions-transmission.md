@@ -30,7 +30,7 @@ sources:
 
 # 版本流传与回传中国
 
-![卷轴乘船渡海，多份抄本随书籍之路传承](/_static/bundles/yixue/medicine/ishinpo-reading/images/manuscripts-crossing-the-sea.png)
+![卷轴乘船渡海，多份抄本随书籍之路传承](../../../../../_static/bundles/yixue/medicine/ishinpo-reading/images/manuscripts-crossing-the-sea.png)
 
 *AI 生成意境图，非历史图像，仅作阅读氛围辅助*
 

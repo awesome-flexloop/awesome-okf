@@ -77,10 +77,10 @@ wecom-cli 是企业微信官方开源的命令行工具，覆盖消息、邮件�
 
 ## 六、延伸阅读
 
-- 命令如何被解析与装配：[/concepts/01-command-model.md](/concepts/01-command-model.md)
-- 5 个 crate 的职责与依赖方向：[/concepts/02-crate-architecture.md](/concepts/02-crate-architecture.md)
-- 授权与凭据生命周期：[/concepts/03-auth-session.md](/concepts/03-auth-session.md)
-- 传输、轮询与断点续传：[/concepts/04-transport-resilience.md](/concepts/04-transport-resilience.md)
-- 文件沙箱与安全边界：[/concepts/05-sandbox-security.md](/concepts/05-sandbox-security.md)
-- 15 个技能的组织方式：[/concepts/06-skills-layer.md](/concepts/06-skills-layer.md)
-- 文档、测试与发布流程：[/concepts/07-development-release.md](/concepts/07-development-release.md)
+- 命令如何被解析与装配：[/concepts/01-command-model.md](01-command-model.md)
+- 5 个 crate 的职责与依赖方向：[/concepts/02-crate-architecture.md](02-crate-architecture.md)
+- 授权与凭据生命周期：[/concepts/03-auth-session.md](03-auth-session.md)
+- 传输、轮询与断点续传：[/concepts/04-transport-resilience.md](04-transport-resilience.md)
+- 文件沙箱与安全边界：[/concepts/05-sandbox-security.md](05-sandbox-security.md)
+- 15 个技能的组织方式：[/concepts/06-skills-layer.md](06-skills-layer.md)
+- 文档、测试与发布流程：[/concepts/07-development-release.md](07-development-release.md)

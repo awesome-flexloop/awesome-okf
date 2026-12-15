@@ -170,4 +170,4 @@ sources:
 ## 相关
 
 - [01 三组件机制](01-visual-harness-components.md) · [02 记忆与上下文](02-memory-and-context.md)
-- [源码快照登记](/references/source-code-map.md) · [事实登记](/references/article-source.md)
+- [源码快照登记](../references/source-code-map.md) · [事实登记](../references/article-source.md)

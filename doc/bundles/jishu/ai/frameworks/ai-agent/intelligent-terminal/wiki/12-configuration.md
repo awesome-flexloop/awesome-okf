@@ -66,7 +66,7 @@ Windows Terminal 启动时按以下顺序加载和合并配置：
 
 ## 12.3 全局 Agent 设置表格
 
-以下是全局 Agent 核心配置项，对应 [`GlobalAppSettings.idl:117-126`](../../../../../external/libs/intelligent-terminal/src/cascadia/TerminalSettingsModel/GlobalAppSettings.idl#L117-L126)：
+以下是全局 Agent 核心配置项，对应 `GlobalAppSettings.idl:117-126`：
 
 | 配置项 | 类型 | 默认值 | 说明 |
 |--------|------|--------|------|
@@ -75,7 +75,7 @@ Windows Terminal 启动时按以下顺序加载和合并配置：
 | **`acpCustomCommand`** | String | `""` | 自定义 Agent 启动命令。仅当 `acpAgent` 为 `custom:...` 时生效，例如：`"my-agent --acp --stdio"` |
 | **`agentPanePosition`** | String | `"bottom"` | Agent 窗格默认位置。可选值：`"bottom"`（底部）、`"right"`（右侧） |
 
-&gt; **源码溯源**：这四个配置项的 IDL 定义见 [`GlobalAppSettings.idl:117-126`](../../../../../external/libs/intelligent-terminal/src/cascadia/TerminalSettingsModel/GlobalAppSettings.idl#L117-L126)，UI 实现见 [`AIAgents.xaml:72-179`](../../../../../external/libs/intelligent-terminal/src/cascadia/TerminalSettingsEditor/AIAgents.xaml#L72-L179)。
+&gt; **源码溯源**：这四个配置项的 IDL 定义见 `GlobalAppSettings.idl:117-126`，UI 实现见 `AIAgents.xaml:72-179`。
 
 ---
 
@@ -89,7 +89,7 @@ Delegate Agent 用于命令面板的 `?&lt;prompt&gt;` 快捷委托功能（见�
 | **`delegateModel`** | String | `""`（空 = Agent 默认模型） | Delegate Agent 模型覆盖，语义同 `acpModel` |
 | **`delegateCustomCommand`** | String | `""` | 自定义 Delegate Agent 启动命令，仅当 `delegateAgent` 为 `custom:...` 时生效 |
 
-&gt; **UI 位置**：设置 UI 的“命令面板组”（Command palette group）子标题下，见 [`AIAgents.xaml:458-506`](../../../../../external/libs/intelligent-terminal/src/cascadia/TerminalSettingsEditor/AIAgents.xaml#L458-L506)。
+&gt; **UI 位置**：设置 UI 的“命令面板组”（Command palette group）子标题下，见 `AIAgents.xaml:458-506`。
 
 ---
 
@@ -102,7 +102,7 @@ Autofix 功能自动检测命令失败并建议修复，相关配置见第9章�
 | **`autoErrorDetectionEnabled`** | Boolean | `true` | 启用自动错误检测父开关。关闭后整个 Autofix 管道禁用，包括错误检测和修复建议 |
 | **`autoFixEnabled`** | Boolean | `true` | 自动错误建议子开关。依赖于 `autoErrorDetectionEnabled`，父开关关闭时此选项灰显不可用 |
 
-&gt; **UI 层级**：`autoErrorDetectionEnabled` 是 Expander 头部的主开关，`autoFixEnabled` 是展开体内的嵌套子开关，UI 实现见 [`AIAgents.xaml:189-265`](../../../../../external/libs/intelligent-terminal/src/cascadia/TerminalSettingsEditor/AIAgents.xaml#L189-L265)。
+&gt; **UI 层级**：`autoErrorDetectionEnabled` 是 Expander 头部的主开关，`autoFixEnabled` 是展开体内的嵌套子开关，UI 实现见 `AIAgents.xaml:189-265`。
 &gt;
 &gt; **GPO 锁定**：`autoFixEnabled` 可被组策略强制禁用（`IsAutoFixPolicyLocked`）。
 
@@ -121,7 +121,7 @@ AI Integration 是实验性功能，用于配置独立的协调器进程来管�
 | **`aiIntegration.confirmation.createOperations`** | String | `"auto"` | 创建/写操作（如新建文件、写入内容）确认策略，可选值同上 |
 | **`aiIntegration.confirmation.inputOperations`** | String | `"auto"` | 终端输入操作（如 SendInput、执行命令）确认策略，可选值同上 |
 
-&gt; **IDL 定义**：见 [`GlobalAppSettings.idl:128-134`](../../../../../external/libs/intelligent-terminal/src/cascadia/TerminalSettingsModel/GlobalAppSettings.idl#L128-L134)。
+&gt; **IDL 定义**：见 `GlobalAppSettings.idl:128-134`。
 
 ---
 
@@ -150,13 +150,13 @@ AI Integration 是实验性功能，用于配置独立的协调器进程来管�
 }
 ```
 
-&gt; **IDL 定义**：见 [`Profile.idl:64`](../../../../../external/libs/intelligent-terminal/src/cascadia/TerminalSettingsModel/Profile.idl#L64)。这是一个 `INHERITABLE_PROFILE_SETTING`，支持通过 `profiles.defaults` 设置全局默认覆盖。
+&gt; **IDL 定义**：见 `Profile.idl:64`。这是一个 `INHERITABLE_PROFILE_SETTING`，支持通过 `profiles.defaults` 设置全局默认覆盖。
 
 ---
 
 ## 12.8 GPO 策略（AllowedAgents）
 
-企业环境可以通过 Windows 组策略（GPO）对 Agent 功能进行集中管控，相关策略定义在 [`policies/IntelligentTerminal.admx`](../../../../../external/libs/intelligent-terminal/policies/IntelligentTerminal.admx)。
+企业环境可以通过 Windows 组策略（GPO）对 Agent 功能进行集中管控，相关策略定义在 `policies/IntelligentTerminal.admx`。
 
 ### 12.8.1 策略列表
 
@@ -180,7 +180,7 @@ AI Integration 是实验性功能，用于配置独立的协调器进程来管�
 
 ### 12.8.3 策略锁定状态指示器
 
-UI 中通过以下属性显示锁定状态，对应 [`GlobalAppSettings.idl:151-154`](../../../../../external/libs/intelligent-terminal/src/cascadia/TerminalSettingsModel/GlobalAppSettings.idl#L151-L154)：
+UI 中通过以下属性显示锁定状态，对应 `GlobalAppSettings.idl:151-154`：
 
 | 属性 | 锁定含义 | UI 表现 |
 |------|---------|---------|
@@ -189,19 +189,19 @@ UI 中通过以下属性显示锁定状态，对应 [`GlobalAppSettings.idl:151-
 | `IsAutoFixPolicyLocked` | Autofix 被策略强制关闭 | Autofix 开关灰显，强制关闭 |
 | `IsAgentSessionHooksPolicyLocked` | Hooks 被策略禁用 | "Install hooks"按钮禁用 |
 
-&gt; **测试参考**：策略行为的 E2E 测试见 [`test/e2e/tests/Feature.AgentPolicy.Tests.ps1`](../../../../../external/libs/intelligent-terminal/test/e2e/tests/Feature.AgentPolicy.Tests.ps1)。
+&gt; **测试参考**：策略行为的 E2E 测试见 `test/e2e/tests/Feature.AgentPolicy.Tests.ps1`。
 
 ---
 
 ## 12.9 设置 UI（AIAgents.xaml）
 
-Agent 相关设置位于设置界面的"AI Agents"页面，XAML 定义见 [`AIAgents.xaml`](../../../../../external/libs/intelligent-terminal/src/cascadia/TerminalSettingsEditor/AIAgents.xaml)。
+Agent 相关设置位于设置界面的"AI Agents"页面，XAML 定义见 `AIAgents.xaml`。
 
 ### 12.9.1 UI 分组结构
 
 设置页面分为两个主要分组：
 
-**1. Agent 窗格组（Agent pane group）** [`AIAgents.xaml:66-456`](../../../../../external/libs/intelligent-terminal/src/cascadia/TerminalSettingsEditor/AIAgents.xaml#L66-L456)
+**1. Agent 窗格组（Agent pane group）** `AIAgents.xaml:66-456`
 
 - 页面副标题 + 隐私声明链接
 - **Agent (ACP CLI)**：主 Agent 选择下拉框，支持自定义 Agent 添加/编辑/删除
@@ -210,7 +210,7 @@ Agent 相关设置位于设置界面的"AI Agents"页面，XAML 定义见 [`AIAg
 - **Automatic error detection**：错误检测 + 自动修复（Expander 层级结构）
 - **Agent session tracking (hooks)**：Hooks 安装管理，支持 GitHub Copilot、Claude Code、Gemini CLI、Codex CLI、OpenCode 逐个管理
 
-**2. 命令面板组（Command palette group）** [`AIAgents.xaml:458-506`](../../../../../external/libs/intelligent-terminal/src/cascadia/TerminalSettingsEditor/AIAgents.xaml#L458-L506)
+**2. 命令面板组（Command palette group）** `AIAgents.xaml:458-506`
 
 - **Agent (delegate / on-demand CLI)**：Delegate Agent 选择，同样支持自定义命令
 
@@ -221,7 +221,7 @@ Agent 相关设置位于设置界面的"AI Agents"页面，XAML 定义见 [`AIAg
 3. **Save/Cancel/Delete**：三个按钮控制编辑状态
 4. **只读预览**：选中已有自定义 Agent 时，显示命令预览和编辑/删除按钮
 
-&gt; **已安装标记**：下拉列表中未安装的内置 Agent 以半透明（Opacity=0.6）显示，由 [`InstalledOpacity`](../../../../../external/libs/intelligent-terminal/src/cascadia/TerminalSettingsEditor/AIAgents.xaml#L23) 转换器控制。
+&gt; **已安装标记**：下拉列表中未安装的内置 Agent 以半透明（Opacity=0.6）显示，由 `InstalledOpacity` 转换器控制。
 
 ---
 
@@ -246,7 +246,7 @@ Intelligent Terminal 支持多个环境变量用于调试和运行时控制：
 - `wtcli set-env -s powershell|bash|cmd` 可输出对应的 export 语句，用于子 shell 恢复环境
 - `wtcli info` 命令会打印当前继承的 `WT_COM_CLSID` 和连接状态
 
-&gt; **安全说明**：`WT_COM_CSID` 本身不是密钥，只是路由元数据，但它允许知道它的进程调用 WT 的 COM 接口。安全模型见 [`doc/security-model.md`](../../../../../external/libs/intelligent-terminal/doc/security-model.md)。
+&gt; **安全说明**：`WT_COM_CSID` 本身不是密钥，只是路由元数据，但它允许知道它的进程调用 WT 的 COM 接口。安全模型见 `doc/security-model.md`。
 
 ### 12.10.2 日志级别快速设置
 
@@ -376,19 +376,19 @@ export WTA_LOG=debug,master=trace,helper=trace,acp_client=trace
 
 | 来源 | 内容 |
 |------|------|
-| [`AGENTS.md:26-45 Settings 章节`](../../../../../external/libs/intelligent-terminal/AGENTS.md#L26-L45) | 配置项 JSON 示例和默认值概览 |
-| [`GlobalAppSettings.idl:117-154`](../../../../../external/libs/intelligent-terminal/src/cascadia/TerminalSettingsModel/GlobalAppSettings.idl#L117-L154) | 所有全局 Agent 配置项 IDL 定义、`Effective*` getter、GPO 锁定状态属性 |
-| [`Profile.idl:64`](../../../../../external/libs/intelligent-terminal/src/cascadia/TerminalSettingsModel/Profile.idl#L64) | Profile 级 `AgentPaneBackend` 覆盖设置 |
-| [`AIAgents.xaml:1-510`](../../../../../external/libs/intelligent-terminal/src/cascadia/TerminalSettingsEditor/AIAgents.xaml#L1-L510) | 设置 UI 完整实现：Agent 选择、模型选择、窗格位置、Autofix、Hooks、Delegate |
-| [`policies/IntelligentTerminal.admx:31-45`](../../../../../external/libs/intelligent-terminal/policies/IntelligentTerminal.admx#L31-L45) | GPO 策略定义（AllowedAgents、AllowCustomAgents） |
-| [`policies/en-US/IntelligentTerminal.adml:22-56`](../../../../../external/libs/intelligent-terminal/policies/en-US/IntelligentTerminal.adml#L22-L56) | GPO 策略英文说明文本 |
-| [`doc/security-model.md`](../../../../../external/libs/intelligent-terminal/doc/security-model.md) | `WT_COM_CLSID` 安全模型说明 |
-| [`doc/specs/wsl-session-management.md:261`](../../../../../external/libs/intelligent-terminal/doc/specs/wsl-session-management.md#L261) | `WTA_SESSIONS_SHOW_AGENT_PANE` 环境变量说明 |
+| [`AGENTS.md:26-45 Settings 章节`](../../../../../../../../AGENTS.md#L26-L45) | 配置项 JSON 示例和默认值概览 |
+| `GlobalAppSettings.idl:117-154` | 所有全局 Agent 配置项 IDL 定义、`Effective*` getter、GPO 锁定状态属性 |
+| `Profile.idl:64` | Profile 级 `AgentPaneBackend` 覆盖设置 |
+| `AIAgents.xaml:1-510` | 设置 UI 完整实现：Agent 选择、模型选择、窗格位置、Autofix、Hooks、Delegate |
+| `policies/IntelligentTerminal.admx:31-45` | GPO 策略定义（AllowedAgents、AllowCustomAgents） |
+| `policies/en-US/IntelligentTerminal.adml:22-56` | GPO 策略英文说明文本 |
+| `doc/security-model.md` | `WT_COM_CLSID` 安全模型说明 |
+| `doc/specs/wsl-session-management.md:261` | `WTA_SESSIONS_SHOW_AGENT_PANE` 环境变量说明 |
 
 ---
 
 ## 本章导航
 
 - [上一章：日志系统与调试](11-logging-debugging.md)
-- [返回目录](README.md)
+- [返回目录](../../../../../../../../README.md)
 - [下一章：设计模式与架构](13-design-patterns.md)

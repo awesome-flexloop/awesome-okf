@@ -57,7 +57,7 @@ sources:
 | Task5写作与方法 | 作者自验综合4/5，三洞察六元素、两方法结构齐；非独立评分 |
 | Task6工程收尾 | 范围检查结果以[验证记录](references/verification.md)为准，不代表全库或跨包全面验收 |
 | Task7独立V及AC最终验收 | **R2 blocked**；审查者`guide_independent_recheck`，独立内容评分4/5、无遗留内容缺陷；CP1/3/4/5/6 pass，CP2/7历史证据blocked，详见[记录](references/verification.md#独立task7-vr2-blocked)；本次仅回记主代理已有结果，不登记`verified`或宣告完整验收 |
-| Task8修补 | 完整13字段/11必填、代维权F-083、当前G1–G3及工程复验见[记录](references/verification.md#task8-修补与当前证据)；不修改旧包或规格 |
+| Task8修补 | 完整13字段/11必填、代维权F-083、当前G1–G3及工程复验见[记录](references/verification.md#task8)；不修改旧包或规格 |
 | 提交、推送、发布、报名、安装 | **未执行**，不在本次授权范围 |
 
 采集时点、缺口处置和复查触发见信源台账；活动日期之后须重新确认征集状态，不自行延期。历史变更见[更新记录](log.md)。

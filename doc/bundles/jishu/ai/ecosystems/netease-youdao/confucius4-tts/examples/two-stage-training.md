@@ -107,6 +107,6 @@ zh	data/spk1/utt1.wav	请用中文朗读接下来的文字。	data/spk1/utt1.sem
 
 ## 相关概念
 
-- [01 条件化机制：prompt 掩码、说话人与风格嵌入](/concepts/01-conditioning.md)
-- [03 声学生成：flow matching 与 DiT 估计器](/concepts/03-flow-matching.md)
-- [06 两阶段训练与微调体系](/concepts/06-training.md)
+- [01 条件化机制：prompt 掩码、说话人与风格嵌入](../concepts/01-conditioning.md)
+- [03 声学生成：flow matching 与 DiT 估计器](../concepts/03-flow-matching.md)
+- [06 两阶段训练与微调体系](../concepts/06-training.md)

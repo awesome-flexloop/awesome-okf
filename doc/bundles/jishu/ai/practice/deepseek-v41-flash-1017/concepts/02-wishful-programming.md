@@ -83,7 +83,7 @@ flowchart LR
 | 场景 | 建议 |
 |------|------|
 | 从零搭建小型可运行项目（游戏、3D 场景、小工具） | 值得试：先一句需求试跑，再按需补约束 |
-| 已有代码库的功能开发/重构 | 不适用该能力叙事：仍需工程约束与上下文供给，参见 [planning-with-files](../planning-with-files/index.md) 与 [context-optimization](../context-optimization/index.md) |
+| 已有代码库的功能开发/重构 | 不适用该能力叙事：仍需工程约束与上下文供给，参见 [planning-with-files](../../planning-with-files/index.md) 与 [context-optimization](../../context-optimization/index.md) |
 | 深度推理/研究型任务 | 不适用：HLE 落后明显（F-030） |
 | 批量跑批（巡检、清洗、测试） | 适用且成本可算：见 [01 成本篇](01-pareto-cost.md) 的档位路由建议 |
 

@@ -16,10 +16,10 @@ sources:
     title: kywc 仓库自带文档登记
 ---
 
-> **发布说明（主会话 I 阶段）**：本文件为 R 阶段工作底稿原文发布，仅增加本 frontmatter 与说明段，事实正文与编号未改写。编号格式 F-Rx-NNN（x=簇号），全束 851 条事实中天然全局唯一；证据路径相对固定快照根（4df6562，见 [信源登记](/references/source-code-map.md)）。各节末「疑点与矛盾」为采集时发现的双源差异/疑似缺陷，上游未裁决前保留原文。
+> **发布说明（主会话 I 阶段）**：本文件为 R 阶段工作底稿原文发布，仅增加本 frontmatter 与说明段，事实正文与编号未改写。编号格式 F-Rx-NNN（x=簇号），全束 851 条事实中天然全局唯一；证据路径相对固定快照根（4df6562，见 [信源登记](source-code-map.md)）。各节末「疑点与矛盾」为采集时发现的双源差异/疑似缺陷，上游未裁决前保留原文。
 # R2 事实簇：后端/渲染/场景/输出
 
-> 工作底稿（无 frontmatter）。仓库：kywc 仓库固定快照（远程地址见 [信源登记](/references/source-code-map.md)）（下称 kywc），固定提交 `4df656222427f3cd0101e41d828fb64805e66c15`（本会话 `git rev-parse HEAD` 复核，工作区干净）。
+> 工作底稿（无 frontmatter）。仓库：kywc 仓库固定快照（远程地址见 [信源登记](source-code-map.md)）（下称 kywc），固定提交 `4df656222427f3cd0101e41d828fb64805e66c15`（本会话 `git rev-parse HEAD` 复核，工作区干净）。
 > 证据路径均为相对仓库根的路径，行号以 Read 工具 cat -n 为准。`wlr_*`/`wl_*`/`EGL*`/`GBM*`/`drm*`(libdrm) 等为外部符号（wlroots 0.17 / libwayland / EGL / GBM / libdrm），本簇只记 kywc 调用点。零推断：凡涉及目的/意图的表述均单列 `- 备注：` 并注明依据（源码注释/日志/函数名）。
 
 ## 采集范围与计数总览

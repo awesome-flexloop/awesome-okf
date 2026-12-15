@@ -56,7 +56,7 @@ golden 是同 checkpoint 的 Hugging Face transformers **fp32** CPU 前向，再
 - **板卡对 ISA**：build 1025907f（2026-10-07），卡上 `otpu-lock -- ... --no-golden --save` 加锁保存，构建主机上 `--against card.npz`——这样卡主机不需要 16 GB 内存和 golden；
 - 结果：Qwen3-0.6B、LFM2.5-230M、Qwen3.5-0.8B 三模型的 int8 与 4bit-int8head 共 **6 run，全部 token 相同、logits 逐位一致**，每 run 103-128 步、**0 ulp**；卡对量化 golden 的 KL 为地板的 0.94-1.39 倍、top-1 94.5%-97.7%。
 
-注意边界：validate 只支持上述四个模型族（Qwen3-0.6B、LFM2.5-230M、Qwen3.5-0.8B、Gemma4 E2B base/instruct），**MoE 不支持**，MoE 走 chat/offload 与模拟器对拍（见[主机软件栈](/concepts/13-host-stack-serve-moe.md)）。
+注意边界：validate 只支持上述四个模型族（Qwen3-0.6B、LFM2.5-230M、Qwen3.5-0.8B、Gemma4 E2B base/instruct），**MoE 不支持**，MoE 走 chat/offload 与模拟器对拍（见[主机软件栈](13-host-stack-serve-moe.md)）。
 
 ## 78 文件测试金字塔
 
@@ -76,14 +76,14 @@ tests/ 下 78 个 `test_*.py`，由快到慢、由小到大分层：
 
 ## 收尾：位精确是证据，不是证明
 
-模拟器自我定位为「the simulator, which is the spec」，但「卡与模拟器在已测 prompt 上 token 相同、logits 0 ulp」是**已执行测试上的证据，不是形式化证明**：token 相同也不必然意味着运算一致（logits 整体偏移后 argmax 可能不变），设备偏离 fp32 也不必然是硬件错（量化本就改变输出）。四行表的价值正是把这两件事拆开归因（见[架构洞察 I-1](/references/insights.md)）；而 recip(1)=0.99999994、exp2 Taylor 曾在 f=1 偏 13 ulp、WAITW 35B 连续 embed 乱序这些「修复配反例」案例（洞察 I-3），说明契约的每一条精度承诺背后都有一个能杀死 mutant 的固定点测试。
+模拟器自我定位为「the simulator, which is the spec」，但「卡与模拟器在已测 prompt 上 token 相同、logits 0 ulp」是**已执行测试上的证据，不是形式化证明**：token 相同也不必然意味着运算一致（logits 整体偏移后 argmax 可能不变），设备偏离 fp32 也不必然是硬件错（量化本就改变输出）。四行表的价值正是把这两件事拆开归因（见[架构洞察 I-1](../references/insights.md)）；而 recip(1)=0.99999994、exp2 Taylor 曾在 f=1 偏 13 ulp、WAITW 35B 连续 embed 乱序这些「修复配反例」案例（洞察 I-3），说明契约的每一条精度承诺背后都有一个能杀死 mutant 的固定点测试。
 
 ## 相关概念
 
-- [fp32 数值契约（上）：RNE+FTZ、非完整 IEEE 754 与零/NaN 规则](/concepts/04-fp32-contract.md)
-- [主机软件栈：chat/serve、卡上批量与 MoE 专家流 offload](/concepts/13-host-stack-serve-moe.md)
-- [板卡与多 target：YPCB-00338、镜像演进、bcu1525、Lens 与 scoreboard](/concepts/14-board-and-targets.md)
-- [示例：三种 backend 的位级对拍（validate --against）](/examples/01-bitexact-crosscheck.md)
-- [示例：MoE 专家流的 WAITW + mailbox fence 协议](/examples/02-moe-mailbox-waitw.md)
-- [架构洞察四元组](/references/insights.md)
-- [openTPU 事实登记表 F-001~F-123](/references/facts.md)
+- [fp32 数值契约（上）：RNE+FTZ、非完整 IEEE 754 与零/NaN 规则](04-fp32-contract.md)
+- [主机软件栈：chat/serve、卡上批量与 MoE 专家流 offload](13-host-stack-serve-moe.md)
+- [板卡与多 target：YPCB-00338、镜像演进、bcu1525、Lens 与 scoreboard](14-board-and-targets.md)
+- [示例：三种 backend 的位级对拍（validate --against）](../examples/01-bitexact-crosscheck.md)
+- [示例：MoE 专家流的 WAITW + mailbox fence 协议](../examples/02-moe-mailbox-waitw.md)
+- [架构洞察四元组](../references/insights.md)
+- [openTPU 事实登记表 F-001~F-123](../references/facts.md)

@@ -578,5 +578,5 @@ jit = OrcJIT(opt_level=OptLevel.O3, fast_math=True)
 
 **导航：**
 - [上一章：08 - CUDA 支持](08-cuda-support.md)
-- [返回目录](README.md)
+- [返回目录](../../../../../../README.md)
 - [下一章：10 - DLPack 集成](10-dlpack-integration.md)

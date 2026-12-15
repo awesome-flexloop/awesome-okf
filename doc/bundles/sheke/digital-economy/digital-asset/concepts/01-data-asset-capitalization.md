@@ -83,13 +83,13 @@ sources:
 
 - **会计确认与价值创造是两套逻辑**（洞察 I-3）：确认回答「这笔支出能不能作为资产列示」，价值创造回答「这项数据能不能带来更多经济利益」。
 - **早期更正是重要信号**：2024 年一季报出现 7 家更正清空数额（F-035），说明确认条件在早期披露中容易被宽松解读；「未入表」也不等于「没有数据资产」。
-- **不要把入表金额与数据交易规模混用**：前者是会计口径、后者是交易口径（见 [03 数据交易与市场](/concepts/03-data-marketplaces.md)）。
-- **入表前提是权属清晰**：数据确权与三权分置规则见 [02 数据确权与三权分置](/concepts/02-data-rights.md)。
+- **不要把入表金额与数据交易规模混用**：前者是会计口径、后者是交易口径（见 [03 数据交易与市场](03-data-marketplaces.md)）。
+- **入表前提是权属清晰**：数据确权与三权分置规则见 [02 数据确权与三权分置](02-data-rights.md)。
 - **实务以官方最新口径为准**：本篇只登记 2026-10 可核实的公开口径，不构成会计实务意见。
 
 ## 相关文档
 
-- 上一篇：[00 概念定位与谱系](/concepts/00-positioning-and-lineage.md)
-- 下一篇：[02 数据确权与三权分置](/concepts/02-data-rights.md)
-- 事实出处：[facts.md](/facts.md)；结构性判断：[insights.md](/insights.md)
-- 信源索引：[references/01-sources-and-authorities.md](/references/01-sources-and-authorities.md)
+- 上一篇：[00 概念定位与谱系](00-positioning-and-lineage.md)
+- 下一篇：[02 数据确权与三权分置](02-data-rights.md)
+- 事实出处：[facts.md](../facts.md)；结构性判断：[insights.md](../insights.md)
+- 信源索引：[references/01-sources-and-authorities.md](../references/01-sources-and-authorities.md)

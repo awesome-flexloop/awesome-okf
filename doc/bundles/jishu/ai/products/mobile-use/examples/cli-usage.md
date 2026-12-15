@@ -221,7 +221,7 @@ override 文件只需包含需要修改的字段，系统通过深度合并与�
 
 ## 相关概念
 
-- [mobile-use 项目概览](/concepts/00-overview.md)
-- [SDK 双层 API 与生命周期](/concepts/05-sdk-layer.md)
-- [LLM 配置与可插拔体系](/concepts/04-llm-configuration.md)
-- [多 Agent 协作架构](/concepts/01-multi-agent-architecture.md)
+- [mobile-use 项目概览](../concepts/00-overview.md)
+- [SDK 双层 API 与生命周期](../concepts/05-sdk-layer.md)
+- [LLM 配置与可插拔体系](../concepts/04-llm-configuration.md)
+- [多 Agent 协作架构](../concepts/01-multi-agent-architecture.md)

@@ -13,7 +13,7 @@ generated: { by: process:learning-to-okf-migration, at: 2026-09-02 }
 图片和表格是技术文档中最常用的可视化元素。MyST 在标准 Markdown 基础上提供了更强大的图片控制和多种表格格式，支持自动编号、交叉引用、复杂布局等专业出版需求。
 
 :::{note}
-本章配套示例文件：[examples/figures-tables-demo.md](examples/figures-tables-demo.md)。
+本章配套示例文件：[examples/figures-tables-demo.md](../examples/figures-tables-demo.md)。
 :::
 
 ## 10.1 图片指令（Image Directive）
@@ -265,4 +265,4 @@ debug,boolean,false,调试模式
 
 ## 导航
 
-[« 上一章：卡片、下拉与标签页](09-components-ui.md) | [返回目录](README.md) | [下一章：Sphinx 集成 »](11-tooling-sphinx.md)
+[« 上一章：卡片、下拉与标签页](09-components-ui.md) | [返回目录](../../../../../../../README.md) | [下一章：Sphinx 集成 »](11-tooling-sphinx.md)

@@ -16,7 +16,7 @@ sources:
 
 # WSL2 底座：双层配置、快照与文件系统双世界
 
-> 配置项与默认值均核验自 Microsoft Learn《WSL 中的高级设置配置》（2026-10-16 更新版）。WSL 安装、发行版管理与 CLI 基础见 [WSL 子系统中文教程](../../../systems/wsl/index.md)，本篇聚焦 Agent 环境视角的机制要点。
+> 配置项与默认值均核验自 Microsoft Learn《WSL 中的高级设置配置》（2026-10-16 更新版）。WSL 安装、发行版管理与 CLI 基础见 [WSL 子系统中文教程](../../../../systems/wsl/index.md)，本篇聚焦 Agent 环境视角的机制要点。
 
 ## 双层配置体系：wsl.conf 与 .wslconfig
 

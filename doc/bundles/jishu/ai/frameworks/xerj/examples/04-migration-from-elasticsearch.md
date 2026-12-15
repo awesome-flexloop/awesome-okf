@@ -153,8 +153,8 @@ Kibana 与官方客户端库可直接连接。一致性套件当前通过 **1366
 
 ## 相关概念
 
-- [07 ES 兼容与基准诚实性](/concepts/07-es-compat-and-benchmarks.md)：兼容面、记分卡、能力边界
-- [02 autoindex 零配置流水线](/concepts/02-autoindex-pipeline.md)：摄取侧的完整机制
-- [06 智能体记忆与第二大脑](/concepts/06-agent-memory-and-brain.md)：ES 没有的那一层
-- [01 安装与快速上手](/concepts/01-getting-started.md)：认证与信任边界
+- [07 ES 兼容与基准诚实性](../concepts/07-es-compat-and-benchmarks.md)：兼容面、记分卡、能力边界
+- [02 autoindex 零配置流水线](../concepts/02-autoindex-pipeline.md)：摄取侧的完整机制
+- [06 智能体记忆与第二大脑](../concepts/06-agent-memory-and-brain.md)：ES 没有的那一层
+- [01 安装与快速上手](../concepts/01-getting-started.md)：认证与信任边界
 - [Examples 索引](index.md)：全部示例

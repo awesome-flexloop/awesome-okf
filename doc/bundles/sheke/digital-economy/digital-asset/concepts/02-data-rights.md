@@ -70,7 +70,7 @@ sources:
 
 ## 相关文档
 
-- 上一篇：[01 数据资产与入表](/concepts/01-data-asset-capitalization.md)
-- 下一篇：[03 数据交易与市场](/concepts/03-data-marketplaces.md)
-- 事实出处：[facts.md](/facts.md)；结构性判断：[insights.md](/insights.md)
-- 信源索引：[references/01-sources-and-authorities.md](/references/01-sources-and-authorities.md)
+- 上一篇：[01 数据资产与入表](01-data-asset-capitalization.md)
+- 下一篇：[03 数据交易与市场](03-data-marketplaces.md)
+- 事实出处：[facts.md](../facts.md)；结构性判断：[insights.md](../insights.md)
+- 信源索引：[references/01-sources-and-authorities.md](../references/01-sources-and-authorities.md)

@@ -691,15 +691,15 @@ The man <u>can’t find</u> a job easily, [for he has a criminal record]. V 副�
 
 ### 前置知识
 
-- [19 不定式短语](/concepts/19-infinitives.md) — to V 作副词用法与语气助动词简化为 to 的对应，in order to 等短语的基础
-- [23 副词从句](/concepts/23-adverb-clauses.md) — 完整副词从句的构造与 30 余个连词，简化的原型结构
-- [27 简化从句](/concepts/27-reduced-clauses-introduction.md) — 简化从句总论：省略主语与 be 动词、语气助动词简化为 to 的共同原则
+- [19 不定式短语](19-infinitives.md) — to V 作副词用法与语气助动词简化为 to 的对应，in order to 等短语的基础
+- [23 副词从句](23-adverb-clauses.md) — 完整副词从句的构造与 30 余个连词，简化的原型结构
+- [27 简化从句](27-reduced-clauses-introduction.md) — 简化从句总论：省略主语与 be 动词、语气助动词简化为 to 的共同原则
 
 ### 进阶拓展
 
 
 ### 关联参考
 
-- [13 分词](/concepts/13-participles.md) — 分词构句的核心构件 V-ing/V-en，回溯分词作形容词的词类基础
-- [28 关系从句简化](/concepts/28-reduced-relative-clauses.md) — 句中与句尾分词短语的两种诠释，可对照关系从句简化的指示功能
-- [29 名词从句简化](/concepts/29-reduced-noun-clauses.md) — 同属简化从句篇，名词从句省略 that 的平行做法
+- [13 分词](13-participles.md) — 分词构句的核心构件 V-ing/V-en，回溯分词作形容词的词类基础
+- [28 关系从句简化](28-reduced-relative-clauses.md) — 句中与句尾分词短语的两种诠释，可对照关系从句简化的指示功能
+- [29 名词从句简化](29-reduced-noun-clauses.md) — 同属简化从句篇，名词从句省略 that 的平行做法

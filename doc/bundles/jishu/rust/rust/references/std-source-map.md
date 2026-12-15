@@ -101,6 +101,6 @@ sources:
 
 ## 相关导航
 
-- 标准库分层架构的完整讲解见 [标准库分层架构](/concepts/08-std-layered-architecture.md)
-- 逐模块剖析示例见 [std 模块结构剖析](/examples/std-module-anatomy.md)
-- 编译器域信源登记见 [rustc 编译器信源登记](/references/rustc-source-map.md)
+- 标准库分层架构的完整讲解见 [标准库分层架构](../concepts/08-std-layered-architecture.md)
+- 逐模块剖析示例见 [std 模块结构剖析](../examples/std-module-anatomy.md)
+- 编译器域信源登记见 [rustc 编译器信源登记](rustc-source-map.md)

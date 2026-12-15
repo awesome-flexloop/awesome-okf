@@ -98,6 +98,6 @@ python3 scripts/cnblogs.py forget --all
 
 ## 相关概念
 
-- [安全模型](/concepts/02-security-model.md)
-- [凭据安全设计](/references/security-design.md)
-- [CLI 参考](/concepts/06-cli-reference.md)
+- [安全模型](02-security-model.md)
+- [凭据安全设计](../references/security-design.md)
+- [CLI 参考](06-cli-reference.md)

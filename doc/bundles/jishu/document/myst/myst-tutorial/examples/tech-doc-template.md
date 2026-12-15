@@ -153,7 +153,7 @@ print(result)
 详细说明高级场景...
 
 :::{seealso}
-更多示例见 [examples/](README.md) 目录或 [高级教程]({{高级教程路径}})。
+更多示例见 [examples/](../../../../../../../README.md) 目录或 [高级教程]({{高级教程路径}})。
 :::
 
 ---
@@ -168,7 +168,7 @@ pip install --upgrade {{包名}}
 ```
 
 **Q: 如何配置 XXX？**
-A: 参考 [配置章节](#配置) 或 [官方文档]({{文档链接}})。
+A: 参考 [配置章节](#配置说明) 或 [官方文档]({{文档链接}})。
 
 ---
 
@@ -197,6 +197,6 @@ A: 参考 [配置章节](#配置) 或 [官方文档]({{文档链接}})。
 ## 相关链接
 
 - [GitHub 仓库]({{仓库地址}})
-- [问题反馈](../../../../../../.trae/specs/retrospectives-insights/minitap-official-docs-wiki/raw-content/minitest/issues.md)
+- [问题反馈](../../../../../../../../../.trae/specs/retrospectives-insights/minitap-official-docs-wiki/raw-content/minitest/issues.md)
 - [变更日志]({{变更日志路径}})
 - [上一节]({{上一节链接}}) | [下一节]({{下一节链接}})

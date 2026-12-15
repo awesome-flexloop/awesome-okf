@@ -15,7 +15,7 @@ sources:
 
 # dolt-mcp SQL 安全机制
 
-> 本文解析 dolt-mcp 的 SQL 安全防线。对应 [F-050、F-062/F-068/F-072/F-073、F-113/F-114](/references/source.md)。
+> 本文解析 dolt-mcp 的 SQL 安全防线。对应 [F-050、F-062/F-068/F-072/F-073、F-113/F-114](../references/source.md)。
 
 ## 核心命题
 
@@ -98,7 +98,7 @@ flowchart LR
 
 ## 相关概念
 
-* [架构分层](/concepts/01-architecture.md)
-* [工具全景](/concepts/03-tools-overview.md)
-* [方言设计](/concepts/05-dialect-design.md)
+* [架构分层](01-architecture.md)
+* [工具全景](03-tools-overview.md)
+* [方言设计](05-dialect-design.md)
 * 实操见 [examples/00-query-and-exec](../examples/00-query-and-exec.md)

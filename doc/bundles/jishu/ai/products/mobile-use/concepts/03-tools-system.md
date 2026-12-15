@@ -223,7 +223,7 @@ Planner 在生成计划时通过 `format_tools_list` 知道可用工具列表，
 
 ## 相关概念
 
-- [多 Agent 协作架构](/concepts/01-multi-agent-architecture.md)
-- [设备控制抽象层](/concepts/02-device-control.md)
-- [图结构与状态管理](/concepts/06-graph-state.md)
-- [LLM 配置与可插拔体系](/concepts/04-llm-configuration.md)
+- [多 Agent 协作架构](01-multi-agent-architecture.md)
+- [设备控制抽象层](02-device-control.md)
+- [图结构与状态管理](06-graph-state.md)
+- [LLM 配置与可插拔体系](04-llm-configuration.md)

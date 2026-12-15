@@ -263,7 +263,7 @@ Trae 对 Agent Skills 标准的兼容性很好，核心 SKILL.md 不需要修改
   - 本 Wiki 使用的 R-I-E-C-A-F-V 七概念方法论
   - 了解模式萃取、复盘、洞察等知识沉淀方法
 
-- **i-have-adhd Wiki 目录**: [README.md](README.md)
+- **i-have-adhd Wiki 目录**: [README.md](../../../../../../../../README.md)
   - 本 Wiki 的索引页，含所有章节链接
 
 ### 各平台插件文档

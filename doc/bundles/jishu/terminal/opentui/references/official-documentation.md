@@ -38,7 +38,7 @@ sources:
 - 扩展包：Keymap、QRCode、Three.js、SSH 等对应指南。
 - Release notes：`0.6.6` 发布说明。
 
-上述页面用于交叉核验面向用户的使用路径与 API 说明。源码事实仍以 [固定源码快照](/references/source-code-snapshot.md) 为准；官方文档中 `next` 或未标记为 `0.6.6` 的内容不自动视为该发布版能力。
+上述页面用于交叉核验面向用户的使用路径与 API 说明。源码事实仍以 [固定源码快照](source-code-snapshot.md) 为准；官方文档中 `next` 或未标记为 `0.6.6` 的内容不自动视为该发布版能力。
 
 ## 阅读与引用约定
 
@@ -48,7 +48,7 @@ sources:
 
 ## 相关概念
 
-- [OpenTUI 生态总览](/concepts/00-ecosystem-overview.md)
-- [React binding](/concepts/06-react-binding.md)
-- [Solid binding](/concepts/07-solid-binding.md)
-- [Native layout 与渲染](/concepts/03-layout-and-native-rendering.md)
+- [OpenTUI 生态总览](../concepts/00-ecosystem-overview.md)
+- [React binding](../concepts/06-react-binding.md)
+- [Solid binding](../concepts/07-solid-binding.md)
+- [Native layout 与渲染](../concepts/03-layout-and-native-rendering.md)

@@ -319,21 +319,21 @@ sources:
 
 > **小结**：不定式短语是 to + V 的构造，笔者主张：不定式就是语气助动词简化的结果——所有的主要语气助动词都可以改写成不定式（must → have to、should → ought to、will/would → be going to/be willing to、can/could → be able to、may/might → be likely to/be allowed to）。不定式的词类「不定」（当名词、形容词、副词使用都可以），语气也「不定」（属于表达「不确定」意味的「条件语气」），凡是该使用不定式的地方，都可以还原成某一个语气助动词来作合理的诠释。此外，完成时的不定式（to have V-en）表达「相对过去的时间」，使役动词与感官动词后面因结果确定、不能使用带不确定语气的不定式，须移除 to 改用原形动词（被动语态改写后 to 必须放回）。
 >
-> **展望**：本章将不定式短语视为短语看待——把动词短语中的语气助动词变成表示不定式的 to，产生出来的不定式短语就可以当作名词短语、形容词短语、副词短语使用。至于构造比较复杂的情形（如 asked that he should buy → asked him to buy 的名词从句简化），「简化从句的变化比较复杂，本书留待后面的章节处理」，详见[29 名词从句简化](/concepts/29-reduced-noun-clauses.md)与[30 副词从句简化](/concepts/30-reduced-adverb-clauses.md)。
+> **展望**：本章将不定式短语视为短语看待——把动词短语中的语气助动词变成表示不定式的 to，产生出来的不定式短语就可以当作名词短语、形容词短语、副词短语使用。至于构造比较复杂的情形（如 asked that he should buy → asked him to buy 的名词从句简化），「简化从句的变化比较复杂，本书留待后面的章节处理」，详见[29 名词从句简化](29-reduced-noun-clauses.md)与[30 副词从句简化](30-reduced-adverb-clauses.md)。
 
 ## 相关概念
 
 ### 前置知识
 
-- [16 语气助动词](/concepts/16-modal-auxiliaries.md) — 不定式是语气助动词简化的结果，must → have to 等改写关系是理解 to 的钥匙
-- [18 动名词](/concepts/18-gerunds.md) — 不定式与动名词皆可当名词使用，宾语位置的选择需两者的特性比较
+- [16 语气助动词](16-modal-auxiliaries.md) — 不定式是语气助动词简化的结果，must → have to 等改写关系是理解 to 的钥匙
+- [18 动名词](18-gerunds.md) — 不定式与动名词皆可当名词使用，宾语位置的选择需两者的特性比较
 
 ### 进阶拓展
 
-- [20 对等连词](/concepts/20-coordinate-conjunctions.md) — 动词体系收官后进入复合句层次的起点
-- [29 名词从句简化](/concepts/29-reduced-noun-clauses.md) — to V 作名词时是 that 名词从句的简化产物（如 remember that you must bring → remember to bring）
-- [30 副词从句简化](/concepts/30-reduced-adverb-clauses.md) — to V 作副词时对应表目的的副词从句简化（如 in order to）
+- [20 对等连词](20-coordinate-conjunctions.md) — 动词体系收官后进入复合句层次的起点
+- [29 名词从句简化](29-reduced-noun-clauses.md) — to V 作名词时是 that 名词从句的简化产物（如 remember that you must bring → remember to bring）
+- [30 副词从句简化](30-reduced-adverb-clauses.md) — to V 作副词时对应表目的的副词从句简化（如 in order to）
 
 ### 关联参考
 
-- [17 语气](/concepts/17-moods.md) — 不定式属于表达「不确定」意味的条件语气，研判是否使用不定式需回到语气判断
+- [17 语气](17-moods.md) — 不定式属于表达「不确定」意味的条件语气，研判是否使用不定式需回到语气判断

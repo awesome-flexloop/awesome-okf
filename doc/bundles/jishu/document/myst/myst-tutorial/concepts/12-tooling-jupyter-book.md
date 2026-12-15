@@ -302,4 +302,4 @@ Jupyter Book 是计算叙事场景的最佳选择：
 - 发布：`ghp-import` 或 GitHub Actions 部署到 Pages
 
 ## 导航
-[« 上一章：Sphinx 集成](11-tooling-sphinx.md) | [返回目录](README.md) | [下一章：mystmd 工具链 »](13-tooling-mystmd.md)
+[« 上一章：Sphinx 集成](11-tooling-sphinx.md) | [返回目录](../../../../../../../README.md) | [下一章：mystmd 工具链 »](13-tooling-mystmd.md)

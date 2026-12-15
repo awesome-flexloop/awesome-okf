@@ -114,6 +114,6 @@ final = reranker.rerank([candidates], topn=10)  # Cross-Encoder 精排
 
 ## 相关概念
 
-- [混合检索](/concepts/06-hybrid-retrieval.md)：六种查询类型与融合原理
-- [Embedding 与 Reranker](/concepts/07-embedding-reranker.md)：函数体系与自定义扩展
+- [混合检索](../concepts/06-hybrid-retrieval.md)：六种查询类型与融合原理
+- [Embedding 与 Reranker](../concepts/07-embedding-reranker.md)：函数体系与自定义扩展
 - [快速上手](00-quickstart-python.md)

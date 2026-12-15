@@ -77,7 +77,7 @@ Agent Skills 是"lightweight, open format for extending AI agent capabilities"�
 | description 缺失或为空 | **跳过该技能并记录错误**（description 对披露必不可少） |
 | YAML 完全不可解析 | **跳过并记录错误** |
 
-文档附 Note 说明该宽松方案**有意放宽**规范对 name 的严格约束以兼容其他客户端编写的技能——这与 skills-ref 的严格校验形成对照（见 [/concepts/07-skills-ref-reference-implementation.md](/concepts/07-skills-ref-reference-implementation.md)）。
+文档附 Note 说明该宽松方案**有意放宽**规范对 name 的严格约束以兼容其他客户端编写的技能——这与 skills-ref 的严格校验形成对照（见 [/concepts/07-skills-ref-reference-implementation.md](07-skills-ref-reference-implementation.md)）。
 
 **技能记录**（F-048）：至少三个字段 `name`、`description`、`location`（SKILL.md 绝对路径），存入以 `name` 为键的内存 map 便于激活期快速查找；body 可在发现时存储（激活更快）也可激活时从 location 读取（省内存且能吃到技能文件变更）；技能基目录（location 的父目录）用于后续解析相对路径与枚举捆绑资源。
 
@@ -133,7 +133,7 @@ Agent Skills 是"lightweight, open format for extending AI agent capabilities"�
 
 ## 相关概念
 
-- [/concepts/01-progressive-disclosure.md](/concepts/01-progressive-disclosure.md) —— 三层契约的规范面
-- [/concepts/00-skill-anatomy.md](/concepts/00-skill-anatomy.md) —— 规范对"目录内放什么"的定义
-- [/concepts/07-skills-ref-reference-implementation.md](/concepts/07-skills-ref-reference-implementation.md) —— 三个接触点的程序化参考实现
-- [/examples/01-first-skill-roll-dice.md](/examples/01-first-skill-roll-dice.md) —— 技能在 `.agents/skills/` 中被发现的过程
+- [/concepts/01-progressive-disclosure.md](01-progressive-disclosure.md) —— 三层契约的规范面
+- [/concepts/00-skill-anatomy.md](00-skill-anatomy.md) —— 规范对"目录内放什么"的定义
+- [/concepts/07-skills-ref-reference-implementation.md](07-skills-ref-reference-implementation.md) —— 三个接触点的程序化参考实现
+- [/examples/01-first-skill-roll-dice.md](../examples/01-first-skill-roll-dice.md) —— 技能在 `.agents/skills/` 中被发现的过程

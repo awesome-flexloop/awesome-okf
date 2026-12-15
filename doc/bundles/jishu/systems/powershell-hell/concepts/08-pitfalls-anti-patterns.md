@@ -362,4 +362,4 @@ if ($lockedPolicies) {
 
 ---
 
-下一章：[09-resources-references.md](09-resources-references.md) | 上一章：[07-checklists.md](07-checklists.md) | 返回[目录](README.md)
+下一章：[09-resources-references.md](09-resources-references.md) | 上一章：[07-checklists.md](07-checklists.md) | 返回[目录](../../../../../../README.md)

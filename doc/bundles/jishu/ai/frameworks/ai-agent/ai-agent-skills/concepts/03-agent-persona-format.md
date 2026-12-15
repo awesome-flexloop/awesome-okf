@@ -156,6 +156,6 @@ agency-agents 的人格文件格式与 SKILL.md 标准既有联系又有区别�
 
 ## 相关概念
 
-- [agency-agents 部门化人格体系](/concepts/02-agency-agents-division.md)
-- [SKILL.md 标准与渐进式披露](/concepts/01-skill-md-standard.md)
-- [多工具兼容与集成模式](/concepts/11-integration-patterns.md)
+- [agency-agents 部门化人格体系](02-agency-agents-division.md)
+- [SKILL.md 标准与渐进式披露](01-skill-md-standard.md)
+- [多工具兼容与集成模式](11-integration-patterns.md)

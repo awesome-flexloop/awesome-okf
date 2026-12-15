@@ -96,7 +96,7 @@ bool SerializeToString(std::string* output) const;
 
 ## 相关概念
 
-- [/concepts/02-wire-format.md](/concepts/02-wire-format.md)——`ParseFromString`/`SerializeToString` 底下的二进制编码机制。
-- [/concepts/03-descriptors-and-reflection.md](/concepts/03-descriptors-and-reflection.md)——`GetDescriptor`/`GetReflection` 打开的完整反射世界。
-- [/concepts/04-arena-memory-management.md](/concepts/04-arena-memory-management.md)——`New(Arena*)` 背后的区域分配内存模型。
-- [/concepts/14-other-language-runtimes.md](/concepts/14-other-language-runtimes.md)——C#、Objective-C 等六语言消息模型的系统对照。
+- [/concepts/02-wire-format.md](02-wire-format.md)——`ParseFromString`/`SerializeToString` 底下的二进制编码机制。
+- [/concepts/03-descriptors-and-reflection.md](03-descriptors-and-reflection.md)——`GetDescriptor`/`GetReflection` 打开的完整反射世界。
+- [/concepts/04-arena-memory-management.md](04-arena-memory-management.md)——`New(Arena*)` 背后的区域分配内存模型。
+- [/concepts/14-other-language-runtimes.md](14-other-language-runtimes.md)——C#、Objective-C 等六语言消息模型的系统对照。

@@ -51,6 +51,6 @@ try {
 
 ## 相关概念
 
-- [Solid binding 与响应式 render](/concepts/07-solid-binding.md)
-- [生命周期与资源所有权](/concepts/05-lifecycle-and-resource-ownership.md)
-- [Core renderer 与 renderables](/concepts/02-core-renderer-and-renderables.md)
+- [Solid binding 与响应式 render](../concepts/07-solid-binding.md)
+- [生命周期与资源所有权](../concepts/05-lifecycle-and-resource-ownership.md)
+- [Core renderer 与 renderables](../concepts/02-core-renderer-and-renderables.md)

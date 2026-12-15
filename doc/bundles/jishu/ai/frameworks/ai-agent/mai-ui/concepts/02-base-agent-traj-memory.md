@@ -16,7 +16,7 @@ sources:
     title: MAI-UI 信源登记
 ---
 
-MAI-UI 的导航 Agent 之所以能做多步任务，靠的是一套统一的轨迹记忆结构：`src/unified_memory.py` 定义了 `TrajStep` 与 `TrajMemory` 两个 dataclass（文件 docstring 为 "Unified memory structures for trajectory tracking"，F-007、F-008），`src/base.py` 的 `BaseAgent(ABC)` 则把它们变成所有多步 Agent 的契约（docstring "Base agent class for mobile GUI automation agents"，F-009）。本篇讲解这三个抽象层，它们是理解 [/concepts/04-navigation-agent.md](/concepts/04-navigation-agent.md) 的前提。
+MAI-UI 的导航 Agent 之所以能做多步任务，靠的是一套统一的轨迹记忆结构：`src/unified_memory.py` 定义了 `TrajStep` 与 `TrajMemory` 两个 dataclass（文件 docstring 为 "Unified memory structures for trajectory tracking"，F-007、F-008），`src/base.py` 的 `BaseAgent(ABC)` 则把它们变成所有多步 Agent 的契约（docstring "Base agent class for mobile GUI automation agents"，F-009）。本篇讲解这三个抽象层，它们是理解 [/concepts/04-navigation-agent.md](04-navigation-agent.md) 的前提。
 
 ## TrajStep：单步轨迹的完整快照
 
@@ -94,12 +94,12 @@ draw_clicks_on_image(image_path: str, click_coords: Tuple[float, float],
 
 ## 设计要点：memory 与 agent 分层
 
-这套结构把"记什么"（TrajStep 字段）与"怎么用"（BaseAgent property 派生 + 子类覆写）分开：navigation Agent 覆写 `history_responses` property，把回放文本从原始 `prediction` 换成坐标反归一化后的规范化文本（见 [/concepts/04-navigation-agent.md](/concepts/04-navigation-agent.md)）——基类只提供数据视图，子类决定视图语义。
+这套结构把"记什么"（TrajStep 字段）与"怎么用"（BaseAgent property 派生 + 子类覆写）分开：navigation Agent 覆写 `history_responses` property，把回放文本从原始 `prediction` 换成坐标反归一化后的规范化文本（见 [/concepts/04-navigation-agent.md](04-navigation-agent.md)）——基类只提供数据视图，子类决定视图语义。
 
 ## 相关概念
 
-- [/concepts/03-grounding-agent.md](/concepts/03-grounding-agent.md)：刻意不继承 BaseAgent 的对照设计
-- [/concepts/04-navigation-agent.md](/concepts/04-navigation-agent.md)：BaseAgent 契约的具体实现者
-- [/concepts/05-prompt-action-space.md](/concepts/05-prompt-action-space.md)：TrajStep.action 字段的动作 JSON 从哪来
-- [/examples/02-navigation-trajectory-notebook.md](/examples/02-navigation-trajectory-notebook.md)：轨迹累积的最小可运行示例
+- [/concepts/03-grounding-agent.md](03-grounding-agent.md)：刻意不继承 BaseAgent 的对照设计
+- [/concepts/04-navigation-agent.md](04-navigation-agent.md)：BaseAgent 契约的具体实现者
+- [/concepts/05-prompt-action-space.md](05-prompt-action-space.md)：TrajStep.action 字段的动作 JSON 从哪来
+- [/examples/02-navigation-trajectory-notebook.md](../examples/02-navigation-trajectory-notebook.md)：轨迹累积的最小可运行示例
 - [MobileWorld 评测环境束](../../mobile-world/index.md)：`mai_ui_agent` 的注册与观测回填（ask_user_response/mcp_response 的外部宿主）

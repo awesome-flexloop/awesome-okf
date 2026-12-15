@@ -41,7 +41,7 @@ MAI-UI/
 └── .github/workflows/deploy-pages.yml   # GitHub Pages 部署 workflow（仅确认存在，F-054）
 ```
 
-克隆后得到的是"Agent 使用侧"的全部代码：双 Agent（grounding 定位 + navigation 导航）、prompt 模板、评估脚本与两个 notebook。仓库里没有的是模型权重与训练代码——推理必须先起 vLLM 服务（见 [/concepts/01-quickstart-installation.md](/concepts/01-quickstart-installation.md)）。
+克隆后得到的是"Agent 使用侧"的全部代码：双 Agent（grounding 定位 + navigation 导航）、prompt 模板、评估脚本与两个 notebook。仓库里没有的是模型权重与训练代码——推理必须先起 vLLM 服务（见 [/concepts/01-quickstart-installation.md](01-quickstart-installation.md)）。
 
 ## 许可证与依赖
 
@@ -69,12 +69,12 @@ MAI-UI 项目主页（`site/index.html`）标题为 "MAI-UI: Real-World Centric 
 
 - 32B 与 235B-A22B 两个尺寸的权重截至事实采集日未见 HuggingFace 发布记录（F-001 仅确认 2B/8B 已发布）。
 - 仓库内 `.github/workflows/deploy-pages.yml` 仅确认存在、内容未展开（F-054），不据此推断 CI 行为。
-- 博客站 HTML 表与 `leaderboard.json` 收录范围不一致（json 无 MAI-UI 条目），跨信源引用分数须注明出处文件（详见 [/concepts/06-evaluation-pipeline.md](/concepts/06-evaluation-pipeline.md) 与 [信源登记](/references/source-registry.md)）。
+- 博客站 HTML 表与 `leaderboard.json` 收录范围不一致（json 无 MAI-UI 条目），跨信源引用分数须注明出处文件（详见 [/concepts/06-evaluation-pipeline.md](06-evaluation-pipeline.md) 与 [信源登记](../references/source-registry.md)）。
 
 ## 相关概念
 
-- [/concepts/01-quickstart-installation.md](/concepts/01-quickstart-installation.md)：vLLM 服务部署与双 Agent 初始化
-- [/concepts/05-prompt-action-space.md](/concepts/05-prompt-action-space.md)：4 个 prompt 模板与 10/12 种动作空间
-- [/references/source-registry.md](/references/source-registry.md)：本篇引用的全部信源文件清单
+- [/concepts/01-quickstart-installation.md](01-quickstart-installation.md)：vLLM 服务部署与双 Agent 初始化
+- [/concepts/05-prompt-action-space.md](05-prompt-action-space.md)：4 个 prompt 模板与 10/12 种动作空间
+- [/references/source-registry.md](../references/source-registry.md)：本篇引用的全部信源文件清单
 - [Qwen-UI-Agent 技术评测束](../../qwen-ui-agent/index.md)：MAI-UI 的续作项目，含博文实测与版本谱系勘误
 - [MobileWorld 评测环境束](../../mobile-world/index.md)：MAI-UI 导航 Agent 以注册名 `mai_ui_agent` 接入的评测环境

@@ -39,9 +39,9 @@ okf_version: "0.2"
 
 | 材料 | 入口 | 说明 |
 |------|------|------|
-| 《史记·孟子荀卿列传》邹衍传 | 本包 [邹衍生平与学说](/concepts/02-zou-yan.md)；外部：维基文库《史記/卷074》 https://zh.wikisource.org/wiki/史記/卷074 ；汉程网三家注 https://www.guoxuedashi.com/a/1ldjx/131303r.html | "谈天衍"之号、学术纲领、五德终始、大九州、游诸侯见尊礼（F-010～F-018） |
-| 司马谈《论六家要旨》 | 本包 [阴阳家是什么](/concepts/00-what-is-yinyangjia.md)；外部：维基文库《史記/卷130》 https://zh.wikisource.org/wiki/史記/卷130 ；汉程网 https://www.guoxuedashi.com/a/1ldjx/131359o.html | 汉代最早的六家总评："大祥而众忌讳……然其序四时之大顺，不可失也"（F-007/F-008） |
-| 《汉书·艺文志》阴阳家小序与著录 | 本包 [书志著录与亡佚概况](/concepts/01-bibliography-and-survival.md)；外部：维基文库《漢書/卷030》 https://zh.wikisource.org/wiki/漢書/卷030 ；汉程网 https://www.guoxuedashi.com/a/2tbfg/111046a.html | "右阴阳二十一家，三百六十九篇"与"盖出于羲和之官"（F-001/F-006） |
+| 《史记·孟子荀卿列传》邹衍传 | 本包 [邹衍生平与学说](../concepts/02-zou-yan.md)；外部：维基文库《史記/卷074》 https://zh.wikisource.org/wiki/史記/卷074 ；汉程网三家注 https://www.guoxuedashi.com/a/1ldjx/131303r.html | "谈天衍"之号、学术纲领、五德终始、大九州、游诸侯见尊礼（F-010～F-018） |
+| 司马谈《论六家要旨》 | 本包 [阴阳家是什么](../concepts/00-what-is-yinyangjia.md)；外部：维基文库《史記/卷130》 https://zh.wikisource.org/wiki/史記/卷130 ；汉程网 https://www.guoxuedashi.com/a/1ldjx/131359o.html | 汉代最早的六家总评："大祥而众忌讳……然其序四时之大顺，不可失也"（F-007/F-008） |
+| 《汉书·艺文志》阴阳家小序与著录 | 本包 [书志著录与亡佚概况](../concepts/01-bibliography-and-survival.md)；外部：维基文库《漢書/卷030》 https://zh.wikisource.org/wiki/漢書/卷030 ；汉程网 https://www.guoxuedashi.com/a/2tbfg/111046a.html | "右阴阳二十一家，三百六十九篇"与"盖出于羲和之官"（F-001/F-006） |
 
 **检验标准**（读完应能回答）：
 
@@ -62,8 +62,8 @@ okf_version: "0.2"
 | 材料 | 入口 | 说明 |
 |------|------|------|
 | 《吕氏春秋·应同》精读 | 本包 [《吕氏春秋·应同》逐句精读](01-yingtong-reading.md)；外部：ctext.org https://ctext.org/lv-shi-chun-qiu/ying-tong/zhs | 五德推移全文（黄帝土→禹木→汤金→文王火→代火者水），C 层归属全程标注（F-027） |
-| 学理解读 | 本包 [五德终始说](/concepts/03-wude-zhongshi.md) | 五德推移序列、相胜原理、与 A 层佚文（F-031）的互证 |
-| 秦始皇水德改制段 | 本包 [影响与流变](/concepts/06-legacy.md)；外部：古诗文网《史记·秦始皇本纪》 https://m.gushiwen.cn/shiwenv_7e6e86a5ad4f.aspx | "推终始五德之传……方今水德之始……数以六为纪，更名河曰德水"（F-051） |
+| 学理解读 | 本包 [五德终始说](../concepts/03-wude-zhongshi.md) | 五德推移序列、相胜原理、与 A 层佚文（F-031）的互证 |
+| 秦始皇水德改制段 | 本包 [影响与流变](../concepts/06-legacy.md)；外部：古诗文网《史记·秦始皇本纪》 https://m.gushiwen.cn/shiwenv_7e6e86a5ad4f.aspx | "推终始五德之传……方今水德之始……数以六为纪，更名河曰德水"（F-051） |
 
 **检验标准**（读完应能回答）：
 
@@ -83,7 +83,7 @@ okf_version: "0.2"
 
 | 材料 | 入口 | 说明 |
 |------|------|------|
-| 《管子》三篇 | 本包 [传世文献中的阴阳家材料](/concepts/04-surviving-texts.md)；外部：ctext.org《四时》 https://ctext.org/guanzi/si-shi/zhs 、《五行》 https://ctext.org/guanzi/wu-xing/zhs 、《幼官》 https://ctext.org/guanzi/you-guan/zhs | "阴阳者，天地之大理也"（F-042）、五行—五官—六律配属（F-043）、五方时节（F-044） |
+| 《管子》三篇 | 本包 [传世文献中的阴阳家材料](../concepts/04-surviving-texts.md)；外部：ctext.org《四时》 https://ctext.org/guanzi/si-shi/zhs 、《五行》 https://ctext.org/guanzi/wu-xing/zhs 、《幼官》 https://ctext.org/guanzi/you-guan/zhs | "阴阳者，天地之大理也"（F-042）、五行—五官—六律配属（F-043）、五方时节（F-044） |
 | 《礼记·月令》 | 同上；外部：古诗文网 https://m.gushiwen.cn/guwen/bookv_46653FD803893E4F070BF445D39262F8.aspx ；可可诗词网 https://www.kekeshici.com/guji/liji/71748.html | 孟春之月的五方—五行配属，与《吕氏春秋》十二纪文字同源（F-045/F-046） |
 | 《淮南子》两训 | 同上；外部：古文多网《天文训》 https://www.guwenduo.com/shiju/jjwmey.html ；点藏网《坠形训》 https://www.diancang.xyz/rulizhexue/17348/330054.html | 五方五行帝佐配属（F-047）、五行相胜序列（F-048） |
 
@@ -105,8 +105,8 @@ okf_version: "0.2"
 
 | 材料 | 入口 | 说明 |
 |------|------|------|
-| 马国翰辑本概貌 | 本包 [辑佚史与历代考据](/concepts/05-reconstruction-history.md)；外部：维基百科《玉函山房辑佚书》 https://zh.wikipedia.org/wiki/玉函山房辑佚书 | 辑《邹子》一卷、《邹子终始》一卷，佚文散见《文选》李善注、唐宋类书与古注（F-030/F-032） |
-| 辑佚本与现代研究分级表 | 本包 [辑佚本与现代研究分级表](/references/02-scholarship.md) | 严可均/叶德辉等辑录概况；顾颉刚、梁启超、冯友兰、吕思勉、白奚观点与证据层级 |
+| 马国翰辑本概貌 | 本包 [辑佚史与历代考据](../concepts/05-reconstruction-history.md)；外部：维基百科《玉函山房辑佚书》 https://zh.wikipedia.org/wiki/玉函山房辑佚书 | 辑《邹子》一卷、《邹子终始》一卷，佚文散见《文选》李善注、唐宋类书与古注（F-030/F-032） |
+| 辑佚本与现代研究分级表 | 本包 [辑佚本与现代研究分级表](../references/02-scholarship.md) | 严可均/叶德辉等辑录概况；顾颉刚、梁启超、冯友兰、吕思勉、白奚观点与证据层级 |
 | 顾颉刚《五德终始说下的政治和历史》 | 点藏网全文页 https://www.diancang.xyz/lishizhuanji/16517/320751.html | "五行，是中国人的思想律"；五德终始说为帝制运动时代产物（F-058） |
 | 吕思勉《先秦学术概论》第九章 | 点藏网全文页 https://www.diancang.xyz/xueshuzaji/17277/329345.html | "数术家陈其数，而阴阳家明其义"；邹衍"先验细物，推而大之，其法固不误也"（F-061） |
 
@@ -128,7 +128,7 @@ okf_version: "0.2"
 2. **将转述当佚文**：《论衡·谈天》《盐铁论·论邹》对大九州的复述再详尽，也是王充、桓宽的文字，只能作间接材料（F-038/F-041；模式 1 反模式 2）。
 3. **凭记忆写古籍原文**：异文登记表 Y-01～Y-23 中"钜/巨""祥/详""蚓/螾""徙/徒"等均为实际撞见的版本差异或录文讹误——本包对抗审查即抽查出两处原录文误字（Y-13/Y-21），凭记忆必错（模式 1 反模式 3）。
 4. **争议归属径直署名**：仅标"邹子曰"的佚文直接署名邹衍，吞没邹衍/邹奭/后学的归属分歧（F-036；模式 1 反模式 4）。
-5. **单一信源依赖**：只认 ctext.org 一个"最权威"源——本次采集其被人机验证大面积拦截（F-064），实际核对依靠"维基文库＋汉程网＋汉典古籍＋古诗文网＋泉学网"的多信源冗余（模式 2 反模式 1；详见 [信源登记](/references/01-core-texts.md)）。
+5. **单一信源依赖**：只认 ctext.org 一个"最权威"源——本次采集其被人机验证大面积拦截（F-064），实际核对依靠"维基文库＋汉程网＋汉典古籍＋古诗文网＋泉学网"的多信源冗余（模式 2 反模式 1；详见 [信源登记](../references/01-core-texts.md)）。
 6. **断点静默吞没**：马辑影印不可得（U-05）、叶辑无逐字页面（U-07）时照常转述收条数字而不标注存疑——佚文以讹传讹即始于此（模式 2 反模式 3）。
 
 ## 落地清单
@@ -136,10 +136,10 @@ okf_version: "0.2"
 1. 阶段 1（约一周）：读三组先秦记载，背下"二十一家三百六十九篇、全部亡佚"的基线与司马谈总评。
 2. 阶段 2（约一周）：跟 [01 精读](01-yingtong-reading.md) 逐块过《应同》，再读始皇水德段，完成检验三问。
 3. 阶段 3（约两周）：按《管子》三篇 → 《月令》 → 《淮南子》两训顺序读 C 层档案，自答"这段是不是阴阳家原文"。
-4. 阶段 4（长期）：进 [辑佚史](/concepts/05-reconstruction-history.md) 与 [研究分级表](/references/02-scholarship.md)，按入门→进阶→研究级顺序接触现代研究，练习四层溯源链。
+4. 阶段 4（长期）：进 [辑佚史](../concepts/05-reconstruction-history.md) 与 [研究分级表](../references/02-scholarship.md)，按入门→进阶→研究级顺序接触现代研究，练习四层溯源链。
 
 ## 相关文档
 
 - [《吕氏春秋·应同》逐句精读](01-yingtong-reading.md)
-- [概念文档导航](/concepts/index.md)
-- [可复用阅读模式](/patterns.md)｜[事实清单](/facts.md)｜[信源登记](/references/01-core-texts.md)
+- [概念文档导航](../concepts/index.md)
+- [可复用阅读模式](../patterns.md)｜[事实清单](../facts.md)｜[信源登记](../references/01-core-texts.md)

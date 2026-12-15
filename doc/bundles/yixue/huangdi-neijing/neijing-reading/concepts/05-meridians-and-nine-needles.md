@@ -35,7 +35,7 @@ sources:
 
 《灵枢》详述九针形制与分工，今以古器陈于丝垫漆匣的意境图想见其仿佛（非针形图谱）。
 
-![九针古器陈于丝垫漆匣的意境图，非针形图谱](/_static/bundles/yixue/huangdi-neijing/images/nine-needles.jpg)
+![九针古器陈于丝垫漆匣的意境图，非针形图谱](../../../../../_static/bundles/yixue/huangdi-neijing/images/nine-needles.jpg)
 
 ## 二、十二经脉的叙事模板：以肺经为例
 

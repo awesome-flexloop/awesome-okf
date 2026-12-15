@@ -197,7 +197,7 @@ postgresql://postres@localhost:5432/doltgres
 
 ## 相关概念
 
-* [三层架构与数据流](/concepts/01-architecture.md) — Listener/Handler 接口与启动模式
-* [RootValue 扩展与 RootObject 集合](/concepts/02-rootvalue-and-collections.md) — syntheticRoot 与磁盘持久化
+* [三层架构与数据流](../concepts/01-architecture.md) — Listener/Handler 接口与启动模式
+* [RootValue 扩展与 RootObject 集合](../concepts/02-rootvalue-and-collections.md) — syntheticRoot 与磁盘持久化
 
 > **注意**：当前环境未安装 `doltgresql` 二进制，本文档以源码锚点形式呈现，供查阅实现细节。实际运行时请确保 Go 1.26.2+ 已安装，并从源码编译（`go build ./cmd/doltgresql`）。

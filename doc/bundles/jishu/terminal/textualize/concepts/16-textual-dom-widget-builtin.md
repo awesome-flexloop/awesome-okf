@@ -15,7 +15,7 @@ sources: [{ id: "textual", resource: "/references/textual.md", title: "Textual �
 
 Textual 的一切可用组件都建立在统一继承链之上：`Message` ← `Event` ← 各事件，`MessagePump` ← `DOMNode` ← `Widget` ← `Screen`，同时 `App` 直接继承 `DOMNode`（F-T-112）。`DOMNode` 是「树节点 + 消息泵 + 响应式」的基座，`Widget` 在此之上加入布局、渲染、滚动与挂载能力，而 `Button`/`Input`/`DataTable`/`TextArea` 等内置组件则以 `Widget`/`ScrollView` 为父类，各自声明 reactive 属性、绑定、消息与 CSS 组件类。本文沿此继承链自上而下剖析，并补上后台执行单元 `Worker`。
 
-开头延伸阅读：[/concepts/14-textual-message-system.md](/concepts/14-textual-message-system.md)（消息基座与派发）、[/concepts/15-textual-reactive.md](/concepts/15-textual-reactive.md)（响应式描述符）。
+开头延伸阅读：[/concepts/14-textual-message-system.md](14-textual-message-system.md)（消息基座与派发）、[/concepts/15-textual-reactive.md](15-textual-reactive.md)（响应式描述符）。
 
 ## DOMNode：`MessagePump` 的直接子类
 
@@ -134,7 +134,7 @@ async def do_task(self):
 
 ## 相关概念
 
-- [/concepts/14-textual-message-system.md](/concepts/14-textual-message-system.md)：`MessagePump` 消息泵与 `Event` 事件基座，`DOMNode` 的父类链
-- [/concepts/15-textual-reactive.md](/concepts/15-textual-reactive.md)：`Reactive` 描述符与 `watch_*`/`compute_*`，`__init_subclass__` 收集 reactive 的支撑机制
-- [/concepts/17-textual-events-bindings.md](/concepts/17-textual-events-bindings.md)：内置组件 `BINDINGS` 与 `@on` 装饰器的交互细节
+- [/concepts/14-textual-message-system.md](14-textual-message-system.md)：`MessagePump` 消息泵与 `Event` 事件基座，`DOMNode` 的父类链
+- [/concepts/15-textual-reactive.md](15-textual-reactive.md)：`Reactive` 描述符与 `watch_*`/`compute_*`，`__init_subclass__` 收集 reactive 的支撑机制
+- [/concepts/17-textual-events-bindings.md](17-textual-events-bindings.md)：内置组件 `BINDINGS` 与 `@on` 装饰器的交互细节
 - /references/textual.md —— Textual 仓库信源登记

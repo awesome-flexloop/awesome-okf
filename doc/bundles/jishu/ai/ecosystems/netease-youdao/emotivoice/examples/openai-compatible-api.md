@@ -18,7 +18,7 @@ sources:
 
 # OpenAI 兼容 API 调用示例
 
-本例基于 `openaiapi.py` 演练 EmotiVoice 的 OpenAI 兼容 TTS 服务：安装依赖、启动服务、用 curl 与 Python 客户端调用，并厘清 `speed` 字段的真实行为。服务结构背景见 [06 服务化部署](/concepts/06-serving-api.md)。
+本例基于 `openaiapi.py` 演练 EmotiVoice 的 OpenAI 兼容 TTS 服务：安装依赖、启动服务、用 curl 与 Python 客户端调用，并厘清 `speed` 字段的真实行为。服务结构背景见 [06 服务化部署](../concepts/06-serving-api.md)。
 
 ## 第 1 步：安装依赖
 
@@ -110,6 +110,6 @@ curl -X POST http://localhost:8000/v1/audio/speech \
 
 ## 相关概念
 
-- [00 整体架构与推理入口](/concepts/00-architecture.md)
-- [01 中英混合前端与 g2p 管线](/concepts/01-g2p-pipeline.md)
-- [06 服务化部署](/concepts/06-serving-api.md)
+- [00 整体架构与推理入口](../concepts/00-architecture.md)
+- [01 中英混合前端与 g2p 管线](../concepts/01-g2p-pipeline.md)
+- [06 服务化部署](../concepts/06-serving-api.md)

@@ -85,7 +85,7 @@ flowchart TD
 
 ### 2.3 与 Octo"品味"机制的对比
 
-EvoX 的自进化机制与明略科技 Octo 平台的"Taste（品味）"概念 [octo-platform](../agent-platform-notes/concepts/octo-platform.md) 存在概念相似性，但实现路径不同：
+EvoX 的自进化机制与明略科技 Octo 平台的"Taste（品味）"概念 [octo-platform](../../concepts/octo-platform.md) 存在概念相似性，但实现路径不同：
 
 | 维度 | EvoX 自进化 | Octo Taste |
 |------|------------|-----------|

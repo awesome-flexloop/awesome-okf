@@ -13,7 +13,7 @@ sources:
     title: "protobuf 测试与规范体系信源"
 ---
 
-examples/ 目录的 Python 教程由 `add_person.py` 与 `list_people.py` 组成（F-REPO-060），与 [C++ 教程](/examples/02-cpp-tutorial.md) 操作完全相同的通讯录文件：add_person 读入 `AddressBook`、交互式追加一个 `Person` 后写回，list_people 读入并打印。二者演示了 Python 运行时最核心的三个 API 形态——动态模块导入、repeated 容器的 `.add()` 追加、字节串级的 `ParseFromString` / `SerializeToString`（F-TST-052、F-TST-053）。
+examples/ 目录的 Python 教程由 `add_person.py` 与 `list_people.py` 组成（F-REPO-060），与 [C++ 教程](02-cpp-tutorial.md) 操作完全相同的通讯录文件：add_person 读入 `AddressBook`、交互式追加一个 `Person` 后写回，list_people 读入并打印。二者演示了 Python 运行时最核心的三个 API 形态——动态模块导入、repeated 容器的 `.add()` 追加、字节串级的 `ParseFromString` / `SerializeToString`（F-TST-052、F-TST-053）。
 
 ## 生成模块：import addressbook_pb2
 
@@ -24,7 +24,7 @@ import addressbook_pb2
 import sys
 ```
 
-`addressbook_pb2` 中的类型在导入时经由运行时 DescriptorPool 建立消息类（其 upb C 扩展内核的机制见 [Python 运行时](/concepts/11-python-runtime.md)）。`add_person.py` 头部还有一段 Python 2/3 兼容处理：
+`addressbook_pb2` 中的类型在导入时经由运行时 DescriptorPool 建立消息类（其 upb C 扩展内核的机制见 [Python 运行时](../concepts/11-python-runtime.md)）。`add_person.py` 头部还有一段 Python 2/3 兼容处理：
 
 ```python
 try:
@@ -125,5 +125,5 @@ README 记录的 Python 路径（F-TST-064）：先 `pip install protobuf` 安�
 
 ## 相关概念
 
-- [Python 运行时（upb C 扩展）](/concepts/11-python-runtime.md)——`addressbook_pb2` 导入时背后的 DescriptorPool 与 upb 内核。
-- [消息模型基础：Message 与 MessageLite](/concepts/01-message-model.md)——与 C++ 侧 API 风格的类层次来源对照。
+- [Python 运行时（upb C 扩展）](../concepts/11-python-runtime.md)——`addressbook_pb2` 导入时背后的 DescriptorPool 与 upb 内核。
+- [消息模型基础：Message 与 MessageLite](../concepts/01-message-model.md)——与 C++ 侧 API 风格的类层次来源对照。

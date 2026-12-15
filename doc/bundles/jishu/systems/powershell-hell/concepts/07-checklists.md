@@ -208,4 +208,4 @@ if ($Strict) {
 
 ---
 
-下一章：[08-pitfalls-anti-patterns.md](08-pitfalls-anti-patterns.md) | 上一章：[06-prompt-templates.md](06-prompt-templates.md) | 返回[目录](README.md)
+下一章：[08-pitfalls-anti-patterns.md](08-pitfalls-anti-patterns.md) | 上一章：[06-prompt-templates.md](06-prompt-templates.md) | 返回[目录](../../../../../../README.md)

@@ -115,7 +115,7 @@ enum Type { TYPE_VARINT, TYPE_FIXED32, TYPE_FIXED64, TYPE_LENGTH_DELIMITED, TYPE
 
 ## 相关概念
 
-- [/concepts/02-wire-format.md](/concepts/02-wire-format.md)——map/repeated/未知字段的线格式编码源头。
-- [/concepts/03-descriptors-and-reflection.md](/concepts/03-descriptors-and-reflection.md)——容器之上的反射读写矩阵与 `AppendToList` 的消费方。
-- [/concepts/11-python-runtime.md](/concepts/11-python-runtime.md)——Python 容器 C 实现的初始化链与对象缓存。
-- [/concepts/14-other-language-runtimes.md](/concepts/14-other-language-runtimes.md)——Objective-C 类型化容器族的完整图景。
+- [/concepts/02-wire-format.md](02-wire-format.md)——map/repeated/未知字段的线格式编码源头。
+- [/concepts/03-descriptors-and-reflection.md](03-descriptors-and-reflection.md)——容器之上的反射读写矩阵与 `AppendToList` 的消费方。
+- [/concepts/11-python-runtime.md](11-python-runtime.md)——Python 容器 C 实现的初始化链与对象缓存。
+- [/concepts/14-other-language-runtimes.md](14-other-language-runtimes.md)——Objective-C 类型化容器族的完整图景。

@@ -32,7 +32,7 @@ sources:
 
 应用可以在 renderer 层监听全局按键，也可将事件交给当前 focused renderable。事件的停止传播和阻止默认动作影响后续监听与组件内建处理；输入框、文本区、列表等组件还可能有自己的按键行为。覆盖这些行为时，应先确认 handler 顺序与 `preventDefault()` 的效果。[Keyboard input](https://opentui.com/docs/core-concepts/keyboard/)
 
-当快捷键只是一两个全局动作，直接监听 Core 键盘事件通常更简单。当命令依赖焦点、scope、模式、优先级或多键序列时，可选用 `@opentui/keymap`。该包提供 host-agnostic Keymap、command/addon 模型和 OpenTUI、React、Solid 等集成入口；选择后仍需理解它如何消费匹配事件以及如何释放资源。[Keymap overview](https://opentui.com/docs/keymap/overview/) · [包入口登记](/references/package-surface.md)
+当快捷键只是一两个全局动作，直接监听 Core 键盘事件通常更简单。当命令依赖焦点、scope、模式、优先级或多键序列时，可选用 `@opentui/keymap`。该包提供 host-agnostic Keymap、command/addon 模型和 OpenTUI、React、Solid 等集成入口；选择后仍需理解它如何消费匹配事件以及如何释放资源。[Keymap overview](https://opentui.com/docs/keymap/overview/) · [包入口登记](../references/package-surface.md)
 
 ## 鼠标与可访问性
 
@@ -42,11 +42,11 @@ Mouse input 通过终端上 renderable 对应的 cell bounds 进行路由。鼠�
 
 ## 测试交互
 
-`createTestRenderer(options)` 提供 `mockInput` 和 `mockMouse`。它们向 parser 发送终端序列，可用于验证输入是否抵达预期 renderable、焦点是否切换，以及鼠标事件是否命中目标。更多内容见[测试](/concepts/08-testing.md)和[测试 renderer 示例](/examples/02-test-renderer-and-input.md)。
+`createTestRenderer(options)` 提供 `mockInput` 和 `mockMouse`。它们向 parser 发送终端序列，可用于验证输入是否抵达预期 renderable、焦点是否切换，以及鼠标事件是否命中目标。更多内容见[测试](08-testing.md)和[测试 renderer 示例](../examples/02-test-renderer-and-input.md)。
 
 ## 相关概念
 
-- [Core renderer 与 renderables](/concepts/02-core-renderer-and-renderables.md)
-- [生命周期与资源所有权](/concepts/05-lifecycle-and-resource-ownership.md)
-- [测试](/concepts/08-testing.md)
-- [OpenTUI 生态包](/concepts/09-ecosystem-packages.md)
+- [Core renderer 与 renderables](02-core-renderer-and-renderables.md)
+- [生命周期与资源所有权](05-lifecycle-and-resource-ownership.md)
+- [测试](08-testing.md)
+- [OpenTUI 生态包](09-ecosystem-packages.md)

@@ -17,7 +17,7 @@ sources:
 
 # 端到端实战：从 Win11 裸机到可组合插件栈
 
-本篇给出完整搭建路径的**决策点与命令基线**。前置阅读：[技术栈总架构](../concepts/00-stack-architecture.md)。WSL 安装细节（`wsl --install` 等）见 [WSL 子系统中文教程](../../../systems/wsl/index.md)。
+本篇给出完整搭建路径的**决策点与命令基线**。前置阅读：[技术栈总架构](../concepts/00-stack-architecture.md)。WSL 安装细节（`wsl --install` 等）见 [WSL 子系统中文教程](../../../../systems/wsl/index.md)。
 
 ## 阶段一：WSL 底座（约 15 分钟）
 

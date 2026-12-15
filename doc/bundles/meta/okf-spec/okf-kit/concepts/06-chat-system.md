@@ -483,4 +483,4 @@ print(result["answer"])
 
 ---
 
-- [← 上一章：增量同步机制](/concepts/05-sync-mechanism.md) | [下一章：MCP 与 HTTP 服务](/concepts/07-mcp-serve.md) →
+- [← 上一章：增量同步机制](05-sync-mechanism.md) | [下一章：MCP 与 HTTP 服务](07-mcp-serve.md) →

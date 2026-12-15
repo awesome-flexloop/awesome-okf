@@ -98,7 +98,7 @@ flowchart TB
 
 ## 7. 关联 conda-dev-github-wiki 的说明
 
-本教程属于 **08-systems-infrastructure** 主题，与该主题下的 [📘 conda .github 元仓库 Wiki](../conda-dev-github-wiki/README.md) 同源于 conda 生态，但聚焦点不同：
+本教程属于 **08-systems-infrastructure** 主题，与该主题下的 [📘 conda .github 元仓库 Wiki](../../../../../../../README.md) 同源于 conda 生态，但聚焦点不同：
 
 - **conda-dev-github-wiki**：研究 conda 组织级 `.github` 元仓库的**治理资产**——工作流、Issue 模板、中央同步模型，偏「组织协作与 GitHub 平台能力」。
 - **本教程**：研究 conda **业务源码**与**文档站点源码**，偏「包管理器实现与文档工程」。

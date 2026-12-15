@@ -79,17 +79,17 @@ examples:
 
 登记 `code/` 目录下的全部示例代码，共 12 组：
 
-* [C2 词向量代码](examples/index.md#c2-词向量) — jieba 分词、Gensim Word2Vec
-* [C3 RNN/LSTM 代码](examples/index.md#c3-循环神经网络) — RNN/LSTM 手写实现
+* [C2 词向量代码](examples/index.md#c2) — jieba 分词、Gensim Word2Vec
+* [C3 RNN/LSTM 代码](examples/index.md#c3) — RNN/LSTM 手写实现
 * [C4 Transformer 代码](examples/index.md#c4-transformer) — Seq2Seq/Attention/手写 Transformer 模块
-* [C5 预训练模型代码](examples/index.md#c5-预训练模型) — BERT/GPT/T5/HuggingFace 使用
-* [C6 大模型架构代码](examples/index.md#c6-大模型架构) — 手写 Llama2/MoE
-* [C7 文本分类代码](examples/index.md#c7-文本分类) — 朴素/LSTM/BERT 三种实现
-* [C8 NER 项目代码](examples/index.md#c8-命名实体识别) — 完整 NER 项目（CMeEE-V2 数据集）
-* [C11 LoRA 微调代码](examples/index.md#c11-参数高效微调) — PEFT/QLoRA/Qwen2.5 私有数据微调
-* [C13 量化代码](examples/index.md#c13-量化) — LLM Compressor 量化实战
-* [C14 部署代码](examples/index.md#c14-服务部署) — FastAPI+Docker NER 服务部署
-* [C19 多模态代码](examples/index.md#c19-图文多模态) — CLIP 实现
+* [C5 预训练模型代码](examples/index.md#c5) — BERT/GPT/T5/HuggingFace 使用
+* [C6 大模型架构代码](examples/index.md#c6) — 手写 Llama2/MoE
+* [C7 文本分类代码](examples/index.md#c7) — 朴素/LSTM/BERT 三种实现
+* [C8 NER 项目代码](examples/index.md#c8) — 完整 NER 项目（CMeEE-V2 数据集）
+* [C11 LoRA 微调代码](examples/index.md#c11) — PEFT/QLoRA/Qwen2.5 私有数据微调
+* [C13 量化代码](examples/index.md#c13) — LLM Compressor 量化实战
+* [C14 部署代码](examples/index.md#c14) — FastAPI+Docker NER 服务部署
+* [C19 多模态代码](examples/index.md#c19) — CLIP 实现
 * [C20 Omni 模型代码](examples/index.md#c20-视觉问答) — seeker-omni 从零训练多模态模型
 
 ## 信源登记（references/）

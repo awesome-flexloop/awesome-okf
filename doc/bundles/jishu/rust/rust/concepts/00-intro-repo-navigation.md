@@ -74,17 +74,17 @@ rust-lang/rust/
 
 ## 测试世界一览
 
-`tests/` 顶层有 22 个套件目录：assembly-llvm、auxiliary、build-std、codegen-llvm、codegen-units、coverage、coverage-run-rustdoc、crashes、debuginfo、incremental、mir-opt、pretty、run-make、run-make-cargo、rustdoc-gui、rustdoc-html、rustdoc-js、rustdoc-js-std、rustdoc-json、rustdoc-ui、ui、ui-fulldeps。其中 `ui` 是编译器行为测试的主力，`mir-opt` 守护 MIR 优化效果，六套 `rustdoc-*` 覆盖文档工具的输出。完整索引见 [rustc 编译器信源登记](/references/rustc-source-map.md)。
+`tests/` 顶层有 22 个套件目录：assembly-llvm、auxiliary、build-std、codegen-llvm、codegen-units、coverage、coverage-run-rustdoc、crashes、debuginfo、incremental、mir-opt、pretty、run-make、run-make-cargo、rustdoc-gui、rustdoc-html、rustdoc-js、rustdoc-js-std、rustdoc-json、rustdoc-ui、ui、ui-fulldeps。其中 `ui` 是编译器行为测试的主力，`mir-opt` 守护 MIR 优化效果，六套 `rustdoc-*` 覆盖文档工具的输出。完整索引见 [rustc 编译器信源登记](../references/rustc-source-map.md)。
 
 ## 学习路径建议
 
-本知识包按编译器流水线阶段递进组织：先立地图（本篇）与构建认知（[bootstrap 构建系统](/concepts/01-bootstrap-build-system.md)），再沿数据流推进（[流水线总览](/concepts/02-compiler-pipeline-overview.md) → [解析与宏展开](/concepts/03-parsing-macro-expansion.md) → [HIR](/concepts/04-hir-ast-lowering.md) → [类型系统](/concepts/05-type-system-trait-solving.md) → [MIR 与借用检查](/concepts/06-mir-borrow-checking.md) → [优化与代码生成](/concepts/07-mir-optimization-codegen.md)），标准库作为独立纵队（[标准库分层架构](/concepts/08-std-layered-architecture.md)），最后是横切面专题（基础设施、rustdoc 与工具链、诊断体系）。
+本知识包按编译器流水线阶段递进组织：先立地图（本篇）与构建认知（[bootstrap 构建系统](01-bootstrap-build-system.md)），再沿数据流推进（[流水线总览](02-compiler-pipeline-overview.md) → [解析与宏展开](03-parsing-macro-expansion.md) → [HIR](04-hir-ast-lowering.md) → [类型系统](05-type-system-trait-solving.md) → [MIR 与借用检查](06-mir-borrow-checking.md) → [优化与代码生成](07-mir-optimization-codegen.md)），标准库作为独立纵队（[标准库分层架构](08-std-layered-architecture.md)），最后是横切面专题（基础设施、rustdoc 与工具链、诊断体系）。
 
 读任何源码前，先判定目标属于哪个构建域；查版本，一律看 `src/version`。
 
 ## 相关概念
 
-- [bootstrap 构建系统](/concepts/01-bootstrap-build-system.md) — 双 workspace 之一的构建机制：Python 壳、Rust 芯与三阶段自举
-- [编译器流水线总览](/concepts/02-compiler-pipeline-overview.md) — 79 个 crate 如何串成一条编译数据流
-- [标准库分层架构](/concepts/08-std-layered-architecture.md) — 另一个 workspace（library/）的洋葱分层
-- [rustc 编译器信源登记](/references/rustc-source-map.md) — 79 crate 清单与关键文件坐标
+- [bootstrap 构建系统](01-bootstrap-build-system.md) — 双 workspace 之一的构建机制：Python 壳、Rust 芯与三阶段自举
+- [编译器流水线总览](02-compiler-pipeline-overview.md) — 79 个 crate 如何串成一条编译数据流
+- [标准库分层架构](08-std-layered-architecture.md) — 另一个 workspace（library/）的洋葱分层
+- [rustc 编译器信源登记](../references/rustc-source-map.md) — 79 crate 清单与关键文件坐标

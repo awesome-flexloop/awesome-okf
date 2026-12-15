@@ -19,7 +19,7 @@ sources:
     title: kywc 源码信源登记与固定快照
 ---
 
-> **本篇在数据流中的位置**：[05 渲染体系](/concepts/05-rendering.md)提供 renderer/pass 能力，本篇把客户端 surface 组织成一棵可增量重绘的场景树；[07 输出管理](/concepts/07-output-management.md)逐输出驱动这棵树完成一帧。指针如何命中树上的节点在 [08 输入](/concepts/08-input.md)，view 如何在树上挂窗口在 [09 视图与工作区](/concepts/09-view-workspace.md)。
+> **本篇在数据流中的位置**：[05 渲染体系](05-rendering.md)提供 renderer/pass 能力，本篇把客户端 surface 组织成一棵可增量重绘的场景树；[07 输出管理](07-output-management.md)逐输出驱动这棵树完成一帧。指针如何命中树上的节点在 [08 输入](08-input.md)，view 如何在树上挂窗口在 [09 视图与工作区](09-view-workspace.md)。
 
 kywc 没有直接使用 wlroots 的 wlr_scene，而是自研了一套结构相近、能力更大的 scene 子系统（src/scene/，16 个 .c 加私有头 scene_p.h）。它是整个合成器画面的唯一事实源：view、workspace、layer-shell、装饰、特效全部体现为树上的节点。
 
@@ -140,7 +140,7 @@ xdg 表面由 `scene_xdg_surface_create` 建一棵外层 tree 加一棵 surface 
 6. blur 两处入口（背景模糊与带模糊纹理）做多级缩放，注释明确 blur 不支持旋转（render.c:298-526，F-R2-092）；
 7. `render_pass_submit(pass, output->quirks)`，失败整损重试；设置 buffer damage 与 state buffer；有 timeline 时接 wait/signal（output.c:362-395）。
 
-直扫在合成前先尝试：scene_output_commit 先 `scene_output_direct_scanout_is_allowed` 判定，再取全屏 buffer 调 `scene_try_direct_scanout`，失败才走上面的 do_render（判定与 transform/src_box/尺寸/test_state 条件详见 [05 渲染体系](/concepts/05-rendering.md)）。
+直扫在合成前先尝试：scene_output_commit 先 `scene_output_direct_scanout_is_allowed` 判定，再取全屏 buffer 调 `scene_try_direct_scanout`，失败才走上面的 do_render（判定与 transform/src_box/尺寸/test_state 条件详见 [05 渲染体系](05-rendering.md)）。
 
 ## 场景层与 view 层的分工边界
 
@@ -149,16 +149,16 @@ xdg 表面由 `scene_xdg_surface_create` 建一棵外层 tree 加一棵 surface 
 - **surface / scene_surface 是场景层对象**：回答「这块像素在哪、多大、是否不透明、归哪个输出、怎么渲染」，跟随 wlr_surface commit 被动更新；
 - **view 是合成器的窗口抽象**（src/view/）：回答「这个窗口是什么角色、在哪个工作区与 layer、是否最大化/最小化、是否可聚焦」，并持有挂在 workspace 子树上的 scene_tree。
 
-一个 xdg toplevel 对应一个 view、一棵 view tree、一个 scene_xdg_surface（内含 scene_surface）。view_map 时使能树节点，view 状态变化改的是树的位置/使能/层级，真正画像素仍由场景层完成。view 状态机与 18 个 layer 的细节见 [09 视图与工作区](/concepts/09-view-workspace.md)；特效框架再包一层场景节点回调的机制见 [10 特效框架](/concepts/10-effects-framework.md)。
+一个 xdg toplevel 对应一个 view、一棵 view tree、一个 scene_xdg_surface（内含 scene_surface）。view_map 时使能树节点，view 状态变化改的是树的位置/使能/层级，真正画像素仍由场景层完成。view 状态机与 18 个 layer 的细节见 [09 视图与工作区](09-view-workspace.md)；特效框架再包一层场景节点回调的机制见 [10 特效框架](10-effects-framework.md)。
 
 > ⚠️ 源码阅读提示（R2 疑点 8）：src/scene/rect.c:223 blur 几何处 `.node_ly = geo.x`（ly 赋成 x，疑应为 geo.y），源码原文如此，本教程不做运行时裁决。
 
 ## 相关概念
 
-- 前导：[05 渲染体系](/concepts/05-rendering.md) — render pass、timeline 与 direct scanout 判定
-- 后继：[07 输出与多显示器管理](/concepts/07-output-management.md) — 谁来驱动 scene_output_commit
-- [08 输入系统](/concepts/08-input.md) — scene_node_at 命中与 click/hover 分发
-- [09 视图、工作区与窗口管理](/concepts/09-view-workspace.md) — view 与 18 layer 如何挂这棵树
-- [10 特效框架](/concepts/10-effects-framework.md) — 9 个节点回调被特效层包装
+- 前导：[05 渲染体系](05-rendering.md) — render pass、timeline 与 direct scanout 判定
+- 后继：[07 输出与多显示器管理](07-output-management.md) — 谁来驱动 scene_output_commit
+- [08 输入系统](08-input.md) — scene_node_at 命中与 click/hover 分发
+- [09 视图、工作区与窗口管理](09-view-workspace.md) — view 与 18 layer 如何挂这棵树
+- [10 特效框架](10-effects-framework.md) — 9 个节点回调被特效层包装
 - 源码锚点：[scene.h](https://gitee.com/openkylin/kylin-wayland-compositor/blob/4df656222427f3cd0101e41d828fb64805e66c15/include/scene/scene.h#L119-L158)、[scene/output.c](https://gitee.com/openkylin/kylin-wayland-compositor/blob/4df656222427f3cd0101e41d828fb64805e66c15/src/scene/output.c#L273-L399)
-- 信源：[R2 图形事实清单](/references/facts-graphics.md)、[R3 输入事实清单](/references/facts-input-view.md)
+- 信源：[R2 图形事实清单](../references/facts-graphics.md)、[R3 输入事实清单](../references/facts-input-view.md)

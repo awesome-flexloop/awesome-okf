@@ -147,4 +147,4 @@ grep -E '^(ARC_API_KEY|ARC_BASE_URL)=' .env | sed 's/ARC_API_KEY=.*/ARC_API_KEY=
 ## 相关
 
 - [08 复现与运维](../concepts/08-reproduction-and-operations.md) · [06 源码架构总览](../concepts/06-source-architecture.md)
-- [源码快照登记](/references/source-code-map.md)
+- [源码快照登记](../references/source-code-map.md)

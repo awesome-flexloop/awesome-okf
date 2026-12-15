@@ -629,4 +629,4 @@ import { Query } from '@/components/Query'
 
 本指南到此结束。恭喜你完成了 MDX + GraphQL 可查询文档的完整学习路径！🚀
 
-← 上一章：[查询组件开发](02-query-components.md) | [返回目录](README.md) | 下一章：无
+← 上一章：[查询组件开发](02-query-components.md) | [返回目录](../../../../../../../../README.md) | 下一章：无

@@ -91,10 +91,10 @@ sources:
 - Linux `secret-tool` 的 secret 走 stdin 而非 argv（`test_linux_secret_tool_roundtrip_uses_stdin`）。
 - `status` 输出不含身份（`test_status_never_reads_credentials`）。
 
-这些不变量比功能覆盖更能代表该 skill 的安全质量，详见[跨平台与测试](/concepts/07-cross-platform-and-tests.md)。
+这些不变量比功能覆盖更能代表该 skill 的安全质量，详见[跨平台与测试](07-cross-platform-and-tests.md)。
 
 ## 相关概念
 
-- [首次配置](/concepts/03-credentials-setup.md)
-- [凭据安全设计](/references/security-design.md)
-- [可见性与审核](/concepts/05-visibility-and-review.md)
+- [首次配置](03-credentials-setup.md)
+- [凭据安全设计](../references/security-design.md)
+- [可见性与审核](05-visibility-and-review.md)

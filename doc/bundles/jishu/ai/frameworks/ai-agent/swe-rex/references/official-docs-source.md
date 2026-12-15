@@ -87,6 +87,6 @@ await deployment.stop()
 
 ## 相关文档
 
-- [源码信源登记](/references/source-code-map.md)
-- [验证报告](/references/verification.md)
-- [项目总览](/concepts/00-project-overview.md)
+- [源码信源登记](source-code-map.md)
+- [验证报告](verification.md)
+- [项目总览](../concepts/00-project-overview.md)

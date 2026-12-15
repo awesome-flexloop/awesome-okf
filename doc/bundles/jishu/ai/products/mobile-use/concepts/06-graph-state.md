@@ -284,7 +284,7 @@ async for chunk in graph.astream(
 
 ## 相关概念
 
-- [多 Agent 协作架构](/concepts/01-multi-agent-architecture.md)
-- [工具系统与执行节点](/concepts/03-tools-system.md)
-- [SDK 双层 API 与生命周期](/concepts/05-sdk-layer.md)
-- [LLM 配置与可插拔体系](/concepts/04-llm-configuration.md)
+- [多 Agent 协作架构](01-multi-agent-architecture.md)
+- [工具系统与执行节点](03-tools-system.md)
+- [SDK 双层 API 与生命周期](05-sdk-layer.md)
+- [LLM 配置与可插拔体系](04-llm-configuration.md)

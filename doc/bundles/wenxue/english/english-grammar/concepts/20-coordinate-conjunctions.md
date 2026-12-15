@@ -173,13 +173,13 @@ sources:
 
 ### 前置知识
 
-- [19 不定式短语](/concepts/19-infinitives.md) — 动词体系的收官章节，进入复合句与从句层次前的最后一块基石
+- [19 不定式短语](19-infinitives.md) — 动词体系的收官章节，进入复合句与从句层次前的最后一块基石
 
 ### 进阶拓展
 
-- [21 复合句](/concepts/21-compound-sentences.md) — 对等连词连接两个对等从句即构成复合句，本章的对称要求在从句层面延续
-- [26 倒装句](/concepts/26-inversion.md) — 相关字组 not only 移至句首时引发倒装，且须维持 A 与 B 的对称
+- [21 复合句](21-compound-sentences.md) — 对等连词连接两个对等从句即构成复合句，本章的对称要求在从句层面延续
+- [26 倒装句](26-inversion.md) — 相关字组 not only 移至句首时引发倒装，且须维持 A 与 B 的对称
 
 ### 关联参考
 
-- [12 比较句法](/concepts/12-comparative-patterns.md) — more...than、as...as 等比较结构的平行对称要求
+- [12 比较句法](12-comparative-patterns.md) — more...than、as...as 等比较结构的平行对称要求

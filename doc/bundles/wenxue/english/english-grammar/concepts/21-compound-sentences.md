@@ -136,13 +136,13 @@ sources:
 
 ### 前置知识
 
-- [20 对等连词](/concepts/20-coordinate-conjunctions.md) — 对等从句由对等连词连接构成，相关字组的对称要求是本章的直接基础
+- [20 对等连词](20-coordinate-conjunctions.md) — 对等从句由对等连词连接构成，相关字组的对称要求是本章的直接基础
 
 ### 进阶拓展
 
-- [22 名词从句](/concepts/22-noun-clauses.md) — 从对等复合句进入从属复杂句，三大从句的第一站
-- [26 倒装句](/concepts/26-inversion.md) — 相关字组 not only 移至句首的倒装是倒装句的四种方式之一
+- [22 名词从句](22-noun-clauses.md) — 从对等复合句进入从属复杂句，三大从句的第一站
+- [26 倒装句](26-inversion.md) — 相关字组 not only 移至句首的倒装是倒装句的四种方式之一
 
 ### 关联参考
 
-- [27 简化从句](/concepts/27-reduced-clauses-introduction.md) — 本章「句子的三种层次」直接预告的高级层次：省略重复与空洞部分的简化从句
+- [27 简化从句](27-reduced-clauses-introduction.md) — 本章「句子的三种层次」直接预告的高级层次：省略重复与空洞部分的简化从句

@@ -279,6 +279,6 @@ def build(input, target=None, target_host=None):
 
 ## 相关概念
 
-- [TVM 整体架构与编译流水线](/concepts/00-overview.md)
-- [Pass 基础设施](/concepts/03-pass-infrastructure.md)
-- [TVM-FFI 跨语言基础](/concepts/01-ffi-foundation.md)
+- [TVM 整体架构与编译流水线](00-overview.md)
+- [Pass 基础设施](03-pass-infrastructure.md)
+- [TVM-FFI 跨语言基础](01-ffi-foundation.md)

@@ -148,11 +148,11 @@ reply = agent.chat("你好")
 result = agent.run_conversation("总结今天的工作")
 ```
 
-注意：`AIAgent.__init__` 本身是转发壳，真实初始化逻辑在 `agent.agent_init.init_agent`（F-021/F-024），构造参数较多（平台身份、回调、凭证池、迭代预算等），建议先阅读概念篇 [02-agent-core-loop](/concepts/02-agent-core-loop.md) 再集成。把 Agent 挂到消息平台长期运行的方式，见 [示例 02：网关与 Cron 实操](/examples/02-gateway-and-cron-usage.md)。若命令找不到，确认已激活 `.venv` 且当前在项目目录（入口名 `kylin-agent-runtime`，F-005）；需要重新配置时重跑 `kylin-agent-runtime setup`。
+注意：`AIAgent.__init__` 本身是转发壳，真实初始化逻辑在 `agent.agent_init.init_agent`（F-021/F-024），构造参数较多（平台身份、回调、凭证池、迭代预算等），建议先阅读概念篇 [02-agent-core-loop](../concepts/02-agent-core-loop.md) 再集成。把 Agent 挂到消息平台长期运行的方式，见 [示例 02：网关与 Cron 实操](02-gateway-and-cron-usage.md)。若命令找不到，确认已激活 `.venv` 且当前在项目目录（入口名 `kylin-agent-runtime`，F-005）；需要重新配置时重跑 `kylin-agent-runtime setup`。
 
 ## 相关概念
 
-- [00-overview](/concepts/00-overview.md)：项目定位、版本与 Hermes 血缘。
-- [03-cli-and-tui](/concepts/03-cli-and-tui.md)：48 个 CLI 子命令与 TUI/Dashboard 启动链。
-- [02-agent-core-loop](/concepts/02-agent-core-loop.md)：库式调用的对话环与初始化转发壳。
-- [示例 02：网关与 Cron 实操](/examples/02-gateway-and-cron-usage.md)
+- [00-overview](../concepts/00-overview.md)：项目定位、版本与 Hermes 血缘。
+- [03-cli-and-tui](../concepts/03-cli-and-tui.md)：48 个 CLI 子命令与 TUI/Dashboard 启动链。
+- [02-agent-core-loop](../concepts/02-agent-core-loop.md)：库式调用的对话环与初始化转发壳。
+- [示例 02：网关与 Cron 实操](02-gateway-and-cron-usage.md)

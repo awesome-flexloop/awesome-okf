@@ -201,6 +201,6 @@ TVM 的对象类型按模块划分命名空间，通过 type_key 前缀区分：
 
 ## 相关概念
 
-- [TVM-FFI 跨语言基础](/concepts/01-ffi-foundation.md)
-- [Pass 基础设施](/concepts/03-pass-infrastructure.md)
-- [TVM 整体架构与编译流水线](/concepts/00-overview.md)
+- [TVM-FFI 跨语言基础](01-ffi-foundation.md)
+- [Pass 基础设施](03-pass-infrastructure.md)
+- [TVM 整体架构与编译流水线](00-overview.md)

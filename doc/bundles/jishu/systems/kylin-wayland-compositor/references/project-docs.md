@@ -21,10 +21,10 @@ sources:
 
 | 文件 | 内容 | 本束使用方式 |
 |---|---|---|
-| `README.md` | 项目一句话定位（基于 wlroots 的 Wayland 合成器、openKylin 默认显示服务器）、8 条功能特点、依赖列表、meson/ninja 构建三步、CLI 用法、多语言流程、致谢（wlroots/sway/wayfire/labwc） | [01 构建运行](/concepts/01-build-run.md)、[00 全景](/concepts/00-overview.md) 引用为项目口径 |
-| `docs/PROTOCOLS.md` | 协议支持矩阵，10 节 118 数据行：Wayland core 7、stable 3、staging 20、unstable 24、wlr 10、kde 24、weston 10、external 8、ukui 7、kywc 5 | [12 协议全景](/concepts/12-protocols.md) 的对账对象（XML/代码为最终层） |
-| `docs/ENV.md` | 21 个环境变量：日志 1、显示 7、渲染 4、输出 2、应用侧 4、其他 3 | [01 构建运行](/concepts/01-build-run.md)/[04 后端](/concepts/04-backends.md)/[05 渲染](/concepts/05-rendering.md)/[07 输出](/concepts/07-output-management.md) |
-| `docs/KNOWN_ISSUES.md` | 已知问题清单 | [00 全景](/concepts/00-overview.md) 证据边界处引用 |
+| `README.md` | 项目一句话定位（基于 wlroots 的 Wayland 合成器、openKylin 默认显示服务器）、8 条功能特点、依赖列表、meson/ninja 构建三步、CLI 用法、多语言流程、致谢（wlroots/sway/wayfire/labwc） | [01 构建运行](../concepts/01-build-run.md)、[00 全景](../concepts/00-overview.md) 引用为项目口径 |
+| `docs/PROTOCOLS.md` | 协议支持矩阵，10 节 118 数据行：Wayland core 7、stable 3、staging 20、unstable 24、wlr 10、kde 24、weston 10、external 8、ukui 7、kywc 5 | [12 协议全景](../concepts/12-protocols.md) 的对账对象（XML/代码为最终层） |
+| `docs/ENV.md` | 21 个环境变量：日志 1、显示 7、渲染 4、输出 2、应用侧 4、其他 3 | [01 构建运行](../concepts/01-build-run.md)/[04 后端](../concepts/04-backends.md)/[05 渲染](../concepts/05-rendering.md)/[07 输出](../concepts/07-output-management.md) |
+| `docs/KNOWN_ISSUES.md` | 已知问题清单 | [00 全景](../concepts/00-overview.md) 证据边界处引用 |
 | `docs/CONTRIBUTING.md` | 贡献流程 | 不作为教程主体 |
 | `data/kylin-wlcom.1.scd`、`data/kylin-wlcom-wrapper.1.scd` | scdoc 格式 man page（程序与 wrapper 各一） | CLI/会话启动事实的文档交叉源 |
 | `NOTICE` | 第三方代码归属声明 | 合规引用；其中提及的个别历史文件在当前快照已不存在（见差异） |
@@ -49,6 +49,6 @@ sources:
 
 ## 相关概念
 
-- [源码信源登记](/references/source-code-map.md)
-- [协议全景与私有协议族](/concepts/12-protocols.md)
-- [构建、运行与打包](/concepts/01-build-run.md)
+- [源码信源登记](source-code-map.md)
+- [协议全景与私有协议族](../concepts/12-protocols.md)
+- [构建、运行与打包](../concepts/01-build-run.md)

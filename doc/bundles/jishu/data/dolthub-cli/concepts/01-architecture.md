@@ -15,7 +15,7 @@ sources:
 
 # dh CLI 架构与分层
 
-> 本文档拆解 `dh` 的工程结构：入口、命令树、依赖注入、I/O 抽象、错误与退出码。对应 [F-007~F-016](/references/source.md)。
+> 本文档拆解 `dh` 的工程结构：入口、命令树、依赖注入、I/O 抽象、错误与退出码。对应 [F-007~F-016](../references/source.md)。
 
 `dh` 的架构高度同构于 GitHub CLI（`gh`）——它是把成熟 Go CLI 工程范式迁移到数据领域的一个精简范本。理解其分层，即可掌握"如何用 Go 写一个可测试、可维护的现代 CLI"。
 
@@ -105,6 +105,6 @@ type Factory struct {
 
 ## 相关概念
 
-* [dh CLI 概述与安装](/concepts/00-overview.md)
-* [认证与凭据管理](/concepts/02-authentication.md)
-* [结构化输出与异步操作](/concepts/05-output-and-operations.md)
+* [dh CLI 概述与安装](00-overview.md)
+* [认证与凭据管理](02-authentication.md)
+* [结构化输出与异步操作](05-output-and-operations.md)

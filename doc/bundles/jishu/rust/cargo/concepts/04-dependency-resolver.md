@@ -14,7 +14,7 @@ sources:
 
 # 依赖解析 resolver：Resolve 图与版本演进
 
-`src/resolver/` 是 cargo 的依赖解析核心。lib.rs 的官方自述极为简洁：`resolver` 是 "The core algorithm"（F-cargo-037），`ops::resolve` 是 "Top-level API for dependency and feature resolver (e.g. ops::resolve_ws)"——resolver 模块提供算法本体，ops 侧的 resolve 家族（见[ops 命令实现](/concepts/06-ops-command-implementation.md)）提供编排入口。
+`src/resolver/` 是 cargo 的依赖解析核心。lib.rs 的官方自述极为简洁：`resolver` 是 "The core algorithm"（F-cargo-037），`ops::resolve` 是 "Top-level API for dependency and feature resolver (e.g. ops::resolve_ws)"——resolver 模块提供算法本体，ops 侧的 resolve 家族（见[ops 命令实现](06-ops-command-implementation.md)）提供编排入口。
 
 解析的产出是一个 `Resolve` 图：Cargo.lock 的内存形态（F-cargo-038："Cargo.lock ... loaded with ops::resolve_ws or a variant of it into a resolver::Resolve"）。workspace 依赖中的 `varisat = "0.2.2"`（F-cargo-007）暗示解析器内置 SAT 求解器用于处理复杂的版本约束。
 
@@ -51,7 +51,7 @@ pub struct Resolve {
 }
 ```
 
-这是一张以 `PackageId` 为节点、`HashSet<Dependency>` 为边标签的图（`Graph` 来自 `src/util/graph.rs`，见[util 基础设施](/concepts/09-util-infrastructure.md)）。字段按职责分组：
+这是一张以 `PackageId` 为节点、`HashSet<Dependency>` 为边标签的图（`Graph` 来自 `src/util/graph.rs`，见[util 基础设施](09-util-infrastructure.md)）。字段按职责分组：
 
 - **图本体**：`graph` + `replacements`/`reverse_replacements`（`[patch]`/`[replace]` 引入的节点替换映射）
 - **锁文件数据**：`features`（每包启用的特征）、`checksums`（每包校验和，`Option` 表示 registry 包必填、本地/ git 包可无）、`metadata`（`TomlLockfileMetadata`）、`unused_patches`（未生效的 patch）
@@ -99,11 +99,11 @@ Resolve 图（V1~V5 格式）
 Cargo.lock 文件
 ```
 
-`WorkspaceResolve`（F-cargo-053）作为 ops 侧的包装结构，把 `Resolve` 与 `PackageSet`、`specs_and_features` 打包传递给编译端——见[编译调度与 unit 图](/concepts/07-build-scheduling-unit-graph.md)。
+`WorkspaceResolve`（F-cargo-053）作为 ops 侧的包装结构，把 `Resolve` 与 `PackageSet`、`specs_and_features` 打包传递给编译端——见[编译调度与 unit 图](07-build-scheduling-unit-graph.md)。
 
 ## 相关概念
 
-- [Workspace 与 Package 模型](/concepts/02-workspace-package-model.md) — PackageId/SourceId 身份体系与 Summary 的定义地
-- [ops 命令实现](/concepts/06-ops-command-implementation.md) — resolve_ws 家族的编排层
-- [编译调度与 unit 图](/concepts/07-build-scheduling-unit-graph.md) — Resolve 图的下游消费者
-- [util 基础设施](/concepts/09-util-infrastructure.md) — Graph 泛型数据结构的定义
+- [Workspace 与 Package 模型](02-workspace-package-model.md) — PackageId/SourceId 身份体系与 Summary 的定义地
+- [ops 命令实现](06-ops-command-implementation.md) — resolve_ws 家族的编排层
+- [编译调度与 unit 图](07-build-scheduling-unit-graph.md) — Resolve 图的下游消费者
+- [util 基础设施](09-util-infrastructure.md) — Graph 泛型数据结构的定义

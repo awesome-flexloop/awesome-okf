@@ -17,7 +17,7 @@ sources:
 
 # 数字增长漏斗：AARRR、PMF 与单位经济
 
-![多层漏斗中用户逐层转化，底部推荐者以回旋箭头带动新用户形成增长飞轮。](/_static/bundles/sheke/marketing/marketing-fundamentals/images/growth-funnel-flywheel.jpg)
+![多层漏斗中用户逐层转化，底部推荐者以回旋箭头带动新用户形成增长飞轮。](../../../../../_static/bundles/sheke/marketing/marketing-fundamentals/images/growth-funnel-flywheel.jpg)
 
 ## 是什么
 

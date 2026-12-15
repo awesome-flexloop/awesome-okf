@@ -206,6 +206,6 @@ awesun-skill 的桥接模式相比 AI 客户端直连 MCP 服务器的优势：
 
 ## 相关概念
 
-- [MCP 协议与工具集成](/concepts/04-mcp-protocol.md)
-- [UI 定位器模式](/concepts/07-ui-locator-pattern.md)
-- [SKILL.md 标准与渐进式披露](/concepts/01-skill-md-standard.md)
+- [MCP 协议与工具集成](04-mcp-protocol.md)
+- [UI 定位器模式](07-ui-locator-pattern.md)
+- [SKILL.md 标准与渐进式披露](01-skill-md-standard.md)

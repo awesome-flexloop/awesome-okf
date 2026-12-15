@@ -663,4 +663,4 @@ okf serve --port 8000 --token my-secret-token
 
 ---
 
-- [← 上一章：安装与配置](/concepts/01-installation.md) | [下一章：OKF 格式与 Bundle 结构](/concepts/03-okf-format.md) →
+- [← 上一章：安装与配置](../concepts/01-installation.md) | [下一章：OKF 格式与 Bundle 结构](../concepts/03-okf-format.md) →

@@ -75,7 +75,7 @@ pub struct Workspace<'gctx> {
 
 三个观察点：
 
-1. **生命周期绑定语境**：`gctx: &'gctx GlobalContext`——Workspace 的构造需要 `&GlobalContext`，这决定了[GlobalContext 配置系统](/concepts/03-global-context-config.md)必须先于本篇阅读。
+1. **生命周期绑定语境**：`gctx: &'gctx GlobalContext`——Workspace 的构造需要 `&GlobalContext`，这决定了[GlobalContext 配置系统](03-global-context-config.md)必须先于本篇阅读。
 2. **成员是路径而非包**：`members: IndexSet<PathBuf>`、`default_members: Vec<PathBuf>`——Workspace 编组的是清单路径，`loaded_packages: RefCell<HashMap<PathBuf, Package>>` 按需缓存加载的 Package。
 3. **解析行为就地存储**：`resolve_behavior`、`resolve_honors_rust_version`、`resolve_feature_unification`、`resolve_honors_publish_age` 等字段把 workspace 级的 resolver 配置固化在模型上，供后续 `ops::resolve` 家族读取。
 
@@ -192,11 +192,11 @@ Package ──(Workspace::new 编组)──► Workspace<'gctx>
 PackageSet + Resolve  ──(PackageId/SourceId 身份体系贯穿全程)
 ```
 
-`Cargo.lock` 的加载与保存则由 `ops::lockfile` 承担（F-cargo-037），见[ops 命令实现](/concepts/06-ops-command-implementation.md)。
+`Cargo.lock` 的加载与保存则由 `ops::lockfile` 承担（F-cargo-037），见[ops 命令实现](06-ops-command-implementation.md)。
 
 ## 相关概念
 
-- [简介与架构总览](/concepts/00-intro-architecture-overview.md) — File Overview 中 Cargo.toml 的坐标定义
-- [GlobalContext 配置系统](/concepts/03-global-context-config.md) — Workspace 构造所依赖的 gctx 参数
-- [依赖解析 resolver](/concepts/04-dependency-resolver.md) — Package/PackageId 流向的下一站
-- [Cargo.toml 解析流程](/examples/cargo-toml-parsing-flow.md) — 本篇模型的源端实走示例
+- [简介与架构总览](00-intro-architecture-overview.md) — File Overview 中 Cargo.toml 的坐标定义
+- [GlobalContext 配置系统](03-global-context-config.md) — Workspace 构造所依赖的 gctx 参数
+- [依赖解析 resolver](04-dependency-resolver.md) — Package/PackageId 流向的下一站
+- [Cargo.toml 解析流程](../examples/cargo-toml-parsing-flow.md) — 本篇模型的源端实走示例

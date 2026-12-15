@@ -46,7 +46,7 @@ SST CLI 命令与项目执行不是同一个层次：命令入口收集用户选
 
 ## 相关概念
 
-- [配置、stage 与 state](/concepts/01-config-stage-state.md)
-- [运行时、RPC 与平台程序](/concepts/04-runtime-server-architecture.md)
-- [Live 与 Mosaic 开发机制](/concepts/06-live-mosaic-development.md)
-- [本地开发到部署示例](/examples/03-local-development-and-deployment.md)
+- [配置、stage 与 state](01-config-stage-state.md)
+- [运行时、RPC 与平台程序](04-runtime-server-architecture.md)
+- [Live 与 Mosaic 开发机制](06-live-mosaic-development.md)
+- [本地开发到部署示例](../examples/03-local-development-and-deployment.md)

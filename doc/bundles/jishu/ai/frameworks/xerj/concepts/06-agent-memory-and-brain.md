@@ -211,8 +211,8 @@ POST /_decide         （ES 兼容端口）
 
 ## 相关概念
 
-- [00 整体架构](/concepts/00-overview.md)：`xerj-ai` 与 `xerj-ai` 之外的角色
-- [03 MCP 智能体接口](/concepts/03-mcp-agent-surface.md)：记忆与 brain 的 MCP 工具
-- [05 向量、嵌入与混合检索](/concepts/05-vector-and-hybrid.md)：召回用到的嵌入与扫描路径
-- [07 ES 兼容与基准诚实性](/concepts/07-es-compat-and-benchmarks.md)：能力边界与未实现清单
-- 事实来源：[事实清单](/references/facts.md)
+- [00 整体架构](00-overview.md)：`xerj-ai` 与 `xerj-ai` 之外的角色
+- [03 MCP 智能体接口](03-mcp-agent-surface.md)：记忆与 brain 的 MCP 工具
+- [05 向量、嵌入与混合检索](05-vector-and-hybrid.md)：召回用到的嵌入与扫描路径
+- [07 ES 兼容与基准诚实性](07-es-compat-and-benchmarks.md)：能力边界与未实现清单
+- 事实来源：[事实清单](../references/facts.md)

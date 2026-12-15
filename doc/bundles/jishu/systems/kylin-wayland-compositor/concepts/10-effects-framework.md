@@ -19,7 +19,7 @@ sources:
     title: kywc 源码信源登记与固定快照
 ---
 
-> **本篇在数据流中的位置**：特效层横切 [06 场景图](/concepts/06-scene-graph.md)（包装节点渲染回调、拦截帧渲染与 direct scanout）和 [09 视图工作区](/concepts/09-view-workspace.md)（响应 map/minimize 等窗口动作），并提供截图/录屏/放大镜等功能给 [15 客户端面](/concepts/15-libkywc-clients.md)。外部插件如何挂载是 [11 插件系统](/concepts/11-plugin-system.md) 的内容，安全相关特效见 [14 安全与 portal](/concepts/14-security-portal.md)。
+> **本篇在数据流中的位置**：特效层横切 [06 场景图](06-scene-graph.md)（包装节点渲染回调、拦截帧渲染与 direct scanout）和 [09 视图工作区](09-view-workspace.md)（响应 map/minimize 等窗口动作），并提供截图/录屏/放大镜等功能给 [15 客户端面](15-libkywc-clients.md)。外部插件如何挂载是 [11 插件系统](11-plugin-system.md) 的内容，安全相关特效见 [14 安全与 portal](14-security-portal.md)。
 
 ## effect manager 在启动序列中的位置
 
@@ -146,7 +146,7 @@ src/effect/shaders/ 实测 **14 个 shader 源文件 = 7 对 vert/frag**（F-R4-
 4. shape_color：trail.c:18-19、:64；
 5. tap_ripple：tap_ripple.c:21-22、:62。
 
-特效之外，场景装饰另有 4 个 shader（decoration/shadow 各一对，见 [06 场景图](/concepts/06-scene-graph.md)），DRM blit 另有 4 个（见 [05 渲染](/concepts/05-rendering.md)）。
+特效之外，场景装饰另有 4 个 shader（decoration/shadow 各一对，见 [06 场景图](06-scene-graph.md)），DRM blit 另有 4 个（见 [05 渲染](05-rendering.md)）。
 
 ## D-Bus 接口：/com/kylin/Wlcom/Effect
 
@@ -164,14 +164,14 @@ src/effect/shaders/ 实测 **14 个 shader 源文件 = 7 对 vert/frag**（F-R4-
 
 ## 编译边界：静态内置，插件极薄
 
-40 个特效 `.c` **全部以 `wlcom_sources += files(...)` 静态编入主二进制**，src/effect/ 内没有任何 shared_module（src/effect/meson.build:1-65，F-R4-005、006）。整个 **src/ 主程序构建图内唯一的 shared_module 是 src/plugin/security 的 security 示例插件（install:false）**；examples/meson.build:95 另有 simple 插件示例同为 shared_module 且 install:false——即发行安装内容中不含任何可安装插件 .so。这意味着二开窗口动效的现实路径是「进 src/effect 照 40 个范例加静态 .c 重新编译」，而不是丢一个 .so 进插件目录（架构洞察 I-4）；插件 ABI 1.0、加载器与 `<name>_plugin_data` 契约的细节见 [11 插件系统](/concepts/11-plugin-system.md)。
+40 个特效 `.c` **全部以 `wlcom_sources += files(...)` 静态编入主二进制**，src/effect/ 内没有任何 shared_module（src/effect/meson.build:1-65，F-R4-005、006）。整个 **src/ 主程序构建图内唯一的 shared_module 是 src/plugin/security 的 security 示例插件（install:false）**；examples/meson.build:95 另有 simple 插件示例同为 shared_module 且 install:false——即发行安装内容中不含任何可安装插件 .so。这意味着二开窗口动效的现实路径是「进 src/effect 照 40 个范例加静态 .c 重新编译」，而不是丢一个 .so 进插件目录（架构洞察 I-4）；插件 ABI 1.0、加载器与 `<name>_plugin_data` 契约的细节见 [11 插件系统](11-plugin-system.md)。
 
 ## 相关概念
 
-- 前导：[09 视图、工作区与窗口管理](/concepts/09-view-workspace.md) — 窗口动作与特效触发源
-- 后继：[11 插件系统](/concepts/11-plugin-system.md) — ABI 1.0、dlopen 加载与 3 个插件 hook
-- [06 场景图与 surface](/concepts/06-scene-graph.md) — 9 个被包装的节点回调与 blur 渲染挂载
-- [05 渲染体系](/concepts/05-rendering.md) — render pass、软件渲染器降级与 direct scanout 拦截
-- [14 安全与 portal](/concepts/14-security-portal.md) — src/ 内唯一 shared_module（security 示例）与 capture 安全闸门
+- 前导：[09 视图、工作区与窗口管理](09-view-workspace.md) — 窗口动作与特效触发源
+- 后继：[11 插件系统](11-plugin-system.md) — ABI 1.0、dlopen 加载与 3 个插件 hook
+- [06 场景图与 surface](06-scene-graph.md) — 9 个被包装的节点回调与 blur 渲染挂载
+- [05 渲染体系](05-rendering.md) — render pass、软件渲染器降级与 direct scanout 拦截
+- [14 安全与 portal](14-security-portal.md) — src/ 内唯一 shared_module（security 示例）与 capture 安全闸门
 - 源码锚点：[effect.c](https://gitee.com/openkylin/kylin-wayland-compositor/blob/4df656222427f3cd0101e41d828fb64805e66c15/src/effect/effect.c#L1011-L1071)、[effect.h](https://gitee.com/openkylin/kylin-wayland-compositor/blob/4df656222427f3cd0101e41d828fb64805e66c15/include/effect/effect.h#L36-L89)
-- 信源：[R4 特效/插件事实清单](/references/facts-effect-plugin.md)、[R2 图形事实清单](/references/facts-graphics.md)
+- 信源：[R4 特效/插件事实清单](../references/facts-effect-plugin.md)、[R2 图形事实清单](../references/facts-graphics.md)

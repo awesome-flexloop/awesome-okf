@@ -287,6 +287,6 @@ plugin.json、skills/jira-communication/SKILL.md、skills/jira-syntax/SKILL.md �
 
 ## 相关概念
 
-- [插件架构（plugin.json/hooks/commands）](/concepts/05-plugin-architecture.md)
-- [Skill 脚本工具模式](/concepts/10-skill-tooling-scripts.md)
-- [MCP 协议与工具集成](/concepts/04-mcp-protocol.md)
+- [插件架构（plugin.json/hooks/commands）](05-plugin-architecture.md)
+- [Skill 脚本工具模式](10-skill-tooling-scripts.md)
+- [MCP 协议与工具集成](04-mcp-protocol.md)

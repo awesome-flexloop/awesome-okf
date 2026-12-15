@@ -75,9 +75,9 @@ OpenClaw 官方最新架构已明确（F-031~F-032）：
 
 | 方向 | 目标知识包 | 关系 |
 |------|----------|------|
-| ← | [pi-cli](../pi-cli/index.md) | pi-cli 知识包提供 Pi monorepo 源码级细节；本文提供高层定位与竞品视角 |
-| → | [openai-codex](../openai-codex/index.md) | Codex 为 Pi 竞品之一，提供更完整的开箱即用 Agent 工作环境 |
-| → | [opencode](../opencode/index.md) | OpenCode 为 Pi 竞品之一，开源多模型但功能更全 |
+| ← | [pi-cli](../../pi-cli/index.md) | pi-cli 知识包提供 Pi monorepo 源码级细节；本文提供高层定位与竞品视角 |
+| → | [openai-codex](../../openai-codex/index.md) | Codex 为 Pi 竞品之一，提供更完整的开箱即用 Agent 工作环境 |
+| → | [opencode](../../opencode/index.md) | OpenCode 为 Pi 竞品之一，开源多模型但功能更全 |
 
 ```{toctree}
 :hidden:

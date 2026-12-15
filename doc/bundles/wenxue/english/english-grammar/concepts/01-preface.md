@@ -70,8 +70,8 @@ sources:
 
 ### 进阶拓展
 
-- [02 前言](/concepts/02-introduction.md) — 全书目标与结构说明
+- [02 前言](02-introduction.md) — 全书目标与结构说明
 
 ### 关联参考
 
-- [00 首页](/concepts/00-home.md) — 全书概述与知识包导航
+- [00 首页](00-home.md) — 全书概述与知识包导航

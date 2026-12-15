@@ -56,11 +56,11 @@ BENCH_METHODOLOGY.md（251 行）是 HWE Bench V1 的预注册方法学：它规
 
 聚合与比较口径写在 L142-L153（F-083）：跨 rep 的 fitness 报 **mean ± std**，std 是纯 Python 实现的**总体标准差 pstdev**（无 scipy 依赖，report.py L143-L145）；模型与 static 对照按共享 rep 编号配对，做**双侧 Wilcoxon 符号秩检验**（正态近似加连续性修正、按惯例剔除零差），**n<5 时 p 报「—」**——零分布太稀疏，给不出有意义的 p 值，但表仍给出 n_pairs、mean/median Δ、W 与 treatment_wins 供判断效应量。
 
-同一节埋着一条量纲勘误（K-5 相关）：log.jsonl 原始字段 `ipc_coremark` 存的是 iter/cycle 绝对值（基线哨兵实测 2e-06），乘 1e6 才是对外的 2.2264 CoreMark/MHz（F-083）。IPC 量纲的完整换算见 [08-coremark-measurement](/concepts/08-coremark-measurement.md)。
+同一节埋着一条量纲勘误（K-5 相关）：log.jsonl 原始字段 `ipc_coremark` 存的是 iter/cycle 绝对值（基线哨兵实测 2e-06），乘 1e6 才是对外的 2.2264 CoreMark/MHz（F-083）。IPC 量纲的完整换算见 [08-coremark-measurement](08-coremark-measurement.md)。
 
 ## 成本与时间门限
 
-成本是硬代码门限而非建议：runner.py 的 `DEFAULT_MAX_COST_USD = 200.0` 是每 rep 的成本天花板（[runner.py L68-L71](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/tools/bench/runner.py#L68-L71)，F-019）；rep 墙钟不设默认上限（`DEFAULT_REP_TIMEOUT_SEC = 0`），注释解释原 9h 上限会误杀 premium 模型上合法的 4-5h 长跑（F-019）。时间尺度（作者报告）：xhigh premium 模型每 rep 约 4-5h wall，11 个模型 × 3 rep 加对照串行约 **130-170h**（[BENCH_METHODOLOGY.md L234-L235](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/BENCH_METHODOLOGY.md#L234-L235)，F-091）。这一时间尺度也是可靠性工程（无人值守必然遇故障）的出发点，见 [16-harness-reliability](/concepts/16-harness-reliability.md)。
+成本是硬代码门限而非建议：runner.py 的 `DEFAULT_MAX_COST_USD = 200.0` 是每 rep 的成本天花板（[runner.py L68-L71](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/tools/bench/runner.py#L68-L71)，F-019）；rep 墙钟不设默认上限（`DEFAULT_REP_TIMEOUT_SEC = 0`），注释解释原 9h 上限会误杀 premium 模型上合法的 4-5h 长跑（F-019）。时间尺度（作者报告）：xhigh premium 模型每 rep 约 4-5h wall，11 个模型 × 3 rep 加对照串行约 **130-170h**（[BENCH_METHODOLOGY.md L234-L235](https://github.com/FeSens/auto-arch-tournament/blob/4a137bb1378834ca3664a1c971684777eb5f364a/BENCH_METHODOLOGY.md#L234-L235)，F-091）。这一时间尺度也是可靠性工程（无人值守必然遇故障）的出发点，见 [16-harness-reliability](16-harness-reliability.md)。
 
 ## 参照核政策：synth-only 同流数与 citation_only
 
@@ -82,13 +82,13 @@ bench/reference-cores.md 把参照核分两类处理（F-088、F-089）：
 
 ## 边界与口径
 
-- 预注册只锁配置，不锁结果；但 V1 实际执行并未跑满 J=3：多数模型只有 1-2 个完成 rep（榜首 Opus 为 n=1），导致配对检验 n_pairs 仅 1-2、p 值全部为「—」，统计功效不足以支撑细粒度排名（F-107、F-111）。排行榜应如何在这一约束下阅读，见 [14-v1-leaderboard](/concepts/14-v1-leaderboard.md)。
-- 方法学的 fitness 口径（开源 nextpnr timer、CoreMark 单程序、报最佳 run）在 V2 被七项变更整体替换，V1/V2 数字不可直接比较（K-1），V2 的重建见 [15-v2-holdout](/concepts/15-v2-holdout.md)。
+- 预注册只锁配置，不锁结果；但 V1 实际执行并未跑满 J=3：多数模型只有 1-2 个完成 rep（榜首 Opus 为 n=1），导致配对检验 n_pairs 仅 1-2、p 值全部为「—」，统计功效不足以支撑细粒度排名（F-107、F-111）。排行榜应如何在这一约束下阅读，见 [14-v1-leaderboard](14-v1-leaderboard.md)。
+- 方法学的 fitness 口径（开源 nextpnr timer、CoreMark 单程序、报最佳 run）在 V2 被七项变更整体替换，V1/V2 数字不可直接比较（K-1），V2 的重建见 [15-v2-holdout](15-v2-holdout.md)。
 - 本文全部时间与费用预估均为「作者报告」，配置表为固定提交 4a137bb 的静态取证。
 
 ## 相关概念
 
-- [V1 排行榜：16 模型、失败模式谱与两个对照的崩溃](/concepts/14-v1-leaderboard.md)
-- [FPGA 门：3-seed 中位数、fitness 公式与反常量折叠夹具](/concepts/07-fpga-fitness.md)
-- [CoreMark 评测口径：canonical 2K、IPC 量纲与 holdout 五程序](/concepts/08-coremark-measurement.md)
-- [HWE Bench 事实登记表 F-001~F-126](/references/facts.md)
+- [V1 排行榜：16 模型、失败模式谱与两个对照的崩溃](14-v1-leaderboard.md)
+- [FPGA 门：3-seed 中位数、fitness 公式与反常量折叠夹具](07-fpga-fitness.md)
+- [CoreMark 评测口径：canonical 2K、IPC 量纲与 holdout 五程序](08-coremark-measurement.md)
+- [HWE Bench 事实登记表 F-001~F-126](../references/facts.md)

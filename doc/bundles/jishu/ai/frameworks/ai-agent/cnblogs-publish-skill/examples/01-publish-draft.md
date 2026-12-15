@@ -18,7 +18,7 @@ sources:
 
 # 示例：发布一篇非公开草稿
 
-本示例演示最常见的安全路径：先把文章存成非公开，确认无误后再决定是否公开。执行前需完成[首次配置](/concepts/03-credentials-setup.md)。
+本示例演示最常见的安全路径：先把文章存成非公开，确认无误后再决定是否公开。执行前需完成[首次配置](../concepts/03-credentials-setup.md)。
 
 ## 1. 准备文章
 
@@ -102,6 +102,6 @@ python3 scripts/cnblogs.py get 123456 --json
 
 ## 相关概念
 
-- [发布流水线](/concepts/04-publishing-pipeline.md)
-- [可见性与审核](/concepts/05-visibility-and-review.md)
-- [示例：公开发布与首页推荐](/examples/02-publish-public-homepage.md)
+- [发布流水线](../concepts/04-publishing-pipeline.md)
+- [可见性与审核](../concepts/05-visibility-and-review.md)
+- [示例：公开发布与首页推荐](02-publish-public-homepage.md)

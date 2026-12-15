@@ -54,11 +54,11 @@ data/
 | `segment.sidx` | 稀疏的逐列 seek 表，点查不必扫整列 | 让点查变成 O(log n) 而非 O(n) |
 | `segment.ids` | 外部文档 id → 内部序号 | **放在主文件之外**，这样 id 查找不会把列存页拉进内存 |
 
-> **可迁移的设计点**：把 id 旁挂文件独立出来，等于把「按 id 查」这条路径的内存代价与「按列查」解耦。三文件结构还有一个直接后果：**每个打开的 segment 占 3 个文件描述符**（见 [13 生产运维与排障](/concepts/13-operations-and-troubleshooting.md)）。
+> **可迁移的设计点**：把 id 旁挂文件独立出来，等于把「按 id 查」这条路径的内存代价与「按列查」解耦。三文件结构还有一个直接后果：**每个打开的 segment 占 3 个文件描述符**（见 [13 生产运维与排障](13-operations-and-troubleshooting.md)）。
 
 ### Segment 不可变
 
-写入后不再改变。更新与删除通过**写新 segment 加墓碑**实现；合并把存活文档重写进更大的 segment（F-228）。这正是备份可以只是文件系统复制的原因（见 [13](/concepts/13-operations-and-troubleshooting.md)）。
+写入后不再改变。更新与删除通过**写新 segment 加墓碑**实现；合并把存活文档重写进更大的 segment（F-228）。这正是备份可以只是文件系统复制的原因（见 [13](13-operations-and-troubleshooting.md)）。
 
 ### WAL：三个持久性档位
 
@@ -221,9 +221,9 @@ INFO xerj_cluster::raft: Became leader node=10.0.0.12:9300 term=1
 
 ## 相关概念
 
-- [11 存储、压缩与集群现状](/concepts/11-storage-compression-clustering.md)：本文
-- [12 配置与环境变量](/concepts/12-config-and-environment.md)：未接线键的完整清单与集群配置
-- [13 生产运维与排障](/concepts/13-operations-and-troubleshooting.md)：备份、升级与集群抖动排障
-- [00 整体架构](/concepts/00-overview.md)：写入路径与恢复路径
-- 事实来源：[第二轮事实清单](/references/facts-docs.md)
-- 架构洞察：[第二轮洞察](/references/insights-docs.md)
+- [11 存储、压缩与集群现状](11-storage-compression-clustering.md)：本文
+- [12 配置与环境变量](12-config-and-environment.md)：未接线键的完整清单与集群配置
+- [13 生产运维与排障](13-operations-and-troubleshooting.md)：备份、升级与集群抖动排障
+- [00 整体架构](00-overview.md)：写入路径与恢复路径
+- 事实来源：[第二轮事实清单](../references/facts-docs.md)
+- 架构洞察：[第二轮洞察](../references/insights-docs.md)

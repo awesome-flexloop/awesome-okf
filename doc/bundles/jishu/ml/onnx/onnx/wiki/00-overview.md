@@ -175,7 +175,7 @@ onnx-wiki/
 ## 与其他Wiki的关系
 
 - **向上导航**：[../../README.md](../../README.md)（学习知识库目录）
-- **[protobuf-wiki](../../01-agent-protocols-interfaces/protobuf-wiki/README.md)**：ONNX使用Protobuf作为序列化编码，理解Protobuf有助于深入理解ONNX的底层存储；两者都是“IDL/DSL + 二进制编码”的架构范式
+- **[protobuf-wiki](../../../../../../../README.md)**：ONNX使用Protobuf作为序列化编码，理解Protobuf有助于深入理解ONNX的底层存储；两者都是“IDL/DSL + 二进制编码”的架构范式
 - **onnxruntime-wiki**（待建）：ONNX Runtime推理引擎最佳实践、性能优化、provider选型
 - **模型量化-wiki**（待建）：INT8/FP8量化、量化误差分析、与ONNX Quantization工具结合
 

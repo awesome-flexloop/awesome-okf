@@ -277,7 +277,7 @@ sources:
 
 ## 相关概念
 
-- [《立命之学》原文精读](../yuan-liaofan-sijun/concepts/01-li-ming.md) — 古典层原文
+- [《立命之学》原文精读](../../yuan-liaofan-sijun/concepts/01-li-ming.md) — 古典层原文
 - [《了凡生意经》全书概述](00-overview.md) — 五讲结构总览
 - [六想现代落地方法](06-liuxiang-modern-practice.md) — 六想方法对照
 - [六思行为层落地](07-liusi-behavior-layer.md) — 六思方法对照

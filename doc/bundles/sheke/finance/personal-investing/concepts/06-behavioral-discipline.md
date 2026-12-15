@@ -17,7 +17,7 @@ sources:
 
 # 行为金融：你自己是最大的对手
 
-![风暴海浪中舵手稳稳握住船舵，远处灯塔光束指引方向，寓意投资纪律穿越市场波动。](/_static/bundles/sheke/finance/personal-investing/images/behavior-discipline-lighthouse.jpg)
+![风暴海浪中舵手稳稳握住船舵，远处灯塔光束指引方向，寓意投资纪律穿越市场波动。](../../../../../_static/bundles/sheke/finance/personal-investing/images/behavior-discipline-lighthouse.jpg)
 
 ## 是什么
 

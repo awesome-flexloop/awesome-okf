@@ -88,7 +88,7 @@ generated: { by: process:learning-to-okf-migration, at: 2026-09-02 }
 
 ## 7.9 hermes-okf 记忆层问题
 
-常见于 hermes-okf 官方 Troubleshooting（详见 [hermes-okf-wiki](../../../01-agent-protocols-interfaces/okf-wiki/README.md)）：
+常见于 hermes-okf 官方 Troubleshooting（详见 [hermes-okf-wiki](../../../../../../../../README.md)）：
 - `install-plugin` 命令找不到 → 用 `python -m hermes_okf.cli install-plugin`
 - `memory setup` 不显示 provider → 确认插件已加入 `plugins.enabled`
 - `show` 显示错误模型 → 同步 `config.yaml` 与 OKF 配置

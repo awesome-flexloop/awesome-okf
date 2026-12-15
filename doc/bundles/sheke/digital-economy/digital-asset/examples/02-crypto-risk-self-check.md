@@ -67,6 +67,6 @@ sources:
 
 ## 相关文档
 
-- 配套概念：[04 加密资产基础](/concepts/04-crypto-assets-basics.md)、[09 风险与合规红线](/concepts/09-risks-and-redlines.md)
-- 事实出处：[facts.md](/facts.md)
-- 信源索引：[references/01-sources-and-authorities.md](/references/01-sources-and-authorities.md)
+- 配套概念：[04 加密资产基础](../concepts/04-crypto-assets-basics.md)、[09 风险与合规红线](../concepts/09-risks-and-redlines.md)
+- 事实出处：[facts.md](../facts.md)
+- 信源索引：[references/01-sources-and-authorities.md](../references/01-sources-and-authorities.md)

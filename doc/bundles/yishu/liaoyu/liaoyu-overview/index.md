@@ -32,7 +32,7 @@ okf_version: "0.2"
 
 下图以多种艺术形态的环绕汇聚，呼应本束作为六束枢纽的定位。
 
-![暖灰纸感编辑插画：画架与空白画布、竖琴、舞鞋、喜剧悲剧双面具、羽毛笔与纸页、水墨卷轴在米白纸面上围成圆环，寓意多艺术形态的汇聚](/_static/bundles/yishu/liaoyu/liaoyu-overview/images/overview-arts-circle.jpg)
+![暖灰纸感编辑插画：画架与空白画布、竖琴、舞鞋、喜剧悲剧双面具、羽毛笔与纸页、水墨卷轴在米白纸面上围成圆环，寓意多艺术形态的汇聚](../../../../_static/bundles/yishu/liaoyu/liaoyu-overview/images/overview-arts-circle.jpg)
 
 ## 📚 快速导航
 

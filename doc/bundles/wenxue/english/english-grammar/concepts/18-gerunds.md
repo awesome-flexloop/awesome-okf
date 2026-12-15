@@ -159,13 +159,13 @@ sources:
 
 ### 前置知识
 
-- [17 语气](/concepts/17-moods.md) — 动名词与不定式的选择涉及语气判断：无不确定语气、不能还原成语气助动词的位置不能使用不定式
+- [17 语气](17-moods.md) — 动名词与不定式的选择涉及语气判断：无不确定语气、不能还原成语气助动词的位置不能使用不定式
 
 ### 进阶拓展
 
-- [19 不定式短语](/concepts/19-infinitives.md) — 动名词与不定式皆可当名词使用，两者的系统比较（皆可/只能不定式/只能动名词/意思不同）在下一章展开
-- [29 名词从句简化](/concepts/29-reduced-noun-clauses.md) — 复杂的动名词构造（如 John’s smoking three packs of cigarettes a day）本质是 that 名词从句的简化
+- [19 不定式短语](19-infinitives.md) — 动名词与不定式皆可当名词使用，两者的系统比较（皆可/只能不定式/只能动名词/意思不同）在下一章展开
+- [29 名词从句简化](29-reduced-noun-clauses.md) — 复杂的动名词构造（如 John’s smoking three packs of cigarettes a day）本质是 that 名词从句的简化
 
 ### 关联参考
 
-- [13 分词](/concepts/13-participles.md) — 现在分词与动名词同形（V-ing），靠词类（形容词/名词）区分，本章提供两个检验位置
+- [13 分词](13-participles.md) — 现在分词与动名词同形（V-ing），靠词类（形容词/名词）区分，本章提供两个检验位置

@@ -82,22 +82,22 @@ xerj --insecure --data-dir ./data &
 
 | 命令 | 作用 | 备注 |
 |---|---|---|
-| `autoindex` | 把任意文件夹变成类型化索引 | 旗舰能力，详见 [02](/concepts/02-autoindex-pipeline.md) |
+| `autoindex` | 把任意文件夹变成类型化索引 | 旗舰能力，详见 [02](02-autoindex-pipeline.md) |
 | `search` | 词法/结构化搜索 | 面向人的 CLI，自动发现节点、定义优先排序 |
 | `def` | 跳转到定义 | 给定符号名，返回 file:line + 签名 |
-| `code` | 参考编码检索 | 详见 [08](/concepts/08-reference-coding.md) |
+| `code` | 参考编码检索 | 详见 [08](08-reference-coding.md) |
 | `corpus` | 语料库管理 | `add` / `index` / `build` / `list` |
 | `hub` | Corpus Hub 目录与同步 | — |
 | `ask` | 自然语言 → 校验后的查询 DSL | 确定性规则引擎，非 LLM |
-| `mcp` | 启动 MCP stdio 服务器 | 详见 [03](/concepts/03-mcp-agent-surface.md) |
-| `brain` | 构建第二大脑 | 关系层，详见 [06](/concepts/06-agent-memory-and-brain.md) |
+| `mcp` | 启动 MCP stdio 服务器 | 详见 [03](03-mcp-agent-surface.md) |
+| `brain` | 构建第二大脑 | 关系层，详见 [06](06-agent-memory-and-brain.md) |
 | `init` | 把 XERJ 接入项目 | 注册 MCP + 写 skill |
 | `gain` | 计数过的用量统计 | 搜索数、命中率、延迟 |
 | `feedback` | 生成字段报告 | 可 `--submit` 直接开 PR |
 | `share` | 只读分享链接 | 带口令的访客访问 |
 | `index` | 直接摄入 NDJSON | 绕过 HTTP 栈的最快路径 |
 
-智能体长期记忆没有独立 CLI 子命令，入口是 HTTP 的 `/_memory/{namespace}`（详见 [06](/concepts/06-agent-memory-and-brain.md)）。
+智能体长期记忆没有独立 CLI 子命令，入口是 HTTP 的 `/_memory/{namespace}`（详见 [06](06-agent-memory-and-brain.md)）。
 
 子命令在服务器标志解析器**之前**分派；写在子命令之前的全局标志会被移到子命令之后，所以 `xerj --url URL corpus …` 是合法写法（F-025）。
 
@@ -137,7 +137,7 @@ xerj init
 1. 把 MCP server 注册进 `.mcp.json`；
 2. 为 Claude Code / Cursor 写一份 10 行 skill。
 
-对它编辑的每个文件都留 `.bak` 备份。`xerj init` **有意不把凭据写进 `.mcp.json`**——那份文件是项目作用域、通常会被提交进版本库，凭据不能进。取而代之的是 MCP 服务器在回环地址上自动发现本地 `admin.key`（详见 [03 MCP 智能体接口](/concepts/03-mcp-agent-surface.md)）。
+对它编辑的每个文件都留 `.bak` 备份。`xerj init` **有意不把凭据写进 `.mcp.json`**——那份文件是项目作用域、通常会被提交进版本库，凭据不能进。取而代之的是 MCP 服务器在回环地址上自动发现本地 `admin.key`（详见 [03 MCP 智能体接口](03-mcp-agent-surface.md)）。
 
 `xerj gain` 从节点的审计日志显示**计数过的**用量（搜索次数、命中率、延迟），不是估算（F-165）。
 
@@ -149,12 +149,12 @@ xerj init
 | 数据目录 | 放在将被索引的目录之外 |
 | 索引目录 | 生产用专用 `admin.key`，不要写进项目文件 |
 | MCP 配置 | `command` 用绝对路径；`env` 里放 `XERJ_URL` |
-| 首次索引前 | 决定 `--embed-mode`（词法 / neural / proxy），因为它在**摄入时**生效（详见 [05](/concepts/05-vector-and-hybrid.md)） |
+| 首次索引前 | 决定 `--embed-mode`（词法 / neural / proxy），因为它在**摄入时**生效（详见 [05](05-vector-and-hybrid.md)） |
 
 ## 相关概念
 
-- [00 整体架构](/concepts/00-overview.md)：crate 分层与运行形态
-- [02 autoindex 零配置流水线](/concepts/02-autoindex-pipeline.md)：旗舰摄取流程
-- [03 MCP 智能体接口](/concepts/03-mcp-agent-surface.md)：认证回退与工具面
-- [05 向量、嵌入与混合检索](/concepts/05-vector-and-hybrid.md)：`--embed-mode` 的时机
-- 事实来源：[事实清单](/references/facts.md)
+- [00 整体架构](00-overview.md)：crate 分层与运行形态
+- [02 autoindex 零配置流水线](02-autoindex-pipeline.md)：旗舰摄取流程
+- [03 MCP 智能体接口](03-mcp-agent-surface.md)：认证回退与工具面
+- [05 向量、嵌入与混合检索](05-vector-and-hybrid.md)：`--embed-mode` 的时机
+- 事实来源：[事实清单](../references/facts.md)

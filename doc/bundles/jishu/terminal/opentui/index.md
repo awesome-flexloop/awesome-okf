@@ -36,11 +36,11 @@ sources:
 
 ## 学习路径
 
-1. 从[生态总览](/concepts/00-ecosystem-overview.md)和[包与入口面](/concepts/01-packages-and-entrypoints.md)开始，确认项目边界和版本坐标。
-2. 学习[Core renderer 与 renderables](/concepts/02-core-renderer-and-renderables.md)，再阅读[布局与 native 渲染](/concepts/03-layout-and-native-rendering.md)及[输入、焦点与 Keymap](/concepts/04-input-focus-and-keymap.md)。
-3. 先掌握[生命周期与资源所有权](/concepts/05-lifecycle-and-resource-ownership.md)，再按项目需要选择[React](/concepts/06-react-binding.md)或[Solid](/concepts/07-solid-binding.md)绑定。
-4. 通过[测试概念](/concepts/08-testing.md)和[示例索引](/examples/index.md)练习，再查阅[生态扩展包](/concepts/09-ecosystem-packages.md)。
-5. 遇到版本或入口问题时回到[信源索引](/references/index.md)，以固定源码和对应官方页面复核。
+1. 从[生态总览](concepts/00-ecosystem-overview.md)和[包与入口面](concepts/01-packages-and-entrypoints.md)开始，确认项目边界和版本坐标。
+2. 学习[Core renderer 与 renderables](concepts/02-core-renderer-and-renderables.md)，再阅读[布局与 native 渲染](concepts/03-layout-and-native-rendering.md)及[输入、焦点与 Keymap](concepts/04-input-focus-and-keymap.md)。
+3. 先掌握[生命周期与资源所有权](concepts/05-lifecycle-and-resource-ownership.md)，再按项目需要选择[React](concepts/06-react-binding.md)或[Solid](concepts/07-solid-binding.md)绑定。
+4. 通过[测试概念](concepts/08-testing.md)和[示例索引](examples/index.md)练习，再查阅[生态扩展包](concepts/09-ecosystem-packages.md)。
+5. 遇到版本或入口问题时回到[信源索引](references/index.md)，以固定源码和对应官方页面复核。
 
 ## 文档导航
 
@@ -51,8 +51,8 @@ sources:
 
 ## 来源与范围
 
-- 源码事实固定于 [OpenTUI 源码快照](/references/source-code-snapshot.md)，不引用本机绝对路径或浮动分支。
-- 面向用户的学习路径参照[官方文档登记](/references/official-documentation.md)；文档 `next` 内容不自动视为发布版事实。
+- 源码事实固定于 [OpenTUI 源码快照](references/source-code-snapshot.md)，不引用本机绝对路径或浮动分支。
+- 面向用户的学习路径参照[官方文档登记](references/official-documentation.md)；文档 `next` 内容不自动视为发布版事实。
 - 本教程聚焦公开包面和核心机制，不声称逐行覆盖仓库全部源码、测试或生成文件。
 
 ```{toctree}

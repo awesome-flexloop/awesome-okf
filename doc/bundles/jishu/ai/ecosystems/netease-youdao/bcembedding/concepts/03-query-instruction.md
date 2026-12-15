@@ -78,6 +78,6 @@ p_emb = model.encode(["检索增强生成是一种……"])
 
 ## 相关概念
 
-- [/concepts/01-embedding-model.md](/concepts/01-embedding-model.md) — query_instruction 参数的数据流
-- [/concepts/02-reranker-model.md](/concepts/02-reranker-model.md) — query 长度约束（<400 token 断言）
-- [/concepts/05-evaluation-monkeypatch.md](/concepts/05-evaluation-monkeypatch.md) — 评测任务族的执行机制
+- [/concepts/01-embedding-model.md](01-embedding-model.md) — query_instruction 参数的数据流
+- [/concepts/02-reranker-model.md](02-reranker-model.md) — query 长度约束（<400 token 断言）
+- [/concepts/05-evaluation-monkeypatch.md](05-evaluation-monkeypatch.md) — 评测任务族的执行机制

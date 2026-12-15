@@ -253,8 +253,8 @@ boards/ESP32/MY_BOARD/board_config.h  ← 引脚映射
 
 ## 相关概念
 
-- [BSP 板级支持](/concepts/09-board-support.md)
-- [TAL 抽象层架构](/concepts/01-tal-architecture.md)
-- [系统服务](/concepts/02-system-services.md)
-- [AI 组件](/concepts/08-ai-components.md)
-- [IoT 开发完整工作流](/concepts/14-iot-workflow.md)
+- [BSP 板级支持](09-board-support.md)
+- [TAL 抽象层架构](01-tal-architecture.md)
+- [系统服务](02-system-services.md)
+- [AI 组件](08-ai-components.md)
+- [IoT 开发完整工作流](14-iot-workflow.md)

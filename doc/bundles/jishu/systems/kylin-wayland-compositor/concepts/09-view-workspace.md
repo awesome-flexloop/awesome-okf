@@ -19,7 +19,7 @@ sources:
     title: kywc 源码信源登记与固定快照
 ---
 
-> **本篇在数据流中的位置**：[08 输入系统](/concepts/08-input.md) 的绑定分发最终调用本篇的 window_action 与 workspace 切换；本篇把窗口状态翻译成 [06 场景图](/concepts/06-scene-graph.md) 上树节点的使能/位置/层级。各家 shell 协议的 XML 细节在 [12 协议全景](/concepts/12-protocols.md)，X11 窗口如何变成 view 在 [13 XWayland](/concepts/13-xwayland.md)。
+> **本篇在数据流中的位置**：[08 输入系统](08-input.md) 的绑定分发最终调用本篇的 window_action 与 workspace 切换；本篇把窗口状态翻译成 [06 场景图](06-scene-graph.md) 上树节点的使能/位置/层级。各家 shell 协议的 XML 细节在 [12 协议全景](12-protocols.md)，X11 窗口如何变成 view 在 [13 XWayland](13-xwayland.md)。
 
 view 层（src/view/，37 个顶层 .c 加 view_p.h，另含 tile/ 子目录 3 个 .c 加 tile_manager_p.h——递归共 42 个 C/H，即 40 .c + 2 .h）回答的是「窗口」语义：角色、能力、状态、工作区归属、贴靠几何与交互模式；它本身不画像素。
 
@@ -110,9 +110,9 @@ view 目录文件数口径：磁盘实测 40 个 .c + 1 个私有 .h = 41 个 C/
 
 ## widget、数据共享与主题
 
-**widget**（src/widget/，widget.c/menu.c/scaled_buffer.c）是挂在 scene_tree 下的自绘 scene_buffer 封装：widget_create(parent) 建树，绘制经 painter_draw_buffer，用 struct draw_info 描述 solid/hover/border/corner/text/shortcut/font/align（src/widget/widget.c:20-65、487-501，F-R3-132）；menu 由 menu_item 链表 + 子菜单构成，show/hide 时持有 pointer/keyboard/touch 三类 grab，支持阴影/模糊装饰与超出输出翻转项（menu.c:1081-1121，F-R3-134、135）。绘图能力本身来自 [05 篇](/concepts/05-rendering.md)的 painter。
+**widget**（src/widget/，widget.c/menu.c/scaled_buffer.c）是挂在 scene_tree 下的自绘 scene_buffer 封装：widget_create(parent) 建树，绘制经 painter_draw_buffer，用 struct draw_info 描述 solid/hover/border/corner/text/shortcut/font/align（src/widget/widget.c:20-65、487-501，F-R3-132）；menu 由 menu_item 链表 + 子菜单构成，show/hide 时持有 pointer/keyboard/touch 三类 grab，支持阴影/模糊装饰与超出输出翻转项（menu.c:1081-1121，F-R3-134、135）。绘图能力本身来自 [05 篇](05-rendering.md)的 painter。
 
-**数据共享**（选择/拖放）的协议实现在 input 簇：wl_data_device_manager v3、primary-selection v1、data-control v1、xdg-toplevel-drag v1，DnD 在合成器内有 pointer/keyboard/touch 三套 grab（F-R3-098~103，机制见 [08 输入](/concepts/08-input.md)）；Wayland↔X11 的 CLIPBOARD/PRIMARY/Xdnd 双向桥在 [13 XWayland](/concepts/13-xwayland.md)。
+**数据共享**（选择/拖放）的协议实现在 input 簇：wl_data_device_manager v3、primary-selection v1、data-control v1、xdg-toplevel-drag v1，DnD 在合成器内有 pointer/keyboard/touch 三套 grab（F-R3-098~103，机制见 [08 输入](08-input.md)）；Wayland↔X11 的 CLIPBOARD/PRIMARY/Xdnd 双向桥在 [13 XWayland](13-xwayland.md)。
 
 scaled_buffer.c 则提供按输出 scale 缓存自绘缓冲的能力，避免菜单等在高分屏反复重绘。
 
@@ -140,15 +140,15 @@ src/util/（24 个 .c，24 个公开头）被上面各子系统共用（F-R3-163
 ## 静态阅读提示
 
 - 看一个窗口「为什么出现在那个位置」的顺序：view_map（默认使能/输出/焦点）→ 当前 view_mode 的几何钩子 → workspace 三棵 layer 子树 → saved geometry（maximized/tiled/output 三套，恢复时按来源各取各的）。
-- view 层只改场景树状态，不直接提交输出；几何变化最终体现为 [06 篇](/concepts/06-scene-graph.md)的节点位置/使能损伤，由 [07 篇](/concepts/07-output-management.md)的帧调度统一上屏。
+- view 层只改场景树状态，不直接提交输出；几何变化最终体现为 [06 篇](06-scene-graph.md)的节点位置/使能损伤，由 [07 篇](07-output-management.md)的帧调度统一上屏。
 - 本篇全部结论为静态源码阅读，贴靠动画跟手阈值（如工作区切换 0.35）的实际手感未做运行时验证。
 
 ## 相关概念
 
-- 前导：[08 输入系统](/concepts/08-input.md) — 绑定/手势如何调用 window_action 与 workspace 功能
-- 后继：[10 特效框架](/concepts/10-effects-framework.md) — map/minimize 等动作触发的窗口动效
-- [06 场景图与 surface](/concepts/06-scene-graph.md) — view 持有的 scene_tree 与角色
-- [12 协议全景](/concepts/12-protocols.md) — kywc/kde/ukui/wlr 各 shell 协议 XML
-- [13 XWayland](/concepts/13-xwayland.md) — xwl_surface 如何适配成同一个 view
+- 前导：[08 输入系统](08-input.md) — 绑定/手势如何调用 window_action 与 workspace 功能
+- 后继：[10 特效框架](10-effects-framework.md) — map/minimize 等动作触发的窗口动效
+- [06 场景图与 surface](06-scene-graph.md) — view 持有的 scene_tree 与角色
+- [12 协议全景](12-protocols.md) — kywc/kde/ukui/wlr 各 shell 协议 XML
+- [13 XWayland](13-xwayland.md) — xwl_surface 如何适配成同一个 view
 - 源码锚点：[view.c](https://gitee.com/openkylin/kylin-wayland-compositor/blob/4df656222427f3cd0101e41d828fb64805e66c15/src/view/view.c#L621-L710)、[workspace.c](https://gitee.com/openkylin/kylin-wayland-compositor/blob/4df656222427f3cd0101e41d828fb64805e66c15/src/view/workspace.c#L541-L594)
-- 信源：[R3 输入/视图事实清单](/references/facts-input-view.md)、[R2 图形事实清单](/references/facts-graphics.md)
+- 信源：[R3 输入/视图事实清单](../references/facts-input-view.md)、[R2 图形事实清单](../references/facts-graphics.md)

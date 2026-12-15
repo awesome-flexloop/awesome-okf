@@ -75,6 +75,6 @@ sources:
 
 ## 延伸阅读
 
-- [帧协议与事件分发](/concepts/02-frame-protocol.md)：`req_id` 如何同时承担关联与判别。
-- [连接生命周期](/concepts/01-connection-lifecycle.md)：断连时待回执消息如何被清空。
-- [流式回复示例](/examples/02-streaming-reply.md)：可分步运行的演示骨架。
+- [帧协议与事件分发](02-frame-protocol.md)：`req_id` 如何同时承担关联与判别。
+- [连接生命周期](01-connection-lifecycle.md)：断连时待回执消息如何被清空。
+- [流式回复示例](../examples/02-streaming-reply.md)：可分步运行的演示骨架。

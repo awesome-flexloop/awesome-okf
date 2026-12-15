@@ -24,7 +24,7 @@ sources:
 
 ## 第 1 步：创建目录与 SKILL.md
 
-在项目根目录创建技能目录（`.agents/skills/` 是跨客户端共享惯例，见 [/concepts/06-client-integration.md](/concepts/06-client-integration.md)）：
+在项目根目录创建技能目录（`.agents/skills/` 是跨客户端共享惯例，见 [/concepts/06-client-integration.md](../concepts/06-client-integration.md)）：
 
 ```bash
 mkdir -p .agents/skills/roll-dice
@@ -102,7 +102,7 @@ skills-ref validate .agents/skills/roll-dice
 # 退出码 1
 ```
 
-三子命令的完整用法见 [/examples/02-skills-ref-cli.md](/examples/02-skills-ref-cli.md)。
+三子命令的完整用法见 [/examples/02-skills-ref-cli.md](02-skills-ref-cli.md)。
 
 ## 常见错误对照
 
@@ -115,12 +115,12 @@ skills-ref validate .agents/skills/roll-dice
 
 ## 延伸
 
-- 想给技能加脚本与参考文档 → [/concepts/00-skill-anatomy.md](/concepts/00-skill-anatomy.md)
-- 想让技能更可靠 → [/concepts/03-authoring-principles.md](/concepts/03-authoring-principles.md) 与 [/concepts/04-eval-driven-iteration.md](/concepts/04-eval-driven-iteration.md)
+- 想给技能加脚本与参考文档 → [/concepts/00-skill-anatomy.md](../concepts/00-skill-anatomy.md)
+- 想让技能更可靠 → [/concepts/03-authoring-principles.md](../concepts/03-authoring-principles.md) 与 [/concepts/04-eval-driven-iteration.md](../concepts/04-eval-driven-iteration.md)
 
 ## 相关概念
 
-- [/concepts/00-skill-anatomy.md](/concepts/00-skill-anatomy.md) —— 本例目录结构的完整规范
-- [/concepts/01-progressive-disclosure.md](/concepts/01-progressive-disclosure.md) —— 第 2-3 步背后的加载契约
-- [/concepts/05-description-optimization.md](/concepts/05-description-optimization.md) —— description 写不好时如何系统优化
-- [/examples/02-skills-ref-cli.md](/examples/02-skills-ref-cli.md) —— 第 4 步校验命令的完整实战
+- [/concepts/00-skill-anatomy.md](../concepts/00-skill-anatomy.md) —— 本例目录结构的完整规范
+- [/concepts/01-progressive-disclosure.md](../concepts/01-progressive-disclosure.md) —— 第 2-3 步背后的加载契约
+- [/concepts/05-description-optimization.md](../concepts/05-description-optimization.md) —— description 写不好时如何系统优化
+- [/examples/02-skills-ref-cli.md](02-skills-ref-cli.md) —— 第 4 步校验命令的完整实战

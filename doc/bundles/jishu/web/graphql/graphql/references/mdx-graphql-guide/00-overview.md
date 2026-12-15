@@ -182,4 +182,4 @@ flowchart LR
 
 ---
 
-← 上一章：[返回目录](README.md) | [目录](README.md) | 下一章：[5分钟快速上手](01-quickstart.md) →
+← 上一章：[返回目录](../../../../../../../../README.md) | [目录](../../../../../../../../README.md) | 下一章：[5分钟快速上手](01-quickstart.md) →

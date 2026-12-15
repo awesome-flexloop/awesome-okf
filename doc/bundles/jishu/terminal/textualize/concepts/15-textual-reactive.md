@@ -100,5 +100,5 @@ if callable(public_validate):  value = public_validate(value)
 
 ## 相关概念
 
-- [14-textual-message-system.md](/concepts/14-textual-message-system.md) — reactive 变更最终经消息泵 idle 驱动重绘
-- [16-textual-dom-widget-builtin.md](/concepts/16-textual-dom-widget-builtin.md) — DOMNode 基类与 Widget 内置反应式属性
+- [14-textual-message-system.md](14-textual-message-system.md) — reactive 变更最终经消息泵 idle 驱动重绘
+- [16-textual-dom-widget-builtin.md](16-textual-dom-widget-builtin.md) — DOMNode 基类与 Widget 内置反应式属性

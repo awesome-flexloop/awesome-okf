@@ -15,7 +15,7 @@ sources:
 
 # dolt-mcp 方言设计（三引擎适配）
 
-> 本文解析 dolt-mcp 的多方言架构。对应 [F-040~F-043、F-060~F-074](/references/source.md)。
+> 本文解析 dolt-mcp 的多方言架构。对应 [F-040~F-043、F-060~F-074](../references/source.md)。
 
 ## 设计问题
 
@@ -119,6 +119,6 @@ if proc == DoltPush && len(args) == 3 && args[0] == "--force" {
 
 ## 相关概念
 
-* [架构分层](/concepts/01-architecture.md)
-* [SQL 安全机制](/concepts/04-sql-safety.md)
-* [DoltLite 内嵌模式](/concepts/06-doltlite-mode.md)
+* [架构分层](01-architecture.md)
+* [SQL 安全机制](04-sql-safety.md)
+* [DoltLite 内嵌模式](06-doltlite-mode.md)

@@ -237,8 +237,8 @@ curl -s localhost:9200/_ask -H 'content-type: application/json' \
 
 ## 相关概念
 
-- [03 MCP 智能体接口](/concepts/03-mcp-agent-surface.md)：17 工具全表与工具描述里的诚实声明
-- [05 向量、嵌入与混合检索](/concepts/05-vector-and-hybrid.md)：嵌入模式与扫描路径
-- [06 智能体记忆与第二大脑](/concepts/06-agent-memory-and-brain.md)：记忆与 brain 工具
-- [01 安装与快速上手](/concepts/01-getting-started.md)：节点启动与认证
+- [03 MCP 智能体接口](../concepts/03-mcp-agent-surface.md)：17 工具全表与工具描述里的诚实声明
+- [05 向量、嵌入与混合检索](../concepts/05-vector-and-hybrid.md)：嵌入模式与扫描路径
+- [06 智能体记忆与第二大脑](../concepts/06-agent-memory-and-brain.md)：记忆与 brain 工具
+- [01 安装与快速上手](../concepts/01-getting-started.md)：节点启动与认证
 - [Examples 索引](index.md)：全部示例

@@ -13,7 +13,7 @@ sources:
     title: "protoc 编译器信源"
 ---
 
-protoc 是 Protocol Buffers 的官方编译器（compiler），负责把 `.proto` 源文件翻译成各语言目标代码或序列化的 descriptor set。整个命令行框架由 `CommandLineInterface` 类承载：入口函数完成生成器注册与插件许可，`Run()` 驱动参数解析、源码导入、代码生成三大阶段。本篇覆盖命令行层的完整管线——从 `ProtobufMain` 入口到 flag 全集与内部数据结构；源码解析细节见 [Parser 与源码导入体系](/concepts/08-parser-and-importer.md)，生成器接口契约见[代码生成器体系](/concepts/09-code-generators.md)。
+protoc 是 Protocol Buffers 的官方编译器（compiler），负责把 `.proto` 源文件翻译成各语言目标代码或序列化的 descriptor set。整个命令行框架由 `CommandLineInterface` 类承载：入口函数完成生成器注册与插件许可，`Run()` 驱动参数解析、源码导入、代码生成三大阶段。本篇覆盖命令行层的完整管线——从 `ProtobufMain` 入口到 flag 全集与内部数据结构；源码解析细节见 [Parser 与源码导入体系](08-parser-and-importer.md)，生成器接口契约见[代码生成器体系](09-code-generators.md)。
 
 ## 入口：main.cc 与 ProtobufMain
 
@@ -29,7 +29,7 @@ cli.AllowPlugins("protoc-");
 
 并在 `#ifdef GOOGLE_PROTOBUF_RUNTIME_INCLUDE_BASE` 分支调用 `cli.set_opensource_runtime(true)`。Windows MSVC 分支的 main() 使用 `CommandLineToArgvW(GetCommandLineW(), &argc)` 与辅助函数 `std::string ToMultiByteUtf8String(const wchar_t* input)`（内部调用 WideCharToMultiByte(CP_UTF8, ...)）将宽字符参数转为多字节后传给 ProtobufMain（F-CMP-004）。
 
-仓库中还存在一个无内置生成器的变体 main_no_generators.cc：定义 `int ProtocMain(int argc, char* argv[])`（注释原句 "This is a version of protoc that has no built-in code generators."），主体仅有 `absl::InitializeLog(); CommandLineInterface cli; cli.AllowPlugins("protoc-"); return cli.Run(argc, argv);`，不注册任何内置生成器（F-CMP-005）。这印证了"生成器统一接口"洞察：内置生成器并非特权依赖，语言扩展能力完全开放给插件（见 [插件协议](/concepts/10-plugin-protocol.md)）。
+仓库中还存在一个无内置生成器的变体 main_no_generators.cc：定义 `int ProtocMain(int argc, char* argv[])`（注释原句 "This is a version of protoc that has no built-in code generators."），主体仅有 `absl::InitializeLog(); CommandLineInterface cli; cli.AllowPlugins("protoc-"); return cli.Run(argc, argv);`，不注册任何内置生成器（F-CMP-005）。这印证了"生成器统一接口"洞察：内置生成器并非特权依赖，语言扩展能力完全开放给插件（见 [插件协议](10-plugin-protocol.md)）。
 
 ## 11 组内置生成器注册
 
@@ -155,13 +155,13 @@ struct TransitiveDependencyOptions {
 
 ## descriptor set 与 edition defaults
 
-`--descriptor_set_in` 与 `-o` / `--descriptor_set_out` 是 schema 跨进程传输的通道：前者让 protoc 直接从序列化的 FileDescriptorProto 集合加载依赖（跳过源码解析），后者把解析结果连同传递依赖写回磁盘。`GetTransitiveDependencies` 按 TransitiveDependencyOptions 决定是否携带依赖文件（`--include_imports`）、源位置信息（`--include_source_info`）与未被识别的 option（`--retain_options`）。这正是 descriptor 体系作为单一事实源（single source of truth）的传输侧体现——FileDescriptorProto 既是编译器中间表示，又是跨进程 schema 载体，详见 [Descriptor 体系与运行时反射](/concepts/03-descriptors-and-reflection.md)。
+`--descriptor_set_in` 与 `-o` / `--descriptor_set_out` 是 schema 跨进程传输的通道：前者让 protoc 直接从序列化的 FileDescriptorProto 集合加载依赖（跳过源码解析），后者把解析结果连同传递依赖写回磁盘。`GetTransitiveDependencies` 按 TransitiveDependencyOptions 决定是否携带依赖文件（`--include_imports`）、源位置信息（`--include_source_info`）与未被识别的 option（`--retain_options`）。这正是 descriptor 体系作为单一事实源（single source of truth）的传输侧体现——FileDescriptorProto 既是编译器中间表示，又是跨进程 schema 载体，详见 [Descriptor 体系与运行时反射](03-descriptors-and-reflection.md)。
 
-`--edition_defaults_out` / `--edition_defaults_minimum` / `--edition_defaults_maximum` 由 `WriteEditionDefaults` 消费，用于导出 FeatureSetDefaults 序列化文件，是 Editions 特性系统的编译期协商入口，详见 [Editions 特性系统](/concepts/15-editions-feature-system.md)。
+`--edition_defaults_out` / `--edition_defaults_minimum` / `--edition_defaults_maximum` 由 `WriteEditionDefaults` 消费，用于导出 FeatureSetDefaults 序列化文件，是 Editions 特性系统的编译期协商入口，详见 [Editions 特性系统](15-editions-feature-system.md)。
 
 ## 相关概念
 
-- [Descriptor 体系与运行时反射](/concepts/03-descriptors-and-reflection.md) —— descriptor 单一事实源的完整机制
-- [Parser 与源码导入体系](/concepts/08-parser-and-importer.md) —— 编译管线的源码解析阶段
-- [代码生成器体系与各语言实现](/concepts/09-code-generators.md) —— 内置生成器的接口契约
-- [插件协议（plugin.proto）](/concepts/10-plugin-protocol.md) —— 外部插件的 stdin/stdout 协议化
+- [Descriptor 体系与运行时反射](03-descriptors-and-reflection.md) —— descriptor 单一事实源的完整机制
+- [Parser 与源码导入体系](08-parser-and-importer.md) —— 编译管线的源码解析阶段
+- [代码生成器体系与各语言实现](09-code-generators.md) —— 内置生成器的接口契约
+- [插件协议（plugin.proto）](10-plugin-protocol.md) —— 外部插件的 stdin/stdout 协议化

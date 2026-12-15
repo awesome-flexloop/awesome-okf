@@ -49,7 +49,7 @@ Clipboard service、Tree-sitter client、SSH server 或其它异步资源可能�
 
 ## 相关概念
 
-- [Core renderer 与 renderables](/concepts/02-core-renderer-and-renderables.md)
-- [React binding](/concepts/06-react-binding.md)
-- [Solid binding](/concepts/07-solid-binding.md)
-- [Core hello-terminal 示例](/examples/01-core-hello-terminal.md)
+- [Core renderer 与 renderables](02-core-renderer-and-renderables.md)
+- [React binding](06-react-binding.md)
+- [Solid binding](07-solid-binding.md)
+- [Core hello-terminal 示例](../examples/01-core-hello-terminal.md)

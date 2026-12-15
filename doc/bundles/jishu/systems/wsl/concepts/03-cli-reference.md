@@ -321,4 +321,4 @@ wslc --version
 
 ---
 
-← [上一章：快速开始](02-quickstart.md) | [返回目录](README.md) | [下一章：核心架构与进程模型](04-architecture.md) →
+← [上一章：快速开始](02-quickstart.md) | [返回目录](../../../../../../README.md) | [下一章：核心架构与进程模型](04-architecture.md) →

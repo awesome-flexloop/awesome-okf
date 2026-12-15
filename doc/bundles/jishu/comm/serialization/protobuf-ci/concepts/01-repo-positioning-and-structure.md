@@ -13,7 +13,7 @@ sources:
     title: "protobuf-ci 仓库 CI 动作信源"
 ---
 
-protobuf-ci 是 protocolbuffers 组织下的独立 CI（持续集成，Continuous Integration）基础设施仓库。顶层 README 对其定位的原句是 "A collection of actions and reusable workflows for CI testing in Protobuf repositories."——一组服务于 Protobuf 系列仓库 CI 测试的可复用动作（action）与工作流（workflow）集合。它与 protobuf 主仓（双构建系统总览见 [../../protobuf/concepts/00-repo-overview-and-build-systems.md](../../protobuf/concepts/00-repo-overview-and-build-systems.md)）解耦维护：主仓不内嵌这些步骤，而是以固定 tag 引用本仓库的 composite action（复合动作——将多步骤流程打包为单个可复用单元的 GitHub Actions 形态）。各 action 的源码路径与字段细节登记于 [/references/protobuf-ci-actions.md](/references/protobuf-ci-actions.md)。
+protobuf-ci 是 protocolbuffers 组织下的独立 CI（持续集成，Continuous Integration）基础设施仓库。顶层 README 对其定位的原句是 "A collection of actions and reusable workflows for CI testing in Protobuf repositories."——一组服务于 Protobuf 系列仓库 CI 测试的可复用动作（action）与工作流（workflow）集合。它与 protobuf 主仓（双构建系统总览见 [../../protobuf/concepts/00-repo-overview-and-build-systems.md](../../protobuf/concepts/00-repo-overview-and-build-systems.md)）解耦维护：主仓不内嵌这些步骤，而是以固定 tag 引用本仓库的 composite action（复合动作——将多步骤流程打包为单个可复用单元的 GitHub Actions 形态）。各 action 的源码路径与字段细节登记于 [/references/protobuf-ci-actions.md](../references/protobuf-ci-actions.md)。
 
 ## 仓库定位与复用边界
 
@@ -68,6 +68,6 @@ LICENSE 为 Apache License Version 2.0, January 2004。CONTRIBUTING.md 的治理
 
 ## 相关概念
 
-- [/concepts/02-bazel-build-actions.md](/concepts/02-bazel-build-actions.md) — bazel 与 bazel-docker 构建动作及远程缓存
-- [/concepts/03-ccache-sccache-actions.md](/concepts/03-ccache-sccache-actions.md) — ccache 与 sccache 编译缓存动作
-- [/concepts/04-docker-checkout-bash-actions.md](/concepts/04-docker-checkout-bash-actions.md) — docker、checkout、bash 基础动作与 internal 基建
+- [/concepts/02-bazel-build-actions.md](02-bazel-build-actions.md) — bazel 与 bazel-docker 构建动作及远程缓存
+- [/concepts/03-ccache-sccache-actions.md](03-ccache-sccache-actions.md) — ccache 与 sccache 编译缓存动作
+- [/concepts/04-docker-checkout-bash-actions.md](04-docker-checkout-bash-actions.md) — docker、checkout、bash 基础动作与 internal 基建

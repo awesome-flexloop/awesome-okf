@@ -66,5 +66,5 @@ dh table import people people.csv --db OWNER/DATABASE --branch main \
 
 ## 相关概念
 
-* [SQL 查询与表导入](/concepts/03-sql-and-import.md)
-* [SQL 查询示例](/examples/01-sql-queries.md)
+* [SQL 查询与表导入](../concepts/03-sql-and-import.md)
+* [SQL 查询示例](01-sql-queries.md)

@@ -84,7 +84,7 @@ gfwlist 以 base64 形式发布，历史上是为了让规则文本在任意通�
 
 ## 5. 弱容错哲学
 
-把本仓与同组的 [skylinevpn-cli](../skylinevpn-cli/index.md) 对照，会看到两种截然不同的工程哲学：
+把本仓与同组的 [skylinevpn-cli](../../skylinevpn-cli/index.md) 对照，会看到两种截然不同的工程哲学：
 
 | 维度 | skylinevpn-cli | skylinevpn-proxylist |
 |------|---------------|---------------------|

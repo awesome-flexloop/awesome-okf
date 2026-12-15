@@ -42,7 +42,7 @@ S2A（semantic-to-acoustic）段把 T2S 输出的离散语义 token 一次性扩
 - **训练**：`compute_loss` 使用 L1 loss，并做训练 CFG 条件丢弃（cfm_training_cfg_rate=0.2）；
 - **采样**：`forward(mu, x_lens, prompt, spks, n_timesteps=25, inference_cfg_rate=0.7, temperature=1.0)` 经 `solve_euler` 欧拉求解；CFG 时将 batch 翻倍拼接 conditional/unconditional 两支。
 
-默认 25 步欧拉采样是速度与质量的折中：flow matching 的线性 t 调度（cfm_t_scheduler="linear"）使欧拉步进在中等步数下即可逼近目标分布。推理 CFG 率 0.7 与训练丢弃率 0.2 的不对称设计详见 [01 条件化机制](/concepts/01-conditioning.md)。
+默认 25 步欧拉采样是速度与质量的折中：flow matching 的线性 t 调度（cfm_t_scheduler="linear"）使欧拉步进在中等步数下即可逼近目标分布。推理 CFG 率 0.7 与训练丢弃率 0.2 的不对称设计详见 [01 条件化机制](01-conditioning.md)。
 
 ## DiT 估计器：13 层 Transformer + WaveNet 末层
 
@@ -56,20 +56,20 @@ DiT(hidden_dim=512, num_heads=8, depth=13, mel_dim=80, mu_dim=512,
 
 `flow/DiT/modules.py` 提供全套组件类（F-c4t-029）：RMSNorm、AdaptiveLayerNorm、FeedForward、Attention、DiTBlock、FinalLayer、SinusPositionEmbedding、TimestepEmbedding。其中 AdaptiveLayerNorm 是扩散模型的标准做法：把时间步嵌入注入归一化层的仿射参数。
 
-条件入口由 `InputEmbedding` 承担：将 x、cond、mu_proj、spks 拼接后投影（F-c4t-027）——四个输入即 mel 噪声、条件、长度调节后的 mu 投影、说话人嵌入，与 [01 条件化机制](/concepts/01-conditioning.md) 的条件构件一一对应。
+条件入口由 `InputEmbedding` 承担：将 x、cond、mu_proj、spks 拼接后投影（F-c4t-027）——四个输入即 mel 噪声、条件、长度调节后的 mu 投影、说话人嵌入，与 [01 条件化机制](01-conditioning.md) 的条件构件一一对应。
 
 末层由 `final_layer="wavenet"` 指定：flow/wavenet.py 定义 WeightNormConv1d 与 WN，estimator_wavenet_num_layers=8（F-c4t-021、F-c4t-030）。选择 WaveNet 卷积栈收尾，在 mel 帧序列上做局部时序精修，弥补 Transformer 对局部波形细节的弱表达。
 
 ## 推理调用链
 
-`MaskedDiffWithXvec.inference(semantic_token, lm_latent, prompt_feat, embedding, target_feat_len, n_timesteps=25, inference_cfg_rate=0.7)`（F-c4t-024）是 S2A 对外的推理接口：semantic_token 与 lm_latent 来自 T2S（`return_latent=True`，F-c4t-015、F-c4t-010），prompt_feat 是参考 mel 特征，embedding 是说话人向量，target_feat_len 即 [02 长度调节](/concepts/02-length-regulation.md) 中的 `int(T * 1.72)` 启发式给出。
+`MaskedDiffWithXvec.inference(semantic_token, lm_latent, prompt_feat, embedding, target_feat_len, n_timesteps=25, inference_cfg_rate=0.7)`（F-c4t-024）是 S2A 对外的推理接口：semantic_token 与 lm_latent 来自 T2S（`return_latent=True`，F-c4t-015、F-c4t-010），prompt_feat 是参考 mel 特征，embedding 是说话人向量，target_feat_len 即 [02 长度调节](02-length-regulation.md) 中的 `int(T * 1.72)` 启发式给出。
 
 ## 替换与调优边界
 
-级联架构的好处在此充分体现：估计器可独立替换——depth 决定容量、final_layer 可在 "wavenet" 与其他实现间切换、estimator_mlp_ratio 控制前馈层宽度；CFM 侧可调 sigma 下限与步数。但须保持段间契约（语义 token + lm_latent 入，80 维 mel 出）不变，且任何训练侧改动须与 [06 两阶段训练](/concepts/06-training.md) 的冻结策略协同。
+级联架构的好处在此充分体现：估计器可独立替换——depth 决定容量、final_layer 可在 "wavenet" 与其他实现间切换、estimator_mlp_ratio 控制前馈层宽度；CFM 侧可调 sigma 下限与步数。但须保持段间契约（语义 token + lm_latent 入，80 维 mel 出）不变，且任何训练侧改动须与 [06 两阶段训练](06-training.md) 的冻结策略协同。
 
 ## 相关概念
 
-- [01 条件化机制：prompt 掩码、说话人与风格嵌入](/concepts/01-conditioning.md)
-- [02 长度调节与时长启发式](/concepts/02-length-regulation.md)
-- [06 两阶段训练与微调体系](/concepts/06-training.md)
+- [01 条件化机制：prompt 掩码、说话人与风格嵌入](01-conditioning.md)
+- [02 长度调节与时长启发式](02-length-regulation.md)
+- [06 两阶段训练与微调体系](06-training.md)

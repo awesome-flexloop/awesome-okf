@@ -130,6 +130,6 @@ sources:
 
 ## 相关概念
 
-- [/concepts/01-exit-code-contract.md](/concepts/01-exit-code-contract.md) —— 退出码契约的读者视角解读
-- [/concepts/02-paid-action-gate.md](/concepts/02-paid-action-gate.md) —— 退出码 8 的授权门
-- [/examples/01-agent-safe-automation.md](/examples/01-agent-safe-automation.md) —— 按退出码分流的自动化范式
+- [/concepts/01-exit-code-contract.md](../concepts/01-exit-code-contract.md) —— 退出码契约的读者视角解读
+- [/concepts/02-paid-action-gate.md](../concepts/02-paid-action-gate.md) —— 退出码 8 的授权门
+- [/examples/01-agent-safe-automation.md](../examples/01-agent-safe-automation.md) —— 按退出码分流的自动化范式

@@ -37,7 +37,7 @@ sources:
 
 阴阳之分如昼夜明暗相倚相生，下以日照山坡与月夜幽谷相接的山水意境喻之。
 
-![一侧日照山坡、一侧月夜幽谷、曲流连接明暗的意境山水](/_static/bundles/yixue/huangdi-neijing/images/yinyang-landscape.jpg)
+![一侧日照山坡、一侧月夜幽谷、曲流连接明暗的意境山水](../../../../../_static/bundles/yixue/huangdi-neijing/images/yinyang-landscape.jpg)
 
 ## 二、壮火与少火：气的两种火
 

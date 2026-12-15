@@ -380,14 +380,14 @@ Need 除了当助动词，也可以当做动词使用。例如：
 
 ### 前置知识
 
-- [15 语态](/concepts/15-voice.md) — 动词体系的上一章，助动词与被动结构、完成时结构的配合基础
+- [15 语态](15-voice.md) — 动词体系的上一章，助动词与被动结构、完成时结构的配合基础
 
 ### 进阶拓展
 
-- [17 语气](/concepts/17-moods.md) — 本章条件语气、非事实语气的概念在语气章系统展开
-- [19 不定式短语](/concepts/19-infinitives.md) — must→have to、should→ought to：语气助动词与 to 不定式的演化对应链路
-- [27 简化从句](/concepts/27-reduced-clauses-introduction.md) — 语气助动词简化为 to 的从句省略规则
+- [17 语气](17-moods.md) — 本章条件语气、非事实语气的概念在语气章系统展开
+- [19 不定式短语](19-infinitives.md) — must→have to、should→ought to：语气助动词与 to 不定式的演化对应链路
+- [27 简化从句](27-reduced-clauses-introduction.md) — 语气助动词简化为 to 的从句省略规则
 
 ### 关联参考
 
-- [12 比较句法](/concepts/12-comparative-patterns.md) — would rather ... than 的前后对称要求与比较连词 than
+- [12 比较句法](12-comparative-patterns.md) — would rather ... than 的前后对称要求与比较连词 than

@@ -22,7 +22,7 @@ okf_version: "0.2"
 
 > ⚠️ **安全提示**：本教程为知识整理，不替代面授教师。练习中出现疼痛、嘶哑、失声等症状应停止练习并就医（耳鼻喉科/艺术嗓音医学门诊）；手势是发声与音高学习的辅助提示，不能替代嗓音机能训练本身，更不可当作嗓音疾病的治疗手段。发声机能与嗓音保健内容见姊妹束《[美通唱法与咽音体系教学教程](../meitong-yanyin-pedagogy/index.md)》。
 
-![音乐教室中教师抬手做音高手势，抽象暖色温音流从掌心升起](/_static/bundles/yishu/vocal/gesture-vocal-pedagogy/images/hero-gesture-voice.jpg)
+![音乐教室中教师抬手做音高手势，抽象暖色温音流从掌心升起](../../../../_static/bundles/yishu/vocal/gesture-vocal-pedagogy/images/hero-gesture-voice.jpg)
 
 > 封面图为氛围插画。
 

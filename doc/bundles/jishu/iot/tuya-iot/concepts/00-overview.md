@@ -132,9 +132,9 @@ TuyaOpen 生态包含多个互补项目：
 
 ## 相关概念
 
-- [TAL 抽象层架构](/concepts/01-tal-architecture.md)
-- [系统服务](/concepts/02-system-services.md)
-- [网络栈](/concepts/03-network-stack.md)
-- [安全与 KV 存储](/concepts/04-security-kv.md)
-- [构建系统](/concepts/06-build-system.md)
-- [AI 开发技能体系](/concepts/11-dev-skills.md)
+- [TAL 抽象层架构](01-tal-architecture.md)
+- [系统服务](02-system-services.md)
+- [网络栈](03-network-stack.md)
+- [安全与 KV 存储](04-security-kv.md)
+- [构建系统](06-build-system.md)
+- [AI 开发技能体系](11-dev-skills.md)

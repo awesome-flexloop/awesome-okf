@@ -214,4 +214,4 @@ Jenkins 是开源自动化服务器，构建持续集成/持续部署流水线�
 
 - 前置：[参数高效微调与人类对齐](finetuning-alignment.md)
 - 后续：[大模型安全与多模态前沿](safety-multimodal.md)
-- 示例代码：[C14 部署代码](../examples/index.md#c14-服务部署)
+- 示例代码：[C14 部署代码](../examples/index.md#c14)

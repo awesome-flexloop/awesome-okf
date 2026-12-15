@@ -15,7 +15,7 @@ sources:
 
 # Dolt MCP Server 概述
 
-> 本文介绍 dolt-mcp 的产品定位与能力版图。对应 [F-001~F-008、F-160~F-162](/references/source.md)。
+> 本文介绍 dolt-mcp 的产品定位与能力版图。对应 [F-001~F-008、F-160~F-162](../references/source.md)。
 
 ## 是什么
 
@@ -86,11 +86,11 @@ diff/状态（list_dolt_diff_changes_* / get_dolt_merge_status）
 
 ## 与相邻束的关系
 
-- **dolt 束**（[dolt/index.md](../dolt/index.md)）：讲 Dolt 数据库本身（Prolly Tree 存储、行级历史、Git 式版本控制机制）；本束聚焦把 Dolt 能力接入 AI 的 MCP Server 层。
+- **dolt 束**（[dolt/index.md](../../dolt/index.md)）：讲 Dolt 数据库本身（Prolly Tree 存储、行级历史、Git 式版本控制机制）；本束聚焦把 Dolt 能力接入 AI 的 MCP Server 层。
 - **dolthub-cli（dh）束**（`../dolthub-cli/index.md`，待该束发布后生效）：操作 DoltHub 云平台的 `dh` CLI；本束面向任意 Dolt/Doltgres/DoltLite 实例。
 
 ## 相关概念
 
-* [架构分层](/concepts/01-architecture.md)
-* [工具全景](/concepts/03-tools-overview.md)
-* [DoltLite 内嵌模式](/concepts/06-doltlite-mode.md)
+* [架构分层](01-architecture.md)
+* [工具全景](03-tools-overview.md)
+* [DoltLite 内嵌模式](06-doltlite-mode.md)

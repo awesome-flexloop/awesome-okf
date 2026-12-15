@@ -18,9 +18,9 @@ sources:
 
 # 技能解剖：目录结构与 SKILL.md 组成
 
-Agent Skill（智能体技能）的最小物理单位是一个**目录**，其中必须且只需包含一个 `SKILL.md` 文件。规范（specification.mdx）对格式的全部强制要求都围绕这个目录展开：目录里放什么、SKILL.md 由什么组成、各字段如何约束。规范刻意保持极小——不规定技能目录住在哪里、如何被发现、如何被注册，这些由客户端生态以惯例承接（详见 [/concepts/06-client-integration.md](/concepts/06-client-integration.md)）。
+Agent Skill（智能体技能）的最小物理单位是一个**目录**，其中必须且只需包含一个 `SKILL.md` 文件。规范（specification.mdx）对格式的全部强制要求都围绕这个目录展开：目录里放什么、SKILL.md 由什么组成、各字段如何约束。规范刻意保持极小——不规定技能目录住在哪里、如何被发现、如何被注册，这些由客户端生态以惯例承接（详见 [/concepts/06-client-integration.md](06-client-integration.md)）。
 
-本文覆盖规范本体的目录结构与文件组成；frontmatter 各字段的逐项约束见 [/concepts/02-frontmatter-fields.md](/concepts/02-frontmatter-fields.md)。
+本文覆盖规范本体的目录结构与文件组成；frontmatter 各字段的逐项约束见 [/concepts/02-frontmatter-fields.md](02-frontmatter-fields.md)。
 
 ## 目录结构
 
@@ -64,7 +64,7 @@ license: Proprietary. LICENSE.txt has complete terms
 分步指令、输入输出示例、常见边界情况……
 ```
 
-两段的分工对应渐进式披露的前两层（详见 [/concepts/01-progressive-disclosure.md](/concepts/01-progressive-disclosure.md)）：
+两段的分工对应渐进式披露的前两层（详见 [/concepts/01-progressive-disclosure.md](01-progressive-disclosure.md)）：
 
 1. **Frontmatter（元数据层）**：`name` 与 `description` 在会话启动时对所有技能加载，供智能体决定是否激活（约 100 tokens/技能，F-012）。`description` 是激活决策的首要机制（F-007、F-035）。
 2. **正文（指令层）**：智能体**决定激活后**才加载整个文件（"the agent will load this entire file once it's decided to activate a skill"，F-010）。
@@ -102,16 +102,16 @@ python scripts/extract.py
 skills-ref validate ./my-skill
 ```
 
-该命令检查 `SKILL.md` frontmatter 有效且遵循全部命名约定，退出码 0 表示有效、1 表示存在校验错误。skills-ref 参考实现的完整校验规则见 [/concepts/07-skills-ref-reference-implementation.md](/concepts/07-skills-ref-reference-implementation.md)，CLI 实战见 [/examples/02-skills-ref-cli.md](/examples/02-skills-ref-cli.md)。
+该命令检查 `SKILL.md` frontmatter 有效且遵循全部命名约定，退出码 0 表示有效、1 表示存在校验错误。skills-ref 参考实现的完整校验规则见 [/concepts/07-skills-ref-reference-implementation.md](07-skills-ref-reference-implementation.md)，CLI 实战见 [/examples/02-skills-ref-cli.md](../examples/02-skills-ref-cli.md)。
 
 ## 与生态惯例的边界
 
-规范只定义"目录内放什么"，不强制目录住在哪里。`.agents/skills/` 等存放路径是跨客户端事实惯例，由客户端实现指南承接（F-044）——这一"格式硬、生态软"的分布是理解整个标准的关键，详见 [/concepts/06-client-integration.md](/concepts/06-client-integration.md)。
+规范只定义"目录内放什么"，不强制目录住在哪里。`.agents/skills/` 等存放路径是跨客户端事实惯例，由客户端实现指南承接（F-044）——这一"格式硬、生态软"的分布是理解整个标准的关键，详见 [/concepts/06-client-integration.md](06-client-integration.md)。
 
 ## 相关概念
 
-- [/concepts/01-progressive-disclosure.md](/concepts/01-progressive-disclosure.md) —— 目录结构背后的组织性原理
-- [/concepts/02-frontmatter-fields.md](/concepts/02-frontmatter-fields.md) —— frontmatter 全字段规范
-- [/concepts/03-authoring-principles.md](/concepts/03-authoring-principles.md) —— 在此骨架上填充内容的创作原则
-- [/concepts/06-client-integration.md](/concepts/06-client-integration.md) —— 目录在哪里被发现
-- [/examples/01-first-skill-roll-dice.md](/examples/01-first-skill-roll-dice.md) —— 从零创建一个最小技能目录
+- [/concepts/01-progressive-disclosure.md](01-progressive-disclosure.md) —— 目录结构背后的组织性原理
+- [/concepts/02-frontmatter-fields.md](02-frontmatter-fields.md) —— frontmatter 全字段规范
+- [/concepts/03-authoring-principles.md](03-authoring-principles.md) —— 在此骨架上填充内容的创作原则
+- [/concepts/06-client-integration.md](06-client-integration.md) —— 目录在哪里被发现
+- [/examples/01-first-skill-roll-dice.md](../examples/01-first-skill-roll-dice.md) —— 从零创建一个最小技能目录

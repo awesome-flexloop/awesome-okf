@@ -297,4 +297,4 @@ startup.registerStartupExtension({
 - [02-内核架构](02-kernel-architecture.md) — JavaScriptKernel 如何应用 startup extensions
 - [04-运行时后端](04-runtime-backends.md) — IRuntimeReadyContext 在两种模式下的差异
 - [06-Comm 协议](06-comm-protocol.md) — Comm target 注册和消息处理
-- [06-前端扩展示例](../references/api-reference.md#jupyter.comm) — Comm 和 Widget 全局 API 参考
+- [06-前端扩展示例](../references/api-reference.md#jupyter-comm) — Comm 和 Widget 全局 API 参考

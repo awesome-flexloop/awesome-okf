@@ -160,6 +160,6 @@ agency-agents 的部门化体系为多 Agent 组织提供了可复用的模式�
 
 ## 相关概念
 
-- [Agent 人格文件格式与 frontmatter](/concepts/03-agent-persona-format.md)
-- [多工具兼容与集成模式](/concepts/11-integration-patterns.md)
-- [AI Agent Skills 生态概览](/concepts/00-overview.md)
+- [Agent 人格文件格式与 frontmatter](03-agent-persona-format.md)
+- [多工具兼容与集成模式](11-integration-patterns.md)
+- [AI Agent Skills 生态概览](00-overview.md)

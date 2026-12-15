@@ -43,5 +43,5 @@ frogmouth 的真正价值不在渲染而在「命令/导航编排」，四组机
 
 ## 相关概念
 
-- [08-rich-markdown.md](/concepts/08-rich-markdown.md)（Rich Markdown 渲染管线，frogmouth 的渲染后端）
-- [00-ecosystem-overview.md](/concepts/00-ecosystem-overview.md)（Textual 卫星应用生态总览）
+- [08-rich-markdown.md](08-rich-markdown.md)（Rich Markdown 渲染管线，frogmouth 的渲染后端）
+- [00-ecosystem-overview.md](00-ecosystem-overview.md)（Textual 卫星应用生态总览）

@@ -18,7 +18,7 @@ AI Agent 平台与工具散篇笔记聚合束——收录独立篇数不足（<5
 - [BrowserAct 官网完整学习教程：Cloud+Local双模式Agent浏览器平台](concepts/browseract-official.md)
 - [Minitap.ai 官方Wiki完整学习教程：零脚本AI QA工程师minitest深度解析、AndroidWorld 100%基准测试、开源mobile-use SDK与移动端测试革命](concepts/minitap-official.md)
 - [明略科技 Octo 平台学习 Wiki：Private AI 时代的多 Agent 协作基础设施](concepts/octo-platform.md)
-- [EvoX 国产 Agent 平台分析：蜂群协作与自进化机制](concepts/evox-agent-review/index.md)
+- [EvoX 国产 Agent 平台分析：蜂群协作与自进化机制](evox-agent-review/index.md)
 - [五个开源项目：把订阅费迁移为可控的工程成本](open-source-subscription-alternatives/index.md)
 - [OpenMontage Agent 视频制作系统](openmontage-agent-video/index.md)
 - [🧩 free-claude-code 与 career-ops：模型接入与求职工作流组合](free-claude-code-career-ops/index.md)

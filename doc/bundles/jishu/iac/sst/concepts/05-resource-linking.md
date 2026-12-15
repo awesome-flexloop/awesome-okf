@@ -50,6 +50,6 @@ SDK reference 页面列出 JavaScript/TypeScript、Python、Go、Rust 的资源�
 
 ## 相关概念
 
-- [组件与 provider 边界](/concepts/03-components-and-providers.md)
-- [运行时、RPC 与平台程序](/concepts/04-runtime-server-architecture.md)
-- [资源链接到 runtime 示例](/examples/02-link-resources-to-runtime.md)
+- [组件与 provider 边界](03-components-and-providers.md)
+- [运行时、RPC 与平台程序](04-runtime-server-architecture.md)
+- [资源链接到 runtime 示例](../examples/02-link-resources-to-runtime.md)

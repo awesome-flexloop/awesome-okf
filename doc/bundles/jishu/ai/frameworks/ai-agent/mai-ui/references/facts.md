@@ -268,11 +268,11 @@ sources:
 
 ## 相关概念
 
-- [/concepts/00-project-overview.md](/concepts/00-project-overview.md)：仓库定位与目录结构（F-001、F-002、F-003、F-006、F-053、F-054）
-- [/concepts/01-quickstart-installation.md](/concepts/01-quickstart-installation.md)：vLLM 部署与双 Agent 初始化（F-004、F-005、F-003）
-- [/concepts/02-base-agent-traj-memory.md](/concepts/02-base-agent-traj-memory.md)：TrajStep/TrajMemory/BaseAgent 数据结构（F-007~F-012）
-- [/concepts/03-grounding-agent.md](/concepts/03-grounding-agent.md)：MAIGroundingAgent 无基类定位代理（F-017~F-022）
-- [/concepts/04-navigation-agent.md](/concepts/04-navigation-agent.md)：MAIUINaivigationAgent 继承式导航代理（F-023~F-034、F-051、F-052）
-- [/concepts/05-prompt-action-space.md](/concepts/05-prompt-action-space.md)：4 个 prompt 模板与 10/12 种动作（F-013~F-016、F-027）
-- [/concepts/06-evaluation-pipeline.md](/concepts/06-evaluation-pipeline.md)：评估管线双通道与判分（F-035~F-048）
-- [/references/source-registry.md](/references/source-registry.md)：信源文件逐项登记
+- [/concepts/00-project-overview.md](../concepts/00-project-overview.md)：仓库定位与目录结构（F-001、F-002、F-003、F-006、F-053、F-054）
+- [/concepts/01-quickstart-installation.md](../concepts/01-quickstart-installation.md)：vLLM 部署与双 Agent 初始化（F-004、F-005、F-003）
+- [/concepts/02-base-agent-traj-memory.md](../concepts/02-base-agent-traj-memory.md)：TrajStep/TrajMemory/BaseAgent 数据结构（F-007~F-012）
+- [/concepts/03-grounding-agent.md](../concepts/03-grounding-agent.md)：MAIGroundingAgent 无基类定位代理（F-017~F-022）
+- [/concepts/04-navigation-agent.md](../concepts/04-navigation-agent.md)：MAIUINaivigationAgent 继承式导航代理（F-023~F-034、F-051、F-052）
+- [/concepts/05-prompt-action-space.md](../concepts/05-prompt-action-space.md)：4 个 prompt 模板与 10/12 种动作（F-013~F-016、F-027）
+- [/concepts/06-evaluation-pipeline.md](../concepts/06-evaluation-pipeline.md)：评估管线双通道与判分（F-035~F-048）
+- [/references/source-registry.md](source-registry.md)：信源文件逐项登记

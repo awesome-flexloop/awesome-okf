@@ -302,8 +302,8 @@ S-TIR Python 包结构包含 [F-302]：
 
 ## 相关概念
 
-- [TIRx 中间表示](/concepts/05-tirx-ir.md)
-- [Buffer/Var/IterVar 核心类型](/concepts/06-buffer-var-itervar.md)
-- [调度原语](/concepts/08-schedule-primitives.md)
-- [MetaSchedule 自动调度](/concepts/09-meta-schedule.md)
-- [Arith 整数分析器](/concepts/10-arith-analyzer.md)
+- [TIRx 中间表示](05-tirx-ir.md)
+- [Buffer/Var/IterVar 核心类型](06-buffer-var-itervar.md)
+- [调度原语](08-schedule-primitives.md)
+- [MetaSchedule 自动调度](09-meta-schedule.md)
+- [Arith 整数分析器](10-arith-analyzer.md)

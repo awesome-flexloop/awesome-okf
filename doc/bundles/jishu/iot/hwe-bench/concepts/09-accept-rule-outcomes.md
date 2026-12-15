@@ -46,7 +46,7 @@ log.jsonl 里还存在第四种**运行态** `placement_failed`：3 个 nextpnr 
 接受规则是对搜索空间的塑形器，而不只是记账：
 
 - **单调爬坡**：主干冠军序列只允许严格上升，fitness 曲线天然是阶梯函数（progress.png 的黑色 step-line 即由此画成，F-016），读者可以从日志无歧义重放「当前最强」在每一轮是谁。
-- **防漂移**：平局不合并 + ff-only 快进合并（[03-worktree-sandbox](/concepts/03-worktree-sandbox.md)）保证主干历史等于胜场历史，一次回退式合并都不可能混进冠军序列。
+- **防漂移**：平局不合并 + ff-only 快进合并（[03-worktree-sandbox](03-worktree-sandbox.md)）保证主干历史等于胜场历史，一次回退式合并都不可能混进冠军序列。
 - **错误教学也被拦截**：门全过但分数变差的候选被丢弃，agent 不会从「错误动作得到奖励」——这是作者论点 "the artifact that survived ... was the verifier" 的机制基础（F-005）。
 
 ## 真实拦截样本：−73.25% 与它的同伴
@@ -59,7 +59,7 @@ v1 运行的 73 个假设给出了规则价值的直接证据（均为作者报�
 | r9s1 | Store-Slot-Aware Fetch Skid Queue | 166.23 | −58.19% | 均 True |
 | r5s0 | Explicit MEM Byte-Lane Steering | 166.75 | −48.61% | 均 True |
 
-r24s2 发生在峰值 577 iter/s 已经锁定之后：各门全部通过、实现完全合法，只是分数崩塌，被「与基线（现任冠军）比较」闸拦下；若被接受，一个回合就抵消此前全部胜场（F-104）。另有 4 个 placement_failed 全是存储结构尝试（Two-Entry Retiring Store Buffer、Two-Entry Pending Store Slot、Same-Cycle Store Slot Refill、Replay-Fed Memory Plus ADDI Pair Issue，F-103）。完整失败样本集见 [/examples/02-failure-gallery.md](/examples/02-failure-gallery.md)，51 条 regression 的分类账见 [11-v1-evolution](/concepts/11-v1-evolution.md)。
+r24s2 发生在峰值 577 iter/s 已经锁定之后：各门全部通过、实现完全合法，只是分数崩塌，被「与基线（现任冠军）比较」闸拦下；若被接受，一个回合就抵消此前全部胜场（F-104）。另有 4 个 placement_failed 全是存储结构尝试（Two-Entry Retiring Store Buffer、Two-Entry Pending Store Slot、Same-Cycle Store Slot Refill、Replay-Fed Memory Plus ADDI Pair Issue，F-103）。完整失败样本集见 [/examples/02-failure-gallery.md](../examples/02-failure-gallery.md)，51 条 regression 的分类账见 [11-v1-evolution](11-v1-evolution.md)。
 
 ## 演进：V2 从严格 0 改成 4.6% 噪声门限
 
@@ -74,7 +74,7 @@ r24s2 发生在峰值 577 iter/s 已经锁定之后：各门全部通过、实�
 
 ## 相关概念
 
-- [一轮编排：N 槽锦标赛、四个角色与门的短路顺序](/concepts/02-round-orchestration.md)
-- [FPGA 门：3-seed 中位数、fitness 公式与反常量折叠夹具](/concepts/07-fpga-fitness.md)
-- [CoreMark 评测口径：canonical 2K、IPC 量纲与 holdout 五程序](/concepts/08-coremark-measurement.md)
-- [v1 进化史：9 个真胜场、63 次拒绝与 −73% 警戒线](/concepts/11-v1-evolution.md)
+- [一轮编排：N 槽锦标赛、四个角色与门的短路顺序](02-round-orchestration.md)
+- [FPGA 门：3-seed 中位数、fitness 公式与反常量折叠夹具](07-fpga-fitness.md)
+- [CoreMark 评测口径：canonical 2K、IPC 量纲与 holdout 五程序](08-coremark-measurement.md)
+- [v1 进化史：9 个真胜场、63 次拒绝与 −73% 警戒线](11-v1-evolution.md)
