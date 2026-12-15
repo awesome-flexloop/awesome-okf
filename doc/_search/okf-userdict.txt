@@ -55,3 +55,6 @@ AutoProxy 10 n
 爱经 20 n
 欲经 20 n
 卡玛苏特拉 10 n
+argcomplete 20 n
+register-python-argcomplete 10 n
+activate-global-python-argcomplete 10 n

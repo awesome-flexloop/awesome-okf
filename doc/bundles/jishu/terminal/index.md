@@ -15,6 +15,7 @@ description: "终端渲染与 TUI 生态——富文本渲染库、终端 UI 框
 |------|-----------|
 | [🖥️ Textualize 终端生态](textualize/index.md) | rich 终端渲染库与 textual TUI 框架及 7 个卫星工具的源码中文教程——渲染协议、消息泵、CSS/Worker/Driver 基础设施 |
 | [⌨️ OpenTUI 终端 UI](opentui/index.md) | TypeScript API 与 Zig native core 协作的终端 UI 技术栈——Core、React/Solid bindings、布局渲染、交互与测试 |
+| [⌨️ argcomplete CLI 补全](argcomplete/index.md) | 基于官网文档与源码快照的 argparse shell 补全教程——激活协议、发现器流程、补全器体系、多 shell 集成与设计取舍 |
 
 ```{toctree}
 :hidden:
@@ -22,4 +23,5 @@ description: "终端渲染与 TUI 生态——富文本渲染库、终端 UI 框
 
 textualize/index
 opentui/index
+argcomplete/index
 ```
