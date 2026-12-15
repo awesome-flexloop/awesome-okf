@@ -7,7 +7,7 @@ tags: [meoo, miaowu, wechat-miniprogram, case-study, launch, filing, tts, accept
 generated:
   by: seven-concepts-cmd
   at: "2026-12-15T00:00:00+08:00"
-status: draft
+status: stable
 stale_after: "2027-05-23"
 sources:
   - id: S1
@@ -19,6 +19,15 @@ sources:
   - id: S8
     resource: https://developers.weixin.qq.com/miniprogram/product/record/record_guidelines.html
     title: 微信开放文档 · 小程序备案操作指引
+  - id: S10
+    resource: https://developers.weixin.qq.com/miniprogram/dev/framework/open-ability/share.html
+    title: 微信开放文档 · 转发（分享）指南
+  - id: S11
+    resource: https://developers.weixin.qq.com/miniprogram/dev/reference/api/Page.html
+    title: 微信开放文档 · Page 参考（onShareAppMessage / onShareTimeline）
+  - id: S12
+    resource: https://developers.weixin.qq.com/miniprogram/dev/platform-capabilities/extended/translator.html
+    title: 微信开放文档 · 微信同声传译插件
 ---
 
 # 零基础用 Meoo 做小程序：一位民警的踩坑实录

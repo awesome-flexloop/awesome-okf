@@ -1,5 +1,21 @@
 # 秒悟 Meoo 微信小程序案例束 · 更新日志
 
+## 2026-12-16
+
+- **独立复核（V 复核轮次，只读为主）**：对 2026-12-15 首版做机械门禁与人工抽查，结论为「内容无需重写，可升级为可消费状态」。通过项：
+  - `scripts/check-toctrees.py`：全部 index.md 引用有效、所有内容文档可达。
+  - `scripts/check-bundles-index.py`：9 域 / 65 组 / 776 束，frontmatter、计数行、节标题、分组表、toctree 五面一致。
+  - `scripts/check-utf8.py`：14019 个文件均为有效 UTF-8。
+  - 束内相对链接 57 条，断链 0；`file:///` 绝对路径 0。
+  - 双份编号核对：`references/source-ledger.md` 的 F-001–F-076 连续无跳号无重复，T-001–T-008 连续；`insights.md` 洞察 5 条（I-1–I-5）；`concepts/06-launch-checklist.md` 唯一编号 24 项（C-01–C-24）；`references/verification.md` 统计口径 23 项（17 ✅ / 6 ⚠️ / 0 ❌）与父级组索引、复盘报告三处一致。
+  - 跨文档口径：复盘报告 `docs/retrospective/reports/research/knowledge-content/retrospective-meoo-miniprogram-launch-20261215.md` 的 76 / 23（17-6-0）/ 5 / 24 / 8 项数字与本束逐项对齐。
+- **修复 2 项溯源缺声明**（正文未改，仅补 frontmatter `sources`）：
+  - `index.md`：正文按「`S8`、`S10`–`S12`」引用微信侧规则，但 `sources` 只声明了 S1/S2/S8 → 补 S10、S11、S12。
+  - `references/verification.md`：正文引用 S3、S4、S6、S7、S9 作证据，但 `sources` 未声明 → 全部补齐，使 A3/C1/C2/E3/E5 的证据可回溯到本文件自身的信源清单。
+- **状态升级**：束内 13 个带 frontmatter 的文档 `status: draft` → `stable`（目录 `concepts/index.md`、`references/index.md` 与 `log.md` 按规范无 frontmatter，不涉及）。语义依据：`draft` 表示未审查，本轮机械门禁与四视角复核已通过，故转为默认可消费状态。
+- **未变更项**：`stale_after: 2027-05-23` 保持不变（复核日距到期尚远，平台与微信规则未观察到变更）；F/T 编号、`status: flagged` 判定、模式成熟度 L1、known-boundary 四条全部维持原状。
+- 关联复核对象：原生 Skill `ai-builder-launch-gate`（质量门 100/100，32 项全通过）本轮不修改正文，仅修正在父仓登记面的版本标注漂移（1.0.0 → 1.1.0）。
+
 ## 2026-12-15
 
 - 创建知识包：自微信公众号「秒悟Meoo」2026-11-23 公开文章《零基础用 Meoo 做小程序：一位民警的踩坑实录》经 OKF v0.2 七阶段转化（公开性预检 → 骨架两问 → 归属判定 → F 编号事实 + P0 核验 → 三层拆分 → 信源先行 → 对抗审查）。

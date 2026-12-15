@@ -6,7 +6,7 @@ tags: [meoo, miaowu, wechat-miniprogram, verification, p0, evidence-level, singl
 generated:
   by: seven-concepts-cmd
   at: "2026-12-15T00:00:00+08:00"
-status: draft
+status: stable
 stale_after: "2027-05-23"
 sources:
   - id: S1
@@ -15,12 +15,27 @@ sources:
   - id: S2
     resource: https://docs.meoo.com/features/wechat-miniprogram
     title: 秒悟 Meoo 官方文档 · 小程序搭建与部署
+  - id: S3
+    resource: https://docs.meoo.com/features/cloud-services
+    title: 秒悟 Meoo 官方文档 · 云服务能力
+  - id: S4
+    resource: https://docs.meoo.com/faq
+    title: 秒悟 Meoo 官方文档 · 常见问题 FAQ
   - id: S5
     resource: https://www.aliyun.com/product/meoo
     title: 阿里云产品页 · 秒悟 Meoo
+  - id: S6
+    resource: https://m.toutiao.com/group/7663700573287383602/
+    title: 上观新闻《阿里发布秒悟团队版，打造企业级 AI 应用创作平台》（头条转载）
+  - id: S7
+    resource: https://m.toutiao.com/group/7629163161866551843/
+    title: 极目新闻《最快 1 分钟自动生成网站，阿里 ATH 发布 AI 开发工具 Meoo》（头条转载）
   - id: S8
     resource: https://developers.weixin.qq.com/miniprogram/product/record/record_guidelines.html
     title: 微信开放文档 · 小程序备案操作指引
+  - id: S9
+    resource: https://developers.weixin.qq.com/miniprogram/product/record/company_representative.html
+    title: 微信开放文档 · 小程序备案常见问答
   - id: S10
     resource: https://developers.weixin.qq.com/miniprogram/dev/framework/open-ability/share.html
     title: 微信开放文档 · 转发（分享）指南

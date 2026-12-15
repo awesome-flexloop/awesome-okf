@@ -6,7 +6,7 @@ tags: [meoo, miaowu, wechat-miniprogram, checklist, launch-gate, acceptance]
 generated:
   by: seven-concepts-cmd
   at: "2026-12-15T00:00:00+08:00"
-status: draft
+status: stable
 stale_after: "2027-05-23"
 sources:
   - id: S1
