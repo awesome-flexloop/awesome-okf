@@ -38,8 +38,10 @@
 
 | 门 | 命令 | 结果 |
 |---|---|---|
-| 总索引对账 | `python scripts/check-bundles-index.py` | 见下方复跑记录 |
-| toctree 完整性 | `python scripts/check-toctrees.py` | 见下方复跑记录 |
-| UTF-8 | `python scripts/check-utf8.py` | 见下方复跑记录 |
+| 总索引对账 | `python scripts/check-bundles-index.py` | ✅ 9 域 / 65 组 / 776 束，五面一致（含同组并行会话同期落盘的束） |
+| toctree 完整性 | `python scripts/check-toctrees.py` | ✅ 全部 index.md 引用有效，所有内容文档均可达 |
+| UTF-8 | `python scripts/check-utf8.py` | ✅ 14019 个文件均为有效 UTF-8 |
+| 本束链接自检 | 本地脚本扫描 97 条相对链接 + 2 条 frontmatter `resource` | ✅ 0 断链（首轮发现 7 处跨束链接少退一级，已修正；另将 2 处指向同期未提交兄弟束的链接改为纯文本，避免提交后指向不存在的目标） |
+| Sphinx 全库构建 | `python -m sphinx -b dummy -E -q doc _build/dummy` | ✅ **exit 0**；全库 25 条告警中**与本束相关的为 0 条**（告警集中在 `zhexue/methodology/first-principles` 的既有 `myst.header` / `docutils` 项） |
 
-> **门禁结果以最后一次复跑输出为准**，本节不在写作时预填通过状态——避免"未跑即声称通过"的反模式。
+> **门禁结果以最后一次复跑输出为准**。本表在写作时不预填状态：五项均为提交前后实跑所得；Sphinx 一项在全库构建完成后回填，未完成的阶段不以「通过」冒充。

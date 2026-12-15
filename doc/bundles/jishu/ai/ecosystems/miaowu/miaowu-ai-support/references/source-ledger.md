@@ -29,8 +29,8 @@ sources:
 | `S1` | 厂商公告（微信文章） | [Meoo 上线 AI 智能客服！](https://mp.weixin.qq.com/s/Ou_lshw1j-m59yKsPZKucA) | 微信公众号「秒悟Meoo」，2026-12-02 08:30 | **唯一事实源**：本束全部 F 编号均出自此篇 |
 | `S2` | 官方文档 | [常见问题FAQ](https://docs.meoo.com/faq) | `docs.meoo.com/faq` | **交叉核验源**：用于核对 S1 提到的功能项与阈值 |
 | `S3` | 官方站点 | [meoo.com](https://meoo.com/) | 秒悟官网 | 平台身份与入口确认 |
-| `S4` | 同库知识包 | [miaowu-product-guide](../miaowu-product-guide/index.md) | 本分组 | 产品功能上游事实源（14 官方页 150 条事实），术语对照 |
-| `S5` | 同库知识包 | [miaowu-cloud-readiness](../miaowu-cloud-readiness/index.md) | 本分组 | 云服务六类能力与上线闸门，术语对照 |
+| `S4` | 同库知识包 | [miaowu-product-guide](../../miaowu-product-guide/index.md) | 本分组 | 产品功能上游事实源（14 官方页 150 条事实），术语对照 |
+| `S5` | 同库知识包 | miaowu-cloud-readiness | 本分组 | 云服务六类能力与上线闸门，术语对照 |
 | `S6` | 第三方媒体 | [阿里 Meoo 推出命令行工具 Meoo CLI](https://www.ithome.com/0/963/037.htm) | IT之家 | 平台身份独立背书 |
 | `S7` | 第三方媒体 | [阿里ATH发布AI开发工具Meoo，记者实测3分钟生成网页应用](https://www.bjnews.com.cn/) | 新京报 | 平台归属与发布时间独立背书 |
 | `S8` | 第三方媒体 | [阿里ATH发布AI开发工具Meoo，已打通阿里云核心产品](https://tidenews.com.cn/news.html?id=3419127) | 潮新闻 | 平台归属与发布时间独立背书 |

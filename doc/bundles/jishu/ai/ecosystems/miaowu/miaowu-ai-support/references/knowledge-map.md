@@ -100,8 +100,8 @@ sources:
 
 | 束 | 管什么 | 与本束的关系 |
 |---|---|---|
-| [miaowu-product-guide](../miaowu-product-guide/index.md) | 官方文档功能全景（14 页 150 条事实） | **上游事实源**：本束的平台功能背景以它为准；本束不重复登记其事实，术语按它对齐 |
-| [miaowu-cloud-readiness](../miaowu-cloud-readiness/index.md) | 上线前云服务自测与闸门 | 本束的「报错类」场景常发生在其清单之后；两束互补——它防患，本束善后 |
-| [miaowu-miniprogram-launch-case](../miaowu-miniprogram-launch-case/index.md) | 小程序上线全链路案例 | 本束 F-032「小程序审核被打回」是该案例「发布闸」失败后的求助路径 |
-| [miaowu-cli-open-guide](../miaowu-cli-open-guide/index.md) | CLI／BYOC／团队 token 部署集成 | 命令行侧问题通常不在 AI 客服知识范围内，应查该束 |
+| [miaowu-product-guide](../../miaowu-product-guide/index.md) | 官方文档功能全景（14 页 150 条事实） | **上游事实源**：本束的平台功能背景以它为准；本束不重复登记其事实，术语按它对齐 |
+| miaowu-cloud-readiness | 上线前云服务自测与闸门 | 本束的「报错类」场景常发生在其清单之后；两束互补——它防患，本束善后 |
+| miaowu-miniprogram-launch-case | 小程序上线全链路案例 | 本束 F-032「小程序审核被打回」是该案例「发布闸」失败后的求助路径 |
+| [miaowu-cli-open-guide](../../miaowu-cli-open-guide/index.md) | CLI／BYOC／团队 token 部署集成 | 命令行侧问题通常不在 AI 客服知识范围内，应查该束 |
 | 本束 `miaowu-ai-support` | AI 客服入口、提问方式、转人工与工单 | 把「出问题之后怎么办」从「找人问」升级为「有结构地问」 |
