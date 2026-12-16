@@ -16,6 +16,8 @@ sources:
 
 # 模式：「条款锚定四防线」
 
+> **已独立沉淀入方法论模式库**（2026-12-16）：「条款锚定四防线」已以通用版入库 [docs/retrospective/patterns/methodology-patterns/ai-collaboration/clause-anchored-four-defenses.md](../../../../../../../../../docs/retrospective/patterns/methodology-patterns/ai-collaboration/clause-anchored-four-defenses.md)（L1-draft，沉淀 session `sc-20261216-miaowu-anxun-zhiyan-pattern`）。**本节保留为案例版**（含本案例的 21 个专项模块、条款勘误与试运行数据）；通用版只保留可迁移动作与判据，二者互链、以通用版为方法真源。
+>
 > **成熟度：L1-draft（单案例待验证）**——结论来自一篇平台方自述案例文，成效数字无独立出处（核验项 17 ❌），尚未在第二个现场/团队复测。`validation_count: 1` 仅表示完成一次方法抽取，不标 L2。
 >
 > **一句话**：高风险领域用 AI 做判断时，先让每条结论**锚定到真实条款**（无条款不出结论），再用**置信度可见、一键纠偏、防幻觉开关、人工审核闸**四道防线兜底——把 AI 放在副驾驶，把方向盘留给有资质的人。
