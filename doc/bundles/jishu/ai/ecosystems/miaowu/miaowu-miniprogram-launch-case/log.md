@@ -16,6 +16,13 @@
 - **未变更项**：`stale_after: 2027-05-23` 保持不变（复核日距到期尚远，平台与微信规则未观察到变更）；F/T 编号、`status: flagged` 判定、模式成熟度 L1、known-boundary 四条全部维持原状。
 - 关联复核对象：原生 Skill `ai-builder-launch-gate`（质量门 100/100，32 项全通过）本轮不修改正文，仅修正在父仓登记面的版本标注漂移（1.0.0 → 1.1.0）。
 
+- **模式入库（E 节独立化）**：可迁移模式「五闸上线」按 `pattern-to-methodology-library` 沉淀为方法论模式库条目 [five-gate-launch-acceptance](../../../../../../../../../docs/retrospective/patterns/methodology-patterns/governance-strategy/five-gate-launch-acceptance.md)（等级由包内 `L1` 按库等级表重裁为 `L1-draft`，validation_count 1，reuse_count 0）；本束 [patterns.md](patterns.md) 保留为案例版并加沉淀说明，反模式数不变（5 条），入库版补入失败案例表 / 反目标场景 / 早期预警信号 / 适用前提四节。
+
+```text
+[CMD-LOG] | level=INFO | cmd=seven-concepts | step=S0 | event=CMD_START | session=sc-20261216-miaowu-launch-gate-pattern | msg=模式沉淀开始：五闸上线 | ctx={"scenario":"knowledge","topic":"five-gate-launch-acceptance","depth":"standard"}
+[CMD-LOG] | level=INFO | cmd=seven-concepts | step=S99 | event=CHAIN_COMPLETED | session=sc-20261216-miaowu-launch-gate-pattern | msg=模式入库完成 | ctx={"deliverables":["docs/retrospective/patterns/methodology-patterns/governance-strategy/five-gate-launch-acceptance.md",".meta/toml/docs/retrospective/patterns/methodology-patterns/governance-strategy/five-gate-launch-acceptance.toml"],"gate":"G3 + 入库 V 门通过"}
+```
+
 ## 2026-12-15
 
 - 创建知识包：自微信公众号「秒悟Meoo」2026-11-23 公开文章《零基础用 Meoo 做小程序：一位民警的踩坑实录》经 OKF v0.2 七阶段转化（公开性预检 → 骨架两问 → 归属判定 → F 编号事实 + P0 核验 → 三层拆分 → 信源先行 → 对抗审查）。
