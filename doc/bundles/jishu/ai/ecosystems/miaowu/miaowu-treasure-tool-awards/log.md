@@ -52,6 +52,7 @@
 | 全树 UTF-8 门 | 子模块根运行 `check-utf8.py` | ✅ exit 0：14,183 个文件均为有效 UTF-8 |
 | 资产基线门 | 子模块根运行 `check-asset-baseline.py` | ✅ exit 0：残差 +0；已排除未跟踪新增 md 1 个/5257 字节、未提交修改 md 5 个；total_bundles=787；`.spec/` 泄漏守卫通过 |
 | 全树 `check-toctrees.py` | 子模块根运行 | ⏸ 后台任务在本次会话窗口内未返回输出；不计入本轮结论（目标束 toctree 定向复核与计数门已通过） |
+| 模式入库（G3 去重门） | 主仓 `check-pattern-quality.py --path docs/retrospective/patterns/methodology-patterns/product-growth/pattern-dual-track-activity-submission.md --verbose`、`check-filename-convention.py --directory .../product-growth`、`check-links.py --paths .../product-growth --check-frontmatter-paths` | ✅ 模式质量 99/100（仅 mermaid 可视化 info 项）；文件名规范通过；新增模式文档 0 断链（目录存量 5 条本地断链 + 37 条 frontmatter 路径问题为历史遗留，不在本任务修复范围）；TOML 可解析且字段一致；去重比对 6 个候选模式裁定不重复；入库版反模式由 7 条扩为 8 条（新增「把可同时拿两奖当获奖概率或权重承诺」） |
 
 > **门禁结果以最后一次复跑输出为准**。`check-bundles-index.py`、`check-utf8.py`、`check-asset-baseline.py` 全树三面于 2026-12-16 补跑通过（exit 0）。
 
@@ -59,4 +60,6 @@
 
 ```text
 [CMD-LOG] | level=INFO | cmd=seven-concepts | step=S0 | event=CMD_START | session=sc-20261216-miaowu-treasure-tool-awards | msg=方法论编排开始：Meoo 宝藏小工具大赏公告 → OKF Wiki + Skill + 报告 | ctx={"scenario":"knowledge","topic":"miaowu-treasure-tool-awards","depth":"standard"}
+[CMD-LOG] | level=INFO | cmd=seven-concepts | step=S0 | event=CMD_START | session=sc-20261216-miaowu-treasure-tool-awards-pattern | msg=模式独立沉淀开始：双轨活动投稿（质量轨 × 热度轨） → 方法论模式库 | ctx={"scenario":"knowledge","topic":"dual-track-activity-submission","depth":"standard"}
+[CMD-LOG] | level=INFO | cmd=seven-concepts | step=S99 | event=CHAIN_COMPLETED | session=sc-20261216-miaowu-treasure-tool-awards-pattern | msg=模式入库完成：双轨活动投稿（质量轨 × 热度轨）（L1-draft） | ctx={"pattern":"docs/retrospective/patterns/methodology-patterns/product-growth/pattern-dual-track-activity-submission.md","toml":".meta/toml/docs/retrospective/patterns/methodology-patterns/product-growth/pattern-dual-track-activity-submission.toml","indices":["product-growth/index.md","product-growth/README.md","methodology-patterns/index.md"]}
 ```

@@ -19,7 +19,11 @@ sources:
 
 # 可迁移模式：双轨活动投稿（质量轨 × 热度轨）
 
-> 本模式为 **L1-draft**（单案例支撑，待更多案例验证）；**未**沉淀入方法论模式库，仅随本束保存。与主仓既有技能 `contest-playbook`（通用赛事作战流程）分工：本文只处理「双轨评奖 + 平台挂载型活动」这一具体形态。
+> **已独立沉淀入方法论模式库**（2026-12-16）：「双轨活动投稿（质量轨 × 热度轨）」已以通用版入库 [docs/retrospective/patterns/methodology-patterns/product-growth/pattern-dual-track-activity-submission.md](../../../../../../../../../docs/retrospective/patterns/methodology-patterns/product-growth/pattern-dual-track-activity-submission.md)（L1-draft，沉淀 session `sc-20261216-miaowu-treasure-tool-awards-pattern`）。**本节保留为案例版**（含本案例的奖项对照表、三步参与与授权 FAQ）；通用版只保留可迁移动作与判据，二者互链、以通用版为方法真源。
+>
+> **成熟度：L1-draft（单案例待验证，入库重裁维持）**——结论来自一次官方活动公告与官方文档交叉核验，尚未在第二个非同谱系的双轨活动中应用或留下真实投稿结果。`validation_count: 1` 仅表示完成一次方法抽取，不标 L2。
+>
+> 与主仓既有技能 `contest-playbook`（通用赛事作战流程）分工：本文只处理「双轨评奖 + 平台挂载型活动」这一具体形态。
 
 ## 1. 触发条件
 
