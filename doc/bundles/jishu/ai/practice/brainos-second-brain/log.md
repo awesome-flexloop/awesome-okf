@@ -32,6 +32,8 @@ sources:
 | 2026-12-16 15:05 | 束落盘 | `index.md` + `concepts/`（6 篇）+ `references/`（3 篇）+ `insights.md` + `patterns.md` + `log.md`；`status: flagged`（作者自述/路线图能力/口径差异共 10 ⚠️ + 1 ❌） |
 | 2026-12-16 15:10 | 对账与门禁 | 更新 `jishu/ai/practice/index.md`（37→38 束、35→36 目录、导航行 + toctree）与 `doc/bundles/index.md`（788→789 束等）、`README.md`/`doc/index.md` 计数；运行 `check-bundles-index.py` / `check-toctrees.py` / `check-links.py` / `check-asset-baseline.py` |
 
+| 2026-12-16 17:10 | 二次复核（完整本地克隆） | 用户提供 `origin/main` 完整克隆（`883f5064`，83 文件；文本与首轮抓取按行尾归一后一致）：补核 `prompts/02–04` 的 P0–P16 提示词全集、`docs/mcp-rest-contract.md` 14 个 MCP/REST 接口、`docs/web-console-spec.md` 双皮肤六大视图、`demo-vault` 6 张示范卡与坏卡夹具；pypdf 实测 PDF 手册 **8 页（封面 + 七章）**。更新 `source-ledger` §5（补记行）、`verification` 项 14/15/17 证据与 §4 复核记录、`concepts/01/02/04/05` 与 `index` 边界；**核验计数不变（9✅/10⚠️/1❌）、F/T 编号不动、`status: flagged` 不变** |
+
 ## 幂等重跑约定
 
 1. 以 `S1` canonical URL 与 `S2` 仓库 `main` 快照匹配；重跑不重排 F-001–F-057 与 T-001–T-012（需要新增时从 F-058 / T-013 续号）；

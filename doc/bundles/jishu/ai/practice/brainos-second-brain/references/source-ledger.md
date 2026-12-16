@@ -156,3 +156,10 @@ sources:
 | `prompts/06` §二定义 G1–G8 确定性门禁；§1.2 定义每周体检三项 + 认知留白 | `S2` |
 | `prompts/05` 定义三级词表（白名单 / 黑名单 / 名从主人）与句式限制（不是…而是… 合计 ≤1 次/卡） | `S2` |
 | GitHub API 快照：`created_at=2026-12-15T11:32:19Z`、`pushed_at=2026-12-15T23:56:52Z`、`stargazers_count=10`、`forks_count=8`、`open_issues_count=1`、`license=Apache-2.0` | `S3`（取证 2026-12-16） |
+| **完整本地克隆复核**：`origin/main` 快照 `883f5064`（2026-12-15 20:16 +08），仓库共 **83 个文件**；与此前按需抓取文本行尾归一后逐字一致；核对覆盖全部 prompts、docs、templates、assets | `S2` 本地完整克隆（取证 2026-12-16） |
+| `docs/BrainOS-本地上手操作手册.pdf`：**8 页**（pypdf 实测），结构为封面 + 七章——① 人机分工与自动建库；② 旧资料导出、老库体检与旧 Skill 嫁接；③ 冷启动建档与个人表达风格指纹；④ 3 阶渐进导入与 A/B 对照测试提示词；⑤ 6 维量化评估指标与日常 3 条核心指令；⑥ 全局接入电脑里所有 AI 工具；⑦ 可选进阶：图形化前端参考界面与自建看板 | `S2` PDF 解析（2026-12-16） |
+| 提示词全集编号：`prompts/02` = P0–P6（P0 预分档路由 / P1–P4 分载体清洗 / P5 逐字稿原话核对并建议 `locateQuote` 确定性实现 / P6 查重归并与双向关联裁决）；`prompts/03` = P7–P12（个人历程与大事记 + 风格指纹 K-1 原句证据化与 150 字同题盲测 / K-2 五节指纹合成 / K-3 改稿增量进化）；`prompts/04` = P13–P16（双皮肤认知地图 / 深度对话创作 / 会前写前一页弹药简报 / 方案预审官与 A/B/C 答疑守卫）；`prompts/01` = 主库总纲与外部项目桥接协议原文 | `S2` prompts（2026-12-16） |
+| `docs/mcp-rest-contract.md`（8,680 字节）定义第二大脑内核 **14 个标准接口**（MCP Tools + REST）：只读 5（`brain_search` / `brain_prepare_materials` / `brain_read` / `brain_pre_brief` / `brain_audit_against_core`）+ 对外答疑守卫 1（`brain_answer_guard`）+ HITL 受控写入/门禁/人审/回滚 4（`brain_propose` / `brain_gatekeeper_check` / `brain_commit_proposal` / `brain_rollback_commit`）+ 多源采集/联邦/遥测运维 4（`brain_harvest_run` / `brain_workspace_manage` / `brain_telemetry_log` / `brain_health_audit`）；声明隐私隔离由「内核代码层强制执行，绝不依赖调用方大模型自觉」 | `S2` mcp-rest-contract（2026-12-16） |
+| `docs/web-console-spec.md`（7,518 字节）定义本地 Web 控制台（`127.0.0.1:8787`）双皮肤（暖纸书房 / 夜间黑金）与六大视图（01 系统总览 / 02 待确认收件箱 / 03 重点与项目 / 04 核心认知 / 05 知识库与备料 / 06 连接与技能），要求零外网 CDN、0 硬编码路径 | `S2` web-console-spec（2026-12-16） |
+| `templates/demo-vault/` 含 **6 张示范卡**（frameworks 2、concepts 1、cases 1、questions 1、expressions 1）与 1 张坏卡夹具（`raw/_投放箱/demo-bad-card-for-gatekeeper-test.md`），用于门禁自测 | `S2` demo-vault（2026-12-16） |
+| 关键词复核：全仓库 md/json 检索 **无 `Hermes` / `卡帕西` / `Karpathy` 命中** → 核验项 17 仍为源文单方说明 | `S2` 全文检索（2026-12-16） |
