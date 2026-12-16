@@ -59,26 +59,27 @@ sources:
 | 门禁 / 检查 | 命令 | 结果（2026-12-16 实测） |
 |---|---|---|
 | 技能质量门 | `python .agents/scripts/retro-methodology/check-skill-quality.py --path .agents/skills/remix-video-prompt-design --score --threshold 100` | 100/100，32 项 PASS，退出码 0 |
-| 技能登记面 | `python .agents/scripts/retro-methodology/check-skill-registration.py` | 见文末「并发与取数快照」 |
-| 子模块索引计数 | `python scripts/check-bundles-index.py` | 受并行会话在途束影响（见 §并发记录），本束已登记 `miaowu/index.md` |
-| toctree 导航 | `python scripts/check-toctrees.py` | 本束 0 断链、0 不可达（并行会话在途束另有红项，见 §并发记录） |
-| UTF-8 | `python scripts/check-utf8.py` | 通过（新增/修改文件严格解码无乱码） |
-| 资产基线 | `python scripts/check-asset-baseline.py` | 通过 |
-| 链接门 | `python .agents/scripts/docs-metadata/check-links.py --paths <新增/修改目录与文件> --check-frontmatter-paths` | 0 断链、0 警告 |
+| 技能登记面 | `python .agents/scripts/retro-methodology/check-skill-registration.py` | 本束 `remix-video-prompt-design` 零漏登记、零缺镜像、零缺 CHANGELOG 专名；全局：count_drift=0 / cross_surface=0 / toml_drift=0 / orphan_mirror=0；`unregistered_native=1`（并行会话在途技能 `xiaohongshu-minitool-capability-gate`，非本束） |
+| 子模块索引计数 | `python scripts/check-bundles-index.py` | 通过：9 域 / 65 组 / **787 束**，frontmatter、计数行、节标题、分组表、toctree 五面一致（含本束） |
+| toctree 导航 | `python scripts/check-toctrees.py doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-remix-video-guide` | 通过：本束全部 index.md 引用有效、内容文档可达（全库 BFS 与并行会话相关，见 §并发记录） |
+| UTF-8 | `python scripts/check-utf8.py doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-remix-video-guide doc/bundles/jishu/ai/ecosystems/miaowu/index.md` | 通过：16 个文件均为有效 UTF-8 |
+| 资产基线 | `python scripts/check-asset-baseline.py` | 通过：总索引 787 束口径一致、.spec 泄漏守卫通过 |
+| 链接门 | `python .agents/scripts/docs-metadata/check-links.py --paths <13 个新增/修改路径> --check-frontmatter-paths` | 通过：12 个 Markdown 文件、507 条本地引用、0 断链；frontmatter 路径全部有效；2 条散文化 `source` 按判据跳过 |
 
 ## 并发记录（据实）
 
 - 开工时工作区处于**多会话并行写入**状态：同一工作树上另有会话在产出 `miaowu-vibe-video-guide`、`miaowu-digital-art-guide`、`miaowu-online-exhibition-guide`、`miaowu-digital-book-guide`、`miaowu-happywan-guide`、`miaowu-treasure-tool-awards`、`miaowu-xiaohongshu-minitool-guide`、`enterprise-ai-efficiency-workshop` 及其 Skill 与报告。
 - 本束纪律：**只增不改**——不修改并行会话的文件；共享索引文件（`miaowu/index.md`、`README.md`、`02-skills.md`、`CHANGELOG.md`、报告 index/README）只用定点精确替换插入本束条目；计数以写入瞬间的现读值为准，改动前后各跑一次脚本核对。
-- 写入时快照：
-  - `doc/bundles/index.md`：frontmatter `total_bundles` 声明 785，目录树实测 787（含本束；差 +2 来自并行会话在途束）；
-  - `miaowu/index.md`：已追加本束（组内束数随并行会话推进）；
-  - `.agents/skills/` 完整 Skill：声明 107 → 108（本束新增 1 行）；并行会话另有 `xiaohongshu-minitool-publish` 未登记，属他方在途；
-  - `CHANGELOG.md`：最新 v1.135 → 本束新增 v1.136。
-- 上述由并行会话产生的计数漂移与未登记项**不代修**，仅在交付说明中列出，留待对方会话或用户裁决。
+- 写入时快照与收尾核对（2026-12-16 11:30–11:5x）：
+  - `doc/bundles/index.md`：写入中段曾为「声明 785 / 实测 787（含本束）」，收尾复跑时已由并行会话同步为 **787 束**，`check-bundles-index.py` 通过；
+  - `miaowu/index.md`：已追加本束（description、bullet、toctree 三处），`doc/bundles-index` 与 toctree 门禁均通过；
+  - `.agents/skills/` 完整 Skill：本束写入时 107 → 108（新增 1 行，两登记面同步）；收尾时 `count_drift=0`、本束零缺口；并行会话在途技能 `xiaohongshu-minitool-capability-gate` 未登记，属他方在途；
+  - `CHANGELOG.md`：本束写入 v1.136，并行会话随后写入 v1.137，无重复版本号。
+- 上述由并行会话产生的在途项**不代修**，仅在交付说明中列出，留待对方会话或用户裁决。
+- **并行会话抢跑提交（事后核实）**：收尾核对时发现另有会话已将本束 15 个文件与同批 7 束一并提交——子模块 commit `5c676288`（`docs(okf): 新增 8 个知识包并同步五级索引计数`），主仓 commit `edc0eafb1`（技能与四处登记面）、`a3196201a`（报告与索引）、`ac56b43d9`（spec 与任务队列）、`cb33eecc9`（子模块指针）。本会话**未执行任何 git add/commit/push**；覆盖性核对确认本束全部文件已在 HEAD 中（子模块 `git ls-files` 15 个文件；主仓技能/TOML/spec/报告 8 个文件均被跟踪）。本文件此后的收尾修订（门禁实测记录与并发快照）为工作树未提交改动，需用户决定是否另行提交或由原提交会话收口。
 
 ## 未做事项（待用户授权）
 
 - 未 `git add` / commit / push（子模块与主仓均未提交）；
-- 未做用户级 `~/.qoder/skills` 目录联接（待质量门与登记双门后由用户确认）；
+- 未创建用户级 `~/.qoder/skills/remix-video-prompt-design` 目录联接：该操作在工作区外写入持久化联接，被策略拦截，需用户明确授权后另行创建（主权区内容已就绪，`~/.qoder/skills` 下无副本）；
 - 未把 2 个 L1-draft 模式独立入方法论模式库（本轮范围未要求）。

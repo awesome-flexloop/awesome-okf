@@ -38,17 +38,22 @@
 * 同步面：`doc/bundles/index.md`、`doc/bundles/jishu/index.md`、`doc/bundles/jishu/ai/index.md`、`doc/bundles/jishu/ai/ecosystems/index.md`、`doc/bundles/jishu/ai/ecosystems/miaowu/index.md`、`doc/index.md`、`README.md`、`doc/bundles-knowledge-system.md`、`doc/_search/okf-userdict.txt`
 * 主仓同步面：`.agents/skills/README.md`、`.agents/contract/capability-registry/02-skills.md`、`.agents/skills/CHANGELOG.md`、`.meta/toml/.agents/skills/xiaohongshu-minitool-publish/SKILL.toml`、`docs/retrospective/reports/research/knowledge-content/README.md`、`index.md`、报告 TOML 镜像
 * 工作树存在并行会话在途改动（多项未跟踪 bundle 与共享索引改动），本轮按共享索引定点追加方式登记，**不纳入他人改动、不代为提交**
+* **提交事实**：随后并行协调会话执行了批量提交（子模块 `5c676288 docs(okf): 新增 8 个知识包并同步五级索引计数`，主仓 `edc0eafb1 feat(skills): 新增 8 个原生 Skill 并同步四处登记面`、`a3196201a docs(retrospective): 沉淀 6 份知识沉淀复盘报告并登记索引`、`cb33eecc9 chore(submodule): 前移 awesome-okf-xs 指针至 5c676288`），本束 15 个文件、技能与报告被扫入这些本地提交；主仓 ahead origin/main 14、子模块 ahead origin/main 4，**均未推送**。本节门禁表与报告/TOML 的提交状态回填为提交后的收尾编辑（未提交）
 
-**门禁**
+**门禁**（2026-12-16 实跑）
 
 | 门 | 命令 | 结果 |
 |---|---|---|
-| 链接门（子模块束） | `check-links.py --path .../miaowu-treasure-tool-awards --check-frontmatter-paths` | 见最终复跑记录 |
-| 技能质量门 | `check-skill-quality.py --path .agents/skills/xiaohongshu-minitool-publish --score --threshold 100` | 见最终复跑记录 |
-| 技能登记面 | `check-skill-registration.py` | 见最终复跑记录 |
-| 子模块四门 | `check-bundles-index.py` / `check-toctrees.py` / `check-utf8.py` / `check-asset-baseline.py` | 见最终复跑记录（含并行会话残差归属） |
+| 链接门（子模块束） | 在子模块根运行 `check-links.py --path doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-treasure-tool-awards --check-frontmatter-paths` | ✅ exit 0：15 个 Markdown、61 条本地引用全部存在，frontmatter `source` 字段无异常 |
+| 技能质量门 | `check-skill-quality.py --path .agents/skills/xiaohongshu-minitool-publish --score --threshold 100` | ✅ 100/100，exit 0，无 warn/fail |
+| 技能登记面 | `check-skill-registration.py` | ✅ exit 0：covered / 未登记 0 / count_drift 0 / 最新 v1.137 |
+| 子模块计数门 | 子模块根运行 `check-bundles-index.py` | ✅ exit 0：9 域 / 65 组 / 787 束（frontmatter、计数行、节标题、分组表、toctree 五面一致；本束为 787 之一） |
+| 目标束编码 / toctree 定向复核 | `check-utf8.py <bundle>`、`check-toctrees.py <bundle>` | ✅ exit 0：15 个文件 UTF-8 无 BOM；toctree 条目链接 0 断链 |
+| 全树 UTF-8 门 | 子模块根运行 `check-utf8.py` | ✅ exit 0：14,183 个文件均为有效 UTF-8 |
+| 资产基线门 | 子模块根运行 `check-asset-baseline.py` | ✅ exit 0：残差 +0；已排除未跟踪新增 md 1 个/5257 字节、未提交修改 md 5 个；total_bundles=787；`.spec/` 泄漏守卫通过 |
+| 全树 `check-toctrees.py` | 子模块根运行 | ⏸ 后台任务在本次会话窗口内未返回输出；不计入本轮结论（目标束 toctree 定向复核与计数门已通过） |
 
-> **门禁结果以最后一次复跑输出为准**。本表只回填已实跑项。
+> **门禁结果以最后一次复跑输出为准**。`check-bundles-index.py`、`check-utf8.py`、`check-asset-baseline.py` 全树三面于 2026-12-16 补跑通过（exit 0）。
 
 ## 2026-12-16 · 信号
 

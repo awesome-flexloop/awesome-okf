@@ -35,20 +35,22 @@
 
 **C 阶段（闭环）**
 
-* 同步面：`doc/bundles/index.md`（total_bundles / 计数行 / mermaid 节点 / 域节标题 / ai 表行）、`doc/bundles/jishu/index.md`、`doc/bundles/jishu/ai/index.md`、`doc/bundles/jishu/ai/ecosystems/index.md`（miaowu 表行 16→17）、`doc/bundles/jishu/ai/ecosystems/miaowu/index.md`（description + bullet + toctree）、`doc/index.md`、`README.md`、`doc/bundles-knowledge-system.md`、`doc/_search/okf-userdict.txt`
+* 同步面：`miaowu/index.md`（description + bullet + toctree）、`doc/bundles/jishu/ai/ecosystems/index.md`（miaowu 表行描述）、`doc/_search/okf-userdict.txt`（新增 10 条检索词）；计数行与 `doc/bundles/index.md`、`jishu/index.md`、`jishu/ai/index.md`、`doc/index.md`、`README.md`、`doc/bundles-knowledge-system.md` 一同由并行会话在本任务工作区上校准到 **787**（HEAD 779 + 并行会话在途 7 束 + 本束 1 束）
+* **并发说明**：开工时主仓与子模块均存在并行会话在途产物（digital-book / happywan / online-exhibition / remix-video / xiaohongshu-minitool / treasure-tool-awards / enterprise-ai-efficiency-workshop 等），其索引行与计数器按「工作区当前状态」顺延；本任务只改本束对应行与检索词，未触碰他方新增行
 
 **门禁**
 
 | 门 | 命令 | 结果 |
 |---|---|---|
-| 总索引对账 | `python scripts/check-bundles-index.py` | 待复跑回填 |
-| toctree 完整性 | `python scripts/check-toctrees.py` | 待复跑回填 |
-| UTF-8 | `python scripts/check-utf8.py` | 待复跑回填 |
-| 资产基线口径 | `python scripts/check-asset-baseline.py` | 待复跑回填 |
-| 链接门（子模块束） | `check-links.py --path ... --check-frontmatter-paths` | 待复跑回填 |
-| 链接门（主仓技能/报告/spec） | `check-links.py --paths ... --check-frontmatter-paths` | 待复跑回填 |
-| 技能质量门 | `check-skill-quality.py --path .agents/skills/generative-art-prompt-design --score --threshold 100` | 待复跑回填 |
-| 技能登记面 | `check-skill-registration.py` | 待复跑回填 |
+| 总索引对账 | `python scripts/check-bundles-index.py` | ✅ 通过：9 域 / 65 组 / 787 束，frontmatter、计数行、节标题、分组表、toctree 五面一致 |
+| toctree 完整性 | `python scripts/check-toctrees.py <本束目录> <miaowu/index.md>` | ✅ 通过（定点扫描；全量扫描因并发会话占满 CPU 未跑完） |
+| UTF-8 | `python scripts/check-utf8.py <本束目录> <miaowu/index.md>` | ✅ 通过：16 个文件均为有效 UTF-8 |
+| 资产基线口径 | `python scripts/check-asset-baseline.py` | ✅ 通过：total_bundles=787，三处规模数字一致，`.spec/` 泄漏守卫通过 |
+| 链接门（子模块束） | 自写等价校验（`check-links.py --path` 对未跟踪子模块目录检出 0 文件，属已知假绿） | ✅ 通过：15 文件 / 90 条相对链接全部存在（首跑暴露 `00-overview.md` 4 处 `../` 层级错误，已修为 `../../`） |
+| 链接门（主仓技能/报告/spec） | `check-links.py --paths ... --check-frontmatter-paths --no-cache` | ✅ 通过（首跑暴露模式文档 1 处断链 `../concepts/...` → 已修为同目录相对路径） |
+| 技能质量门 | `check-skill-quality.py --path .agents/skills/generative-art-prompt-design --score --threshold 100` | ✅ 100/100 |
+| 技能登记面 | `check-skill-registration.py` | ✅ count_drift=0、unregistered_native=0、toml_drift=0、changelog_missing=0 |
+| 模式质量门 | `check-pattern-quality.py --path .../generative-art-prompt-contract.md --verbose --threshold 60` | ✅ 100/100（28 项通过） |
 
 > **门禁结果以最后一次复跑输出为准**。本表只回填已实跑项。
 

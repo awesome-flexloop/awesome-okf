@@ -39,5 +39,5 @@
 
 **门禁**
 
-* `check-bundles-index.py`、`check-toctrees.py`、`check-utf8.py`、`check-asset-baseline.py`：见子模块复跑结果（本束新增 1 束，计数与目录树对齐）
-* `check-links.py`（知识包，子模块 cwd）：本束 md 内联链接与 frontmatter 路径有效、0 断链
+* `check-bundles-index.py`：通过（9 域 / 65 组 / 787 束五面一致，含并行会话合并后的工作树总数）；`check-utf8.py`：通过；`check-asset-baseline.py`：通过（规模数字无矛盾）；`check-toctrees.py`：本束 0 缺失（其余未收敛项均为并行会话在途束）
+* 本束 78 条相对链接与 frontmatter 资源校验：0 断链；`check-links.py --check-frontmatter-paths` 对技能/报告登记面：通过（475 条本地引用、6 个 frontmatter 文件有效）
