@@ -82,7 +82,7 @@ sources:
 
 | 束 | 与本束的关系 |
 |---|---|
-| [miaowu-vibe-video-guide](../miaowu-vibe-video-guide/index.md) | 它把代码动画**录成知识短片**（分镜时间轴 + 模板变量）；本束做**实时交互的生成艺术动画** |
-| [miaowu-product-guide](../miaowu-product-guide/index.md) | 平台功能以它为准；本束不重复平台全景 |
-| [miaowu-anxun-zhiyan-case](../miaowu-anxun-zhiyan-case/index.md) | 同为 Meoo 系列；它讲一线业务闭环，本束讲生成艺术创作 |
-| [miaowu-side-hustle-tutorial](../miaowu-side-hustle-tutorial/index.md) | 它讲接单变现；本束只讲作品与提示词，不涉及交易 |
+| [miaowu-vibe-video-guide](../../miaowu-vibe-video-guide/index.md) | 它把代码动画**录成知识短片**（分镜时间轴 + 模板变量）；本束做**实时交互的生成艺术动画** |
+| [miaowu-product-guide](../../miaowu-product-guide/index.md) | 平台功能以它为准；本束不重复平台全景 |
+| [miaowu-anxun-zhiyan-case](../../miaowu-anxun-zhiyan-case/index.md) | 同为 Meoo 系列；它讲一线业务闭环，本束讲生成艺术创作 |
+| [miaowu-side-hustle-tutorial](../../miaowu-side-hustle-tutorial/index.md) | 它讲接单变现；本束只讲作品与提示词，不涉及交易 |

@@ -71,9 +71,9 @@ sources:
 
 | 束 | 管什么 | 与本束的关系 |
 |---|---|---|
-| [miaowu-product-guide](../miaowu-product-guide/index.md) | Meoo 官方文档功能全景（网页应用四阶段、发布出链接等） | **上游平台事实源**；平台能力以它为准 |
-| [miaowu-vibe-video-guide](../miaowu-vibe-video-guide/index.md) | 用 Meoo 做知识短片（Vibe 视频） | 同源 Meoo 教程；它管视频提示词契约，本束管展厅交互设计 |
-| [miaowu-software-delivery-case](../miaowu-software-delivery-case/index.md) | 用 Meoo 改造软件交付分工 | 同源案例；它管交付组织，本束管文化展项设计 |
+| [miaowu-product-guide](../../miaowu-product-guide/index.md) | Meoo 官方文档功能全景（网页应用四阶段、发布出链接等） | **上游平台事实源**；平台能力以它为准 |
+| [miaowu-vibe-video-guide](../../miaowu-vibe-video-guide/index.md) | 用 Meoo 做知识短片（Vibe 视频） | 同源 Meoo 教程；它管视频提示词契约，本束管展厅交互设计 |
+| [miaowu-software-delivery-case](../../miaowu-software-delivery-case/index.md) | 用 Meoo 改造软件交付分工 | 同源案例；它管交付组织，本束管文化展项设计 |
 | 本束 `miaowu-online-exhibition-guide` | 三件湖州非遗主题线上展厅 | 把「素材职责 + 三层交互 + 课赛结合」拆成可核验事实与迁移清单 |
 
 ## 7. 已知边界
