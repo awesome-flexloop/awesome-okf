@@ -6,7 +6,7 @@
 
 * 源：Meoo 官方活动教程站 `https://wgtj69pe2czx.events.meoo.com/`（页脚标注「内容更新：2026.11.17」）的 5 条渲染路由（首页 / 制作教程三路径 / 提示词库 / 案例灵感 / FAQ）与站点 SPA bundle 内嵌教程原稿（20,022 字符）及数据数组，经 `seven-concepts-cmd`（知识沉淀场景，R→I→E→V→C）转化为 OKF v0.2 操作教程束
 * 结构：`index.md` + `log.md` + `insights.md` + `patterns.md` + `concepts/`（00-overview / 01-three-paths / 02-prompt-library / 03-content-binding-template / 04-case-gallery / 05-recording-and-faq / 06-adoption-checklist）+ `references/`（source-ledger：S1–S9 + F-001–F-064 + T-001–T-012；knowledge-map：三层地图 + 5 条四元组洞察 I1–I5 + 4 条迁移 M1–M4 + examples 两问判定；verification：20 项 P0 核验）；**不设 `examples/`**（站点只有自然语言提示词与操作步骤，无工程源码/实跑记录，两问判定均否，见 knowledge-map §5）
-* 状态：`status: flagged`——单源同源（一个官方活动子域 + 其前端产物）、提示词未实跑、无成本/效果/成功率数据（核验项 17–18 ❌、5–7 与 15 ⚠️；项 8 已于 2026-12-16 补验 ✅）
+* 状态：`status: flagged`——单源同源（一个官方活动子域 + 其前端产物）、提示词未实跑、无成本/效果/成功率数据（核验项 17–18 ❌、6–7 与 15 ⚠️；项 5、8 已于 2026-12-16 补验 ✅）
 
 **R 阶段（事实采集）**
 
@@ -28,8 +28,8 @@
 
 **V 阶段（对抗审查）**
 
-* 20 项 P0 核验：**14 项 ✅ / 4 项 ⚠️ / 2 项 ❌**（含 2026-12-16 外链补验，详见 `references/verification.md`）
-* 关键发现：项 5–7 把「极致模式」「关键词触发专属技能」「录制导出/captureStream」降级为站点教程口径或提示词要求；项 8 外链 2026-12-16 补验 11/11 HTTP 200（升 ✅）；项 11–13 机械复核 48 字段、5 条绑定规则与规格互锁；项 14 确认 `auth_key` 凭证链接存在且本束未复制完整 URL；项 16 确认站点无成本数字；项 17–18 判 ❌（无效果/成功率数据、无工程源码与实跑记录）→ `status: flagged`
+* 20 项 P0 核验：**15 项 ✅ / 3 项 ⚠️ / 2 项 ❌**（含 2026-12-16 外链与官方文档补验，详见 `references/verification.md`）
+* 关键发现：项 5 经 2026-12-16 官方文档全量检索补验（`guides/choose-model` 命中「极致模式」=生成模式 快速/适中/极致；`features/models` 收录 `Kimi K3.1 Pro`）升 ✅；项 6–7 的「关键词触发专属技能」「录制导出/captureStream」仍降级为站点教程口径或提示词要求；项 8 外链 2026-12-16 补验 11/11 HTTP 200（升 ✅）；项 11–13 机械复核 48 字段、5 条绑定规则与规格互锁；项 14 确认 `auth_key` 凭证链接存在且本束未复制完整 URL；项 16 确认站点无成本数字；项 17–18 判 ❌（无效果/成功率数据、无工程源码与实跑记录）→ `status: flagged`
 * 采纳修正：置顶单源提示；双版本 FAQ 不合并；不设 `examples/`；不引用兄弟束的「0.66 元/秒」；外链只记域名路径不声张可用
 
 **C 阶段（闭环）**
@@ -61,8 +61,10 @@
 [CMD-LOG] | level=INFO | cmd=seven-concepts | step=S99 | event=CHAIN_COMPLETED | session=sc-20261216-miaowu-vibe-video-playbook-pattern | msg=模式入库完成：内容绑定提示词（L1-draft），三处索引登记 + 上游回写 + 入库 V 门 6 条意见 | ctx={"pattern":"docs/retrospective/patterns/methodology-patterns/ai-collaboration/pattern-content-binding-prompt-template.md","toml":".meta/toml/docs/retrospective/patterns/methodology-patterns/ai-collaboration/pattern-content-binding-prompt-template.toml","indices":["ai-collaboration/index.md","ai-collaboration/README.md","methodology-patterns/index.md"]}
 ```
 
-**补验记录（2026-12-16 · 核验项 8 外链可访问性）**
+**补验记录（2026-12-16 · 核验项 5 官方文档 / 核验项 8 外链）**
 
 * 逐条 GET 11 个「原作品」外链：**11/11 返回 HTTP 200**；8 个页面标题与案例主题一致，3 个为 SPA 通用/占位 title（`dv5mc9uog7cs`「meoo」、`w5aa4988nff7` 与 `pxgdbnbwj8p3`「meoo-app-name」）
-* 结论：核验项 8 由 ⚠️ 更新为 ✅，20 项分布更新为 **14 ✅ / 4 ⚠️ / 2 ❌**（`status: flagged` 不变：项 17–18 ❌）；边界：仅证明链路可达，不构成内容完整、性能或授权背书
+* 官方文档全量检索（docs.meoo.com 81 页）：`guides/choose-model`（lastmod 2026-12-01）命中「极致模式」——生成模式可选快速/适中/极致、极致模式下可抽帧/浏览器预览检查画面；`features/models` 与 `changelog` 收录 `Kimi K3.1 Pro` → 核验项 5 由 ⚠️ 更新为 ✅（教程推荐组合仍不等于效果承诺）
+* 未命中项：官方文档 81 页无「Vibe 视频技能 / 关键词触发」与「录制导出 / captureStream / MediaRecorder」条目 → 核验项 6–7 仍为 ⚠️
+* 结论：20 项分布更新为 **15 ✅ / 3 ⚠️ / 2 ❌**（`status: flagged` 不变：项 17–18 ❌）；边界：官方文档仅证明模型/模式名称存在，不构成效果、成功率或授权背书
 * 外链门禁：`python ../../.agents/scripts/docs-metadata/check-links.py --path doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook --check-external` → ✅ 7 个外部链接全部可达
