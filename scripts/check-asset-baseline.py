@@ -283,6 +283,17 @@ def find_bundle_numbers(text: str) -> set[int]:
     return out
 
 
+def forbidden_number_in_text(text: str, num: str) -> bool:
+    """判断文本是否引用了某个禁引数字（按独立数字 token 匹配）。
+
+    只归一化千分位逗号后按数字边界匹配：`97,076,707 字节` 可命中 `97076707`；
+    但不会把相邻计数拼接出的数字片段（如 `19 组 | 337 | 337 束` 归一化后的
+    `19337337` 内含 `9337`）误判为引用。
+    """
+    normalized = re.sub(r"(?<=\d),(?=\d)", "", text)
+    return re.search(rf"(?<!\d){re.escape(num)}(?!\d)", normalized) is not None
+
+
 def main() -> int:
     print("=" * 60)
     print("库规模基线口径校验")
@@ -356,9 +367,11 @@ def main() -> int:
         # ⚠️ 必须按「数字归一化后比较」，不能用 `num in text` 裸字符串匹配——
         #    文档里写的是 97,076,707（带千分位），裸匹配 "97076707" 永远命中不到，
         #    校验形同虚设（E-05 同类盲区：规则未覆盖文档的真实书写格式）。
-        digits_only = re.sub(r"[^\d]", "", text)
+        # ⚠️ 且必须按「独立数字 token」比较，不能把全文数字剔除非数字后直接子串匹配：
+        #    那样 `19 组 | 337 | 337 束` 级别的相邻计数会拼接出 `19337337`，
+        #    把禁引的 6-doc 旧快照值 `9337` 误判为「被引用」（2026-12-16 实测）。
         for num, why in forbidden.items():
-            if num in digits_only:
+            if forbidden_number_in_text(text, num):
                 errors.append(f"[口径漂移] {rel}: 出现 {num} —— {why}；基线应取 HEAD 的 {md_str}/{content_str}/{bytes_str}")
 
     # --- 检查 2：规模数字单一真相源对账（三处束数一致）---
@@ -468,11 +481,15 @@ def self_test() -> int:
     check("束数抽取命中 **503 束**", 503 in nums, f"nums={nums}")
     check("束数抽取命中 **500 个知识包**", 500 in nums, f"nums={nums}")
 
-    # 探针 4：forbidden 检查必须能命中带千分位的写法（裸字符串匹配会漏）
-    digits_only = re.sub(r"[^\d]", "", "实测 **97,076,707 字节**")
-    check("forbidden 检查命中千分位字节值", "97076707" in digits_only, f"digits={digits_only}")
+    # 探针 4：forbidden 检查必须按「独立数字 token」命中（千分位可命中、拼接片段不误伤）
+    check("forbidden 检查命中千分位字节值",
+          forbidden_number_in_text("实测 **97,076,707 字节**", "97076707"))
+    check("forbidden 检查命中裸数字写法",
+          forbidden_number_in_text("另见 97076707 字节", "97076707"))
+    check("forbidden 检查不误抓相邻计数拼接片段",
+          not forbidden_number_in_text("… · 19 组 | 337 | 337 束", "9337"))
     check("forbidden 检查不误伤无关数字",
-          "97076707" not in re.sub(r"[^\d]", "", "实测 **12,376 个 md**"), "")
+          not forbidden_number_in_text("实测 **12,376 个 md**", "97076707"))
 
     # 探针 5：字节白名单机制——已登记值放行、未登记值拦截
     check("白名单含当前 HEAD 快照值", 96239422 in KNOWN_BYTE_SNAPSHOTS)
