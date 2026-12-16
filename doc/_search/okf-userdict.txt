@@ -61,6 +61,10 @@ activate-global-python-argcomplete 10 n
 秒悟 20 n
 Meoo 20 n
 miaowu 5 n
+微桥 10 n
+轻鼎 10 n
+轻鼎ERP 10 n
+人月 10 n
 小程序备案 10 n
 真机预览 10 n
 体验版 5 n
