@@ -23,7 +23,7 @@
 
 * 12 条构造物（T-001–T-012）：六步直发链操作卡、发布信息登记表、审核状态五态处置表、更新流程卡、源文与官方文档差异对照表、生成艺术提示词七段骨架、逻辑帧—秒换算表、质点—约束网格参数卡、风场与粒子分段参数表、鸟状态机与断线参数卡、四阶段验收单、能力边界与提交前合规清单
 * 新增的是**判据、模板、对照表与清单**，不是新事实；平台能力与运行环境一律回指 `S2`/`S5` 官方文档
-* 同步萃取原生 Skill（见 `.agents/skills/`），见报告与技能目录
+* 萃取原生 Skill `xiaohongshu-minitool-capability-gate`（v1.0.0，质量门 100/100，四处登记）：因并行会话已产出 `xiaohongshu-minitool-publish`（发布链）与 `generative-art-prompt-design`（提示词契约）两个重叠技能，按去重原则不复刻，改萃取本束独有的「宿主能力边界与生命周期」五道闸（G1–G5，依据 `S5` 与本束 T-012/洞察 I4）
 
 **V 阶段（对抗审查）**
 
@@ -33,5 +33,7 @@
 
 **C 阶段（闭环）**
 
-* 同步面（待门禁完成后回填实际计数）：`doc/bundles/index.md`、`doc/bundles/jishu/index.md`、`doc/bundles/jishu/ai/index.md`、`doc/bundles/jishu/ai/ecosystems/index.md`、`doc/bundles/jishu/ai/ecosystems/miaowu/index.md`、`doc/index.md`、`README.md`、`doc/bundles-knowledge-system.md`、`doc/_search/okf-userdict.txt`
-* 同组仓库存在其他并行会话未提交改动（`miaowu-digital-book-guide`、`miaowu-digital-art-guide`、`miaowu-happywan-guide`、`miaowu-online-exhibition-guide`、`miaowu-remix-video-guide`、`miaowu-vibe-video-guide` 及索引/报告草稿等），本束不回退、不修改他人束内容；共享索引计数按当时目录树地面真值同步并在报告中如实说明并发残留
+* 同步面：`miaowu/index.md`（描述 + bullet + toctree，已写入）；全库五级索引（`doc/bundles/index.md`、`jishu/index.md`、`jishu/ai/index.md`、`jishu/ai/ecosystems/index.md`、`doc/index.md`、`README.md`、`doc/bundles-knowledge-system.md`、`doc/_search/okf-userdict.txt`）由并行会话提交 `5c676288`（「新增 8 个知识包并同步五级索引计数」）按目录树地面真值同步为 **9 域 / 65 组 / 787 束**（本束已计入），`check-bundles-index.py` 复核通过（五面一致）
+* 本束 15 个文件已进入子模块提交 `5c676288`；原生 Skill `xiaohongshu-minitool-capability-gate` 及四处登记进入主仓提交 `edc0eafb1`（并行会话的批量提交一并纳入，本会话未改写他人内容）
+* 门禁复核（2026-12-16）：`check-bundles-index.py` 通过（787 束）；`check-utf8.py` 通过（14,182 文件）；`check-toctrees.py` 本束 0 问题（余 17 条均指向并行会话的 `miaowu-online-exhibition-guide` 尚未入 `miaowu/index.md` toctree）；`check-links.py --check-frontmatter-paths` 本束与报告均通过；`check-skill-quality.py` 100/100；`check-skill-registration.py` 全零漂移
+* 并发残留：其他并行会话在 `miaowu/` 同一目录新增多束（`miaowu-digital-book-guide`、`miaowu-digital-art-guide`、`miaowu-online-exhibition-guide`、`miaowu-remix-video-guide`、`miaowu-treasure-tool-awards` 等）并持续提交，其中 `miaowu-online-exhibition-guide` 尚未入 toctree 导致 `check-toctrees.py` 仍有 17 条报错；本束**未回退、未修改他人束内容**，仅保证本束自身可被索引抵达并在报告中如实披露残余漂移
