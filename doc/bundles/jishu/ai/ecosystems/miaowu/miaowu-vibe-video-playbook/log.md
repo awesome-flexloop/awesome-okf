@@ -65,6 +65,7 @@
 
 * 逐条 GET 11 个「原作品」外链：**11/11 返回 HTTP 200**；8 个页面标题与案例主题一致，3 个为 SPA 通用/占位 title（`dv5mc9uog7cs`「meoo」、`w5aa4988nff7` 与 `pxgdbnbwj8p3`「meoo-app-name」）
 * 官方文档全量检索（docs.meoo.com 81 页）：`guides/choose-model`（lastmod 2026-12-01）命中「极致模式」——生成模式可选快速/适中/极致、极致模式下可抽帧/浏览器预览检查画面；`features/models` 与 `changelog` 收录 `Kimi K3.1 Pro` → 核验项 5 由 ⚠️ 更新为 ✅（教程推荐组合仍不等于效果承诺）
-* 未命中项：官方文档 81 页无「Vibe 视频技能 / 关键词触发」与「录制导出 / captureStream / MediaRecorder」条目 → 核验项 6–7 仍为 ⚠️
+* 未命中项：官方文档 81 页无「Vibe 视频技能 / 关键词触发」与「录制导出 / captureStream / MediaRecorder」条目（`features/skills` 仅「上传/配置技能」、`features/asset-center` 与 `changelog` 仅素材「视频生成」）→ 核验项 6–7 仍为 ⚠️
+* 授权复核（项 15）：官方用户协议 `/legal/terms-of-service` 4.2「通过本服务创建的应用归您所有……发布后许可我们及本服务其他用户使用该应用」与 4.2.2「您的内容」知识产权归属及原创/已获合法授权承诺可佐证权属与授权义务，但活动「提交即授权二次传播」仍为站点自述 → 维持 ⚠️
 * 结论：20 项分布更新为 **15 ✅ / 3 ⚠️ / 2 ❌**（`status: flagged` 不变：项 17–18 ❌）；边界：官方文档仅证明模型/模式名称存在，不构成效果、成功率或授权背书
 * 外链门禁：`python ../../.agents/scripts/docs-metadata/check-links.py --path doc/bundles/jishu/ai/ecosystems/miaowu/miaowu-vibe-video-playbook --check-external` → ✅ 7 个外部链接全部可达
