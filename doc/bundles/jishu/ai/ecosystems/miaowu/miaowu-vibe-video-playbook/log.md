@@ -52,3 +52,11 @@
 | 报告分类归属 | `python .agents/scripts/retro-methodology/check-report-categorization.py` | ✅ 所有报告均已正确归入分类子目录 |
 | Skill 质量门 | `check-skill-quality.py --path .agents/skills/content-binding-prompt-template --score --threshold 100` | ✅ 100/100 |
 | Skill 登记面 | `python .agents/scripts/retro-methodology/check-skill-registration.py` | ✅ count_drift=0，cross_surface=0，unregistered_native=0，toml_missing_native=0，toml_drift=0，orphan_mirror=0，changelog_missing=0 |
+| 模式独立沉淀（G3 入库） | `python .agents/scripts/retro-methodology/check-pattern-quality.py --path docs/retrospective/patterns/methodology-patterns/ai-collaboration/pattern-content-binding-prompt-template.md` | ✅ 100/100（28 项全通过）；三处索引已登记（ai-collaboration/index.md、ai-collaboration/README.md、methodology-patterns/index.md）+ CATEGORIES.md 重建，上游回写完成；通用版 L1-draft，沉淀 session `sc-20261216-miaowu-vibe-video-playbook-pattern` |
+
+**模式独立沉淀 CMD-LOG**
+
+```text
+[CMD-LOG] | level=INFO | cmd=seven-concepts | step=S0 | event=CMD_START | session=sc-20261216-miaowu-vibe-video-playbook-pattern | msg=方法论编排开始：内容绑定提示词模式独立沉淀入方法论模式库 | ctx={"scenario":"knowledge","topic":"content-binding-prompt-template","depth":"standard"}
+[CMD-LOG] | level=INFO | cmd=seven-concepts | step=S99 | event=CHAIN_COMPLETED | session=sc-20261216-miaowu-vibe-video-playbook-pattern | msg=模式入库完成：内容绑定提示词（L1-draft），三处索引登记 + 上游回写 + 入库 V 门 6 条意见 | ctx={"pattern":"docs/retrospective/patterns/methodology-patterns/ai-collaboration/pattern-content-binding-prompt-template.md","toml":".meta/toml/docs/retrospective/patterns/methodology-patterns/ai-collaboration/pattern-content-binding-prompt-template.toml","indices":["ai-collaboration/index.md","ai-collaboration/README.md","methodology-patterns/index.md"]}
+```
