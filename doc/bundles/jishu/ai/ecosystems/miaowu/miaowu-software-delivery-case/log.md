@@ -50,3 +50,16 @@
 | Sphinx 全量构建 | `python -m sphinx -b dummy -E -q doc <temp>` | 进程超时移至后台（14k 文档全量构建耗时），未作为通过依据；toctree 完整性以 `check-toctrees.py` 为准 |
 
 > **门禁结果以最后一次复跑输出为准**。本表只回填已实跑项；Sphinx 全量构建未完成，不以「通过」冒充。
+
+## 2026-12-16 · 模式沉淀
+
+`patterns.md` 中的「一人一项目」交付单元已独立沉淀入方法论模式库：
+
+- 通用版模式文档：[one-owner-project-delivery-unit.md](../../../../../../../../../docs/retrospective/patterns/methodology-patterns/ai-collaboration/one-owner-project-delivery-unit.md)（去重比对 5 个候选：`human-ai-collaboration-70-30-rule`、`incremental-single-file-ai-development`、`five-gate-launch-acceptance`、`role-minimization-principle`、`single-output-work-slicing`；成熟度按库等级表重裁维持 L1-draft；入库 V 门 4 视角 6 条意见，采纳 5 / 部分采纳 1；入库版反模式扩为 7 条，并新增早期预警信号与四点适用前提）
+- 伴生 TOML：`.meta/toml/docs/retrospective/patterns/methodology-patterns/ai-collaboration/one-owner-project-delivery-unit.toml`
+- 三处索引：`ai-collaboration/index.md` toctree、`ai-collaboration/README.md` 表行、`methodology-patterns/index.md` 总表；本包 `patterns.md` 顶部已加沉淀说明并保留为案例版
+
+```text
+[CMD-LOG] | level=INFO | cmd=seven-concepts | step=S0 | event=CMD_START | session=sc-20261216-miaowu-software-delivery-pattern | msg=模式沉淀开始：把「一人一项目」交付单元独立化入方法论模式库 | ctx={"scenario":"knowledge","topic":"one-owner-project-delivery-unit","depth":"standard"}
+[CMD-LOG] | level=INFO | cmd=seven-concepts | step=S99 | event=CHAIN_COMPLETED | session=sc-20261216-miaowu-software-delivery-pattern | msg=模式沉淀完成：模式文档 + 伴生 TOML + 三处索引 + 上游回写 | ctx={"pattern":"one-owner-project-delivery-unit","subarea":"ai-collaboration","v_opinions":6}
+```
