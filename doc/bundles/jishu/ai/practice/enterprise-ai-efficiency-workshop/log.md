@@ -61,3 +61,44 @@
 [CMD-LOG] | level=INFO | cmd=seven-concepts | step=S0 | event=CMD_START | session=sc-20261216-enterprise-ai-efficiency-workshop-pattern | msg=模式沉淀开始：把「四卡首跑法」独立化入方法论模式库 | ctx={"scenario":"knowledge","topic":"four-cards-first-run","depth":"standard"}
 [CMD-LOG] | level=INFO | cmd=seven-concepts | step=S99 | event=CHAIN_COMPLETED | session=sc-20261216-enterprise-ai-efficiency-workshop-pattern | msg=模式沉淀完成：模式文档 + 伴生 TOML + 三处索引 + 上游回写 | ctx={"pattern":"four-cards-first-run","subarea":"ai-collaboration","v_opinions":6}
 ```
+
+## 2026-12-17 · 对照源 S5 与方法补全（标准版 P0+P1+P2）
+
+对照黄有璨「AI + 超级 OPC/OPT 联盟」官网落地页（`S5`，2026-12-16 取证，`https://ip.lhbl.com.cn/alliance/index.html`）完成方法对照与补全；`status: flagged` 维持不变（主源仍是单源招募文、零结果数据），不新增 bundle、不改总索引计数。
+
+**P0 证据与边界**
+
+* `references/source-ledger.md`：新增 `S5` 对照源与对照源声明（不同主办、仅作方法对照、自报数字不入效果结论）；新增 §5 对照源事实 F-051–F-068（7 条 `comparison_page` + 11 条 `comparison_claim`）与 §6 第三方旁证/同库交叉 F-069–F-070（`external_corroboration` 1 + `library_crossref` 1）；统计口径 50 → **70 条**（页面事实 14 / 源文主张 30 / 外部旁证 7 / 对照源页面事实 7 / 对照源主张 11 / 同库交叉引用 1），构造物 T 14 → 18
+* `concepts/05-evidence-and-boundaries.md`：§1 加「S5 不入证据链」声明；§5 可迁移表加 1 行；§6 结论补「对照源只能帮你设计方法，不能替你证明效果」；新增 §7 对照样本（可借 / 不可借 / 边界三列表）
+* `references/verification.md`：新增核验 19–24（19 ✅ 可访问 / 20 ✅ 自附口径声明 / 21 ❌ 数字不可独立验证 / 22 ⚠️ 第三方旁证不足 / 23 ✅ 与 `brainos-second-brain` 同页去重 / 24 ✅ 工具名仅名称重合）；统计 18 项 8✅ / 8⚠️ / 2❌ → **24 项 12✅ / 9⚠️ / 3❌**
+* `index.md` 与 `references/knowledge-map.md`：frontmatter `sources` 增补 S5；知识地图加 S5 对照源节点 → M5、洞察 I1–I6、迁移 M1–M5、邻近束补 `brainos-second-brain`
+
+**P1 内容补全**
+
+* 新增 `concepts/07-second-brain-base.md`（跑通之后：第二大脑基座、知识卡与 Skill 化）
+* 新增 `concepts/08-control-variable-and-maintenance.md`（控制变量、纵横演进与维护成本铁律）
+* `concepts/index.md`：表与 toctree 增 07 / 08，共 9 篇；`index.md` 改为六段结构（新增 ⑤ 跑通之后）并补读者路径、分工表与 S5 边界
+
+**P2 洞察 / 模式 / 模板增强**
+
+* `insights.md`：新增 I6（经验回流）；I3 行动接入「能否单独改」一列；关系图加 I6
+* `patterns.md`：触发信号 +1；核心步骤表加「S5 经验沉淀（可选）」；检验标准 6 → 7 条；反模式 5 → 6 条；陷阱 6 → 8 条；迁移表 +1 行；相关文件更新
+* `concepts/06-adoption-checklist.md`：T-006 新增「能否单独改」列；新增 T-015 经验回流方法卡 / T-016 控制变量自检 / T-017 维护成本清单 / T-018 日 / 周 / 月节奏表（T 总数 14 → 18）；使用清单 +4 项勾选
+* `concepts/02-four-step-path.md`：§4 后新增 §5「三次之后：把路径写成方法卡」，原 §5 / §6 顺延为 §6 / §7
+* `references/index.md`：三篇 reference 描述与编号约定同步为 S1–S5 / F-001–F-070 / 24 项核验 / I1–I6 / M1–M5
+
+**门禁**
+
+| 门 | 命令 | 结果 |
+|---|---|---|
+| 总索引对账 | `python scripts/check-bundles-index.py` | ✅ 通过：9 域 / 65 组 / 792 束，五面一致（本束未新增 bundle、未改总索引） |
+| toctree 完整性 | `python scripts/check-toctrees.py` | ✅ 通过：全部 index.md 引用有效，所有内容文档均可达 |
+| UTF-8 | `python scripts/check-utf8.py` | ✅ 通过：14263 个文件均为有效 UTF-8 |
+| 资产基线口径 | `python scripts/check-asset-baseline.py` | ✅ 通过：`total_bundles=792`，行尾归一残差 +0 |
+| 章节锚点（本束） | `python scripts/check-section-anchors.py doc/bundles/jishu/ai/practice/enterprise-ai-efficiency-workshop` | ✅ 通过：18 文件，全部章节锚点可解析 |
+| 链接门 | `check-links.py --paths <本束 + practice/index.md> --check-frontmatter-paths --no-cache` | ✅ 通过：19 文件 / 147 本地引用全存在 / 5 外部（跳过）/ frontmatter 有效（首跑 2 断链：references 下 brainos 相对路径少一级 `../`，已修） |
+
+```text
+[CMD-LOG] | level=INFO | cmd=seven-concepts | step=S0 | event=CMD_START | session=sc-20261216-eaiw-optimization | msg=按标准版（P0+P1+P2）落盘对照源 S5 优化方案 | ctx={"scenario":"refactor","topic":"enterprise-ai-efficiency-workshop","depth":"standard"}
+[CMD-LOG] | level=INFO | cmd=seven-concepts | step=S99 | event=CHAIN_COMPLETED | session=sc-20261216-eaiw-optimization | msg=落盘完成：S5 对照源 + 070 事实 / 24 项核验 / 07–08 两篇 / I6 / 6 条反模式 / 18 条构造物；门禁全通过 | ctx={"files_changed":15,"new_files":2,"facts":"50->70","verification":"18->24","templates":"14->18"}
+```

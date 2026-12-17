@@ -2,8 +2,8 @@
 okf_version: "0.2"
 type: bundle
 title: "企业 AI 提效实战·杭州站：四卡四步的线下实战工作坊招募文解读"
-description: 以微信公众号「域圈」2026-12-14 公开招募文《城市学习小组 · 杭州站｜12月20日 企业AI提效实战，等您开跑！》为唯一事实源，拆出五段结构：三笔账与四个卡点、四类适用对象、一天四步四产出路径、四个工具入口与七位嘉宾、费用与议程；所有活动承诺均为单源招募口径，文本含三处内部口径冲突（日期、主办/联办、同一嘉宾重复时段），工具「Octop」归属存在同名歧义，标 flagged
-tags: [aigc-alliance, city-learning-club, enterprise-ai, workshop, four-cards, problem-card, human-checkpoint, single-source, flagged]
+description: 以微信公众号「域圈」2026-12-14 公开招募文《城市学习小组 · 杭州站｜12月20日 企业AI提效实战，等您开跑！》为唯一事实源，拆出六段结构：三笔账与四个卡点、四类适用对象、一天四步四产出路径、四个工具入口与七位嘉宾、费用与议程、跑通之后的沉淀与运维；所有活动承诺均为单源招募口径，文本含三处内部口径冲突（日期、主办/联办、同一嘉宾重复时段），工具「Octop」归属存在同名歧义；并以 S5（黄有璨「AI + 超级 OPC/OPT 联盟」官网落地页）为对照源补充方法对照（不作活动或效果证据），标 flagged
+tags: [aigc-alliance, city-learning-club, enterprise-ai, workshop, four-cards, problem-card, human-checkpoint, single-source, flagged, second-brain, control-variable, comparison-source]
 generated:
   by: seven-concepts-cmd
   at: "2026-12-16T11:30:00+08:00"
@@ -25,6 +25,9 @@ sources:
   - id: S4
     resource: https://m.qcc.com/firm/9cd08450a1dfe23262032c7a8d6ba88f.html
     title: 图算科技江苏有限公司 - 企查查
+  - id: S5
+    resource: https://ip.lhbl.com.cn/alliance/index.html
+    title: 一号位的 AI 工作系统 · AI + 超级 OPC/OPT 联盟（官网落地页，2026-12-16 取证，对照源）
 ---
 
 # 企业 AI 提效实战·杭州站：四卡四步的线下实战工作坊招募文解读
@@ -35,6 +38,7 @@ sources:
 > **主源**：`S1`（公众号「域圈」2026-12-14 06:30 发布，约 9,432 字符 / 295 非空行 / 16 处图片占位）。
 > **性质声明**：源文是主办方自办的**活动招募推文**，文末引导关注公众号、扫码加微信、进私域运营交流群（F-007、F-044），存在招生与引流利益相关性；同系列「城市学习小组」深圳站有第三方平台转载旁证（`S2`），但本场杭州站本身**未见第三方报道或报名页**。
 > **口径边界**：这是「一场面向企业与个人的一天制实战工作坊」的招募文本，不是工具官方文档；工具能力与归属以各自官方渠道为准（见 [05 证据与边界](concepts/05-evidence-and-boundaries.md)）。
+> **对照源提示**：`S5`（黄有璨「AI + 超级 OPC/OPT 联盟」官网落地页）与 `S1` **不是同一主办**，仅用于方法对照（经验沉淀、控制变量、维护成本），**不作活动或效果证据**，其自报数字不入本包任何效果结论。
 
 ## 1. 这篇文章回答什么问题
 
@@ -45,7 +49,7 @@ sources:
 - **AI 做什么、人检查什么必须写清**：「不只问能不能做，还要问错了谁担、异常谁查、什么情况下不许交给 AI」（F-026）。
 - **一次跑通不算成立**：先跑通一件低风险工作、记录输入/结果/人工检查点，「跑过三次，你才有资格说它到底行不行」（F-040）。
 
-## 2. 五段结构
+## 2. 六段结构
 
 | 段 | 回答的问题 | 主要依据 | 篇章 |
 |:--:|---|---|---|
@@ -53,9 +57,10 @@ sources:
 | ② 怎么做 | 一天四步、四步各留下什么？ | F-027–F-029、F-040 | [02 四步四产出路径](concepts/02-four-step-path.md) |
 | ③ 用什么 | 四个工具入口各干什么活？七位嘉宾讲什么？ | F-030–F-037、F-041 | [03 四个工具入口与分享阵容](concepts/03-four-tools-and-speakers.md) |
 | ④ 怎么参加 | 时间、地点、议程、费用、合规要求？ | F-015–F-019、F-020、F-021、F-034、F-038、F-039 | [04 议程、费用与现场保障](concepts/04-agenda-and-pricing.md) |
-| ⑤ 养不养得住 | 证据有多硬？能不能照搬？缺什么？ | F-009–F-014、F-045–F-050 | [05 证据与边界](concepts/05-evidence-and-boundaries.md) |
+| ⑤ 跑通之后 | 三次复跑之后经验往哪放？换工具怎样不丢？上线后谁维护？ | F-040、F-051–F-064；T-015–T-018 | [07 第二大脑基座](concepts/07-second-brain-base.md)、[08 控制变量与维护成本](concepts/08-control-variable-and-maintenance.md) |
+| ⑥ 养不养得住 | 证据有多硬？能不能照搬？缺什么？ | F-009–F-014、F-045–F-050、F-051–F-070 | [05 证据与边界](concepts/05-evidence-and-boundaries.md) |
 
-方法与落地另见：[00 概览](concepts/00-overview.md)、[06 落地清单](concepts/06-adoption-checklist.md)、[insights.md](insights.md)（I1–I5）、[patterns.md](patterns.md)（模式「四卡首跑法」）。
+方法与落地另见：[00 概览](concepts/00-overview.md)、[06 落地清单](concepts/06-adoption-checklist.md)（T-001–T-018）、[insights.md](insights.md)（I1–I6）、[patterns.md](patterns.md)（模式「四卡首跑法」）。
 
 ## 3. 三句话先记住
 
@@ -72,6 +77,7 @@ sources:
 | 要设计内部 AI 实战培训 | [02 四步四产出路径](concepts/02-four-step-path.md) → [patterns.md](patterns.md) → [06 落地清单](concepts/06-adoption-checklist.md) | 四步四产出议程模板 + 五维验收表 |
 | 准备报名或对外转述活动信息 | [04 议程、费用与现场保障](concepts/04-agenda-and-pricing.md) → [05 证据与边界](concepts/05-evidence-and-boundaries.md) | 口径冲突清单 + 报名前核对项 |
 | 只想看四个工具入口的定位 | [03 四个工具入口与分享阵容](concepts/03-four-tools-and-speakers.md) | 四类活 × 四入口对照 + 同名歧义提示 |
+| 想把一次跑通变长期资产 | [07 第二大脑基座](concepts/07-second-brain-base.md) → [08 控制变量与维护成本](concepts/08-control-variable-and-maintenance.md) → [06 落地清单](concepts/06-adoption-checklist.md) | 经验回流方法卡（T-015）+ 控制变量自检（T-016）+ 维护成本清单（T-017） |
 
 ## 5. 与同分组及邻近各束的分工
 
@@ -81,7 +87,9 @@ sources:
 | [octo-platform](../../ecosystems/octo-platform/index.md) | 明略科技 Octo 多 Agent 协作平台 | **不同产品**：本束源文的「Octop」与 Octo Platform 无关，且与腾讯云 Octop 同名（F-048、T-012） |
 | [miaowu-software-delivery-case](../../ecosystems/miaowu/miaowu-software-delivery-case/index.md) | 交付分工重排（一人一项目） | 上游同题互补：那束管「团队交付分工」，本束管「个人/岗位把一件工作首次交给 AI」 |
 | `ai-delivery-team-slimming`（主仓 Skill） | 交付团队瘦身六步 | 与本束的「四卡首跑法」分工不同：一个管分工，一个管首跑与复跑 |
-| 本束 `enterprise-ai-efficiency-workshop` | 一场线下 AI 提效工作坊的招募文与方法论拆解 | 把「四卡四步」拆成可核验事实、机制洞察与迁移边界 |
+| [brainos-second-brain](../brainos-second-brain/index.md) | 黄有璨 BrainOS「1 号位第二大脑」开源：四层架构、协议中枢四机制与仓库文档 | 同官网（该束 S5 = `ip.lhbl.com.cn/alliance/`）的另一束：那束详述架构与仓库；本束只引用与「首跑→沉淀→运维」相关的面，不复述其四层架构与四机制（F-070） |
+| 不混同提示 | 本束 S1 主办方 = 私域流量研究院 · AIGC 产业联盟（城市学习小组·杭州站）；S5 主办方 = 黄有璨「AI + 超级 OPC/OPT 联盟」 | **同一赛道、不同主办**：只能作方法对照，不能互相证明；S5 不进本包效果证据链 |
+| 本束 `enterprise-ai-efficiency-workshop` | 一场线下 AI 提效工作坊的招募文与方法论拆解 | 把「四卡四步」拆成可核验事实、机制洞察与迁移边界，并以 S5 补齐跑通之后的沉淀与运维视角 |
 
 ## 6. 文档结构
 
@@ -102,4 +110,5 @@ log
 - **零结果数据**：无往期学员案例、无「跑通率」「带走率」、无复跑三次的完成率（F-009）；所有「带走四样东西」是设计承诺，不是已发生的结果。
 - **工具归属歧义**：「Octop」未给归属或链接（F-030）；腾讯云 2026-07-10 开源了同名 AI 助手（F-048、F-049），能力描述吻合属**推断**，未获源文确认。
 - **嘉宾身份**：张翔「TOPSAI 图算科技创始人」只在企查查见到同名企业与 TOPSAI 软著（F-050），不等同个人身份独立证实；其余嘉宾头衔均仅见 `S1`。
-- **时态与复核**：`stale_after: 2027-06-14`（源文发布后 6 个月）；活动已过期时本束只保留方法论部分，活动信息以主办方渠道为准。复核优先项 4、6、13、18（见 [verification.md](references/verification.md)）。
+- **对照源 S5 的边界**：S5 是黄有璨「AI + 超级 OPC/OPT 联盟」的**商业转化落地页**（售 ¥999 年社群与 ¥4,999 / ¥9,800 线下课，F-052、F-055），有直接利益相关性；其自报数字（每周省 40–80 小时、15–20 份、6,012 轮等，F-058–F-060）无对照组与第三方向数据（核验 21 ❌），「看原件」链接为自建站内页（F-068）；价格、档期与数字随页面更新，只留在台账作页面事实，不作效果结论。
+- **时态与复核**：`stale_after: 2027-06-14`（源文发布后 6 个月）；活动已过期时本束只保留方法论部分，活动信息以主办方渠道为准。复核优先项 4、6、13、18、21（见 [verification.md](references/verification.md)）。
