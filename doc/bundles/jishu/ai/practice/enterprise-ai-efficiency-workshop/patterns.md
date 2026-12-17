@@ -1,7 +1,7 @@
 ---
 type: Patterns
 title: 可复用模式（G3）：「四卡首跑法」——四步四产出 + 跑三次
-description: 从一场线下 AI 提效工作坊的招募文中萃取的 L1-draft 模式——把「听了课回工位还是老办法」改成「每步留下一张卡、先问题后工具、写清检查点、跑三次才算数」；含适用边界、四步做法、检验标准、五条反模式与六条陷阱
+description: 从一场线下 AI 提效工作坊的招募文中萃取的 L1-draft 模式——把「听了课回工位还是老办法」改成「每步留下一张卡、先问题后工具、写清检查点、跑三次才算数」；含适用边界、四步做法、检验标准、五条反模式与六条陷阱；已于 2026-12-16 独立沉淀入方法论模式库（入库版反模式扩为七条）
 tags: [pattern, enterprise-ai, four-cards, problem-card, human-checkpoint, workshop-design]
 generated:
   by: seven-concepts-cmd
@@ -20,6 +20,8 @@ sources:
 # 模式：「四卡首跑法」
 
 > **成熟度：L1-draft（单案例待验证）**——结论来自一篇主办方招募文（`status: flagged`）的设计主张，无任何学员结果数据，也未在第二个组织复测。`validation_count: 1` 仅表示完成一次方法抽取，不标 L2。
+>
+> **已沉淀入方法论模式库（2026-12-16）**：通用版见 [「四卡首跑法」：四步四产出 + 跑三次](../../../../../../../../docs/retrospective/patterns/methodology-patterns/ai-collaboration/four-cards-first-run.md)（沉淀 session `sc-20261216-enterprise-ai-efficiency-workshop-pattern`；去重比对 6 个候选模式；按库等级表重裁维持 L1-draft；入库版反模式扩为 7 条、新增 7 条早期预警信号与 13 项实施检查清单，G3 四要素齐备；**本节保留为案例版，通用执行判据以库版为准**）。
 >
 > **一句话**：把「把一件真工作第一次交给 AI」拆成四步、四张可交接的卡（问题卡 → 工具选择与理由 → 现场实操记录 → 复跑行动计划），先写清 AI 做什么、人检查什么，再跑三次才算方法成立。
 

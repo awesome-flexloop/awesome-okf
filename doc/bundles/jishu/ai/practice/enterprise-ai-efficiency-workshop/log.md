@@ -48,3 +48,16 @@
 | 技能登记面 | `python .agents/scripts/retro-methodology/check-skill-registration.py` | ✅ count_drift=0，cross_surface=0，unregistered_native=0，mirror_unindexed=0，mirror_missing_source=0，toml_missing_native=0，toml_drift=0，orphan_mirror=0，changelog_missing=0 |
 
 > **门禁结果以最后一次复跑输出为准**。本表只回填已实跑项。
+
+## 2026-12-16 · 模式沉淀
+
+`patterns.md` 中的「四卡首跑法」已独立沉淀入方法论模式库：
+
+- 通用版模式文档：[four-cards-first-run.md](../../../../../../../../docs/retrospective/patterns/methodology-patterns/ai-collaboration/four-cards-first-run.md)（去重比对 6 个候选：`human-ai-collaboration-70-30-rule`、`four-element-task-brief`、`four-question-skill-spec`、`incremental-single-file-ai-development`、`single-output-work-slicing`、`skill-standardized-workflow-pattern`；成熟度按库等级表重裁维持 L1-draft；入库 V 门 4 视角 6 条意见，采纳 5 / 部分采纳 1；入库版反模式扩为 7 条，并新增 7 条早期预警信号与 13 项实施检查清单）
+- 伴生 TOML：`.meta/toml/docs/retrospective/patterns/methodology-patterns/ai-collaboration/four-cards-first-run.toml`
+- 三处索引：`ai-collaboration/index.md` toctree、`ai-collaboration/README.md` 表行、`methodology-patterns/index.md` 总表；本包 `patterns.md` 顶部已加沉淀说明并保留为案例版
+
+```text
+[CMD-LOG] | level=INFO | cmd=seven-concepts | step=S0 | event=CMD_START | session=sc-20261216-enterprise-ai-efficiency-workshop-pattern | msg=模式沉淀开始：把「四卡首跑法」独立化入方法论模式库 | ctx={"scenario":"knowledge","topic":"four-cards-first-run","depth":"standard"}
+[CMD-LOG] | level=INFO | cmd=seven-concepts | step=S99 | event=CHAIN_COMPLETED | session=sc-20261216-enterprise-ai-efficiency-workshop-pattern | msg=模式沉淀完成：模式文档 + 伴生 TOML + 三处索引 + 上游回写 | ctx={"pattern":"four-cards-first-run","subarea":"ai-collaboration","v_opinions":6}
+```
