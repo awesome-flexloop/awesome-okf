@@ -34,6 +34,8 @@ sources:
 
 | 2026-12-16 17:10 | 二次复核（完整本地克隆） | 用户提供 `origin/main` 完整克隆（`883f5064`，83 文件；文本与首轮抓取按行尾归一后一致）：补核 `prompts/02–04` 的 P0–P16 提示词全集、`docs/mcp-rest-contract.md` 14 个 MCP/REST 接口、`docs/web-console-spec.md` 双皮肤六大视图、`demo-vault` 6 张示范卡与坏卡夹具；pypdf 实测 PDF 手册 **8 页（封面 + 七章）**。更新 `source-ledger` §5（补记行）、`verification` 项 14/15/17 证据与 §4 复核记录、`concepts/01/02/04/05` 与 `index` 边界；**核验计数不变（9✅/10⚠️/1❌）、F/T 编号不动、`status: flagged` 不变** |
 
+| 2026-12-17 10:00 | 关系分析（官网 × 仓库） | `seven-concepts`（知识沉淀 R→I→E→V）分析 `https://ip.lhbl.com.cn/alliance/` 与仓库 docs 的关系：新增 `concepts/06-alliance-site-vs-docs.md`（T-013）；`source-ledger` 增 S5/S6 与 F-058–F-075（§6）；`verification` 增 §5 关系核验 6 项（3✅/3⚠️/0❌，独立计数）；`index`/`concepts/index` 登记为第 ⑥ 篇；P0 统计（9✅/10⚠️/1❌=20）、F-001–F-057、T-001–T-012 与 `status: flagged` 均不变 |
+
 ## 幂等重跑约定
 
 1. 以 `S1` canonical URL 与 `S2` 仓库 `main` 快照匹配；重跑不重排 F-001–F-057 与 T-001–T-012（需要新增时从 F-058 / T-013 续号）；

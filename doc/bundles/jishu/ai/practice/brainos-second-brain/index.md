@@ -25,6 +25,12 @@ sources:
   - id: S4
     resource: https://mp.weixin.qq.com/s/_2kC-fXw7UjneZSrsC9CVQ
     title: 上一篇《打算把我折腾了大半年的“第二大脑系统”，尝试开源》（链接返回「名誉保护投诉指引」，not-collected）
+  - id: S5
+    resource: https://ip.lhbl.com.cn/alliance/
+    title: 一号位的 AI 工作系统 · AI + 超级 OPC/OPT 联盟（官网，抓取 2026-12-17）
+  - id: S6
+    resource: https://ip.lhbl.com.cn/alliance/alliance-starter-20261214.zip
+    title: 第二大脑起步包（免费下载，ZIP 6,082,662 字节，Last-Modified 2026-12-14）
 ---
 
 # 黄有璨 BrainOS「1 号位第二大脑」开源：四层架构、协议中枢四机制与本地优先上下文基座
@@ -50,6 +56,7 @@ sources:
 | ④ 治理门禁 | 归属/可信度/隐私怎么锁？G1–G8 查什么？去 AI 味怎么拦？ | `S2`（AGENTS/门禁规范/card-schema）；T-004–T-008 | [03 治理门禁与溯源](concepts/03-governance-and-provenance.md) |
 | ⑤ 上手与验收 | 五步怎么走？三阶喂料与 A/B 六维怎么验？每周体检查什么？ | `S2`（QUICKSTART/architecture）；T-009–T-012 | [04 上手路线与验收](concepts/04-adoption-and-validation.md) |
 | ⑥ 证据与边界 | 哪些是官方文档印证、哪些是作者自述/路线图能力？ | `S2`/`S3`；核验项 1–20 | [05 证据分层与边界](concepts/05-boundaries-and-verification.md) |
+| ⑦ 官网与仓库 | `ip.lhbl.com.cn/alliance/` 与 `docs/` 是什么关系？免费/付费怎么分？ | F-058–F-075；T-013；`S2`、`S5`、`S6` | [06 官网与仓库文档的关系](concepts/06-alliance-site-vs-docs.md) |
 
 方法与边界另见：[insights.md](insights.md)（I1–I5）、[patterns.md](patterns.md)（模式「上下文资产基座」）、[references/knowledge-map.md](references/knowledge-map.md)（三层知识地图与迁移实践 M1–M4）。
 
@@ -103,3 +110,4 @@ log
 - **上一篇链接不可达**：内链返回「名誉保护投诉指引」页（F-011，核验项 18 ⚠️），上一篇内容未纳入。
 - **二次复核（2026-12-16 · 完整本地克隆）**：在 `origin/main` 完整克隆（快照 `883f5064`，83 文件）上补核 `prompts/02–04` 的 P0–P16 提示词全集、`docs/mcp-rest-contract.md` 的 14 个标准接口、`docs/web-console-spec.md` 双皮肤六大视图、`demo-vault` 6 张示范卡；PDF 实测 8 页；**核验计数不变（9✅ / 10⚠️ / 1❌ = 20）、F/T 编号不动、状态仍为 `flagged`**（见 [verification.md](references/verification.md) §4）。
 - **复核优先项**：11、12、14、16（见 [verification.md](references/verification.md)）；`stale_after: 2027-06-15`。
+- **官网与仓库的关系（2026-12-17 补录）**：`https://ip.lhbl.com.cn/alliance/` 是 BrainOS 的**官方网站与商业化入口**（免费起步包 → ¥999 年度社群 → 线下课），仓库 `docs/` 是**开源基座与规范真源**，二者同属黄有璨与 AI + 超级 OPC/OPT 联盟；免费起步包明写**不含自动采集/自动回流**（这些与 13 项应用层 Skill 属付费社群权益，公开仓库不可核验）；入门样例为四层精简版（非仓库 01–07 七空间），页面数字为自述/带假设测算；关系核验 6 项独立计数，见 [concepts/06](concepts/06-alliance-site-vs-docs.md) 与 [verification.md](references/verification.md) §5。
