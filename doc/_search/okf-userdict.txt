@@ -190,3 +190,15 @@ Builder Hub 10 n
 变更留痕 10 n
 审单派单 10 n
 服务接单线上化 15 n
+CodeToVideo 15 n
+代码生成视频 15 n
+代码渲染 10 n
+鹈鹕骑车 10 n
+剪映插件 10 n
+漫剧创作工具 10 n
+片外字幕 10 n
+时间分段契约 10 n
+代码渲染视频路线 15 n
+Remotion Best Practices 10 n
+HyperFrames 10 n
+Three.js Shaders 10 n

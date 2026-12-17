@@ -2,10 +2,10 @@
 type: category
 title: "TRAE Community 生态"
 okf_version: "0.2"
-description: "TRAE Community 生态知识包——19个知识包、182篇内容文档（含109概念+45示例+28信源），覆盖平台应用、扩展系统、学习资源、社区治理、战略资讯五大板块"
-total_bundles: 20
-total_content_docs: 182
-total_md_files: 258
+description: "TRAE Community 生态知识包——20个知识包、192篇内容文档（含116概念+45示例+31信源），覆盖平台应用、扩展系统、学习资源、社区治理、战略资讯五大板块"
+total_bundles: 21
+total_content_docs: 192
+total_md_files: 274
 verified: grep-verified
 generated: true
 status: stable
@@ -31,6 +31,7 @@ status: stable
 | 📚 学习资源 | [trae-agent-camp-02](trae-agent-camp-02/index.md) | L1 | 10 | 6 | 3 | 19 |
 | 📚 学习资源 | [awesome-trae](awesome-trae/index.md) | L0 | 3 | 1 | 1 | 5 |
 | 📚 学习资源 | [trae-demos](trae-demos/index.md) | L0 | 3 | 1 | 1 | 5 |
+| 📚 学习资源 | [trae-code-to-video](trae-code-to-video/index.md) | L1 | 7 | 0 | 3 | 10 |
 | 👥 社区治理 | [trae-agents](trae-agents/index.md) | L0 | 3 | 1 | 1 | 5 |
 | 👥 社区治理 | [trae-co-creation-projects](trae-co-creation-projects/index.md) | L0 | 3 | 1 | 1 | 5 |
 | 👥 社区治理 | [trae-discussions](trae-discussions/index.md) | L0 | 3 | 1 | 1 | 5 |
@@ -40,9 +41,9 @@ status: stable
 | 📰 战略资讯 | [tushare-ai-office](tushare-ai-office/index.md) | L0 | 4 | 0 | 2 | 6 |
 | 📰 战略资讯 | [trae-one-click-deploy](trae-one-click-deploy/index.md) | L0 | 4 | 0 | 2 | 6 |
 | 📰 战略资讯 | [trae-weekly-update-20261115](trae-weekly-update-20261115/index.md) | L0 | 4 | 0 | 2 | 6 |
-| **合计** | **19 知识包** | | **109** | **45** | **28** | **182** |
+| **合计** | **20 知识包** | | **116** | **45** | **31** | **192** |
 
-> 注："内容文档"指 concepts/examples/references 目录下的实质性文档。含导航索引与 `spec/` 规范工作文件共 **258 个 .md 文件**。按 bundles 计数口径（含 `index.md` 的目录即计束），本分组目录树共 **20 束**——上表列 19 个知识包，另含 `spec/` 规范工作目录 1 束（frontmatter `total_bundles: 20` 与此一致）。
+> 注："内容文档"指 concepts/examples/references 目录下的实质性文档。含导航索引与 `spec/` 规范工作文件共 **274 个 .md 文件**。按 bundles 计数口径（含 `index.md` 的目录即计束），本分组目录树共 **21 束**——上表列 20 个知识包，另含 `spec/` 规范工作目录 1 束（frontmatter `total_bundles: 21` 与此一致）。
 
 ## 🖥️ 平台应用层
 
@@ -68,6 +69,7 @@ status: stable
 | [trae-agent-camp-02](trae-agent-camp-02/index.md) | 训练营第二期第二课教程——记忆/技能/程序三层改造面、3-2-1 个人档案与 adb 推送、四问写成 SKILL.md、五场景试改验循环、程序层自建技能、多 Agent 总管技能与证据链排障（源码复读 P0 9✅/2⚠️/0❌，stable） |
 | [awesome-trae](awesome-trae/index.md) | awesome-list 资源索引——8 大分类双层架构，跨仓库 hub 索引模式（导向姊妹仓库），中英双语维护，4 维权重评分审核机制（Relevance 30%+Quality 30%+Documentation 20%+Impact 20%） |
 | [trae-demos](trae-demos/index.md) | 期数制 Demo 展示——period-N 目录组织，Markdown 驱动双语 Demo 卡片，多场景 Issue 模板投稿，TRAE Usage 40% 权重差异化审核 |
+| [trae-code-to-video](trae-code-to-video/index.md) | TRAE 官方教程《CodeToVideo：如何用 TRAE 生成视频》拆解——代码渲染 vs 视频模型（火车进站晚一秒）、六类可做视频、三种生成方式（提示词 30 秒产品介绍片 / 剪映插件三平台竖屏版 / 漫剧创作工具短剧）、五条提效技巧与三款 Skill；59 条事实、25 项 P0 核验（17✅8⚠️0❌），draft（厂商官方教程 + 插件功能单源） |
 
 ## 👥 社区治理层
 
@@ -159,6 +161,7 @@ trae-agent-camp-01/index
 trae-agent-camp-02/index
 awesome-trae/index
 trae-demos/index
+trae-code-to-video/index
 trae-agents/index
 trae-co-creation-projects/index
 trae-discussions/index
