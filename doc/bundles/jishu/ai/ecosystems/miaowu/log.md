@@ -1,5 +1,14 @@
 # 更新日志
 
+## 2026-12-19
+
+**New Bundle**: 新增 `miaowu-super-creator-incentive`（Meoo 超级创作者激励计划：申请资格、权益与项目导入教程）
+
+* 微信公众号「秒悟Meoo」2026-12-18 公开文章《Meoo 超级创作者激励计划来了，免费领 Max 会员！》转化：三项权益（1 个月 Max 会员含 20 万订阅积分 + 每日登录 2,000 积分、每月最高 26 万积分；专人指导项目导入；官方流量扶持）→ 资格两前提（原创创作者/维护者 + 作品可正常访问）+ 三条件任一（真实用户 / 商业收入 / 持续迭代）→ 申请三步（填表、审核联系、权益发放）→ 项目导入迁移边界
+* 结构：`index.md` + `log.md` + `concepts/`（index + 00-overview / 01-benefits-and-max / 02-eligibility / 03-application-process / 04-project-import-migration / 05-insights / 06-transferable-pattern）+ `examples/`（index + 2 例）+ `references/`（index / source-ledger / verification / open-questions）
+* 性质：官方活动公告**单源**（46 条事实：3 verified / 42 single-source / 1 derived）；「每月最高 26 万积分」为按每日 2,000 积分复算的满勤上限（非到账固定额）；20 项 P0 核验 12✅6⚠️2❌
+* 计数同步：`miaowu` 组 26 → 27 束；`ecosystems` 133 → 134 束（19 目录不变）；`ai` 341 → 342 束；`jishu` 590 → 591 束；全局 794 → 795 束（65 组 / 9 域不变）；同时校正 `ecosystems` 分页计数行（129 → 134，原值落后于目录树 5 束）
+
 ## 2026-12-15
 
 **New Bundle**: 新增 `miaowu-cloud-readiness`（秒悟 Meoo 云服务自测与上线就绪指南）
