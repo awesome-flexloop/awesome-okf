@@ -1,6 +1,8 @@
-# 概念地图：17 篇 HWE Bench 源码精读
+# 概念地图：18 篇 HWE Bench 源码精读
 
-本包对固定提交 `4a137bb`（2026-10-05）的 auto-arch-tournament（品牌名 HWE Bench）做源码级精读，17 篇按「循环与隔离 → 验证器四门 → 测量与接受 → 核与进化史 → 基准与 harness」五段组织，建议按序号 00→16 顺序阅读；每篇覆盖的 F 编号可在 [事实登记表](../references/facts.md) 逐条溯源，勘误见该表 K-1~K-6 台账。
+本包对固定提交 `4a137bb`（2026-10-05）的 auto-arch-tournament（品牌名 HWE Bench）做源码级精读，首轮 17 篇按「循环与隔离 → 验证器四门 → 测量与接受 → 核与进化史 → 基准与 harness」五段组织，建议按序号 00→16 顺序阅读；每篇覆盖的 F 编号可在 [事实登记表](../references/facts.md) 逐条溯源，勘误见该表 K-1~K-6 台账。
+
+2026-12-19 增量复核把信源推进到固定提交 `d6618a5`（2026-11-24，唯一增量提交：V2 结果页成为首页、V1 页迁入 `site/v1/`、GPT-6.2 Astra/Sol 入榜），续编号新增第 17 篇；其事实见 [增量事实登记表 F-127~F-152](../references/facts-delta.md)，站点变更与信源固定见 [V2 结果首页信源固定](../references/site-v2-results-source.md)。
 
 | # | 概念 | 核心问题 | 对应 F |
 |---|------|---------|--------|
@@ -21,6 +23,7 @@
 | 14 | [V1 排行榜：16 模型、失败模式谱与两个对照的崩溃](14-v1-leaderboard.md) | 983.2 与 282.8 之间差了什么？ | F-107~F-116 |
 | 15 | [V2 演进：6×6 几何均值、holdout 主榜与三门正确性缺口](15-v2-holdout.md) | V2 为什么与 V1 不可比？ | F-117~F-125 |
 | 16 | [自治 harness 可靠性工程：故障方向、误删事故与遥测重建](16-harness-reliability.md) | 为什么"假失败"是可以接受的失败？ | F-126/F-034/F-116/F-075 |
+| 17 | [V2 结果首页与 amendment 17：8 系统 48 运行的三档分层](17-v2-results-and-amendment17.md) | V2 为什么重建分数？晚到系统如何被比较？ | F-127~F-152 |
 
 > **口径提示**：Fmax、iter/s、费用、tokens、时间等数字均为 HWE Bench 作者报告口径（正文逐处标注），本包不做第三方实测；本包为静态源码走读，未运行 EDA、仿真、形式求解或位流构建。V1 与 V2 数字按 [K-1](../references/facts.md) 裁决**不可直接比较**。
 
@@ -45,4 +48,5 @@
 14-v1-leaderboard
 15-v2-holdout
 16-harness-reliability
+17-v2-results-and-amendment17
 ```

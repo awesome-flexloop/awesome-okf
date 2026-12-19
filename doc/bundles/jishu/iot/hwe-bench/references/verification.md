@@ -97,9 +97,28 @@ C01-C20 由 V 子代理用 Python/枚举器独立复算，**台账=实测全部�
 4. **C05「39+1」残余措辞**：16 个花名册文件内 `- name:` 条目机械清点为 39；台账「+1」在上游无对应文本/代码出处（runner 无 human/reference 特殊注入），无法证实亦无法证伪，保留 E 原文并在此声明——读者引用模型总数时应以 39 个 YAML 条目为准。
 5. **上游自述笔误（非束错误）**：implement.py L11 `CLAUDE_TIMEOUT_SEC=600*3`（30 min）同行注释误写 "10 min"，束内 F-029/K-5 已正确记录，不替上游改源码。
 
+## 7. 2026-12-19 增量复核 V 阶段（d6618a5）
+
+由 fresh-context 独立子代理执行（不采信 E 阶段自检），对象为续编号新增的 3 个文件与更新的 4 个索引/日志文件。判定与证据：
+
+| 项 | 判定 | 证据 |
+|---|---|---|
+| 禁用语与结构 | PASS | 3/3 新文件无 `file:///`、`.chaos`、`.temp`、`external/dao`、盘符路径、`](../`；concept 17 正文无 H1；3/3 frontmatter 可被 `yaml.safe_load` 解析且关键字段齐全 |
+| pinned 链接 | PASS | 新文件中的 auto-arch `d6618a5…` 链接（77 条，含概念与信源固定）40 位 hash 正确、路径存在、行号不越界，失败 0 |
+| 事实编号 | PASS | F-127~F-152 共 26 条连续无重号、升序，每条恰 1 个 pinned 行段锚点 |
+| 抽样核对（锚点相关性） | PASS | 抽 F-139/F-142（`site/index.html` L171-235 / L263-272），锚点行段支撑陈述数字与结论 |
+| 计数复核 | PASS | `site-v2-results-source.md` 的 D01–D07 全部复跑一致（481 行、13 文件 +3086/−2933、1 提交、545 v2 提交、48 点、11 行、12 行重定向、v1 四页行数、8 个 `.py`、9 个 HTML） |
+| 索引与门禁 | PASS | `check-toctrees.py` 0、`check-bundles-index.py` 0、`check-utf8.py` 0、`check-links.py --path …/hwe-bench --check-frontmatter-paths` 0（32 文件、264 本地引用、frontmatter 路径有效） |
+| 首轮不改写 | PASS | 首轮 17 概念 / 3 示例 / 4 参考文件内容未改；改动仅在两包既有 index/insights/log 与本文件 |
+
+残余不确定性：站点为静态 HTML 文本走读，未重新统计置信区间与 p 值；`origin/v2` 分支（545 提交，含 Fable 5.2 归档）未固定、不在本轮范围；amendment 17 结论按原文标 provisional。
+
 ## 相关概念与示例
 
 - [FPGA 评测与 fitness 公式](../concepts/07-fpga-fitness.md)
+- [V2 结果首页与 amendment 17](../concepts/17-v2-results-and-amendment17.md)
+- [增量事实登记表](facts-delta.md)
+- [V2 结果首页信源固定](site-v2-results-source.md)
 - [V2 holdout 与 Holm 校正](../concepts/15-v2-holdout.md)
 - [源码地图与基线对账](source-code-map.md)
 - [事实登记表](facts.md)

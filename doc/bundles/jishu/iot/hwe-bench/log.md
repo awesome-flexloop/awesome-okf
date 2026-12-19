@@ -1,6 +1,38 @@
 # 生成日志（Log）
 
-> 本日志记录 HWE Bench（auto-arch-tournament）源码教程束的生成过程、计数台账与勘误决策，供后续维护者审计复核。方法论链路：**source-code-to-okf-wiki（G0 信源固定 → R → I → E → V → C）**，Spec Mode 规格在 `.trae/specs/hwe-bench-okf-wiki/`（spec.md/tasks.md 已批准）。CMD-LOG session：`sc-20261014-auto-arch-tournament`。
+> 本日志记录 HWE Bench（auto-arch-tournament）源码教程束的生成过程、计数台账与勘误决策，供后续维护者审计复核。方法论链路：**source-code-to-okf-wiki（G0 信源固定 → R → I → E → V → C）**，Spec Mode 规格在 `.trae/specs/hwe-bench-okf-wiki/`（spec.md/tasks.md 已批准）。CMD-LOG session：`sc-20261014-auto-arch-tournament`。2026-12-19 增量复核 session：`sc-20261219-fesens-delta`。
+
+## 2026-12-19：增量复核（4a137bb → d6618a5，G0 → R → I → E → V）
+
+### G0：信源推进（不改写首轮）
+
+- **对象**：同一仓库 [FeSens/auto-arch-tournament](https://github.com/FeSens/auto-arch-tournament)，信源推进到 `d6618a57682b8ffba4f65d49fc922ae80e0c2a79`（2026-11-24 13:15:55 +0100，`site: V2 results become home page; V1 archived under site/v1/`）。`4a137bb..d6618a5` 的主分支增量**只有 1 个提交**：13 个文件变更（+3,086 / −2,933），全部在 `site/`。
+- **范围裁决**：`origin/v2` 分支另有 545 个提交（1.5M+ 行，主要 Fable 5.2 数据归档与 `tools/site/build_v2.py` 演进），**不固定、不纳入本轮**；在 [V2 结果首页信源固定](references/site-v2-results-source.md) 中显式注明，避免读者误以为 V2 首页以外的数据已核对。
+- **纪律**：源码树只读；pinned 链接统一 40 字符 `d6618a5…`；站点是静态 HTML，锚点对工作区文件核对行号，属静态文本走读。
+
+### R 阶段：增量事实（F-127~F-152）
+
+- 26 条：V2 重建分数动因与厂商计时口径（F-133~F-137）、三档分层与 8 系统 48 运行（F-134~F-140）、预注册检验与 Holm 校正（F-141）、amendment 17 的 GPT-6.2 Astra/Sol 与 13 对比较（F-142~F-146）、人类参考核基线（F-146）、robustness 三层（F-147~F-149）、Vivado/Artix-7 复测（F-149~F-150）、correctness 缺口与晚到系统（F-151）、lessons 消融（F-144）、随机变异对照（F-145）。
+- 数字来源：V2 首页去标签文本 + 逐条行号锚点；`site/index.html` 481 行、每 run 图 `class="point"` 48 个（与 8 系统 × 6 一致）、final designs 表 11 行（8 系统 + 3 基线）。
+- 计数：`git show --stat d6618a5` = 13 files；`git rev-list --count 4a137bb..d6618a5` = 1；`site/v1/` 四页 = 653 / 185 / 1284 / 497 行。
+
+### I 阶段：增量洞察（I-7、I-8）
+
+- 追加 2 条四元组到 [insights.md](references/insights.md)：I-7 计时器换掉之后排名是一张新排行榜而不是旧榜的修订；I-8 不同时间窗的新系统只能做独立检验族且结论先标 provisional。
+
+### E 阶段：续编号生成
+
+| 批次 | 文件 |
+|------|------|
+| 信源 | `references/site-v2-results-source.md` → `references/facts-delta.md`（F-127~F-152）→ `insights.md` 追加 |
+| 概念 | `concepts/17-v2-results-and-amendment17.md` |
+| 收尾 | `concepts/index.md`、`references/index.md`、根 `index.md`、本日志条目 |
+
+共新增 3 个 Markdown 文件（1 concept + 2 references），并更新 4 个既有索引/日志文件。
+
+### V 阶段
+
+- 由 fresh-context 独立子代理执行独立验证（不采信 E 阶段自检）：pinned 链接 hash/文件存在/行号边界、F 编号连续与引用范围、计数复核、禁用语扫描、门禁（toctrees / bundles-index / UTF-8 / links）。结论与回填时间见 [verification.md](references/verification.md) 的「2026-12-19 增量复核」段。
 
 ## 2026-10-14：初始版本（G0 → R → I → E，V/C 待回填）
 
