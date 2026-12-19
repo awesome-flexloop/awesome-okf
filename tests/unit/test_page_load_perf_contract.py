@@ -144,6 +144,12 @@ def test_search_template_uses_pagefind_with_relative_paths() -> None:
     assert '<script src="{{ pathto(\'searchindex.js\'' not in text, (
         "search.html 不应静态加载 searchindex.js（仅允许 Pagefind 缺失时动态兜底）"
     )
+    assert "document.body.appendChild" not in text, (
+        "pydata-sphinx-theme 的 scripts 块位于 <head> 内，执行时 document.body 为 null，禁止调用 document.body.appendChild"
+    )
+    assert "DOMContentLoaded" in text, (
+        "search.html 在 <head> 执行脚本时必须通过 DOMContentLoaded 等待 #pagefind-search 节点就绪"
+    )
 
 
 def test_search_template_subpath_computation_runtime() -> None:
@@ -222,4 +228,77 @@ def test_invoke_namespace_registers_build_search() -> None:
     assert "build_search" in registered, (
         "tasks/__init__.py 未通过 ns.add_task(docs.build_search) 注册任务，会导致 CI `invoke build-search` 0 秒失败"
     )
+
+
+def test_search_script_runs_safely_in_head_before_body_exists() -> None:
+    """防回归：在 document.body=null、readyState=loading（<head> 内执行）环境下实测挂载 PagefindUI 与 ?q= 检索。"""
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("本环境未安装 node，跳过 <head> 运行时验证")
+
+    jinja2 = pytest.importorskip("jinja2")
+    raw = _SEARCH_TPL.read_text(encoding="utf-8")
+    m = re.search(r"<script>\s*(.*?)\s*</script>", raw, re.S)
+    assert m is not None, "search.html 缺少内联 <script>"
+
+    tpl = jinja2.Template(m.group(1))
+    js_code = tpl.render(
+        okf_search_engine="pagefind",
+        pathto=lambda p, _=1: p,
+    )
+
+    runner = r"""
+const vm = require("node:vm");
+const code = process.argv[1];
+const appendedToHead = [];
+const listeners = {};
+let mountedOpts = null;
+let triggeredQuery = null;
+
+const sandbox = {
+  URLSearchParams,
+  window: {
+    location: { pathname: "/awesome-okf/search.html", search: "?q=%E8%80%81%E5%AD%90" },
+    PagefindUI: function (opts) {
+      mountedOpts = opts;
+      return { triggerSearch(q) { triggeredQuery = q; } };
+    },
+  },
+  document: {
+    body: null,
+    readyState: "loading",
+    head: { appendChild(el) { appendedToHead.push(el); } },
+    documentElement: { appendChild(el) { appendedToHead.push(el); } },
+    createElement(tag) { return { tag, src: "", onload: null, onerror: null }; },
+    addEventListener(ev, fn) { listeners[ev] = fn; },
+    getElementById() { return null; },
+    querySelector() { return null; },
+  },
+};
+
+vm.runInNewContext(code, sandbox);
+if (appendedToHead.length !== 1 || appendedToHead[0].src !== "pagefind/pagefind-ui.js") {
+  throw new Error("Expected pagefind-ui.js appended to head, got: " + JSON.stringify(appendedToHead));
+}
+// Simulate script loading before DOMContentLoaded
+appendedToHead[0].onload();
+if (mountedOpts !== null) {
+  throw new Error("Should wait for DOMContentLoaded before mounting PagefindUI");
+}
+// Now fire DOMContentLoaded
+sandbox.document.readyState = "interactive";
+listeners["DOMContentLoaded"]();
+process.stdout.write(JSON.stringify({ mountedOpts, triggeredQuery }));
+"""
+    proc = subprocess.run(
+        [node, "-e", runner, js_code],
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=10,
+    )
+    out = json.loads(proc.stdout)
+    assert out["mountedOpts"]["baseUrl"] == "/awesome-okf/"
+    assert out["mountedOpts"]["bundlePath"] == "/awesome-okf/pagefind/"
+    assert out["triggeredQuery"] == "老子"
 

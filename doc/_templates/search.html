@@ -59,6 +59,18 @@
         return { baseUrl: baseUrl, bundlePath: baseUrl + "pagefind/" };
       }
 
+      function onReady(fn) {
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", fn, { once: true });
+        } else {
+          fn();
+        }
+      }
+
+      function appendScript(el) {
+        (document.head || document.documentElement).appendChild(el);
+      }
+
       function loadScriptSeq(urls, idx) {
         if (idx >= urls.length) {
           return;
@@ -66,7 +78,7 @@
         var s = document.createElement("script");
         s.src = urls[idx];
         s.onload = function () { loadScriptSeq(urls, idx + 1); };
-        document.body.appendChild(s);
+        appendScript(s);
       }
 
       function fallbackToSphinx() {
@@ -124,9 +136,9 @@
 
       var pf = document.createElement("script");
       pf.src = PF_JS;
-      pf.onload = mountPagefind;
-      pf.onerror = fallbackToSphinx;
-      document.body.appendChild(pf);
+      pf.onload = function () { onReady(mountPagefind); };
+      pf.onerror = function () { onReady(fallbackToSphinx); };
+      appendScript(pf);
     })();
   </script>
 {%- endblock scripts %}
