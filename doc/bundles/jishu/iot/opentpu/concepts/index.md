@@ -1,6 +1,8 @@
-# 概念地图：17 篇 openTPU 源码精读
+# 概念地图：25 篇 openTPU 源码精读
 
-本包对固定提交 `ffe997e9`（2026-10-12）的 openTPU monorepo 做源码级精读，17 篇按「机器 → 数值与算子 → 量化 → 软件栈 → 平台与验证」五段组织，建议按序号 00→16 顺序阅读；每篇覆盖的 F 编号可在 [事实登记表](../references/facts.md) 逐条溯源。
+本包对固定提交 `ffe997e9`（2026-10-12）的 openTPU monorepo 做源码级精读，首轮 17 篇按「机器 → 数值与算子 → 量化 → 软件栈 → 平台与验证」五段组织，建议按序号 00→16 顺序阅读；每篇覆盖的 F 编号可在 [事实登记表](../references/facts.md) 逐条溯源。
+
+2026-12-19 增量复核把信源推进到固定提交 `d84db557`（2026-11-11），续编号新增 8 篇（17–24）：BCU1525 单卡与两卡 X2、35B 上卡硬件、Bend 模拟器法则、150 MHz 时序闭合、ASIC 时序回路、批处理与可观测性、其余引擎/模型增量；其事实见 [增量事实登记表 F-124~F-248](../references/facts-delta.md)，规模计数与固定记录见 [增量源码地图](../references/delta-d84db55-source.md)。
 
 | # | 概念 | 核心问题 | 对应 F |
 |---|------|---------|--------|
@@ -21,6 +23,14 @@
 | 14 | [板卡与多 target：YPCB-00338、镜像演进、bcu1525、Lens 与 scoreboard](14-board-and-targets.md) | 同一份 RTL 如何面向 FPGA/ASIC 多目标？ | F-025/F-083~F-085/F-090/F-099/F-111~F-113/F-122/F-123 |
 | 15 | [ASIC 路径：NanGate45 + OpenROAD 流程与 PPA 数字](15-asic-nangate45.md) | FPGA 设计走 ASIC 流程能得到什么？ | F-114~F-118 |
 | 16 | [位精确验证体系：validate 四行表、KL 判据与 78 文件测试金字塔](16-verification-system.md) | 「same bits」如何被机械验证？ | F-091~F-101/F-108~F-110 |
+| 17 | [BCU1525 单卡：VU9P、四条 DDR4 与 WG 8 的 35B 结果表](17-bcu1525-single-card.md) | 换成大卡后哪些数字变了？ | F-124~F-141 |
+| 18 | [两卡成一台机器：X2 链路与四 slice tensor-parallel](18-two-card-x2-link.md) | 两张卡如何用同一份编译与位流协作？ | F-142~F-158 |
+| 19 | [35B 上卡加的硬件与没付费的探索](19-35b-on-card-hardware.md) | 权重分组/原生通道/SE 引擎/指令缓存各换来了什么？ | F-159~F-177 |
+| 20 | [Bend 模拟器：法则、证明、变异测试与 shadow 对拍](20-bend-simulator-laws.md) | 位精确模型为何要重写并「被证明」？ | F-178~F-192 |
+| 21 | [150 MHz 时序闭合与负载下的 DDR 读眼图](21-load-aware-timing-closure.md) | 为何 133 MHz 干净、150 MHz 报 ECC？ | F-193~F-208 |
+| 22 | [ASIC 时序闭合回路与 tcl 增量](22-asic-timing-loop.md) | 「以布线后时序为唯一反馈」的循环怎么写？ | F-209~F-220 |
+| 23 | [多请求批处理与服务可观测性](23-batch-and-serving-dashboard.md) | 四个序列槽如何跑满设备？如何看见它？ | F-221~F-232 |
+| 24 | [其余引擎/算子/模型与基础设施增量](24-engines-models-and-infra-hunt.md) | 哪些方向被记录为实验或未上卡？ | F-233~F-248 |
 
 > **口径提示**：性能、功耗、命中率等数字均为 openTPU 作者报告口径（正文逐处标注），本包不做第三方实测；本包为静态源码走读，未运行仿真、未构建位流、未使用板卡。
 
@@ -45,4 +55,12 @@
 14-board-and-targets
 15-asic-nangate45
 16-verification-system
+17-bcu1525-single-card
+18-two-card-x2-link
+19-35b-on-card-hardware
+20-bend-simulator-laws
+21-load-aware-timing-closure
+22-asic-timing-loop
+23-batch-and-serving-dashboard
+24-engines-models-and-infra-hunt
 ```

@@ -91,9 +91,27 @@ sources:
 4. **上游自述不一致观察**（非束错误）：ypcb toml 注释写 LiteDRAM hostcal="host calibrates"，README 另有自校准表述；束仅如实转录 toml 键与 12s hostcal 事实，不替上游裁决。
 5. **F-027「TMEM 顶部 64 字」** 等少量实现措辞回溯至 isa.md 原文即止，未做 RTL 信号级追踪。
 
+## 7. 2026-12-19 增量复核 V 阶段（d84db557）
+
+由 fresh-context 独立子代理执行（不采信 E 阶段自检），对象为续编号新增的 12 个文件与更新的 6 个既有索引/洞察/日志文件（本文件为验证回填）。判定与证据：
+
+| 项 | 判定 | 证据 |
+|---|---|---|
+| 禁用语与结构 | PASS | 12/12 新文件无 `file:///`、`.chaos`、`.temp`、`external/dao`、盘符路径、`](../`；8 篇概念 + 2 篇示例正文无 H1；12/12 frontmatter 可被 `yaml.safe_load` 解析且关键字段齐全 |
+| pinned 链接 | PASS | 新文件抽取 376 条 pinned 链接（`d84db557…` 298 条、`d6618a5…` 77 条、旧提交 1 条且已注明「上一轮」）；40 位 hash 全属允许集合，本地镜像路径与行号 `1≤a≤b≤行数` 全部有效，失败 0 |
+| 事实编号 | PASS | F-124~F-248 共 125 条连续无重号、升序，每条恰 1 个 pinned 行段锚点；概念/示例引用均在区间内（引用 F-001/F-116/F-117/F-123 者为首轮事实，已在文中注明） |
+| 抽样核对（锚点相关性） | PASS | 13 条事实跨 9 篇逐条打开源行核对，13/13 支撑（含 F-134、F-151、F-173、F-190、F-193、F-214/F-215、F-221、F-231、F-236、F-246） |
+| 计数台账 C33-C44 | PARTIAL → 已修正 | 12 条实测复跑全部吻合；发现 C41、C42 的「上一轮 ffe997e」旧值误写（0、16），实测为 32、25，已修正并注明 |
+| 索引与门禁 | PASS | `check-toctrees.py` 0、`check-bundles-index.py` 0（9 域/65 组/795 束）、`check-utf8.py` 0（73 文件）、`check-links.py --path …/opentpu --check-frontmatter-paths` 0（41 文件、312 本地引用、frontmatter 路径有效） |
+| 首轮不改写 | PASS | 验证时 `git status` 仅列既有索引/洞察/日志类修改文件与 15 个新增（验证后回填本文件与 log）；首轮 29 个 opentpu 文件与首轮 hwe 文件内容未改 |
+
+残余不确定性：静态走读，未运行任何测试/EDA/位流/板卡；上游数字（F-124~F-248 中的性能、PPA、ECC、时序）均为作者报告口径；`origin/v2` 等分支不在本轮范围。
+
 ## 相关概念
 
 - [位精确验证体系](../concepts/16-verification-system.md)
+- [增量事实登记表](facts-delta.md)
+- [增量源码地图（d84db557）](delta-d84db55-source.md)
 - [源码地图与基线对账](source-code-map.md)
 - [事实登记表](facts.md)
 - [架构洞察四元组](insights.md)

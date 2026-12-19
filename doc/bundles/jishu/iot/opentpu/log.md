@@ -1,6 +1,41 @@
 # 生成日志（Log）
 
-> 本日志记录 openTPU 源码教程束的生成过程、计数台账与勘误决策，供后续维护者审计复核。方法论链路：**source-code-to-okf-wiki v1.5.0（G0 信源固定 → R → I → E → V → C）**，Spec Mode 规格在 `.trae/specs/opentpu-okf-wiki/`（spec.md/tasks.md 已批准）。CMD-LOG session：`sc-20261013-opentpu-okf`。
+> 本日志记录 openTPU 源码教程束的生成过程、计数台账与勘误决策，供后续维护者审计复核。方法论链路：**source-code-to-okf-wiki v1.5.0（G0 信源固定 → R → I → E → V → C）**，Spec Mode 规格在 `.trae/specs/opentpu-okf-wiki/`（spec.md/tasks.md 已批准）。CMD-LOG session：`sc-20261013-opentpu-okf`。2026-12-19 增量复核 session：`sc-20261219-fesens-delta`。
+
+## 2026-12-19：增量复核（ffe997e → d84db557，G0 → R → I → E → V）
+
+### G0：信源推进（不改写首轮）
+
+- **对象**：同一仓库 [FeSens/openTPU](https://github.com/FeSens/openTPU)，信源推进到 `d84db55712aba0d40811d7762cb052f05d55b7e5`（2026-11-11，`Merge pull request #11 from FeSens/fix-labels`）。首轮固定点 `ffe997e` 与首轮 29 个文件保持不动（多轮增量扩展规范：续编号、新信源、不重排）。
+- **增量范围**：340 个提交、706 文件变更（+208,511 / −8,484）；`docs/*.md` 36→60（新增 24、修改 29）；`rtl` 42→71、`sim` 18→42、`tests` test_*.py 78→142、`targets` 4→7、新增 `bend/`（18 文件）与 `boards/bcu1525/`（128 文件）。详见 [增量源码地图](references/delta-d84db55-source.md) C33-C44。
+- **纪律**：源码树只读；新增 pinned 链接统一用 40 字符 `d84db557…`；未运行任何测试/EDA/板卡。
+
+### R 阶段：增量事实（F-124~F-248）
+
+- 8 节 125 条：17 BCU1525 单卡（18 条，F-124~F-141）、18 两卡 X2（17 条，F-142~F-158）、19 35B 上卡硬件（19 条，F-159~F-177）、20 Bend 模拟器（15 条，F-178~F-192）、21 150 MHz 时序闭合（16 条，F-193~F-208）、22 ASIC 时序回路（12 条，F-209~F-220）、23 批处理与观测（12 条，F-221~F-232）、24 其余引擎/模型/基础设施（16 条，F-233~F-248）。
+- 所有数量事实用脚本对固定提交计数（`git ls-tree`/`git grep`/Python），计数命令记录在 [增量事实登记表](references/facts-delta.md) 各节末尾的 HTML 注释里。
+- 勘误留痕：E 期子代理对任务简报中的若干预设数字按原文更正（不写入错误数字）——变异测试原文为「15 个手工 mutant 捕获 14 个」而非 13/15；Bend 差分总量原文为 18 个测试文件 15,463 次运行（15,444 一致 / 19 同错误 / 5 仅框架差异）；`docs/asic_timing_loop.md` 实际 193 行；本轮新增 tcl 为 5 个（`tapcell.tcl` 在 ffe997e 已存在）。
+
+### I 阶段：增量洞察（I-6~I-10）
+
+- 追加 5 条四元组到 [insights.md](references/insights.md)：I-6 大卡把瓶颈钉在权重流而非阵列宽度；I-7 位精确的下一步是被证明的模拟器（法则/变异/shadow 三层）；I-8 时序校准是负载的函数；I-9 负结果与未上卡研究是一等文档资产；I-10 把「以布线后时序为唯一反馈」的物理设计回路写成 prompt。
+
+### E 阶段：续编号生成
+
+| 批次 | 文件 |
+|------|------|
+| 信源 | `references/delta-d84db55-source.md`（G0 + 计数台账）→ `references/facts-delta.md`（F-124~F-248）→ `insights.md` 追加 |
+| 概念 A | concepts 17、18、19（BCU1525 单卡 / 两卡 X2 / 35B 硬件） |
+| 概念 B | concepts 20 + examples 03（Bend 法则与 shadow） |
+| 概念 C | concepts 21 + examples 04（150 MHz 时序闭合与失败档案） |
+| 概念 D | concepts 22、23、24（ASIC 回路 / 批处理与观测 / 其余增量） |
+| 收尾 | 4 个 index 的表格与 toctree 追加、根 index 描述与结构树、本日志条目 |
+
+共新增 12 个 Markdown 文件（8 concepts + 2 examples + 2 references），并更新既有 `index.md`、`concepts/index.md`、`examples/index.md`、`references/index.md`、`references/insights.md` 与本日志。
+
+### V 阶段
+
+- 由 fresh-context 独立子代理执行独立验证（不采信 E 阶段自检）：pinned 链接 hash/文件存在/行号边界、F 编号连续与引用范围、计数台账复核、禁用语扫描、门禁（toctrees / bundles-index / UTF-8 / links）。结论与回填时间见 [verification.md](references/verification.md) 的「2026-12-19 增量复核」段。
 
 ## 2026-10-13：初始版本（G0 → R → I → E → V）
 
