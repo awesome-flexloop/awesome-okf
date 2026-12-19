@@ -257,11 +257,26 @@ html_static_path = ["_static"]
 html_copy_source = False
 html_show_sourcelink = False
 
-# 中文搜索用户词典：浏览器端只按空格/标点切词，复合词必须在构建期由 jieba 整词登记，
-# 否则「微信小店」这类连写查询会因索引中无整词而 0 命中（详见词典文件内说明）。
+# 中文搜索用户词典：本地 Sphinx 兜底搜索由 jieba 在构建期建索引；
+# 生产环境（OKF_SEARCH_ENGINE=pagefind）改由 Pagefind 生成分片 WASM 中文索引，
+# 跳过 Sphinx 串行 jieba 索引与 15.5MB 单体 searchindex.js（仅保留 search.html 入口页）。
 html_search_options = {
     "dict": str(Path(__file__).parent / "_search" / "okf-userdict.txt"),
 }
+
+_OKF_SEARCH_ENGINE = os.environ.get("OKF_SEARCH_ENGINE", "").strip().lower()
+if _OKF_SEARCH_ENGINE not in ("", "sphinx", "pagefind"):
+    raise ValueError(
+        f"[conf.py] Invalid OKF_SEARCH_ENGINE={_OKF_SEARCH_ENGINE!r}. "
+        "Must be one of: sphinx, pagefind (or unset)"
+    )
+html_context = {
+    "okf_search_engine": _OKF_SEARCH_ENGINE or "sphinx",
+}
+if _OKF_SEARCH_ENGINE == "pagefind":
+    # 关闭 builder.search 后 Sphinx 不会自动输出 search.html，通过官方
+    # html_additional_pages 显式保留 search.html 作为 Pagefind UI 承载页。
+    html_additional_pages = {"search": "search.html"}
 
 html_css_files = ["local.css"]
 html_last_updated_fmt = '%Y-%m-%d, %H:%M:%S'
@@ -359,7 +374,14 @@ def _dedupe_injected_h1(app, doctree):
         doctree.remove(first)
 
 
+def _disable_sphinx_search_for_pagefind(app: "Sphinx") -> None:
+    if getattr(app.builder, "format", None) == "html":
+        app.builder.search = False
+
+
 def setup(app: "Sphinx"):
+    if _OKF_SEARCH_ENGINE == "pagefind":
+        app.connect("builder-inited", _disable_sphinx_search_for_pagefind)
     app.connect("source-read", _quote_frontmatter_dates)
     app.connect("doctree-read", _dedupe_injected_h1, priority=400)
 

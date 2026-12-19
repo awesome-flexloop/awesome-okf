@@ -102,25 +102,46 @@ jobs:
           # VC-1 / VC-9：ref_name 分命名空间；pyproject.toml 版本变更自动 miss
           key: >-
             ${{ runner.os }}-${{ github.ref_name }}-py${{ steps.setup-python.outputs.python-version }}-dFULL-env-v1-
-            ${{ hashFiles('doc/conf.py', 'pyproject.toml', 'doc/bundles/index.md', 'doc/index.md', 'doc/_static/**') }}
+            ${{ hashFiles('doc/conf.py', 'pyproject.toml', 'doc/bundles/index.md', 'doc/index.md', 'doc/_static/**', 'doc/_templates/**') }}
       - name: Install doc dependencies
         run: pip install -e ".[doc]"
-      - name: Build HTML (full)
+      - name: Build HTML (full · Pagefind search mode)
         timeout-minutes: 55
+        env:
+          OKF_SEARCH_ENGINE: pagefind
         run: >-
           invoke build
           -o "-b html -d _build/doctrees --keep-going"
-      - name: Gate — 搜索索引中文词条自检 (缺 jieba 会静默退化为零中文词元)
+      - name: Build Pagefind chunked Chinese search index
+        timeout-minutes: 10
+        run: invoke build-search
+      - name: Gate — Pagefind 中文分片搜索索引自检 (替代 15.5MB 单体 searchindex.js)
         run: |
           python - <<'PY'
-          import json, pathlib, re, sys
-          text = pathlib.Path("_build/html/searchindex.js").read_text(encoding="utf-8")
-          data = json.loads(re.search(r"Search\.setIndex\((.*)\)\s*$", text, re.S).group(1))
-          cjk = [k for k in data["terms"] if any("\u4e00" <= ch <= "\u9fff" for ch in k)]
-          print(f"searchindex.js: {len(data['terms'])} 词条，其中中文词条 {len(cjk)} 个")
-          if len(cjk) < 1000:
-              sys.exit("✗ 中文词条过少: 请确认 doc 依赖已安装 jieba")
-          print("✓ 中文搜索索引正常")
+          import json, pathlib, sys
+          html = pathlib.Path("_build/html")
+          pf = html / "pagefind"
+          for req in ("pagefind-entry.json", "pagefind-ui.js", "pagefind-ui.css"):
+              if not (pf / req).is_file():
+                  sys.exit(f"✗ 缺少 Pagefind 产物: {pf / req}")
+          entry = json.loads((pf / "pagefind-entry.json").read_text(encoding="utf-8"))
+          langs = entry.get("languages", {})
+          zh_keys = [k for k in langs if k.lower().startswith("zh")]
+          if not zh_keys:
+              sys.exit(f"✗ pagefind-entry.json 缺少中文索引语言项: {list(langs)}")
+          zh_pages = sum(int(langs[k].get("page_count", 0)) for k in zh_keys)
+          print(f"Pagefind languages={list(langs)}, zh page_count={zh_pages}")
+          if zh_pages < 10000:
+              sys.exit(f"✗ 中文索引页数过少 ({zh_pages} < 10000)")
+          if (html / "searchindex.js").exists():
+              sys.exit("✗ 生产 Pagefind 模式下不应残留单体 searchindex.js")
+          search_html = (html / "search.html").read_text(encoding="utf-8")
+          if "pagefind-ui.js" not in search_html:
+              sys.exit("✗ search.html 未引用 pagefind-ui.js")
+          index_html = (html / "index.html").read_text(encoding="utf-8")
+          if "searchindex.js" in index_html:
+              sys.exit("✗ index.html 仍包含 searchindex.js（首屏阻塞回归）")
+          print("✓ Pagefind 中文分片索引与首屏门禁全部通过")
           PY
       - uses: actions/upload-pages-artifact@v4
         with:

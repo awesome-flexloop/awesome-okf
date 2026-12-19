@@ -14,14 +14,20 @@
 """
 
 import ast
+import json
 import re
+import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
 
 _ROOT = Path(__file__).resolve().parents[2]
 _LAYOUT = _ROOT / "doc" / "_templates" / "layout.html"
+_SEARCH_TPL = _ROOT / "doc" / "_templates" / "search.html"
 _CONF = _ROOT / "doc" / "conf.py"
+_PYPROJECT = _ROOT / "pyproject.toml"
+_PAGES_YML = _ROOT / ".github" / "workflows" / "pages.yml"
 
 
 def test_layout_override_exists_and_clean_utf8() -> None:
@@ -119,3 +125,74 @@ def test_conf_py_disables_sphinx_comments_and_hypothesis() -> None:
     assert comments_cfg.get("hypothesis") is False, (
         "comments_config['hypothesis'] 必须为 False"
     )
+
+
+def test_search_template_uses_pagefind_with_relative_paths() -> None:
+    """search.html 必须以 pathto 相对路径接入 Pagefind UI，禁止硬编码根路径 /pagefind/。"""
+    assert _SEARCH_TPL.is_file(), "缺少 doc/_templates/search.html"
+    raw = _SEARCH_TPL.read_bytes()
+    assert not raw.startswith(b"\xef\xbb\xbf"), "search.html 不得包含 UTF-8 BOM"
+    text = raw.decode("utf-8")
+    assert 'data-pagefind-ignore="all"' in text
+    assert "pathto('pagefind/pagefind-ui.css', 1)" in text
+    assert "pathto('pagefind/pagefind-ui.js', 1)" in text
+    assert '"/pagefind/' not in text and "'/pagefind/" not in text, (
+        "禁止硬编码绝对根路径 /pagefind/，否则在 GitHub Pages /awesome-okf/ 子路径下 404"
+    )
+    assert '<script src="{{ pathto(\'searchindex.js\'' not in text, (
+        "search.html 不应静态加载 searchindex.js（仅允许 Pagefind 缺失时动态兜底）"
+    )
+
+
+def test_search_template_subpath_computation_runtime() -> None:
+    """在 Node.js 沙箱验证 search.html 中 computePaths 对各类部署子路径的推导结果。"""
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("本环境未安装 node，跳过 JS 路径推导验证")
+
+    text = _SEARCH_TPL.read_text(encoding="utf-8")
+    match = re.search(
+        r"(function computePaths\(pathname\)\s*\{.*?return \{[^}]+\};\s*\n\s*\})",
+        text,
+        re.S,
+    )
+    assert match is not None, "search.html 缺少 computePaths 函数"
+    fn_code = match.group(1)
+
+    cases = [
+        ("/awesome-okf/search.html", "/awesome-okf/", "/awesome-okf/pagefind/"),
+        ("/awesome-okf/search/", "/awesome-okf/", "/awesome-okf/pagefind/"),
+        ("/awesome-okf/search", "/awesome-okf/", "/awesome-okf/pagefind/"),
+        ("/search.html", "/", "/pagefind/"),
+        ("/", "/", "/pagefind/"),
+        ("/zh-cn/latest/search.html", "/zh-cn/latest/", "/zh-cn/latest/pagefind/"),
+    ]
+    runner = f"""
+{fn_code}
+const cases = JSON.parse(process.argv[1]);
+const out = cases.map(([p]) => computePaths(p));
+process.stdout.write(JSON.stringify(out));
+"""
+    proc = subprocess.run(
+        [node, "-e", runner, json.dumps(cases)],
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=10,
+    )
+    results = json.loads(proc.stdout)
+    for (pathname, exp_base, exp_bundle), actual in zip(cases, results, strict=True):
+        assert actual["baseUrl"] == exp_base, f"{pathname} -> {actual}"
+        assert actual["bundlePath"] == exp_bundle, f"{pathname} -> {actual}"
+
+
+def test_pyproject_and_workflow_wire_pagefind_extended() -> None:
+    """验证 pyproject.toml 声明 pagefind[extended] 且 pages.yml 接入构建与门禁。"""
+    py_text = _PYPROJECT.read_text(encoding="utf-8")
+    assert "pagefind[extended]" in py_text, "pyproject.toml 必须声明 pagefind[extended] 以启用中文 WASM 分词"
+
+    wf_text = _PAGES_YML.read_text(encoding="utf-8")
+    assert "OKF_SEARCH_ENGINE: pagefind" in wf_text
+    assert "invoke build-search" in wf_text
+    assert "pagefind-entry.json" in wf_text
+

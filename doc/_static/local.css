@@ -156,6 +156,36 @@ figcaption {
     display: none !important;
 }
 
+/* Pagefind 分片搜索 UI 适配（避免全局 input padding 挤压放大镜图标，并同步暗色主题变量） */
+#pagefind-search {
+    margin-top: 1rem;
+    --pagefind-ui-scale: 1;
+    --pagefind-ui-primary: var(--pst-color-primary, #0969da);
+    --pagefind-ui-text: var(--pst-color-text-base, #222222);
+    --pagefind-ui-background: var(--pst-color-background, #ffffff);
+    --pagefind-ui-border: var(--pst-color-border, #d0d7de);
+    --pagefind-ui-tag: var(--pst-color-surface, #f6f8fa);
+    --pagefind-ui-border-radius: 8px;
+}
+
+#pagefind-search .pagefind-ui__search-input {
+    padding: 0 4.5rem 0 3.25rem;
+}
+
+#pagefind-search .pagefind-ui__search-clear {
+    min-height: 32px;
+    min-width: auto;
+    padding: 0 0.75rem;
+}
+
+html[data-theme="dark"] #pagefind-search {
+    --pagefind-ui-primary: var(--pst-color-primary, #58a6ff);
+    --pagefind-ui-text: var(--pst-color-text-base, #e6edf3);
+    --pagefind-ui-background: var(--pst-color-background, #0d1117);
+    --pagefind-ui-border: var(--pst-color-border, #30363d);
+    --pagefind-ui-tag: var(--pst-color-surface, #161b22);
+}
+
 /* 小屏手机 */
 @media (max-width: 480px) {
     body {

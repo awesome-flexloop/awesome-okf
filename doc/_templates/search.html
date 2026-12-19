@@ -1,0 +1,132 @@
+{%- extends "page.html" %}
+{#
+  Layer 3 分片静态搜索页（Pagefind WASM 中文分词）：
+  - 优先加载同源分片索引 pagefind/pagefind-ui.js，单次查询仅按需拉取约 50-150 KB 分片，
+    替代 15.5 MB 单体 searchindex.js；
+  - 动态推导 baseUrl / bundlePath，同时兼容 GitHub Pages 子路径（/awesome-okf/）与本地根路径（/）；
+  - 当本地开发未生成 pagefind/ 目录且非纯 pagefind 模式时，自动回退到 Sphinx 内置搜索。
+#}
+{%- block htmltitle -%}
+  <title>{{ _("Search") }} - {{ title or docstitle }}</title>
+{%- endblock htmltitle -%}
+
+{% block docs_body %}
+  <div class="bd-search-container" data-pagefind-ignore="all">
+    <h1>{{ _("Search") }}</h1>
+    <noscript>
+      <div class="admonition error">
+        <p class="admonition-title">{% trans %}Error{% endtrans %}</p>
+        <p>{% trans %}Please activate JavaScript to enable the search functionality.{% endtrans %}</p>
+      </div>
+    </noscript>
+    <div id="pagefind-search"></div>
+    <div id="sphinx-search-fallback" hidden>
+      <form class="bd-search d-flex align-items-center" action="" method="get">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search"
+               class="form-control"
+               name="q"
+               placeholder="搜索文档…"
+               aria-label="搜索文档"
+               autocomplete="off"
+               autocorrect="off"
+               autocapitalize="off"
+               spellcheck="false"/>
+      </form>
+      <div id="search-results"></div>
+    </div>
+  </div>
+{% endblock docs_body %}
+
+{% block scripts -%}
+  {{ super() }}
+  <link href="{{ pathto('pagefind/pagefind-ui.css', 1) }}" rel="stylesheet">
+  <script>
+    (function () {
+      var MODE = {{ (okf_search_engine | default("sphinx")) | tojson }};
+      var PF_JS = {{ pathto('pagefind/pagefind-ui.js', 1) | tojson }};
+      var SPHINX_SCRIPTS = [
+        {{ pathto('_static/searchtools.js', 1) | tojson }},
+        {{ pathto('_static/language_data.js', 1) | tojson }},
+        {{ pathto('searchindex.js', 1) | tojson }}
+      ];
+
+      function computePaths(pathname) {
+        var baseUrl = (pathname || "/").replace(/\/(?:search(?:\.html)?\/?)?$/, "/");
+        if (!baseUrl.endsWith("/")) {
+          baseUrl += "/";
+        }
+        return { baseUrl: baseUrl, bundlePath: baseUrl + "pagefind/" };
+      }
+
+      function loadScriptSeq(urls, idx) {
+        if (idx >= urls.length) {
+          return;
+        }
+        var s = document.createElement("script");
+        s.src = urls[idx];
+        s.onload = function () { loadScriptSeq(urls, idx + 1); };
+        document.body.appendChild(s);
+      }
+
+      function fallbackToSphinx() {
+        if (MODE === "pagefind") {
+          var box = document.getElementById("pagefind-search");
+          if (box) {
+            box.innerHTML =
+              '<div class="admonition warning"><p class="admonition-title">搜索索引未就绪</p>' +
+              '<p>未找到 <code>pagefind/</code> 分片索引。本地预览请先运行 <code>invoke build-search</code>。</p></div>';
+          }
+          return;
+        }
+        var fb = document.getElementById("sphinx-search-fallback");
+        if (fb) {
+          fb.hidden = false;
+        }
+        loadScriptSeq(SPHINX_SCRIPTS, 0);
+      }
+
+      function mountPagefind() {
+        if (typeof window.PagefindUI !== "function") {
+          fallbackToSphinx();
+          return;
+        }
+        var paths = computePaths(window.location.pathname);
+        var ui = new window.PagefindUI({
+          element: "#pagefind-search",
+          bundlePath: paths.bundlePath,
+          baseUrl: paths.baseUrl,
+          showSubResults: true,
+          showImages: false,
+          resetStyles: false,
+          translations: {
+            placeholder: "搜索 795 个知识包、1.4 万篇文档…",
+            clear_search: "清空",
+            load_more: "加载更多结果",
+            search_label: "站内搜索",
+            zero_results: "未找到与「[SEARCH_TERM]」匹配的文档",
+            many_results: "找到 [COUNT] 条与「[SEARCH_TERM]」相关的结果",
+            one_result: "找到 1 条与「[SEARCH_TERM]」相关的结果",
+            searching: "正在检索「[SEARCH_TERM]」…"
+          }
+        });
+        var params = new URLSearchParams(window.location.search);
+        var q = params.get("q");
+        if (q && q.trim()) {
+          ui.triggerSearch(q.trim());
+        } else {
+          var input = document.querySelector("#pagefind-search .pagefind-ui__search-input");
+          if (input) {
+            input.focus();
+          }
+        }
+      }
+
+      var pf = document.createElement("script");
+      pf.src = PF_JS;
+      pf.onload = mountPagefind;
+      pf.onerror = fallbackToSphinx;
+      document.body.appendChild(pf);
+    })();
+  </script>
+{%- endblock scripts %}

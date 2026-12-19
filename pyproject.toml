@@ -24,6 +24,8 @@ doc = [
     "sphinx-contributors",
     "sphinxcontrib-mermaid>=0.9",
     "sphinx-comments",
-    # 中文搜索分词器：Sphinx 的 zh 搜索在缺少 jieba 时静默退化，只索引拉丁词元
+    # 中文搜索分词器：Sphinx 本地兜底搜索在缺少 jieba 时静默退化，只索引拉丁词元
     "jieba",
+    # 生产分片静态搜索引擎（extended 含中文 WASM 分词器，按需拉取 ~50KB 分片替代 15.5MB searchindex.js）
+    "pagefind[extended]>=1.0",
 ]

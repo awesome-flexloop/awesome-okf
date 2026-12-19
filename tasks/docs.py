@@ -240,6 +240,20 @@ def build_invs(c, domain: str | None = None) -> None:
 
 # 复用 invocations.docs 的 clean：仅删 `sphinx.target`（本项目为 `_build/html`）。
 # 外层加一个空父目录回收壳，避免留下空的 `_build`。
+@task(name="build-search", help={"site": "已构建的 HTML 目录（默认 _build/html）"})
+def build_search(c, site: str | None = None) -> None:
+    """使用 Pagefind 为已构建 HTML 生成分片 WASM 中文搜索索引（output: <site>/pagefind/）。"""
+    target = site or _sphinx_target(c)
+    exclude = "nav,aside,.bd-sidebar-primary,.bd-sidebar-secondary,.bd-header-article,.prev-next-area,footer"
+    cmd = (
+        f'"{sys.executable}" -m pagefind '
+        f'--site "{target}" --output-subdir pagefind '
+        f'--root-selector main --exclude-selectors "{exclude}"'
+    )
+    pty = c.config.get("run", {}).get("pty", sys.platform != "win32")
+    c.run(cmd, pty=pty)
+
+
 @task(name="clean")
 def clean(c) -> None:
     """删除 Sphinx 构建输出目录 `_build/html`，并回收空父目录 `_build`。"""
