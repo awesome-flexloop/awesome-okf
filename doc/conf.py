@@ -243,9 +243,13 @@ ogp_social_cards = {"enable": False}
 
 if _has("mystx"):
     html_theme = "mystx"
-elif _has("sphinx_book_theme"):
+elif _has("sphinx_book_theme") and not os.environ.get("READTHEDOCS"):
     html_theme = "sphinx_book_theme"
 else:
+    # RTD 社区版构建上限 15 分钟、容器仅 2 核；全量 1.4 万页时
+    # sphinx_book_theme 的每页模板渲染成为瓶颈（实测本机 sheke 域
+    # 374.2s vs alabaster 274.8s，快约 27%）。RTD 构建改用内置轻主题
+    # 保证在时限内完成；本地与 GitHub Pages 仍保留 sphinx_book_theme。
     html_theme = "alabaster"
 
 html_title = "Awesome OKF for Xuanspace"
