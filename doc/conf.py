@@ -211,7 +211,15 @@ if os.environ.get("GITHUB_ACTIONS"):
     html_baseurl = os.environ.get(
         "SITEMAP_URL_BASE", "https://awesome-flexloop.github.io/awesome-okf/"
     )
-elif not os.environ.get("READTHEDOCS"):
+elif os.environ.get("READTHEDOCS"):
+    if "sphinx_sitemap" not in extensions and _has("sphinx_sitemap"):
+        extensions.append("sphinx_sitemap")
+    html_baseurl = os.environ.get("READTHEDOCS_CANONICAL_URL") or (
+        "https://awesome-okf.readthedocs.io/zh-cn/latest/"
+    )
+    if not html_baseurl.endswith("/"):
+        html_baseurl += "/"
+else:
     if "sphinx_sitemap" not in extensions and _has("sphinx_sitemap"):
         extensions.append("sphinx_sitemap")
     html_baseurl = "http://127.0.0.1:8000/"
@@ -220,7 +228,11 @@ elif not os.environ.get("READTHEDOCS"):
 sitemap_url_scheme = "{link}"
 sitemap_locales = [None]
 
-ogp_site_url = "https://awesome-flexloop.github.io/awesome-okf/"
+ogp_site_url = (
+    html_baseurl
+    if os.environ.get("READTHEDOCS")
+    else "https://awesome-flexloop.github.io/awesome-okf/"
+)
 # 禁用社交卡片图片生成：matplotlib 渲染卡片文本时会把标题中的 $...$
 # （如 bundles/katex 文档）当作数学模式解析并崩溃，故仅保留 meta 标签。
 ogp_social_cards = {"enable": False}
