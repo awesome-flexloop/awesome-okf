@@ -23,7 +23,8 @@ build:
         # 1.3 万页规模下会开过多 worker 导致 IPC/内存抖动并在 HTML 阶段超时。
         # 这里显式封顶 4 个 worker，并只构建 HTML（不构建 pdf/epub/htmlzip），
         # 确保 15 分钟内完成并发布。命令从仓库根执行，故源目录显式传 doc。
-        - echo "RTD_CPU=$(nproc) MEM=$(free -m | awk 'NR==2{print $2}')MB"
+        - echo "RTD_CPU=$(nproc)"
+        - free -m
         - mkdir -p "$READTHEDOCS_OUTPUT/html"
         - PYTHONUNBUFFERED=1 python -m sphinx -T -j 4 -b html -d _build/doctrees -D language=zh_CN doc "$READTHEDOCS_OUTPUT/html"
 
