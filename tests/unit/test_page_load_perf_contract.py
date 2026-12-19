@@ -28,6 +28,8 @@ _SEARCH_TPL = _ROOT / "doc" / "_templates" / "search.html"
 _CONF = _ROOT / "doc" / "conf.py"
 _PYPROJECT = _ROOT / "pyproject.toml"
 _PAGES_YML = _ROOT / ".github" / "workflows" / "pages.yml"
+_TASKS_INIT = _ROOT / "tasks" / "__init__.py"
+_TASKS_DOCS = _ROOT / "tasks" / "docs.py"
 
 
 def test_layout_override_exists_and_clean_utf8() -> None:
@@ -187,12 +189,37 @@ process.stdout.write(JSON.stringify(out));
 
 
 def test_pyproject_and_workflow_wire_pagefind_extended() -> None:
-    """验证 pyproject.toml 声明 pagefind[extended] 且 pages.yml 接入构建与门禁。"""
+    """验证 pyproject.toml 声明 pagefind[extended]、不含废弃 sphinx-comments，且 pages.yml 接入构建与门禁。"""
     py_text = _PYPROJECT.read_text(encoding="utf-8")
     assert "pagefind[extended]" in py_text, "pyproject.toml 必须声明 pagefind[extended] 以启用中文 WASM 分词"
+    assert '"sphinx-comments"' not in py_text, "sphinx_comments 已禁用，pyproject.toml 不应继续安装废弃依赖"
 
     wf_text = _PAGES_YML.read_text(encoding="utf-8")
     assert "OKF_SEARCH_ENGINE: pagefind" in wf_text
     assert "invoke build-search" in wf_text
     assert "pagefind-entry.json" in wf_text
+
+
+def test_invoke_namespace_registers_build_search() -> None:
+    """防回归（GHA 50459420745 Step 7）：tasks/__init__.py 必须显式注册 docs.build_search。"""
+    docs_tree = ast.parse(_TASKS_DOCS.read_text(encoding="utf-8"), filename=str(_TASKS_DOCS))
+    fn_names = {n.name for n in ast.walk(docs_tree) if isinstance(n, ast.FunctionDef)}
+    assert "build_search" in fn_names, "tasks/docs.py 缺少 build_search 函数"
+
+    init_tree = ast.parse(_TASKS_INIT.read_text(encoding="utf-8"), filename=str(_TASKS_INIT))
+    registered: set[str] = set()
+    for node in ast.walk(init_tree):
+        if (
+            isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Attribute)
+            and node.func.attr == "add_task"
+            and node.args
+            and isinstance(node.args[0], ast.Attribute)
+            and isinstance(node.args[0].value, ast.Name)
+            and node.args[0].value.id == "docs"
+        ):
+            registered.add(node.args[0].attr)
+    assert "build_search" in registered, (
+        "tasks/__init__.py 未通过 ns.add_task(docs.build_search) 注册任务，会导致 CI `invoke build-search` 0 秒失败"
+    )
 
