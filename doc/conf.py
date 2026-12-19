@@ -250,6 +250,10 @@ else:
 
 html_title = "Awesome OKF for Xuanspace"
 html_static_path = ["_static"]
+# 不复制 1.3 万份 .md 源码到 HTML 输出（约 100MB），也不生成页面源码链接：
+# 主题已关闭 source 按钮；RTD 15 分钟构建上限下减少无谓 I/O 与发布体积。
+html_copy_source = False
+html_show_sourcelink = False
 
 # 中文搜索用户词典：浏览器端只按空格/标点切词，复合词必须在构建期由 jieba 整词登记，
 # 否则「微信小店」这类连写查询会因索引中无整词而 0 命中（详见词典文件内说明）。
