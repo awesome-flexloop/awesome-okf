@@ -84,6 +84,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     needs: gates
+    env:
+      # RTD Direct Upload（外部构建后上传）：未配置 token 时步骤自动跳过并输出通知，
+      # 不因缺少凭据导致 CI 失败；token 需在仓库 Actions secrets 中配置。
+      READTHEDOCS_TOKEN: ${{ secrets.READTHEDOCS_TOKEN }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -143,9 +147,29 @@ jobs:
               sys.exit("✗ index.html 仍包含 searchindex.js（首屏阻塞回归）")
           print("✓ Pagefind 中文分片索引与首屏门禁全部通过")
           PY
+      - name: Gate — RTD direct upload 体积上限（≤ 1 GB）
+        run: |
+          bytes=$(du -sb _build/html | cut -f1)
+          echo "_build/html = ${bytes} bytes"
+          if [ "$bytes" -gt 1000000000 ]; then
+            echo "✗ _build/html 超过 RTD direct upload 1 GB 上限: ${bytes} bytes" >&2
+            exit 1
+          fi
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _build/html
+      # RTD Direct Upload（官方 beta）：GHA 构建、RTD 托管，避免 RTD 社区版
+      # 15 分钟墙钟 / 2 核上限下全量构建超时；上传分支名 main 会更新 RTD 的 latest 版本。
+      - name: Upload prebuilt HTML to Read the Docs (direct upload)
+        if: env.READTHEDOCS_TOKEN != ''
+        uses: readthedocs/upload-action@80f3c6547919b97858e61ffbe3a4990a25959f9a  # v1
+        with:
+          token: ${{ env.READTHEDOCS_TOKEN }}
+          project-slug: awesome-okf
+          html: _build/html
+      - name: Notify skipped Read the Docs upload
+        if: env.READTHEDOCS_TOKEN == ''
+        run: echo "::notice::未配置 READTHEDOCS_TOKEN，跳过 RTD direct upload（RTD 站点将保持上一版内容）"
 
   build-pr:
     name: Build (PR · WARMUP invs → SHARD → SAVE)
