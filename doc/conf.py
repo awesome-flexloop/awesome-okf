@@ -43,7 +43,9 @@ _optional_extensions = [
     "sphinx_contributors",
     "sphinxext.opengraph",
     "sphinxcontrib.mermaid",
-    "sphinx_comments",
+    # 性能防护：sphinx_comments 默认向全部 1.4 万页注入第三方外链 https://hypothes.is/embed.js，
+    # 在国内网络环境下会触发额外海外子请求与加载拖慢；关闭后减少页面外链依赖。
+    # "sphinx_comments",
 ]
 for _ext in _optional_extensions:
     if _has(_ext):
@@ -111,13 +113,13 @@ tippy_skip_urls = [
 copybutton_exclude = '.linenos, .gp'
 copybutton_selector = ":not(.prompt) > div.highlight pre"
 
-# 评论系统配置
+# 评论系统配置（已禁用 sphinx_comments，此处同步关闭 hypothesis 作双保险）
 comments_config = {
-    "hypothesis": True,  # 启用 Hypothesis 注释
+    "hypothesis": False,
     "utterances": {
         "repo": "awesome-flexloop/awesome-okf",
         "optional": "config",
-    },  # 启用 Utterances 评论
+    },
 }
 
 # --- sphinxcontrib-mermaid 配置 ------------------------------------------

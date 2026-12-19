@@ -1,0 +1,21 @@
+{% extends "!layout.html" %}
+{#
+  首屏性能防护（pydata-sphinx-theme 0.20.0 缺陷兜底）：
+  pydata-sphinx-theme 0.20.0 在 layout.html 的 extrahead 中无条件同步注入
+  searchtools.js / language_data.js / searchindex.js（未受 search_as_you_type=False 门控）。
+  本库 1.4 万页中文索引 searchindex.js gzip 后达 15.5 MB（解压约 70 MB），
+  在 <head> 同步加载会阻塞全部内容页首屏 20-60s。
+  此处覆写 extrahead 仅保留必要元数据与 mystx 宽度变量，
+  搜索脚本仅由 search.html 的 scripts 块按需加载。
+#}
+{%- block extrahead %}
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="{{ language }}"/>
+  <meta name="docsearch:version" content="{{ version }}" />
+  {%- if last_updated %}
+    <meta name="docbuild:last-update" content="{{ last_updated | e }}"/>
+  {%- endif %}
+  {%- if theme_book_content_width is defined %}
+    <style>:root { --mystx-content-width: {{ theme_book_content_width | default("46rem") }}; }</style>
+  {%- endif %}
+{%- endblock extrahead %}
