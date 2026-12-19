@@ -190,6 +190,10 @@ intersphinx_mapping = {
     "sphinx": ("https://www.sphinx-doc.org/en/master", None),
     "myst-parser": ("https://myst-parser.readthedocs.io/en/latest", None),
 }
+# 显式设置超时：requests 的默认 timeout=None 在出站网络受限的构建环境
+# （如 RTD 构建容器）可能让 intersphinx 拉取外部 inventory 无限挂起，
+# 直到 RTD 15 分钟墙钟超时；5 秒超时后降级为缺失外部引用而非拖死构建。
+intersphinx_timeout = 5
 if _OKF_BUILD_DOMAIN:  # VC-3 · 仅分片模式注入本地域 inv
     _inv_dir = Path(os.environ.get("OKF_INV_DIR", "_build/domain-invs"))
     for _d in _OKF_DOMAINS:
