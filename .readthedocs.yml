@@ -26,7 +26,10 @@ build:
         - echo "RTD_CPU=$(nproc)"
         - free -m
         - mkdir -p "$READTHEDOCS_OUTPUT/html"
-        - PYTHONUNBUFFERED=1 python -m sphinx -T -j 4 -b html -d _build/doctrees -D language=zh_CN doc "$READTHEDOCS_OUTPUT/html"
+        # RTD 上 -j 并行构建多次在 15 分钟内无输出直至被杀；GHA 串行构建可正常完成。
+        # 已通过 alabaster 主题 + 精简增强扩展把串行耗时压到时限内，这里固定 -j 1 串行，
+        # 避免并行 worker 在 RTD 容器里挂起。
+        - PYTHONUNBUFFERED=1 python -m sphinx -T -j 1 -b html -d _build/doctrees -D language=zh_CN doc "$READTHEDOCS_OUTPUT/html"
 
 # Build documentation in the doc/ directory with Sphinx
 sphinx:
