@@ -3,11 +3,12 @@
 # See https://docs.readthedocs.io/en/stable/config-file/v2.html for details
 #
 # 为什么使用自定义命令而不是 Sphinx 构建：
-# 全量文档约 1.4 万页，RTD 社区版单次构建墙钟上限 15 分钟、容器仅 2 核；
-# 实测 sphinx_book_theme / alabaster、串行与并行均无法在时限内完成（稳定被 15 分钟杀掉）。
-# 完整站点由 GitHub Actions 构建并发布到 GitHub Pages：
+# 全量文档约 1.4 万页（且持续增长），RTD 社区版单次构建墙钟上限 15 分钟、容器仅 2 核；
+# 完整站点（sphinx_book_theme + jieba 中文搜索）已由 GitHub Actions 构建并发布到 GitHub Pages：
 #   https://awesome-flexloop.github.io/awesome-okf/
-# 因此 RTD 侧仅发布一个轻量入口页（立即 200 并跳转到完整站点），保证链接可用。
+# 因此 RTD 侧发布轻量静态跳转层：
+#   - index.html：根入口立即跳转至完整站；
+#   - 404.html：承接全部深链路径（剥离 /<lang>/<version>/ 前缀后保留相对路径、查询串与锚点跳转）。
 
 version: 2
 
@@ -18,3 +19,4 @@ build:
   commands:
     - mkdir -p "$READTHEDOCS_OUTPUT/html"
     - cp doc/_rtd_landing.html "$READTHEDOCS_OUTPUT/html/index.html"
+    - cp doc/_rtd_404.html "$READTHEDOCS_OUTPUT/html/404.html"

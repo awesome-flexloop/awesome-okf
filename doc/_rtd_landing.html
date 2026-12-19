@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Awesome OKF 文档</title>
+  <link rel="canonical" href="https://awesome-flexloop.github.io/awesome-okf/">
   <meta http-equiv="refresh" content="0; url=https://awesome-flexloop.github.io/awesome-okf/">
   <style>
     body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 4rem auto; max-width: 42rem; line-height: 1.7; padding: 0 1rem; }
@@ -13,8 +14,19 @@
 </head>
 <body>
   <h1>Awesome OKF 文档</h1>
-  <p>正在跳转到完整文档站：<a href="https://awesome-flexloop.github.io/awesome-okf/">https://awesome-flexloop.github.io/awesome-okf/</a></p>
-  <p>说明：本仓库全量文档约 1.4 万页。Read the Docs 社区版构建上限为 15 分钟、构建容器为 2 核，无法在时限内完成全量 Sphinx 构建；完整站点由 GitHub Actions 构建并发布到 GitHub Pages，本 Read the Docs 站点仅作为入口跳转。</p>
-  <script>location.replace("https://awesome-flexloop.github.io/awesome-okf/");</script>
+  <p>正在跳转到完整文档站：<a id="target-link" href="https://awesome-flexloop.github.io/awesome-okf/">https://awesome-flexloop.github.io/awesome-okf/</a></p>
+  <p>说明：本仓库全量文档约 1.4 万页。Read the Docs 社区版构建上限为 15 分钟、构建容器为 2 核，完整站点由 GitHub Actions 构建并发布到 GitHub Pages，本 Read the Docs 站点作为稳定入口页与深链跳转层。</p>
+  <script>
+    (function () {
+      var BASE = "https://awesome-flexloop.github.io/awesome-okf/";
+      var target = BASE + (window.location.search || "") + (window.location.hash || "");
+      var link = document.getElementById("target-link");
+      if (link) {
+        link.href = target;
+        link.textContent = target;
+      }
+      window.location.replace(target);
+    })();
+  </script>
 </body>
 </html>

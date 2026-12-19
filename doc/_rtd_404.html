@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Awesome OKF 文档 — 跳转中</title>
+  <meta http-equiv="refresh" content="3; url=https://awesome-flexloop.github.io/awesome-okf/">
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 4rem auto; max-width: 42rem; line-height: 1.7; padding: 0 1rem; }
+    a { color: #0969da; word-break: break-all; }
+    code { background: #f6f8fa; padding: 0.1em 0.35em; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Awesome OKF 文档</h1>
+  <p>正在为您跳转到对应页面：<a id="target-link" href="https://awesome-flexloop.github.io/awesome-okf/">https://awesome-flexloop.github.io/awesome-okf/</a></p>
+  <p>说明：完整文档站由 GitHub Actions 构建并托管于 GitHub Pages，本 Read the Docs 站点保留深链路径并自动跳转至对应页面。</p>
+  <script>
+    (function () {
+      var BASE = "https://awesome-flexloop.github.io/awesome-okf/";
+      var BASE_ORIGIN = "https://awesome-flexloop.github.io";
+      var BASE_PREFIX = "/awesome-okf/";
+      var rawPath = window.location.pathname || "/";
+      var match = rawPath.match(/^\/(?:[a-z]{2}(?:[-_][a-z0-9]+)?\/[^/]+\/)?(.*)$/i);
+      var rel = (match ? match[1] : "").replace(/^\/+/, "");
+      if (!rel || rel === "index.html" || rel === "404.html") {
+        rel = "";
+      }
+      var target = BASE;
+      if (rel && !/^[a-z][a-z0-9+.-]*:/i.test(rel) && rel.indexOf("\\") === -1) {
+        var segs = rel.split("/");
+        var safe = true;
+        for (var i = 0; i < segs.length; i++) {
+          if (segs[i] === ".." || segs[i] === ".") {
+            safe = false;
+            break;
+          }
+        }
+        if (safe) {
+          try {
+            var u = new URL(rel + (window.location.search || "") + (window.location.hash || ""), BASE);
+            if (u.origin === BASE_ORIGIN && u.pathname.indexOf(BASE_PREFIX) === 0) {
+              target = u.href;
+            }
+          } catch (e) {
+            target = BASE;
+          }
+        }
+      }
+      var link = document.getElementById("target-link");
+      if (link) {
+        link.href = target;
+        link.textContent = target;
+      }
+      window.location.replace(target);
+    })();
+  </script>
+</body>
+</html>

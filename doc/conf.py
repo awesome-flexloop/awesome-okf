@@ -49,20 +49,6 @@ for _ext in _optional_extensions:
     if _has(_ext):
         extensions.append(_ext)
 
-if os.environ.get("READTHEDOCS"):
-    # RTD 社区版 15 分钟构建上限：移除纯增强扩展以压缩 1.4 万页的读写耗时。
-    # 已核对全库用法：sphinx_contributors/sphinx.ext.extlinks/sphinx_design
-    # 无实际指令使用；opengraph/comments/copybutton 为展示增强，非内容必需。
-    _rtd_skip_exts = {
-        "sphinx_contributors",
-        "sphinx.ext.extlinks",
-        "sphinx_design",
-        "sphinxext.opengraph",
-        "sphinx_comments",
-        "sphinx_copybutton",
-    }
-    extensions = [e for e in extensions if e not in _rtd_skip_exts]
-
 myst_enable_extensions = [
     "dollarmath",
     "amsmath",
@@ -257,19 +243,15 @@ ogp_social_cards = {"enable": False}
 
 if _has("mystx"):
     html_theme = "mystx"
-elif _has("sphinx_book_theme") and not os.environ.get("READTHEDOCS"):
+elif _has("sphinx_book_theme"):
     html_theme = "sphinx_book_theme"
 else:
-    # RTD 社区版构建上限 15 分钟、容器仅 2 核；全量 1.4 万页时
-    # sphinx_book_theme 的每页模板渲染成为瓶颈（实测本机 sheke 域
-    # 374.2s vs alabaster 274.8s，快约 27%）。RTD 构建改用内置轻主题
-    # 保证在时限内完成；本地与 GitHub Pages 仍保留 sphinx_book_theme。
     html_theme = "alabaster"
 
 html_title = "Awesome OKF for Xuanspace"
 html_static_path = ["_static"]
-# 不复制 1.3 万份 .md 源码到 HTML 输出（约 100MB），也不生成页面源码链接：
-# 主题已关闭 source 按钮；RTD 15 分钟构建上限下减少无谓 I/O 与发布体积。
+# 不复制 1.4 万份 .md 源码到 HTML 输出（约 100MB），也不生成页面源码链接：
+# 主题已关闭 source 按钮，减少无谓 I/O 与发布体积。
 html_copy_source = False
 html_show_sourcelink = False
 
@@ -376,15 +358,6 @@ def _dedupe_injected_h1(app, doctree):
 
 
 def setup(app: "Sphinx"):
-    if os.environ.get("READTHEDOCS"):
-        # 旧版 Sphinx 的 Extension 并行标记默认值是 False/缺省即禁用；
-        # myst_parser 与 sphinxcontrib.mermaid 的 setup 只声明了
-        # parallel_read_safe 而未声明 write_safe，会让 -j 的写阶段退化为
-        # 串行（读并行、写串行）。RTD 上显式放开写并行，与 Sphinx 9.x
-        # 默认语义一致；这些扩展的写阶段仅做文档级渲染，无跨页共享状态。
-        for _ext in getattr(app, "extensions", {}).values():
-            if getattr(_ext, "parallel_write_safe", None) is not True:
-                _ext.parallel_write_safe = True
     app.connect("source-read", _quote_frontmatter_dates)
     app.connect("doctree-read", _dedupe_injected_h1, priority=400)
 
