@@ -15,6 +15,8 @@ sources:
 
 # 用户、RBAC、SSO 与登录验证码
 
+> **v1.0.3b12 口径提示（2026-12-20）**：权限目录扩至 59 条（nav 3 / settings 16 / control 5 / admin 35），新增 TOTP/Passkey/恢复码、LDAP 登录、8 类资源用户组与 5 个资源策略键。本页 26 权限为 v1.0.2b5 历史口径，新口径见 [27 认证与授权纵深](27-auth-groups-mfa.md)。
+
 Octop 是多用户平台：每个登录身份持有角色、细粒度权限键、资源配额与个性化偏好；登录既支持本地口令，也支持 OIDC 与三家国产 OAuth 单点登录，并可在登录链路前挂一层验证码。这些能力全部位于 `src/octop/infra/users/` 与 `src/octop/infra/auth/` 两个领域子包中。
 
 ## 用户模型与 users 表

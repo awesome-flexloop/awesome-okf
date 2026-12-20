@@ -15,6 +15,8 @@ sources:
 
 # 数据库层与依赖注入
 
+> **v1.0.3b12 口径提示（2026-12-20）**：schema 已演进至 028（v28），新增迁移 020~028（含 user_groups/user_mfa/connector_credential_lease 等）；PostgreSQL 可存技能包源与知识库（ADR 003）。本页 v7/v19 口径为历史版本事实，新口径见 [23 集群化部署](23-cluster-deployment.md) 与 [30 接口面变更](30-v103-surface-changes.md)。
+
 Octop 的数据库层通过 Protocol 抽象支持 SQLite（默认）和 PostgreSQL 两种后端，使用 Repository 模式和手动 DI 容器组织数据访问。
 
 ## DatabasePool Protocol

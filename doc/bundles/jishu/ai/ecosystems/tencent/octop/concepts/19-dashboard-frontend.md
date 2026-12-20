@@ -18,6 +18,8 @@ sources:
 
 # Dashboard 前端架构
 
+> **v1.0.3b12 口径提示（2026-12-20）**：Dashboard 前端可由可插拔主题整体替换（单部署单活动主题，网页与桌面端共用，集群每 15 秒对账）。见 [22 可插拔前端主题](22-theme-system.md)。
+
 Dashboard 是 Octop 唯一的 GUI 形态：一个以 PWA 方式安装的 React 单页应用，开发时由 Vite 独立起服务，发布时构建进 Python wheel，由后端 FastAPI 的 SPA fallback 直接托管。包名 `octop-dashboard`，版本 `0.1.0`（与后端 OpenAPI 自报版本一致，但独立于发行版 `1.0.2b5`），`private: true`、`"type": "module"`（F-566）。
 
 ## 技术栈与规模

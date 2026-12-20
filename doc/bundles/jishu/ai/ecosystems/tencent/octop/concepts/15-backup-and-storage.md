@@ -15,6 +15,8 @@ sources:
 
 # 自动备份、归档与存储后端
 
+> **v1.0.3b12 口径提示（2026-12-20）**：存储后端扩至 13 种可解析 kind（新增 tos、e2b_compat 等），并新增 WebDAV/COS/S3/Dropbox 远程备份目标。见 [24 存储后端扩容](24-storage-backends-e2b.md) 与 [30 接口面变更](30-v103-surface-changes.md)（F-633、F-692）。
+
 Octop 的数据保护分两层：`infra/backup/` 负责把整台实例的状态打成 tar.gz 并按计划轮转；`infra/backend/` 负责把 `storage_backends` 表的配置行解析成 harness 可用的执行/存储规格。本篇依次拆解。
 
 ## 1. 系统备份：六个内容目录

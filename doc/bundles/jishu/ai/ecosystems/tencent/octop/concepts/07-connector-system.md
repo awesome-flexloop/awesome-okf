@@ -18,6 +18,8 @@ sources:
 
 # 连接器系统：25 连接器与 MCP 三模式网关
 
+> **v1.0.3b12 口径提示（2026-12-20）**：连接器目录已扩至 36 项（gateway 21 / remote 13 / internal 1 / stdio 1，category 7 类），新增 github、gitea、ragflow、weknora、dify、kdocs、cnb、eastmoney-mxds、wps-knowledgebase 等。本页 25 项为 v1.0.2b5 历史口径，新清单见 [30 接口面变更](30-v103-surface-changes.md)（F-618）。
+
 在 Octop 里，"帮我查腾讯文档""读一封 QQ 邮箱""问企查查这家公司"都走同一套抽象：**外部能力即 MCP 工具**。Agent 不直接调用某个 SDK，而是从 MCP server 上发现 `tools/list`、再发起 `tools/call`；连接器子系统负责把厂商各异的 HTTP API、CLI 命令、OAuth 流程统一翻译成这一面。连接器目录的逐项信源登记见 [/references/connectors-catalog.md](../references/connectors-catalog.md)。
 
 ## 统一模型：一切外部能力都是 MCP 工具

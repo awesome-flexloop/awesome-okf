@@ -15,6 +15,8 @@ sources:
 
 # 知识库 RAG：每库一个 SQLite 与零向量库检索
 
+> **v1.0.3b12 口径提示（2026-12-20）**：在原有向量检索之上新增可选知识图谱（graph.sqlite / PG `knowledge_graph_*` 表）与二阶段重排序（provider `/rerank` 端点）。新口径见 [25 知识图谱与重排序](25-knowledge-graph-rerank.md)。
+
 Octop 的知识库（RAG）设计刻意"反潮流"：**没有独立向量数据库进程**，每个知识库在文件系统上就是一个目录，向量与原文同库存放在一个 SQLite 侧车文件里，检索时全表读出、在 Python 进程内算余弦相似度。本章拆解这套布局及其规模取舍。
 
 ## 物理布局：一库一目录一 SQLite

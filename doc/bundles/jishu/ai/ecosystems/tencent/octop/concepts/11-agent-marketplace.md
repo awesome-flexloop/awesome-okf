@@ -15,6 +15,8 @@ sources:
 
 # 专家市场、子代理库与 MBTI 人格
 
+> **v1.0.3b12 口径提示（2026-12-20）**：内置专家 library 仅 3 个目录（default、ops-engineer、tencent-cvm-ops），子代理库文件 zh 273 / en 218，专家市场默认打开「精选」并标注 22 个模板。本页 18 内置专家为 v1.0.2b5 历史口径，新计数见 [30 接口面变更](30-v103-surface-changes.md)。
+
 "新建 Agent"在 Octop 里有三个内容来源：内置的**专家库**（experts/library）、远端的 **SkillHub 专家市场**、以及随包分发的**子代理模板库**（subagents/library）；再叠加一层 **MBTI 人格**渲染，Agent 就有了身份、专长与说话风格。本章梳理这四个子系统的边界与装载机制。
 
 ## experts/ 九文件分工

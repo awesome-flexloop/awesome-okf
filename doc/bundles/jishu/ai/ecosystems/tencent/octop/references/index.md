@@ -16,6 +16,10 @@
 * [连接器目录与 MCP 三模式网关信源登记](connectors-catalog.md) — ConnectorCatalog 25 项逐行总表、AuthKind 8/McpMode 3/ConnectorCategory 7、OAuth2 PKCE+DCR+PRM、13 进程内适配器 49 工具、内部 MCP 路径与协议版本 2024-11-05、凭证 Fernet、企查查特例（F-276~F-315、F-382~F-383）。
 * [Octop↔Octop 桥接协议信源登记](bridge-protocol.md) — 协议常量、5 次退避重连、帧超时表（20/20/30/120/600s）、关闭码 4000/4002/4003、28 子路径白名单 9+9+10 逐字、影子 ID 键表、SSRF link-local 黑名单、bridge.py 19 端点（F-384~F-401）。
 
+**v1.0.3b12 增量轮（2026-12-20）新增**——信源 Octop 仓库 tag `v1.0.3b12`（commit `b734aace`，F-593~F-710）：
+
+* [Octop v1.0.3b12 源码地图与变更清单](source-v103-map.md) — 版本与依赖（octop-harness>=1.0.15、octop-memory>=1.0.8、octop-gateway>=1.0.7、octop-browser>=1.0.1、extras 6 组）、布局迁移（docker→deploy/docker、Electron 桌面）、模块计数（781 src/717 tests/25 infra 子目录/100 路由文件/659 HTTP+10 WS/78 挂载/27 CLI/56 SQL/36 连接器/12 通道/59 权限）、迁移 001~028、主题/集群/数据面/知识图谱/托管专家/认证/可观测/备份/扩展索引（F-593~F-710）。
+
 ```{toctree}
 :hidden:
 :maxdepth: 7
@@ -30,4 +34,5 @@ gateway
 harness-stack
 server-launch
 source-v1-map
+source-v103-map
 ```

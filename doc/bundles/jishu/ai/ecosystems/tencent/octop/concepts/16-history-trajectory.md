@@ -18,6 +18,8 @@ sources:
 
 # 版本化历史与轨迹流：history_v2.sqlite
 
+> **v1.0.3b12 口径提示（2026-12-20）**：history v2 已于 1.0.3b5 下线，启动时以只读方式导出 `history_v2.sqlite` 并迁回原有历史表。本页为 v1.0.2b5 历史版本口径，现行说明见 [30 接口面变更](30-v103-surface-changes.md)（F-690~F-691）。
+
 [01-server-lifecycle.md](01-server-lifecycle.md) 记录了 `_boot_runtime` 的装配顺序。其中第 ③④ 步构造的 `TrajectoryStore` / `HistoryArchive` 是 1.0.2 周期新增的可选子系统：它把开启之后的新回合写进独立的 `history_v2.sqlite`，与旧消息/轨迹表分段共存、兼容读取。本文解释其触发条件、存储结构、实时轨迹流与「不可逆」约束。
 
 ## 1. 三个触发条件与 SQLite-only 约束

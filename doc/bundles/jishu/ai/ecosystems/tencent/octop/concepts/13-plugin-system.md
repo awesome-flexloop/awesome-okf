@@ -15,6 +15,8 @@ sources:
 
 # 插件与技能包：双扩展体系
 
+> **v1.0.3b12 口径提示（2026-12-20）**：`plugins/bundled/` 已清空（in-tree catalog 为空），插件改由远程市场 ZIP 安装；新增插件通道（`kind: channel`，经 `PluginContext.channel()` 注册）；上传限额 100MiB/2000 条/单成员 64MiB。见 [30 接口面变更](30-v103-surface-changes.md)（F-616、F-695~F-696）。
+
 Octop 有两条正交的扩展轴，初学者很容易混淆：
 
 ```

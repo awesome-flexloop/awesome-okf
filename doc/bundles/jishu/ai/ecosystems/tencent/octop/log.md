@@ -5,10 +5,19 @@ description: 记录文档生成与更新历史
 generated: true
 verified: grep
 status: stable
-stale_after: 2027-08-23
+stale_after: 2027-12-20
 ---
 
 # Bundle Update Log
+
+## 2026-12-20
+
+* **Update**: 信源升级——基于上游 **v1.0.3b12**（tag `v1.0.3b12`，commit `b734aace0670541a970d3aade6be43621ebaba19`，2026-12-11，MIT；工作树干净，HEAD 即 tag）完成第三轮增量；基线 v1.0.2b5（commit e473dd3c）。运行时四包钉扎升级为 octop-harness[all,cubesandbox-native,remote-backends]>=1.0.15、octop-memory>=1.0.8、octop-gateway>=1.0.7、octop-browser>=1.0.1；extras 5→6（新增 tos）；数据库迁移 019→028；CLI 22→27、router 挂载 60→78、HTTP+WS 472+9→659+10、连接器 25→36、通道 kinds→12（含 slack/whatsapp/xiaoyi/mqtt）；根 docker/ 迁至 deploy/docker/ 并新增 deploy/helm 与 deploy/k8s；桌面端由 Wails/Go 改为 Electron 壳；history v2 下线并只读迁回。
+* **Add**: R 阶段增量——118 条事实 F-593~F-710（全量 F-001~F-710 共 710 条），按版本依赖/布局计数/主题/集群与数据面/知识图谱与重排/托管专家与迁移/认证与用户组/可观测与用量/桌面 Electron/History v2 退役与备份扩展十组组织；每条附源码路径与行号/符号，CHANGELOG 条目显式标注文档声称；G1 推断词零命中。
+* **Add**: I 阶段增量——8 个四元组洞察 I-16~I-23（主题=完整前端非 CSS 皮肤、集群三支柱、数据面后端二分法、图谱旁路派生+重排二阶段、托管专家与进程内身份 API、认证纵深与分组授权、Electron+sidecar 收敛、history v2 退役与 schema v28 收敛），附增量知识地图（F→文档映射）。
+* **Add**: E 阶段增量——references 1 篇（source-v103-map），concepts 9 篇（22-theme-system 至 30-v103-surface-changes），examples 5 篇（cluster-helm-deploy/theme-development/migrate-openclaw-hermes/knowledge-graph-rerank/e2b-cubesandbox-backend）；concepts/examples/references 三个子目录 index 与束根 index 同步登记，旧 24 个内容文档仅在顶部加 v1.0.3b12 版本提示（指向对应新章），不重写既有结论、不重命名。
+* **Fix**: 旧文档 v1.0.2b5 口径标注为历史版本事实：04 schema v19→v28；07 连接器 25→36；08 仅向量检索→增知识图谱与重排序；11 library 18→3、子代理文件 zh273/en218、市场 22 模板；13 bundled 26 插件→空（远程市场）；15 存储 10 kind→13 可解析 kind+远程备份 4 kind；16 history v2 现行→已退役；17 26 权限→59 权限+MFA/Passkey/LDAP+用户组；19 固定 Dashboard→可插拔主题；20 CLI 22/60/472+9→27/78/659+10；21 Wails 桌面→Electron、根 docker/→deploy/docker/。
+* **Verify**: V 阶段——新文档 frontmatter 完整性与 stale_after: 2027-12-20、相对链接零 file:///、关键类名/常量/函数 Grep 命中、计数断言对账（781 src/717 tests/100 路由文件/659 HTTP+10 WS/78 挂载/27 CLI/56 SQL/36 连接器/12 通道/59 权限/18 backend 文件/27 knowledge 文件/3 专家 library 目录/zh273+en218 子代理文件/desktop 110 文件）、旧文档版本提示一致性。
 
 ## 2026-10-04
 

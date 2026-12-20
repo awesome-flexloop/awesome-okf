@@ -21,6 +21,8 @@ sources:
 
 # API 装配面与 CLI 22 命令新口径
 
+> **v1.0.3b12 口径提示（2026-12-20）**：CLI 扩至 27 命令（新增 cls/doctor/bridge/cloud/migrate），router 挂载 78 条、HTTP 659 + WS 10 装饰器、数据库迁移至 028。本页 22/60/472+9 为 v1.0.2b5 历史口径，新口径见 [30 接口面变更](30-v103-surface-changes.md)。
+
 [06-cli-commands.md](06-cli-commands.md) 记录了 CLI 的 `_LazyCLI` 延迟加载原理、根选项与 Offline/Embedded/External 三层传输模型，本文不再重复。本文聚焦两件 v1.0.2b5 口径的事实：HTTP 侧 `build_app` 实际装配出的 API 面（挂载、tag、端点计数、鉴权豁免、common 层），以及 CLI 侧从 20 命令扩展到 **22 命令**后的新注册表，与 REPL/support 两个此前未展开的嵌入式支撑目录。端点明细以信源 [/references/api-surface.md](../references/api-surface.md) 为准，本文只讲口径与结构，不逐端点复述。
 
 ## build_app：一个工厂的装配序列

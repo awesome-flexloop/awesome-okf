@@ -18,6 +18,8 @@ sources:
 
 # 打包与部署：Wails 桌面、便携 runtime、Docker、FnOS
 
+> **v1.0.3b12 口径提示（2026-12-20）**：桌面端自 1.0.3b5 起改为 Electron 壳（`desktop/src/`），根 `docker/` 迁至 `deploy/docker/`，新增 `deploy/helm/` 与 `deploy/k8s/` 集群部署。本页 Wails/根 docker 为 v1.0.2b5 历史口径，现行见 [29 桌面端 Electron](29-desktop-electron.md) 与 [23 集群化部署](23-cluster-deployment.md)。
+
 Octop 有四种互不替代的分发形态：Python wheel（`pip install`）、Go/Wails 桌面壳、免安装绿色便携包、容器镜像，外加面向飞牛云（FnOS）应用中心的两套模板。本文覆盖后四类的装配事实。
 
 ## Go/Wails 桌面壳
