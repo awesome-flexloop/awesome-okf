@@ -202,3 +202,9 @@ CodeToVideo 15 n
 Remotion Best Practices 10 n
 HyperFrames 10 n
 Three.js Shaders 10 n
+去AI味 20 n
+AI味 15 n
+活人感 20 n
+反者道之动 20 n
+帛书老子 15 n
+双面词表 10 n
