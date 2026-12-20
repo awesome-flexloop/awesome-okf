@@ -41,7 +41,9 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SCAN = (ROOT / "doc",)
 # `.spec` 为 OKF 生成流程的内部工作目录（含机器本地 file:/// 绝对路径），
 # 被 .gitignore 的 `*.spec` 排除、永不提交；不得作为发布内容扫描或引用。
-EXCLUDE_DIRS = {"_build", "_static", ".git", ".spec"}
+# `.temp` 为非版本控制的任务中间产物/门禁快照目录（含不完整的临时 doc 副本），
+# 在仓库根执行 `check-toctrees.py .` 时会扫到，须排除以免产生假断链。
+EXCLUDE_DIRS = {"_build", "_static", ".git", ".spec", ".temp"}
 INDEX_NAME = "index.md"
 
 # MyST `{toctree}` 指令的开/闭围栏（支持反引号与冒号围栏）
