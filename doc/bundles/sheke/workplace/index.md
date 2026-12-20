@@ -2,7 +2,7 @@
 okf_version: "0.2"
 type: group
 title: "🏢 职场与管理"
-description: "面向行政人事岗位进修的职场知识域——人力资源职业地图与六大模块、劳动法律合规、行政管理实务、公文写作与职场文书的 OKF 知识包"
+description: "面向行政人事岗位进修的职场知识域——人力资源职业地图与六大模块、劳动法律合规、行政管理实务、公文写作与职场文书、OKR、SOP 与企业提效的 OKF 知识包"
 ---
 
 # 🏢 职场与管理
@@ -18,6 +18,7 @@ description: "面向行政人事岗位进修的职场知识域——人力资源
 | [🎯 OKR 目标管理（okr）](okr/index.md) | OKR 方法论知识库——核心概念、制定方法、实施指南、评分复盘、模板案例与工具使用 |
 | [🎓 论文写作（thesis-writing）](thesis-writing/index.md) | 论文写作全流程教程——选题开题、文献综述、研究方法、论文结构、答辩准备 |
 | [📋 SOP 标准作业程序（sop）](sop/index.md) | SOP（Standard Operating Procedure）词源定义、医疗/航空/制药/IT 行业实证、要素结构、runbook/playbook 辨析、失效模式与程序性债务，附通用模板 |
+| [📈 企业提效（enterprise-efficiency）](enterprise-efficiency/index.md) | 企业提效方法论谱系（Lean/TPS·Six Sigma·BPR/BPM·TOC·OKR·流程挖掘·RPA）、2022–2025 生成式 AI 生产力实证、失败率与合规边界、三层度量体系、变革管理与 30 天诊断/指标看板/红队演练 |
 
 ```{toctree}
 :hidden:
@@ -28,4 +29,5 @@ admin/index
 okr/index
 thesis-writing/index
 sop/index
+enterprise-efficiency/index
 ```
