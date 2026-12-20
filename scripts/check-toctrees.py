@@ -90,7 +90,10 @@ def iter_index_files(paths) -> list[Path]:
                 files.append(p)
         else:
             for f in p.rglob(INDEX_NAME):
-                if f.is_file() and not any(part in EXCLUDE_DIRS for part in f.parts):
+                # 跳过构建产物目录与隐藏目录（.git/.spec/.temp/.cowork-temp 等临时/构建快照）
+                if f.is_file() and not any(
+                    part in EXCLUDE_DIRS or part.startswith(".") for part in f.parts
+                ):
                     files.append(f)
     return sorted(set(files))
 
