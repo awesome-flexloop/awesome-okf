@@ -2,14 +2,14 @@
 okf_version: "0.2"
 type: category
 title: "🛠️ 工程实践、方法论与行业洞察"
-description: "AI 工程方法论、上下文工程、安全红队与行业趋势研究——Token 经济与成本、免费 API 生态、Agent 工作流实践、行业研究及博文核验转化束。"
+description: "AI 工程方法论、上下文工程、安全红队与行业趋势研究——Token 经济与成本、免费 API 生态、Agent 工作流实践、行业研究、法律 AI 创意地图及博文核验转化束。"
 ---
 
 # 🛠️ 工程实践、方法论与行业洞察
 
-AI 工程方法论、上下文工程、安全红队与行业趋势研究——Token 经济与成本、免费 API 生态、Agent 工作流实践、行业研究及博文核验转化束。
+AI 工程方法论、上下文工程、安全红队与行业趋势研究——Token 经济与成本、免费 API 生态、Agent 工作流实践、行业研究、法律 AI 创意地图及博文核验转化束。
 
-本类共 **39 个知识包**，分布于 **37 个生态/项目目录**。
+本类共 **40 个知识包**，分布于 **38 个生态/项目目录**。
 
 ## 束导航
 
@@ -52,6 +52,7 @@ AI 工程方法论、上下文工程、安全红队与行业趋势研究——To
 | [🎯 企业 AI 提效实战·杭州站：四卡四步的线下工作坊招募文解读](enterprise-ai-efficiency-workshop/index.md) | 1 | 微信招募文经 OKF v0.2 七阶段转化（活动招募解读，非效果报告）——三笔账（时间/经验/机会）与四个卡点、四类适用对象、一天四步四产出（问题卡→工具选择与理由→现场实操记录→复跑行动计划）、四工具入口与七位嘉宾、五维验收与「跑三次」判定；50 条事实、18 项 P0 核验 8✅8⚠️2❌、单源 flagged（日期/主办/重复时段三处源内冲突，Octop 归属歧义） |
 | [🧠 黄有璨 BrainOS「1 号位第二大脑」开源：四层架构、协议中枢四机制与本地优先上下文基座](brainos-second-brain/index.md) | 1 | 微信开源公告 + GitHub 仓库 youcan-huang/brainos 交叉核验——四层架构与下三层开源边界、七个一级空间读写边界、协议中枢四机制（三类资产·归属四分法与逐字原话🔒·自我档案与核心认知·跨宿主调用）、G1–G8 门禁与双面去 AI 味、三阶喂料与 A/B 六维、上手五步与每周体检；57 条事实、20 项 P0 核验 9✅10⚠️1❌、flagged（自动采集属路线图、成效数字为作者自述） |
 | [🖥️ molab + marimo 云端 GPU Notebook：免费 Blackwell 96GB、会话预算与合规边界](molab-marimo-cloud-gpu/index.md) | 1 | 微信短帖 + molab Discover 页 + marimo 官方公告/文档/存储政策/规则页 + NVIDIA 产品页十信源转化——4C/32G 默认、RTX Pro 6000 Blackwell 96GB/125 TFLOPS（marimo 口径）、12h/90min 会话、纯 .py 响应式 notebook、marimo pair 与内置 AI、GitHub 同步/WASM/slides/iframe、持久化白名单与 1GB 上限、滥用清单与地域限制（含 China/Hong Kong/Macau）；63 条事实、20 项 P0 核验、四条四元组洞察与「免费云算力试用四查」模式；非实测教程 |
+| [⚖️ 法律 + AI 的 100 种创造性思路：从法律服务到司法、合规与公共法治的创意地图](law-ai-creative-ideas/index.md) | 1 | 基于中国涉 AI 司法规则、生成式 AI 监管与标识办法、欧盟 AI Act、LegalBench/LEXAM/CUAD 等公开信源的 10 大场景 × 100 条创意地图——每条含定位/机制/MVP/边界/验证，附五问筛选法、三阶验证、12 个红队场景与信源台账（80 条事实、P0 核验与四视角审查）；L0 创意设想，非产品清单 |
 
 ```{toctree}
 :hidden:
@@ -94,4 +95,5 @@ molt-mixture-of-loops-transformer/index
 enterprise-ai-efficiency-workshop/index
 brainos-second-brain/index
 molab-marimo-cloud-gpu/index
+law-ai-creative-ideas/index
 ```
