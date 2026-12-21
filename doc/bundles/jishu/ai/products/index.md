@@ -9,7 +9,7 @@ description: "面向终端任务的 AI 产品与工具——浏览器/移动端�
 
 面向终端任务的 AI 产品与工具——浏览器/移动端自动化、Agent 桌面工作台、网页数据采集、垂直创作工具、量化/翻译/CAD 等任务型产品与能力交易平台。
 
-本类共 **44 个知识包**，分布于 **44 个生态/项目目录**。
+本类共 **45 个知识包**，分布于 **45 个生态/项目目录**。
 
 ## 束导航
 
@@ -59,6 +59,7 @@ description: "面向终端任务的 AI 产品与工具——浏览器/移动端�
 | [🧬 Craft Anything 净室复刻引擎](craft-anything/index.md) | 1 | 微信博文经 OKF v0.2 七阶段转化——纯 Rust 开源（Apache-2.0）净室引擎：看懂任意软件后让 AI 造你自己的版本，Study→Build→Check→Ready 四步、1440/768/390 三宽度可量化相似度（布局+SSIM 均值，最多 6 轮或达 90%）、314 工具兼具 CLI 与 MCP 双入口，含安装实操与三项勘误（23 项 P0/P1 核验 12✅/11⚠️/0❌） |
 | [📊 Univer 嵌入式 Office SDK：人与 AI agent 共用一套 API](univer-office-sdk/index.md) | 1 | 微信博文经 OKF v0.2 七阶段转化——TypeScript/Apache-2.0 表格与文档引擎：preset 十几行嵌入、Facade API 与 Steady 生命周期、Command/Mutation/Operation 与 agent 命令闸门、Web/Server/AI 三 SDK 授权分界、JSON 快照 ≠ XLSX 导出；F-001~F-072 双份登记、24 项 P0 核验 17✅/7⚠️/0❌，七条口径勘误（26k→30,434 Star、CLI 写法演进、Steady 等待段被省略等）在束首页显式标注，status: stable，examples 为官方流程重组未实机运行 |
 | [🔎 SAG-Wiki 与 SAG2 检索教程](sag-wiki/index.md) | 1 | 微信博文经 OKF v0.2 七阶段转化——本地知识库工具教程：SAG2 建库 0 模型调用、11,656 段 2.36 秒；BM25 候选 + Jev 判断 + 两轮扩展把 MuSiQue R@10 做到 86.62%，桌面/CLI/API 三形态可照做流程；F-001~F-059 双份登记、20 项 P0 核验 15✅/1⚠️/4❌，4 条源文硬错误（R@5 80.04→80.36、81.10→81.12、建库 8分32秒→652.8 秒、`sag api mcp config` 无此命令）在束首页显式勘误，examples 未实机逐条运行 |
+| [🎴 抖音兴趣卡 CLI：三方 Agent 本地编辑与沙箱交付](douyin-interest-card-cli/index.md) | 1 | 两份私域飞书文档经公开 CDN 安装指南、npm 包与本机 CLI 0.1.14/随包 skill 交叉核验转化（flagged）——卡面+落地页双件模型与 14 玩法、本地编辑/远程沙箱架构、安装登录到网页发布全生命周期、14 类主题禁入与素材/网络/发布治理；F-001~F-099 五层证据，未实机执行写操作，本机 0.1.14 vs npm 0.1.16 版本漂移 |
 
 ```{toctree}
 :hidden:
@@ -108,4 +109,5 @@ wechatbridge/index
 wechatbridge-ios-relay/index
 univer-office-sdk/index
 sag-wiki/index
+douyin-interest-card-cli/index
 ```
