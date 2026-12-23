@@ -2,13 +2,13 @@
 okf_version: "0.2"
 type: Concept
 title: Pixelle-Video 是什么——帖文身份核验、阿里归属与热度快照
-description: 从一篇不点名的微信推荐短帖核验出 Pixelle-Video 的完整过程、AIDC-AI→ATH-MaaS 组织迁移、28.7k star 时效快照、与 MoneyPrinterTurbo 的同名辨析
+description: 从一篇不点名的微信推荐短帖核验出 Pixelle-Video 的完整过程、AIDC-AI→ATH-MaaS 组织迁移、3.1 万 star 时效快照、与 MoneyPrinterTurbo 的同名辨析
 tags: [pixelle-video, 身份核验, flagged, 阿里AIDC, apache-2.0]
 generated:
   by: trae-solo-agent
   at: "2026-10-08T20:30:00+08:00"
 status: stable
-stale_after: "2026-12-31"
+stale_after: "2027-03-31"
 sources:
   - id: blog
     url: https://mp.weixin.qq.com/s/U1EwSpjYmq4oKrsikWTsIw
@@ -17,12 +17,12 @@ sources:
   - id: github-api
     url: https://api.github.com/repos/AIDC-AI/Pixelle-Video
   - id: docs-site
-    url: https://aidc-ai.github.io/Pixelle-Video/zh
+    url: https://ath-maas.github.io/Pixelle-Video/zh
 ---
 
 # Pixelle-Video 是什么——身份核验、归属与热度
 
-> 本篇所有结论基于公众号「赛博煎蛋」第 134 期推文（2026-09-25）与官方源的交叉核验（核验日 2026-10-08）。完整推断链见 [verification.md](../references/verification.md)。
+> 本篇所有结论基于公众号「赛博煎蛋」第 134 期推文（2026-09-25）与官方源的交叉核验（初版核验日 2026-10-08，时效复核 2026-12-23）。完整推断链见 [verification.md](../references/verification.md)。
 
 ## 一句话定位
 
@@ -42,22 +42,22 @@ sources:
 ## 归属：阿里 AIDC-AI 团队（组织已更名 ATH-MaaS）
 
 - 推文称其为"**阿里开源**"项目（F-005）。GitHub 组织页本身未自报公司全称，但多家独立技术媒体（2026 年 5–6 月）一致表述为"**阿里巴巴国际数字商业集团 AIDC-AI 团队**开源"，README 的「系列工作」也列出与哈工大（深圳）HITsz-TMG 团队合作的 SIGGRAPH Asia 2024/ACL 2025 论文（FilmAgent、Anim-Director、ComfyUI-Copilot 等），归属有强旁证（F-018）。
-- **组织迁移是最容易踩的引用坑**：GitHub API 中的规范名已是 `ATH-MaaS/Pixelle-Video`，原 `AIDC-AI` 组织整体迁移到了 **ATH-MaaS**（Organization 账号，2024-06-13 创建）；同组织的 Pixelle-MCP、ComfyUI-Copilot 同样已迁移。旧地址 `github.com/AIDC-AI/Pixelle-Video` 仍自动重定向、可正常访问，且官方 README、文档站、Release 资产链接**至今仍普遍写旧名**（F-016）。两个地址等价，但严谨写法是"AIDC-AI 团队（GitHub 组织现名 ATH-MaaS）"。
+- **组织迁移是最容易踩的引用坑**：GitHub API 中的规范名已是 `ATH-MaaS/Pixelle-Video`，原 `AIDC-AI` 组织整体迁移到了 **ATH-MaaS**（Organization 账号，2024-06-13 创建）；同组织的 Pixelle-MCP、ComfyUI-Copilot 同样已迁移。旧地址 `github.com/AIDC-AI/Pixelle-Video` 仍自动重定向、可正常访问，官方 README 与 Release 资产链接**至今仍普遍写旧名**（F-016）。文档站同样已迁移：README 写的 `https://aidc-ai.github.io/Pixelle-Video/zh` 在 2026-12-23 实测 404，实际可访问地址为 `https://ath-maas.github.io/Pixelle-Video/zh`（F-041）。引用仓库地址时两个仓库地址等价，但严谨写法是"AIDC-AI 团队（GitHub 组织现名 ATH-MaaS）"；文档站请用新地址。
 
-## 基本盘（核验时点 2026-10-08，均为快照）
+## 基本盘（复核时点 2026-12-23，初版 2026-10-08；均为快照）
 
 | 指标 | 值 | 出处 |
 |---|---|---|
 | API 规范名 | `ATH-MaaS/Pixelle-Video`（旧名 `AIDC-AI/Pixelle-Video` 可重定向） | GitHub API（F-016） |
-| Star / Fork | **28,745 / 4,178** | GitHub API（F-017）；推文"28.4k"✅ |
+| Star / Fork | **31,053 / 4,476**（2026-12-23 复核；初版 2026-10-08 为 28,745 / 4,178） | GitHub API（F-017、F-042）；推文"28.4k"✅ |
 | 许可证 | **Apache-2.0**（允许商用、二次开发） | GitHub API / LICENSE（F-017、F-033） |
 | 主语言 / 运行时 | Python；`requires-python >=3.11`；WebUI 为 Streamlit | pyproject.toml（F-030） |
-| 创建时间 | 2025-11-07；最近 push 2026-06-14 | GitHub API（F-017） |
+| 创建时间 | 2025-11-07；最近 push 2026-06-14（2026-12-23 复核未变） | GitHub API（F-017、F-042） |
 | 最新 Release | **v0.1.15（2026-01-27）**，均为 Windows 一键整合包 | GitHub Releases（F-019） |
 | main 分支版本 | pyproject 已标 **0.2.0**（"Part of Pixelle ecosystem"），尚未正式发版 | pyproject.toml（F-019） |
-| 官方文档 | aidc-ai.github.io/Pixelle-Video/zh；社区为微信群 + Discord | README（F-036） |
+| 官方文档 | ath-maas.github.io/Pixelle-Video/zh（README 仍写旧地址 aidc-ai.github.io，2026-12-23 实测 404，F-041）；社区为微信群 + Discord | README（F-036） |
 
-**热度数字务必带时点引用**：第三方报道拼出一条整体陡峭但个别口径异常的曲线——11.4k（2026-05-09）→ 11.6k（05-20）→ 22k（06-15）→ 27.4k~27.6k（09 月）→ **28,745（10-08 实测）**（F-040）。注：脚本之家 2026-08-26 一文称 7.6k，与前后时点矛盾，疑为旧数据或笔误，不作为趋势依据。该项目 2025 年 11 月创建，约一年内冲到近 2.9 万 star。
+**热度数字务必带时点引用**：第三方报道拼出一条整体陡峭但个别口径异常的曲线——11.4k（2026-05-09）→ 11.6k（05-20）→ 22k（06-15）→ 27.4k~27.6k（09 月）→ **28,745（10-08 实测）**→ **31,053（12-23 复核）**（F-040）。注：脚本之家 2026-08-26 一文称 7.6k，与前后时点矛盾，疑为旧数据或笔误，不作为趋势依据。该项目 2025 年 11 月创建，约一年内冲到 3.1 万 star。
 
 > 第三方文章里的"日更 5 条、成本从 2500 元降到 5 元、月费 69 元"等成效/价格数字均无具名来源，本知识包**不采信、不转述**（F-040）。
 

@@ -22,3 +22,16 @@
   - ✅ F 编号：article-source.md 登记 F-001~F-040 连续 40 条；正文引用 38 个编号全部已登记，无跳号、无未注册引用（2 条登记事实未被正文引用属正常）
   - ✅ 敏感路径零残留（无真实 C:\Users / file:/// 绝对路径；log 内为描述性文本）
 - **并发备注**：products 目录为多会话共用区，计数以交付瞬间目录树地面真值落账（本束贡献 products 19→20、ai 216→217、jishu 437→438；总索引落账瞬间基线为他会话推进后的 594，本束后 595）；`jishu/index.md` 散文陈旧计数不在门禁五面内，按最小变更未改动
+
+## 2026-12-23 · 时效复核与 V 阶段四视角对抗审查（续作）
+
+- **触发**：到期前复核（原 `stale_after: 2026-12-31`）+ 补齐初版缺失的四视角对抗审查；场景 4 收尾链路 V→C（CMD-LOG session `sc-20261223-pixelle-video-okf`）
+- **回源实测**（2026-12-23 10:33~10:40 +08:00，GitHub REST API + HTTP GET）：
+  - 结构性事实**零变化**：`pushed_at` 2026-06-14、最新 commit 同日 `fix: lazy load API clients and handle null LLM content`；最新 release 仍 v0.1.15（2026-01-27）；main `pyproject` 仍 0.2.0 / `requires-python >=3.11` / `edge-tts==7.2.7` / `moviepy==1.0.3`；README 仍 14,013 字符、最新条目 06-01；竖屏模板 25 / selfhost 8 / runninghub 21 未变；旧仓库地址仍 301 解析到 `ATH-MaaS/Pixelle-Video`
+  - 变化项：star 28,745 → **31,053**、fork 4,178 → **4,476**（同日稍早一次查询 30,865 / 4,468，仍在快速波动）；open issues 176
+  - **新发现**：README/Release/homepage 仍写 `https://aidc-ai.github.io/Pixelle-Video/zh`，该地址 2026-12-23 实测 **404**；可用文档站为 `https://ath-maas.github.io/Pixelle-Video/zh`（HTTP 200，41,676 字符）
+- **V 对抗审查（4 视角 · 8 条 · 采纳 5 条）**：详见 [verification.md](references/verification.md) 第六节
+  - 采纳：① 文档站死链修正（5 文件 frontmatter + concepts/00、01 正文，登记 F-041）；② 8 个带 `stale_after` 的文档统一顺延至 `2027-03-31`、`index.md` `verified.at` 更新为 2026-12-23T10:40:00+08:00；③ 热度数字更新为 31,053 / 4,476 并保留初版对照（F-042）；④ `examples/00` 补注 `output/` 为运行时创建且被 `.gitignore` 忽略（F-043）；⑤ 全包口径一致化
+  - 维持不改：身份推断保持 🚩 flagged（无新独立证据）；第三方营销数字维持隔离不采信；examples 未真机实测声明不变
+- **F 编号**：只追加 F-041~F-043（文章事实 +3，F-001~F-043 连续），既有 F-001~F-040 未重排；正文引用同步更新
+- **状态**：stable；`stale_after: 2027-03-31`；本次未真机运行，未覆盖项与初版一致

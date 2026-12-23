@@ -8,7 +8,7 @@ generated:
   by: trae-solo-agent
   at: "2026-10-08T20:30:00+08:00"
 status: stable
-stale_after: "2026-12-31"
+stale_after: "2027-03-31"
 sources:
   - id: github
     url: https://github.com/AIDC-AI/Pixelle-Video

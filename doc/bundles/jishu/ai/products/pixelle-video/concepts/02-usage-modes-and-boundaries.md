@@ -8,7 +8,7 @@ generated:
   by: trae-solo-agent
   at: "2026-10-08T20:30:00+08:00"
 status: stable
-stale_after: "2026-12-31"
+stale_after: "2027-03-31"
 sources:
   - id: blog
     url: https://mp.weixin.qq.com/s/U1EwSpjYmq4oKrsikWTsIw
@@ -70,7 +70,7 @@ sources:
 1. **源帖是 478 字短帖**，只证明功能存在与作者个人配置选择（DeepSeek），不含任何命令、参数、性能数据（F-002、F-039）；
 2. **项目身份是推断结论**（帖文未点名），见 [verification.md](../references/verification.md)  flagged 项；
 3. **未真机实测**：安装与操作步骤来自官方 README 逐字比对，实际体验（出图质量、速度、整合包行为）以你自己的环境为准；
-4. **强时效**：main 已标 0.2.0、release 停在 v0.1.15（2026-01-27），工作流与模板数量以仓库当前状态为准，本包数据快照为 2026-10-08。
+4. **强时效**：main 已标 0.2.0、release 停在 v0.1.15（2026-01-27），工作流与模板数量以仓库当前状态为准，本包数据为 2026-12-23 复核快照（初版 2026-10-08；复核时代码与目录清单未变，F-042）。
 
 ## 延伸阅读
 

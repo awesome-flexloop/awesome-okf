@@ -8,12 +8,12 @@ generated:
   by: trae-solo-agent
   at: "2026-10-08T20:30:00+08:00"
 status: stable
-stale_after: "2026-12-31"
+stale_after: "2027-03-31"
 sources:
   - id: github
     url: https://github.com/AIDC-AI/Pixelle-Video
   - id: docs-site
-    url: https://aidc-ai.github.io/Pixelle-Video/zh
+    url: https://ath-maas.github.io/Pixelle-Video/zh
   - id: blog
     url: https://mp.weixin.qq.com/s/U1EwSpjYmq4oKrsikWTsIw
 ---
@@ -64,7 +64,7 @@ Pixelle-Video 自己不训练大模型，它的工程价值在于**编排**：�
 - **命名规范**：`static_*.html`（纯文字静态画面，不用 AI 生成媒体）、`image_*.html`（以 AI 生成图片为背景）、`video_*.html`（以 AI 生成视频片段为背景）。
 - **尺寸分组**：`templates/1080x1920`（竖屏 9:16，抖音/视频号/小红书）、`1920x1080`（横屏 16:9，B 站/公众号视频）、`1080x1080`（方形 1:1）。
 - **数量实测**：仅竖屏目录就有 **25 个 HTML 模板**——从 default、book、cartoon、elegant、fashion_vintage、healing、neon、purple 到 simple_black、satirical_cartoon、long_text、psychology_card 等风格化模板，覆盖推文所说的卡通、心理、养生、情感等品类。
-- 模板可在 WebUI 预览参数后选择，官方文档站有全部模板效果图册（F-024、F-036）。
+- 模板可在 WebUI 预览参数后选择，官方文档站有全部模板效果图册（F-024、F-036；文档站 2026-12-23 已迁至 `ath-maas.github.io/Pixelle-Video/zh`，见 F-041）。
 
 这正是推文"你能看到的短视频类型基本都能套模板出草稿"的实际所指——需要注意该说法是作者的**营销式概括**（F-008）：模板覆盖的是口播/图文/轻视频这类版式，不等于任何镜头语言都能生成。
 

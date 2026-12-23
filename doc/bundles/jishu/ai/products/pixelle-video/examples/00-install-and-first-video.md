@@ -8,7 +8,7 @@ generated:
   by: trae-solo-agent
   at: "2026-10-08T20:30:00+08:00"
 status: stable
-stale_after: "2026-12-31"
+stale_after: "2027-03-31"
 sources:
   - id: github
     url: https://github.com/AIDC-AI/Pixelle-Video
@@ -76,7 +76,7 @@ WebUI 展开「⚙️ 系统配置」面板，共三组配置（F-021、F-023）
 2. **中间栏 · 语音设置**：TTS 工作流选 `tts_edge`（零门槛在线音色）或 `tts_index2`（克隆音色）；克隆声音需上传参考音频（MP3/WAV/FLAC）。输入测试文本点「预览语音」先试听。
 3. **中间栏 · 视觉设置**：图像工作流默认 `image_flux.json`（RunningHub/直连用户可选 qwen、sdxl、nano_banana 或 `api/...`）；图像尺寸默认 1024×1024；提示词前缀（需英文）控制统一画风。视频模板按竖屏/横屏/方形分组选择，可先「预览模板」。
 4. **右侧栏 · 生成**：点「🎬 生成视频」，实时进度按"生成文案 → 生成配图 → 合成语音 → 合成视频"推进，并显示"分镜 3/5 - 生成插图"类状态。
-5. **取片**：完成后自动预览，显示时长、文件大小、分镜数；**成片保存在项目 `output/` 文件夹**（F-028）。
+5. **取片**：完成后自动预览，显示时长、文件大小、分镜数；**成片保存在项目 `output/` 文件夹**（F-028）。注意 `output/` 是运行时自动创建并已被 `.gitignore` 忽略的目录，刚克隆的仓库里没有它（2026-12-23 实测仓库 contents 无此目录，F-043）。
 
 官方称通常几分钟完成（F-034）。第一次试跑建议：一条主题 + Edge-TTS + RunningHub/直连单图工作流 + `image_default` 竖屏模板，先跑通闭环，再换 Index-TTS 克隆与 video_* 动态模板。
 
