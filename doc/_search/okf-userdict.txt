@@ -241,3 +241,16 @@ ComfyUI 20 n
 街头裁量 15 n
 灰白黑三色分诊 10 n
 地图行者分置 10 n
+抖音开放CLI 20 n
+douyin-open-cli 20 n
+抖音百宝箱 20 n
+huashu-douyin-kit 20 n
+网页补位 15 n
+视频理解 15 n
+能力窗口期 15 n
+写操作三闸 10 n
+三态核验 10 n
+照妖镜 10 n
+AI分身 15 n
+豆包 20 n
+剪映 15 n

@@ -9,7 +9,7 @@ description: "面向终端任务的 AI 产品与工具——浏览器/移动端�
 
 面向终端任务的 AI 产品与工具——浏览器/移动端自动化、Agent 桌面工作台、网页数据采集、垂直创作工具、量化/翻译/CAD 等任务型产品与能力交易平台。
 
-本类共 **45 个知识包**，分布于 **45 个生态/项目目录**。
+本类共 **46 个知识包**，分布于 **46 个生态/项目目录**。
 
 ## 束导航
 
@@ -60,6 +60,7 @@ description: "面向终端任务的 AI 产品与工具——浏览器/移动端�
 | [📊 Univer 嵌入式 Office SDK：人与 AI agent 共用一套 API](univer-office-sdk/index.md) | 1 | 微信博文经 OKF v0.2 七阶段转化——TypeScript/Apache-2.0 表格与文档引擎：preset 十几行嵌入、Facade API 与 Steady 生命周期、Command/Mutation/Operation 与 agent 命令闸门、Web/Server/AI 三 SDK 授权分界、JSON 快照 ≠ XLSX 导出；F-001~F-072 双份登记、24 项 P0 核验 17✅/7⚠️/0❌，七条口径勘误（26k→30,434 Star、CLI 写法演进、Steady 等待段被省略等）在束首页显式标注，status: stable，examples 为官方流程重组未实机运行 |
 | [🔎 SAG-Wiki 与 SAG2 检索教程](sag-wiki/index.md) | 1 | 微信博文经 OKF v0.2 七阶段转化——本地知识库工具教程：SAG2 建库 0 模型调用、11,656 段 2.36 秒；BM25 候选 + Jev 判断 + 两轮扩展把 MuSiQue R@10 做到 86.62%，桌面/CLI/API 三形态可照做流程；F-001~F-059 双份登记、20 项 P0 核验 15✅/1⚠️/4❌，4 条源文硬错误（R@5 80.04→80.36、81.10→81.12、建库 8分32秒→652.8 秒、`sag api mcp config` 无此命令）在束首页显式勘误，examples 未实机逐条运行 |
 | [🎴 抖音兴趣卡 CLI：三方 Agent 本地编辑与沙箱交付](douyin-interest-card-cli/index.md) | 1 | 两份私域飞书文档经公开 CDN 安装指南、npm 包与本机 CLI 0.1.14/随包 skill 交叉核验转化（flagged）——卡面+落地页双件模型与 14 玩法、本地编辑/远程沙箱架构、安装登录到网页发布全生命周期、14 类主题禁入与素材/网络/发布治理；F-001~F-099 五层证据，未实机执行写操作，本机 0.1.14 vs npm 0.1.16 版本漂移 |
+| [🎬 抖音开放 CLI 与抖音百宝箱：能力窗口期实测、补位架构与边界](douyin-open-cli/index.md) | 1 | 两篇微信公开文章（元盛达AI 图片消息 + 花叔实测文）经官方安装指南与开源仓库 huashu-douyin-kit 交叉核验（draft）——六项窗口期能力、12-05 凌晨能力回收时间线（仅剩自己的作品/文稿/收藏夹）、网页补位 + 视频理解三层能力栈、写操作三闸与合规边界；F-001~F-092、18 项 P0 核验 11✅/5⚠️/2❌、四条勘误（E-1 能力回收、E-2 3.8 万字口径、E-3 剪映插件单源、E-4 8→9 玩法）、4 条四元组洞察、3 个 L1 模式；未实机执行 |
 
 ```{toctree}
 :hidden:
@@ -110,4 +111,5 @@ wechatbridge-ios-relay/index
 univer-office-sdk/index
 sag-wiki/index
 douyin-interest-card-cli/index
+douyin-open-cli/index
 ```
