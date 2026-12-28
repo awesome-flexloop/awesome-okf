@@ -13,7 +13,8 @@ stale_after: 2027-06-30
 
 ## 核验方式与边界
 
-- **已核验**：所有事实均来自 mise 官方文档站 `mise.jdx.dev` 与 GitHub 仓库 `jdx/mise` README（采集于 2026-12-28），多页面交叉核对；版本号/命令/设置名以官方页面原文为准。
+- **已核验（官方事实 F-001~F-062）**：mise 本体的事实来自 mise 官方文档站 `mise.jdx.dev` 与 GitHub 仓库 `jdx/mise` README（采集于 2026-12-28），多页面交叉核对；版本号/命令/设置名以官方页面原文为准。
+- **第三方对比事实（F-063~F-072）**：仅用于 [13 生态对比](../concepts/13-ecosystem-and-comparison.md) 的竞品对比，来自第三方评测/目录页 S-25~S-32（采集于 2026-12-28，见 [信源索引](index.md)）；**非官方口径**，各项目能力变化快，引用前请回查其官方文档。
 - **未实机验证**：本包制作环境（Windows）**未安装 mise**，未执行任何 mise 命令；所有命令示例与输出（如 `[build] sources up-to-date, skipping`）摘自官方文档示例，实际输出可能随版本略有差异。
 - **动态事实**：GitHub 数字、registry 工具数量、版本号为 2026-12-28 快照；mise 采用日历版本、发布频繁，细节以最新官方文档为准。
 - **实验性特性**：文档标注 `(experimental)` 的特性（`upgrade --pr`、任务矩阵、远端执行/缓存、内置 shell、`nix:`/`spinel:` 后端、`ci` 等）接口可能变化，文中均已标注。
@@ -84,11 +85,21 @@ stale_after: 2027-06-30
 | F-060 | MCP 不会替用户信任项目；未信任时拒绝；`MISE_SAFE=1` 可安全列资源但 `run_task` 失败；`mise://env` 可能含 secret | MCP | [12](../concepts/12-ai-agents-and-mcp.md) |
 | F-061 | 沙箱预配链：`mise install --locked --include-lazy && mise doctor --json && mise doctor project --json`（monorepo 加 `--monorepo`） | Coding agents | [12](../concepts/12-ai-agents-and-mcp.md) |
 | F-062 | 文档示例版本为 `mise 2026.12.9`；日历版本发布频繁 | 文档站 CLI 示例 | 全篇 |
+| F-063 | proto（moonrepo，Rust，MIT）：多语言版本管理器，`.prototools` 配置，WASM 插件，800+ 工具 | 第三方 S-28/S-29 | [13](../concepts/13-ecosystem-and-comparison.md) |
+| F-064 | proto 可从 `package.json`/`.nvmrc`/`go.mod` 等原生生态文件推断版本；moon 内部用 proto 管理工具链 | 第三方 S-29 | [13](../concepts/13-ecosystem-and-comparison.md) |
+| F-065 | vfox：Go 实现、Lua 插件、强 Windows 支持、shim-less shell hook 注入 | 第三方 S-25 | [13](../concepts/13-ecosystem-and-comparison.md) |
+| F-066 | hermit（Cash App，Go，Apache-2.0）：`hermit init` 生成 `bin/` 与 `activate-hermit`，HCL 清单，面向 Linux/macOS | 第三方 S-30 | [13](../concepts/13-ecosystem-and-comparison.md) |
+| F-067 | devbox / devenv / flox 均为基于 Nix 的开发环境管理器（配置即代码、可复现、部分支持容器/服务） | 第三方 S-26/S-27 | [13](../concepts/13-ecosystem-and-comparison.md) |
+| F-068 | pkgx（原 tea，Max Howell）：单二进制「运行任意工具」，`pkgx node@20 app.js` 免全局安装；Windows 原生支持为实验性/受限 | 第三方 S-31 | [13](../concepts/13-ecosystem-and-comparison.md) |
+| F-069 | aqua（Go）：声明式管理预编译 CLI/基础设施工具，与 GitHub Actions 集成强 | 第三方 S-25 | [13](../concepts/13-ecosystem-and-comparison.md) |
+| F-070 | asdf：`.tool-versions` + 社区 500+ 插件；shim 引入每次调用解析开销；无原生 Windows | 第三方 S-25/S-32 | [13](../concepts/13-ecosystem-and-comparison.md) |
+| F-071 | 第三方评测将 mise 定位为跨平台运行时/开发环境管理（Linux/macOS/Windows，配置即代码） | 第三方 S-26 | [13](../concepts/13-ecosystem-and-comparison.md) |
+| F-072 | 第三方对比指出 direnv 常与 asdf 搭配，mise 的 `[env]` 可覆盖 direnv 的多数场景 | 第三方 S-27/S-32 | [13](../concepts/13-ecosystem-and-comparison.md) |
 
 ## 本包新增的解读性内容（非官方原话）
 
 - [14 洞察与可迁移模式](../concepts/14-insights-and-patterns.md) 的 I-01~I-05 与 P-1~P-5 为作者基于官方事实的抽象，文中已标明「作者解读」。
-- [13 生态对比](../concepts/13-ecosystem-and-comparison.md) 中对 proto / devbox / Nix / Homebrew / Renovate 的定位为通用行业认知，非 mise 官方对比文档原文（官方只提供 asdf 对比页）。
+- [13 生态对比](../concepts/13-ecosystem-and-comparison.md) 中的竞品事实（proto/vfox/hermit/devbox/devenv/flox/pkgx/aqua/asdf）来自第三方评测/目录页 S-25~S-32，已登记为 F-063~F-072，**非 mise 官方对比文档原文**（官方只提供 asdf 对比页）；「单能力相邻工具」「选型速查」为作者归纳。
 
 ## 相关文档
 

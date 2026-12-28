@@ -25,3 +25,13 @@ stale_after: 2027-06-30
 - **核验边界**：制作环境未安装 mise、未实机执行任何命令；所有事实来自官方文档交叉核对，并在 `references/facts-and-verification.md` 中登记核验方式与时效（`stale_after: 2027-06-30`）。
 - **同步**：更新 `doc/bundles/jishu/build/tooling/index.md`（工具表 + toctree）、`doc/bundles/jishu/build/index.md`、`doc/bundles/jishu/index.md`、`doc/bundles/index.md`、`doc/index.md`、`README.md` 规模计数（807→808 束；jishu 596→597；build 17→18）、`doc/_search/okf-userdict.txt` 检索词。
 - **门禁**：已运行 `python scripts/check-toctrees.py`、`python scripts/check-bundles-index.py`、`python scripts/check-asset-baseline.py`、`python scripts/check-utf8.py`、`python scripts/check-redline.py`（结果见提交记录；全绿后提交）。
+
+## 2026-12-28 更新：扩充生态对比（竞品对比 + 第三方信源）
+
+- **动因**：用户追问「有类似 mise 的项目吗」并要求写入知识包。
+- **变更**：
+  - [13 生态对比](concepts/13-ecosystem-and-comparison.md)：新增「综合型竞品」「单能力相邻工具」「选型速查」三节，覆盖 proto、vfox、hermit、devbox、devenv、flox、asdf、pkgx、aqua 等；原「与 proto / devbox / Nix / Homebrew」节改为「与 Nix / Homebrew / conda / Renovate 的边界」。
+  - [references/index.md](references/index.md)：信源策略改为「官方事实以官方文档为准，13 竞品对比另引第三方 S-25~S-32」；新增第三方信源表 S-25~S-32（Mike Guy、TechYorker、ExploreAI、crates.io、Hivebook×2、pkg.so、AI 星图，采集 2026-12-28）。
+  - [references/facts-and-verification.md](references/facts-and-verification.md)：新增第三方对比事实 F-063~F-072，并更新核验边界与解读性内容说明。
+  - `index.md` / `visual-wiki.html`：事实计数改为 F-001~F-072，补充第三方信源说明。
+- **口径**：首版「未引用第三方」仅适用于 mise 本体事实；本次竞品对比为第三方评测/目录页快照，非各项目官方口径，引用前需回查其官方文档。

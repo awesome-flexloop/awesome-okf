@@ -20,7 +20,7 @@ sources:
 # mise 知识包：开发工具 · 环境变量 · 任务运行器一体化
 
 > **类型**：开发者工具系统教程（官方文档精读 + 心智模型 + 洞察迁移，**stable**）
-> **信源**：mise 官方文档站 [mise.jdx.dev](https://mise.jdx.dev/) 与 GitHub 仓库 [jdx/mise](https://github.com/jdx/mise)，采集日 2026-12-28。官方称当前文档对应最新发布（文档示例中出现 `mise 2026.12.9`）。
+> **信源**：mise 官方文档站 [mise.jdx.dev](https://mise.jdx.dev/) 与 GitHub 仓库 [jdx/mise](https://github.com/jdx/mise)，采集日 2026-12-28。官方称当前文档对应最新发布（文档示例中出现 `mise 2026.12.9`）。仅 [13 生态对比](concepts/13-ecosystem-and-comparison.md) 的竞品对比另引用第三方评测/目录页 S-25~S-32（见 [信源索引](references/index.md)，仅作选型参考）。
 > **读音与词源**：mise 读作 "meez"，是 **mise-en-place**（备料到位）的缩写——把开发环境需要的一切提前摆到位 [^mise-github]。
 
 ## 一句话定位
@@ -96,8 +96,8 @@ flowchart LR
 |---|---|
 | [官方文档地图](references/official-docs-map.md) | mise.jdx.dev 全部主题页与 Markdown 镜像（`.md` / `llms.txt`）入口 |
 | [CLI 命令速查表](references/cli-cheatsheet.md) | 按场景分组的常用命令与关键参数 |
-| [事实台账与核验边界](references/facts-and-verification.md) | 编号事实 F-001~F-060、未实机验证项与时效说明 |
-| [信源索引](references/index.md) | 信源登记与使用约定 |
+| [事实台账与核验边界](references/facts-and-verification.md) | 编号事实 F-001~F-072、未实机验证项与时效说明 |
+| [信源索引](references/index.md) | 信源登记（官方 S-01~S-24 + 第三方生态对比 S-25~S-32）与使用约定 |
 
 ### 其他
 

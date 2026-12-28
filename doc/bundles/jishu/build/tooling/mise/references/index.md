@@ -11,7 +11,9 @@ stale_after: 2027-06-30
 
 # 信源索引
 
-**信源策略**：`mise.jdx.dev` 官方文档与 `github.com/jdx/mise` 仓库 README 为唯一权威信源；采集日期 **2026-12-28**。本包未引用第三方博客/教程/二手总结。官方文档每个页面都有 Markdown 镜像（把 `.html` 换成 `.md`）与 `llms.txt` 索引，便于复核。
+**信源策略**：mise 本体的事实（工具、配置、任务、安全、Bootstrap、MCP 等）以 `mise.jdx.dev` 官方文档与 `github.com/jdx/mise` 仓库 README 为唯一权威信源；采集日期 **2026-12-28**。**仅** [13 生态对比](../concepts/13-ecosystem-and-comparison.md) 中的竞品对比（proto/vfox/hermit/devbox/devenv/flox/pkgx/aqua/asdf 等）另外引用了第三方评测/目录页（S-25~S-32，采集于 2026-12-28，仅作选型参考，不代表各项目官方口径）。官方文档每个页面都有 Markdown 镜像（把 `.html` 换成 `.md`）与 `llms.txt` 索引，便于复核。
+
+### 官方信源（S-01~S-24）
 
 | 编号 | 信源 | 位置 | 本包用途 |
 |---|---|---|---|
@@ -39,6 +41,21 @@ stale_after: 2027-06-30
 | S-22 | AI assistants (MCP) | <https://mise.jdx.dev/mcp.html> | MCP resources/tools、安全约束 |
 | S-23 | Directories | <https://mise.jdx.dev/directories.html> | 四类目录、Windows 短路径 |
 | S-24 | Glossary / Templates / Settings 等 | <https://mise.jdx.dev/glossary.html> 等 | 术语与细节复核 |
+
+### 第三方生态对比信源（S-25~S-32，仅用于 13 生态对比）
+
+| 编号 | 信源 | 位置 | 本包用途 |
+|---|---|---|---|
+| S-25 | Mike Guy, *Exploring Mise*（2026-10-23） | <https://mikeguy.co.uk/posts/exploring-mise/> | asdf/vfox/proto/aqua 定位对比；vfox Go+Lua+Windows；asdf 500+ 插件、shim 开销 |
+| S-26 | TechYorker, *Best Development Environment Management Tools in 2026*（2026-10） | <https://techyorker.com/best/development-environment-management-tools/> | devbox/devenv/flox/guix 等 Nix 系环境管理器对比；mise 定位 |
+| S-27 | ExploreAI Directory, *mise (2026)*（2026-10-21） | <https://www.exploreai.directory/terminal/mise> | mise vs asdf/nvm/pyenv/direnv/Nix 对比表；devbox 对 Nix 的依赖 |
+| S-28 | crates.io `proto_cli`（v0.65.0） | <https://crates.io/crates/proto_cli> | proto：Rust、WASM 插件、多语言、moon 工具链 |
+| S-29 | Hivebook, *proto — moonrepo's pluggable toolchain manager* | <https://www.hivebook.wiki/wiki/proto-moonrepo-s-pluggable-toolchain-manager> | proto：`.prototools`、800+ 工具、从生态文件推断版本、moon 集成 |
+| S-30 | pkg.so, *hermit* + Cash App Hermit 文档 | <https://pkg.so/brew/hermit/> | hermit：Cash App、`hermit init`/`activate-hermit`、Linux/macOS、HCL 清单、Apache-2.0 |
+| S-31 | Hivebook, *pkgx — cross-platform package runner* | <https://hivebook.wiki/wiki/pkgx-cross-platform-package-runner> | pkgx：原 tea、Max Howell、单二进制运行工具、Windows 实验性 |
+| S-32 | AI 星图, *Best mise Alternatives* | <https://www.myaiexp.com/en/alternatives/dev-tools/mise> | mise 替代品速览（asdf/devbox/nvm 等） |
+
+> 上述第三方页面为 2026-12-28 采集的快照；竞品能力变化快，引用时请回查各项目官方文档。对应事实已登记为 [事实台账](facts-and-verification.md) 的 F-063~F-072。
 
 详细页面地图见 [官方文档地图](official-docs-map.md)；命令速查见 [CLI 命令速查表](cli-cheatsheet.md)；核验边界见 [事实台账与核验边界](facts-and-verification.md)。
 
