@@ -24,6 +24,7 @@ description: "不绑定特定生态、可独立服务任意项目的通用开发
 | 5 | [github-problem-matcher](github-problem-matcher/index.md) | GitHub Actions 错误注解——Problem Matcher JSON 模式、正则捕获组、测试验证、将编译器/linter 错误在 PR 中高亮显示 |
 | 6 | [podman-container-tools](podman-container-tools/index.md) | Podman 无守护进程容器引擎——OCI容器/Pod管理、rootless安全模式、Docker兼容CLI、Kubernetes YAML原生支持、双引擎(ABI/Tunnel)架构、REST API |
 | 7 | [maple-font](maple-font/index.md) | Maple Mono v8 等宽编程字体构建系统——ResolvedConfig/BuildPlan 双层配置、阶段化流水线、OpenType Feature AST 生成、源准备期特征冻结、Nerd Font 三基座、四语种 CJK 合并、可选阶段缓存 |
+| 8 | [mise](mise/index.md) | mise 开发工具链一体化——一份 mise.toml 统一 dev tools（1,000+ 工具/多后端）、环境变量（[env] 指令与模板）、任务运行器（依赖并行/新鲜度缓存/monorepo 路径任务）与 bootstrap；含配置层级、激活/垫片双通道、信任模型与 AI Agent（hook-env / MCP）接入 |
 
 ```{toctree}
 :hidden:
@@ -37,4 +38,5 @@ github-problem-matcher/index
 nuitka/index
 podman-container-tools/index
 maple-font/index
+mise/index
 ```

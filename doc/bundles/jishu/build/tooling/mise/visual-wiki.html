@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mise 可视化学习站 · 开发工具 · 环境变量 · 任务运行器</title>
+<style>
+  :root{
+    --bg:#f4f6f3; --paper:#ffffff; --ink:#141a18; --muted:#63706b; --line:#dce3de;
+    --teal:#0fa3a3; --green:#178a5b; --blue:#2367c9; --amber:#b87912; --red:#d63a52; --violet:#6657d9;
+    --shadow:0 10px 30px rgba(20,26,24,.08); --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:
+      radial-gradient(900px 420px at 10% -8%, rgba(15,163,163,.16), transparent 60%),
+      radial-gradient(760px 420px at 96% 0%, rgba(35,103,201,.12), transparent 60%),
+      var(--bg);
+    color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;}
+  a{color:#0b6f9c;text-decoration:none;border-bottom:1px dashed rgba(11,111,156,.4)}
+  a:hover{border-bottom-style:solid}
+  code{background:#eaf0ec;border-radius:6px;padding:1px 6px;font-size:.92em}
+  pre{background:#121a19;color:#dcefe9;border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.6}
+  pre code{background:transparent;padding:0;color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:28px 18px 80px}
+  header.hero{background:linear-gradient(135deg,#0f1a19 0%,#16302d 55%,#10202f 100%);color:#fff;border-radius:24px;padding:34px 30px 26px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  header.hero::after{content:"";position:absolute;inset:auto -60px -120px auto;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(15,163,163,.45),transparent 65%);pointer-events:none}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9fe9e0;border:1px solid rgba(159,233,224,.35);padding:4px 10px;border-radius:999px}
+  h1{margin:14px 0 8px;font-size:clamp(24px,4.2vw,40px);line-height:1.25;letter-spacing:-.01em}
+  .sub{color:#c7d6d2;max-width:840px;margin:0 0 18px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px}
+  .badge{font-size:12px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#eef5f3}
+  .badge.warn{background:rgba(214,58,82,.18);border-color:rgba(214,58,82,.45);color:#ffd2da}
+  nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 16px;position:sticky;top:10px;z-index:20;background:rgba(244,246,243,.88);backdrop-filter:blur(8px);padding:8px;border-radius:14px;border:1px solid var(--line)}
+  nav.tabs button{appearance:none;border:1px solid transparent;background:transparent;color:var(--muted);font:inherit;font-size:14px;font-weight:600;padding:8px 13px;border-radius:10px;cursor:pointer;transition:.18s}
+  nav.tabs button:hover{background:#fff;color:var(--ink)}
+  nav.tabs button[aria-selected="true"]{background:var(--ink);color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.16)}
+  section.panel{display:none;animation:fade .22s ease}
+  section.panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 4px 14px rgba(20,26,24,.04)}
+  .card h3{margin:0 0 8px;font-size:17px}
+  .card p{margin:0;color:#3c4a45}
+  .callout{border-left:4px solid var(--teal);background:#effbfa;border-radius:12px;padding:14px 16px;margin:14px 0}
+  .callout.amber{border-left-color:var(--amber);background:#fff9ec}
+  .callout.red{border-left-color:var(--red);background:#fff5f7}
+  .callout.green{border-left-color:var(--green);background:#f0fbf6}
+  .callout b{display:block;margin-bottom:2px}
+  table{width:100%;border-collapse:collapse;font-size:14px;background:var(--paper);border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#eef3ef;font-size:12px;letter-spacing:.03em;color:#43504b}
+  tr:last-child td{border-bottom:none}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:10px 0}
+  .pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid}
+  .pill.ok{color:var(--green);border-color:rgba(23,138,91,.35);background:rgba(23,138,91,.08)}
+  .pill.info{color:var(--blue);border-color:rgba(35,103,201,.35);background:rgba(35,103,201,.08)}
+  .pill.warn{color:var(--amber);border-color:rgba(184,121,18,.4);background:rgba(184,121,18,.1)}
+  .pill.exp{color:var(--violet);border-color:rgba(102,87,217,.35);background:rgba(102,87,217,.08)}
+  .step{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:8px}
+  .step .num{flex:0 0 28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+  .step h4{margin:0 0 2px;font-size:15px}
+  .step p{margin:0;font-size:13px;color:var(--muted)}
+  .check{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:8px;cursor:pointer}
+  .check input{margin-top:4px;width:17px;height:17px;accent-color:var(--green);flex:0 0 auto}
+  .check.done{background:#f0fbf6;border-color:rgba(23,138,91,.3)}
+  .check.done span{text-decoration:line-through;color:#6c7a73}
+  .progress{height:10px;border-radius:999px;background:#e6ece8;overflow:hidden;margin:8px 0 14px}
+  .progress > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--green));transition:width .25s}
+  .btn{appearance:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}
+  .btn:hover{border-color:#a9b8b0}
+  .probe{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:10px}
+  label.field{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--muted)}
+  select{padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;font:inherit;font-size:14px}
+  .verdict{margin-top:12px;padding:14px;border-radius:12px;border:1px dashed #c5cdc8;background:#fbfdfb;font-size:14px}
+  .verdict strong{display:block;margin-bottom:2px}
+  .sim-out{margin-top:12px}
+  .sim-out table{font-size:13px}
+  .diagram{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:12px;margin:12px 0;overflow-x:auto}
+  .diagram svg{display:block;max-width:100%;height:auto;margin:0 auto}
+  footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+  @media (max-width:640px){
+    .wrap{padding:16px 12px 60px}
+    header.hero{padding:24px 18px 20px;border-radius:18px}
+    nav.tabs{top:4px}
+    nav.tabs button{font-size:13px;padding:7px 10px}
+  }
+  @media print{
+    nav.tabs,.btn{display:none!important}
+    section.panel{display:block!important;page-break-inside:avoid}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="kicker">OKF · 可视化学习站 · 单文件离线</span>
+    <h1>mise：开发工具 · 环境变量 · 任务运行器</h1>
+    <p class="sub">一份 <code>mise.toml</code> 统一 dev tools、env vars、tasks 与 bootstrap。基于 <b>mise.jdx.dev 官方文档 + jdx/mise 仓库</b>交叉整理（采集 2026-12-28）：四张心智模型图、可交互的配置层级模拟器、任务缓存 / 信任流程判定、AI Agent 接入与 12 项自检清单。</p>
+    <div class="badges">
+      <span class="badge">15 篇概念 · 5 示例 · 3 参考</span>
+      <span class="badge">62 条事实 F-001~F-062</span>
+      <span class="badge">零外部请求 · localStorage 保存进度</span>
+      <span class="badge warn">未实机执行 · 以官方文档为准</span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="学习站导航">
+    <button role="tab" aria-selected="true" data-tab="overview">总览</button>
+    <button role="tab" aria-selected="false" data-tab="models">心智模型</button>
+    <button role="tab" aria-selected="false" data-tab="config">配置层级</button>
+    <button role="tab" aria-selected="false" data-tab="tools">工具与后端</button>
+    <button role="tab" aria-selected="false" data-tab="tasks">任务与缓存</button>
+    <button role="tab" aria-selected="false" data-tab="env">环境与激活</button>
+    <button role="tab" aria-selected="false" data-tab="security">安全与信任</button>
+    <button role="tab" aria-selected="false" data-tab="agents">AI Agent</button>
+    <button role="tab" aria-selected="false" data-tab="checklist">自检清单</button>
+  </nav>
+
+  <!-- ============ 总览 ============ -->
+  <section class="panel active" id="panel-overview">
+    <div class="grid g3">
+      <div class="card">
+        <h3>① Dev tools</h3>
+        <p>像 asdf / nvm / pyenv：管理 Node、Python、Go、Rust 等 1,000+ 工具的版本，每个项目独立版本。读取 <code>.tool-versions</code>、<code>.nvmrc</code>。</p>
+      </div>
+      <div class="card">
+        <h3>② Env vars</h3>
+        <p>像 direnv：进入目录自动加载 <code>[env]</code>、<code>.env</code>、<code>PATH</code>、venv 与 secrets，并可与工具版本联动（<code>tools = true</code>）。</p>
+      </div>
+      <div class="card">
+        <h3>③ Tasks</h3>
+        <p>像 make：TOML 或文件任务，依赖自动并行、自动带项目工具与环境、sources/outputs 缓存、文件监听。</p>
+      </div>
+      <div class="card">
+        <h3>④ Bootstrap</h3>
+        <p>额外能力：<code>mise bootstrap</code> 声明式配置整台机器（系统包、dotfiles、服务、仓库），25 步确定顺序，幂等 + 可撤销检查点。</p>
+      </div>
+      <div class="card">
+        <h3>⑤ 锁文件与升级</h3>
+        <p><code>mise.lock</code> 记录精确版本 + URL + 校验和；<code>mise install --locked</code> 严格复原；<code>mise upgrade --pr</code>（实验）开更新 PR。</p>
+      </div>
+      <div class="card">
+        <h3>⑥ 面向 Agent</h3>
+        <p><code>mise status --json</code> 不泄值、内置 Skill、<code>.md</code> 文档镜像与 <code>llms.txt</code>、<code>mise mcp</code>、Claude Code <code>hook-env</code>。</p>
+      </div>
+    </div>
+
+    <div class="diagram">
+      <svg viewBox="0 0 900 250" role="img" aria-label="mise 四通道示意">
+        <defs>
+          <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#63706b"/></marker>
+        </defs>
+        <rect x="20" y="90" width="190" height="70" rx="12" fill="#fff" stroke="#0fa3a3" stroke-width="2"/>
+        <text x="115" y="118" text-anchor="middle" font-size="15" font-weight="700" fill="#141a18">mise.toml</text>
+        <text x="115" y="140" text-anchor="middle" font-size="12" fill="#63706b">[tools] · [env] · [tasks]</text>
+        <line x1="210" y1="125" x2="270" y2="125" stroke="#63706b" stroke-width="2" marker-end="url(#arr)"/>
+        <rect x="275" y="95" width="150" height="60" rx="12" fill="#0f1a19"/>
+        <text x="350" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#9fe9e0">mise CLI</text>
+        <text x="350" y="139" text-anchor="middle" font-size="11" fill="#c7d6d2">解析 · 校验 · 安装</text>
+        <line x1="425" y1="125" x2="490" y2="60" stroke="#63706b" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="425" y1="125" x2="490" y2="105" stroke="#63706b" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="425" y1="125" x2="490" y2="150" stroke="#63706b" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="425" y1="125" x2="490" y2="195" stroke="#63706b" stroke-width="2" marker-end="url(#arr)"/>
+        <rect x="495" y="35" width="175" height="48" rx="10" fill="#e8f7f5" stroke="#0fa3a3"/>
+        <text x="582" y="55" text-anchor="middle" font-size="13" font-weight="700">Dev Tools</text>
+        <text x="582" y="72" text-anchor="middle" font-size="10.5" fill="#43504b">installs/&lt;tool&gt;/&lt;version&gt;</text>
+        <rect x="495" y="82" width="175" height="48" rx="10" fill="#eef3fe" stroke="#2367c9"/>
+        <text x="582" y="102" text-anchor="middle" font-size="13" font-weight="700">Env</text>
+        <text x="582" y="119" text-anchor="middle" font-size="10.5" fill="#43504b">[env] + .env + PATH</text>
+        <rect x="495" y="129" width="175" height="48" rx="10" fill="#f0fbf6" stroke="#178a5b"/>
+        <text x="582" y="149" text-anchor="middle" font-size="13" font-weight="700">Tasks</text>
+        <text x="582" y="166" text-anchor="middle" font-size="10.5" fill="#43504b">depends · env · cache</text>
+        <rect x="495" y="176" width="175" height="48" rx="10" fill="#fff5e9" stroke="#b87912"/>
+        <text x="582" y="196" text-anchor="middle" font-size="13" font-weight="700">Bootstrap</text>
+        <text x="582" y="213" text-anchor="middle" font-size="10.5" fill="#43504b">packages · dotfiles · services</text>
+        <rect x="720" y="85" width="160" height="80" rx="12" fill="#fff" stroke="#dce3de" stroke-width="2"/>
+        <text x="800" y="115" text-anchor="middle" font-size="13" font-weight="700" fill="#141a18">shell · IDE · CI</text>
+        <text x="800" y="136" text-anchor="middle" font-size="12" fill="#63706b">AI Coding Agent</text>
+        <line x1="670" y1="60" x2="720" y2="110" stroke="#63706b" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="670" y1="106" x2="720" y2="122" stroke="#63706b" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="670" y1="153" x2="720" y2="135" stroke="#63706b" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="670" y1="200" x2="720" y2="150" stroke="#63706b" stroke-width="1.5" marker-end="url(#arr)"/>
+      </svg>
+    </div>
+
+    <div class="callout amber">
+      <b>最重要的边界</b>
+      本页面内容来自官方文档与 GitHub README 的静态阅读（采集 2026-12-28），<b>未安装 mise、未实机执行任何命令</b>；示例中的输出以官方文档为准。mise 是日历版本、发布频繁；标注 <span class="pill exp">experimental</span> 的特性接口可能变化。
+    </div>
+
+    <div class="callout">
+      <b>怎么读这个站</b>
+      按上方标签从左到右：<b>心智模型</b> → <b>配置层级</b>（可动手模拟）→ <b>工具与后端</b> → <b>任务与缓存</b> → <b>环境与激活</b> → <b>安全与信任</b> → <b>AI Agent</b> → 最后在 <b>自检清单</b> 打勾（进度自动保存在本机浏览器）。
+    </div>
+  </section>
+
+  <!-- ============ 心智模型 ============ -->
+  <section class="panel" id="panel-models">
+    <h2>四条心智模型</h2>
+    <div class="grid g2">
+      <div class="card">
+        <h3>M1 · 配置合并树</h3>
+        <p><code>mise.toml</code> 是环境契约：系统 → 全局 → 父目录 → 当前目录 → 全局覆盖；<code>[tools]</code> 按工具名整体替换，<code>[env]</code>/<code>[vars]</code>/<code>[settings]</code> 按键合并，<code>[tasks]</code> 近目录替换同名任务。</p>
+      </div>
+      <div class="card">
+        <h3>M2 · 环境注入三通道</h3>
+        <p><code>activate</code> + <code>hook-env</code>（交互 shell，最快）；<code>shims</code>（任何程序，覆盖广）；<code>exec</code> / <code>run</code>（显式，可控）。不必二选一，按场景分工。</p>
+      </div>
+      <div class="card">
+        <h3>M3 · 信任即执行边界</h3>
+        <p>项目配置能执行代码（模板 <code>exec()</code>、<code>[env]</code> 指令、hooks、<code>postinstall</code>）。只含纯版本的配置免信任；能执行的进入 <code>mise trust</code> 门槛。</p>
+      </div>
+      <div class="card">
+        <h3>M4 · 后端解耦</h3>
+        <p>短名 → registry → backend → 版本解析 → 安装到 <code>installs/&lt;tool&gt;/&lt;version&gt;</code> → PATH。后端按「安全可校验 → 语言包 → 插件」排序。</p>
+      </div>
+    </div>
+
+    <div class="diagram">
+      <svg viewBox="0 0 900 330" role="img" aria-label="配置合并树示意">
+        <defs>
+          <marker id="arr2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#63706b"/></marker>
+        </defs>
+        <text x="20" y="24" font-size="13" font-weight="700" fill="#63706b">低优先级 ↓ 逐层叠加，越近越优先 ↑</text>
+        <rect x="30" y="40" width="840" height="44" rx="10" fill="#f4f6f3" stroke="#dce3de"/>
+        <text x="48" y="67" font-size="13" font-weight="700">1 · 系统配置</text>
+        <text x="210" y="67" font-size="12" fill="#5a675f">/etc/mise · conf.d/*.toml · config.toml · config.&lt;env&gt;.toml</text>
+        <rect x="30" y="94" width="840" height="44" rx="10" fill="#eef3fe" stroke="#bcd0f1"/>
+        <text x="48" y="121" font-size="13" font-weight="700">2 · 全局配置</text>
+        <text x="210" y="121" font-size="12" fill="#5a675f">~/.config/mise · config.override.toml ≥ conf.d &gt; config.toml &gt; config.local.toml</text>
+        <rect x="30" y="148" width="840" height="44" rx="10" fill="#e8f7f5" stroke="#a9ded9"/>
+        <text x="48" y="175" font-size="13" font-weight="700">3 · 父目录</text>
+        <text x="210" y="175" font-size="12" fill="#5a675f">…/mise.toml（monorepo 根的工具与环境被继承）</text>
+        <rect x="30" y="202" width="840" height="44" rx="10" fill="#f0fbf6" stroke="#a9d9c1"/>
+        <text x="48" y="229" font-size="13" font-weight="700">4 · 当前目录</text>
+        <text x="210" y="229" font-size="12" fill="#5a675f">mise.local.toml &gt; mise.toml &gt; mise/config.toml &gt; .mise/config.toml &gt; .tool-versions</text>
+        <rect x="30" y="256" width="840" height="44" rx="10" fill="#fff5e9" stroke="#ead0a3"/>
+        <text x="48" y="283" font-size="13" font-weight="700">5 · 全局覆盖</text>
+        <text x="210" y="283" font-size="12" fill="#5a675f">config.override.toml —— 压过一切（包括项目 mise.local.toml）</text>
+        <line x1="120" y1="310" x2="780" y2="310" stroke="#63706b" stroke-width="1.5" marker-end="url(#arr2)"/>
+        <text x="450" y="325" text-anchor="middle" font-size="11" fill="#63706b">优先级递增 →</text>
+      </svg>
+    </div>
+
+    <div class="callout green">
+      <b>一句话串起来</b>
+      选定「当前目录的哪个工具版本/环境值」= 读配置树 → 按工具名/变量名覆盖 → registry 找后端 → 解析版本 → 用通道注入。
+    </div>
+  </section>
+
+  <!-- ============ 配置层级模拟器 ============ -->
+  <section class="panel" id="panel-config">
+    <h2>配置层级模拟器</h2>
+    <p>改下面几个下拉框，看最终生效值是谁、来自哪份文件（规则与官方文档一致：<code>[tools]</code> 按工具名<b>整体替换</b>，<code>[env]</code> 按变量名覆盖）。</p>
+    <div class="probe">
+      <label class="field">全局配置的 node
+        <select id="simGlobalNode">
+          <option value="22">node = "22"（全局 config.toml）</option>
+          <option value="">不设</option>
+        </select>
+      </label>
+      <label class="field">项目的 node（mise.toml）
+        <select id="simProjectNode">
+          <option value="24">node = "24"</option>
+          <option value="">不设</option>
+        </select>
+      </label>
+      <label class="field">子目录的 node（mise.toml）
+        <select id="simSubNode">
+          <option value="">不设</option>
+          <option value="20">node = "20"</option>
+          <option value="24.11.0">node = "24.11.0"（精确）</option>
+        </select>
+      </label>
+      <label class="field">项目的 [env] NODE_ENV
+        <select id="simProjectEnv">
+          <option value="development">"development"</option>
+          <option value="">不设</option>
+        </select>
+      </label>
+      <label class="field">项目 mise.local.toml 的 NODE_ENV
+        <select id="simLocalEnv">
+          <option value="">不覆盖</option>
+          <option value="local">"local"（个人覆盖）</option>
+        </select>
+      </label>
+      <label class="field">全局覆盖 config.override.toml
+        <select id="simOverride">
+          <option value="">无</option>
+          <option value="override">强制 NODE_ENV="ci-override"</option>
+        </select>
+      </label>
+    </div>
+    <div class="sim-out" id="simOut"></div>
+    <div class="callout amber">
+      <b>记忆点</b>
+      <code>[tools]</code>：最近文件的<b>整个工具条目</b>替换父目录的同名工具（选项也一起替换）；<code>[env]</code>：按变量名，最近文件赢；<code>[settings]</code>：未信任项目配置里的 <code>[settings]</code> 被忽略。
+    </div>
+  </section>
+
+  <!-- ============ 工具与后端 ============ -->
+  <section class="panel" id="panel-tools">
+    <h2>工具与后端</h2>
+    <p>写短名（<code>ripgrep</code>）让 registry 选后端；写标识符（<code>github:BurntSushi/ripgrep</code>）自己指定来源。任何标识符都不需要 registry 条目。</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>后端</th><th>装什么</th><th>示例</th><th>前提 / 校验</th></tr></thead>
+        <tbody>
+          <tr><td><code>packslip</code></td><td>带签名清单的发布</td><td><code>packslip:github.com/jdx/hk</code></td><td>发布者提供签名清单；校验签名+摘要</td></tr>
+          <tr><td><code>aqua</code></td><td>aqua registry 描述的发布产物</td><td><code>aqua:BurntSushi/ripgrep</code></td><td>aqua 条目含 checksum/签名/来源证明</td></tr>
+          <tr><td><code>github</code> / <code>gitlab</code> / <code>forgejo</code></td><td>forge 的 Release 资产</td><td><code>github:BurntSushi/ripgrep</code></td><td>有对应 OS/架构资产</td></tr>
+          <tr><td><code>http</code> / <code>s3</code></td><td>你提供的 URL 归档</td><td><code>http:my-tool</code> + <code>url</code> 选项</td><td>S3 还需 AWS 凭证</td></tr>
+          <tr><td><code>cargo</code> / <code>go</code> / <code>npm</code> / <code>pypi</code> / <code>gem</code> / <code>dotnet</code> / <code>spm</code></td><td>语言包提供的 CLI 工具</td><td><code>cargo:eza</code> · <code>npm:prettier</code> · <code>pypi:black</code></td><td>需要对应语言运行时；只装工具不管项目依赖</td></tr>
+          <tr><td><code>conda</code></td><td>conda 包及依赖</td><td><code>conda:ffmpeg</code></td><td>无需额外工具链</td></tr>
+          <tr><td><code>nix</code> / <code>spinel</code> <span class="pill exp">experimental</span></td><td>nixpkgs 包 / Spinel 编译的 Ruby 程序</td><td><code>nix:jq</code> · <code>spinel:tobi/try</code></td><td>需 <code>experimental = true</code></td></tr>
+          <tr><td><code>vfox</code> / <code>asdf</code></td><td>插件安装</td><td><code>asdf:MetricMike/asdf-awscli</code></td><td>插件是代码；asdf 在 Windows 不可用</td></tr>
+          <tr><td><code>core</code></td><td>mise 内置工具</td><td><code>core:node</code> · <code>core:python</code></td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h3>后端选择顺序（官方）</h3>
+        <ol>
+          <li><code>packslip</code></li>
+          <li><code>aqua</code></li>
+          <li><code>github</code> / <code>gitlab</code> / <code>forgejo</code></li>
+          <li><code>http</code> / <code>s3</code></li>
+          <li><code>conda</code></li>
+          <li>语言包后端（cargo/go/npm/pypi/gem/dotnet）</li>
+          <li>插件（vfox / 旧式 asdf）</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>短名解析优先级</h3>
+        <ol>
+          <li><code>MISE_BACKENDS_&lt;TOOL&gt;</code></li>
+          <li><code>[tool_alias]</code> 指名后端</li>
+          <li><code>[plugins]</code> 插件 URL</li>
+          <li><code>mise.lock</code> 记录的后端</li>
+          <li>已安装的同名插件</li>
+          <li>registry 列表中第一个可用后端</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="callout red">
+      <b>不要忽略</b>
+      <code>ubi:</code> 后端已移除（改用 <code>github:</code> 等）；未知的工具选项会让多数后端直接失败；<code>postinstall</code> 会执行命令，因此含选项的工具体需要信任。
+    </div>
+  </section>
+
+  <!-- ============ 任务与缓存 ============ -->
+  <section class="panel" id="panel-tasks">
+    <h2>任务与缓存</h2>
+    <div class="grid g2">
+      <div class="card">
+        <h3>执行顺序四关键字</h3>
+        <p><code>depends</code>（前置，<b>可并行，顺序不保证</b>）· <code>run</code> steps（<b>串行</b>有序）· <code>depends_post</code>（后置）· <code>wait_for</code>（等待另一任务）。</p>
+      </div>
+      <div class="card">
+        <h3>缓存两机制</h3>
+        <p><b>新鲜度检查</b>（稳定）：sources/outputs mtime 与清单；<b>产物缓存</b>（实验）：sources 内容 BLAKE3 为键，恢复 outputs + 重放日志。</p>
+      </div>
+    </div>
+
+    <div class="diagram">
+      <svg viewBox="0 0 900 250" role="img" aria-label="任务运行决策流">
+        <defs>
+          <marker id="arr3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#63706b"/></marker>
+        </defs>
+        <rect x="20" y="95" width="150" height="56" rx="10" fill="#e8f7f5" stroke="#0fa3a3" stroke-width="2"/>
+        <text x="95" y="120" text-anchor="middle" font-size="13" font-weight="700">mise run build</text>
+        <text x="95" y="138" text-anchor="middle" font-size="10.5" fill="#43504b">读 sources / outputs</text>
+        <line x1="170" y1="123" x2="230" y2="123" stroke="#63706b" stroke-width="2" marker-end="url(#arr3)"/>
+        <polygon points="300,85 370,123 300,161 230,123" fill="#fff" stroke="#2367c9" stroke-width="2"/>
+        <text x="300" y="120" text-anchor="middle" font-size="11" font-weight="700">outputs 齐全</text>
+        <text x="300" y="135" text-anchor="middle" font-size="11" font-weight="700">且未过期？</text>
+        <line x1="370" y1="123" x2="440" y2="123" stroke="#178a5b" stroke-width="2" marker-end="url(#arr3)"/>
+        <text x="405" y="113" text-anchor="middle" font-size="11" fill="#178a5b">Yes</text>
+        <rect x="445" y="98" width="150" height="50" rx="10" fill="#f0fbf6" stroke="#178a5b"/>
+        <text x="520" y="120" text-anchor="middle" font-size="12" font-weight="700">跳过 · 重放日志</text>
+        <text x="520" y="137" text-anchor="middle" font-size="10.5" fill="#43504b">sources up-to-date, skipping</text>
+        <line x1="300" y1="161" x2="300" y2="205" stroke="#b87912" stroke-width="2" marker-end="url(#arr3)"/>
+        <text x="310" y="190" font-size="11" fill="#b87912">No</text>
+        <polygon points="365,185 430,205 365,225 300,205" fill="#fff" stroke="#6657d9" stroke-width="2"/>
+        <text x="365" y="209" text-anchor="middle" font-size="10.5" font-weight="700">产物缓存命中？</text>
+        <line x1="430" y1="205" x2="490" y2="205" stroke="#6657d9" stroke-width="2" marker-end="url(#arr3)"/>
+        <text x="460" y="197" text-anchor="middle" font-size="10.5" fill="#6657d9">Yes</text>
+        <rect x="495" y="180" width="170" height="50" rx="10" fill="#f2f0ff" stroke="#6657d9"/>
+        <text x="580" y="202" text-anchor="middle" font-size="12" font-weight="700">恢复 outputs + 日志</text>
+        <text x="580" y="218" text-anchor="middle" font-size="10" fill="#43504b">restored outputs from cache</text>
+        <line x1="365" y1="225" x2="365" y2="232" stroke="#63706b" stroke-width="2"/>
+        <line x1="365" y1="232" x2="700" y2="232" stroke="#63706b" stroke-width="2" marker-end="url(#arr3)"/>
+        <text x="380" y="245" font-size="10.5" fill="#b87912">No（或未启用缓存）</text>
+        <rect x="705" y="180" width="170" height="50" rx="10" fill="#fff5e9" stroke="#b87912"/>
+        <text x="790" y="202" text-anchor="middle" font-size="12" font-weight="700">运行任务</text>
+        <text x="790" y="218" text-anchor="middle" font-size="10" fill="#43504b">成功后存缓存条目</text>
+      </svg>
+    </div>
+
+    <h3>缓存判定小实验</h3>
+    <div class="probe">
+      <label class="field">实验特性（experimental）
+        <select id="tExp">
+          <option value="true">已开启（产物缓存可用）</option>
+          <option value="false">未开启（只有新鲜度检查）</option>
+        </select>
+      </label>
+      <label class="field">sources 是否变化
+        <select id="tSrc">
+          <option value="no">未变</option>
+          <option value="yes">改了源码</option>
+        </select>
+      </label>
+      <label class="field">outputs 是否还在
+        <select id="tOut">
+          <option value="yes">都在</option>
+          <option value="no">被删了（dist 不见了）</option>
+        </select>
+      </label>
+      <label class="field">上次是否成功运行且能缓存
+        <select id="tOk">
+          <option value="yes">是</option>
+          <option value="no">否（首次运行 / 失败 / 带 secrets / raw）</option>
+        </select>
+      </label>
+    </div>
+    <div class="verdict" id="taskVerdict"></div>
+  </section>
+
+  <!-- ============ 环境与激活 ============ -->
+  <section class="panel" id="panel-env">
+    <h2>环境与激活：三条通道怎么选</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>通道</th><th>[env] 可见范围</th><th>速度</th><th>最适合</th></tr></thead>
+        <tbody>
+          <tr><td><code>mise activate</code>（hook-env）</td><td>整个 shell + 子进程，随 cd 刷新</td><td>最快（命令直连）</td><td>开发者交互终端</td></tr>
+          <tr><td><b>shims</b></td><td>被调用工具及其子进程（shell 里 <code>echo $FOO</code> 看不到）</td><td>每次调用多一次解析</td><td>IDE / 编辑器 / 非交互脚本 / 部分 Agent</td></tr>
+          <tr><td><code>mise exec</code> / <code>mise run</code></td><td>该命令及其子进程</td><td>显式启动</td><td>CI、脚本、AI Agent 的 Bash 工具</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="probe">
+      <label class="field">你的场景
+        <select id="chSel">
+          <option value="terminal">日常交互终端敲 node / python</option>
+          <option value="ide">VS Code / JetBrains 里跑 linter 或语言服务器</option>
+          <option value="ci">CI / cron / 脚本</option>
+          <option value="agent">AI Agent 的非交互 Bash</option>
+          <option value="try">只想试一次、不改环境</option>
+        </select>
+      </label>
+    </div>
+    <div class="verdict" id="channelVerdict"></div>
+
+    <h3>[env] 指令速记</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>指令</th><th>作用</th><th>注意</th></tr></thead>
+        <tbody>
+          <tr><td><code>_.file = ".env"</code></td><td>加载 dotenv / json / yaml / toml</td><td>文件不存在静默跳过；支持 glob、<code>find_up</code></td></tr>
+          <tr><td><code>_.path = ["bin"]</code></td><td>把目录加入 PATH</td><td>不要写 <code>PATH = ...</code>（会被忽略）</td></tr>
+          <tr><td><code>_.source</code></td><td>运行 bash 脚本取导出变量</td><td>会执行命令 → 需要信任</td></tr>
+          <tr><td><code>_.python.venv</code></td><td>指向/创建 venv</td><td>总是最后求值</td></tr>
+          <tr><td><code>{ required = "提示" }</code></td><td>必须由别处提供</td><td>缺失时 exec/run/env 报错；激活 shell 只 WARN</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 安全与信任 ============ -->
+  <section class="panel" id="panel-security">
+    <h2>安全与信任模型</h2>
+    <div class="diagram">
+      <svg viewBox="0 0 900 120" role="img" aria-label="信任决策流">
+        <defs>
+          <marker id="arr4" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#63706b"/></marker>
+        </defs>
+        <rect x="10" y="35" width="185" height="52" rx="10" fill="#e8f7f5" stroke="#0fa3a3" stroke-width="2"/>
+        <text x="102" y="57" text-anchor="middle" font-size="12" font-weight="700">项目里的 mise.toml</text>
+        <text x="102" y="74" text-anchor="middle" font-size="10.5" fill="#43504b">含模板 / 指令 / hooks / 选项？</text>
+        <line x1="195" y1="61" x2="245" y2="61" stroke="#63706b" stroke-width="2" marker-end="url(#arr4)"/>
+        <rect x="250" y="16" width="190" height="42" rx="10" fill="#f0fbf6" stroke="#178a5b"/>
+        <text x="345" y="34" text-anchor="middle" font-size="11.5" font-weight="700">不含 → 免信任直接加载</text>
+        <text x="345" y="49" text-anchor="middle" font-size="10" fill="#43504b">min_version / 纯版本 tools / 无 secrets tasks</text>
+        <rect x="250" y="64" width="190" height="42" rx="10" fill="#fff5e7" stroke="#b87912"/>
+        <text x="345" y="82" text-anchor="middle" font-size="11.5" font-weight="700">含 → 需要 mise trust</text>
+        <text x="345" y="97" text-anchor="middle" font-size="10" fill="#43504b">未信任：激活跳过并警告 / shim 失败</text>
+        <line x1="440" y1="85" x2="500" y2="85" stroke="#63706b" stroke-width="2" marker-end="url(#arr4)"/>
+        <rect x="505" y="60" width="185" height="48" rx="10" fill="#eef3fe" stroke="#2367c9"/>
+        <text x="597" y="80" text-anchor="middle" font-size="11.5" font-weight="700">信任后仍可能被改？</text>
+        <text x="597" y="96" text-anchor="middle" font-size="10" fill="#43504b">→ paranoid = ["config"]</text>
+        <line x1="690" y1="85" x2="745" y2="85" stroke="#63706b" stroke-width="2" marker-end="url(#arr4)"/>
+        <rect x="750" y="55" width="140" height="58" rx="10" fill="#fff0f3" stroke="#d63a52"/>
+        <text x="820" y="77" text-anchor="middle" font-size="11.5" font-weight="700">自动化只看不跑</text>
+        <text x="820" y="93" text-anchor="middle" font-size="10" fill="#43504b">MISE_SAFE=1</text>
+        <text x="820" y="107" text-anchor="middle" font-size="9.5" fill="#43504b">拒任务/exec/hooks</text>
+      </svg>
+    </div>
+
+    <div class="probe">
+      <label class="field">配置内容
+        <select id="sConfig">
+          <option value="plain">只有 [tools] node="24"（版本字符串）</option>
+          <option value="env">含 [env] 或模板</option>
+          <option value="hook">含 [hooks] / postinstall</option>
+        </select>
+      </label>
+      <label class="field">谁来加载
+        <select id="sWho">
+          <option value="terminal">你在终端手敲 mise ls</option>
+          <option value="shell">激活的 shell 进入目录</option>
+          <option value="shim">shim 被调用</option>
+          <option value="mcp">MCP 的 run_task</option>
+          <option value="auto">自动化脚本（非终端）</option>
+        </select>
+      </label>
+      <label class="field">信任状态
+        <select id="sTrusted">
+          <option value="no">未信任</option>
+          <option value="yes">已信任</option>
+          <option value="changed">已信任但配置后来被改过（paranoid 开）</option>
+        </select>
+      </label>
+    </div>
+    <div class="verdict" id="secVerdict"></div>
+
+    <div class="callout red">
+      <b>默认信任绑定「路径」而不是「内容」</b>
+      已信任的目录里，<code>mise.toml</code> 被改（包括被工作区里的 AI Agent 改写）后仍然可信，下一次 <code>cd</code> 进目录就可能执行新的 <code>[hooks]</code>/<code>[env]</code>。对 Agent 能写配置的项目开 <code>paranoid = ["config"]</code>；自动化只做解析时用 <code>MISE_SAFE=1</code>。
+    </div>
+  </section>
+
+  <!-- ============ AI Agent ============ -->
+  <section class="panel" id="panel-agents">
+    <h2>AI Coding Agent 接入</h2>
+    <div class="grid g2">
+      <div class="card">
+        <h3>在项目里加一句提示</h3>
+        <p><code>mise skills sync --agents-md</code> 会往 AGENTS.md / CLAUDE.md 末尾追加官方那段话：先跑 <code>mise status</code>，别再装版本管理器 / .envrc / Makefile。</p>
+      </div>
+      <div class="card">
+        <h3>Claude Code：SessionStart hook</h3>
+        <p>写入 <code>$CLAUDE_ENV_FILE</code> 一行 <code>eval "$(mise hook-env -s bash)"</code>——每条 Bash 命令前刷新当前目录的工具与环境。</p>
+      </div>
+    </div>
+    <pre><code>{
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ {
+          "type": "command",
+          "command": "[ -n \"$CLAUDE_ENV_FILE\" ] &amp;&amp; echo 'eval \"$(mise hook-env -s bash)\"' &gt;&gt; \"$CLAUDE_ENV_FILE\"; true"
+      } ] }
+    ]
+  }
+}</code></pre>
+
+    <h3><code>mise mcp</code> 能力清单</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>类型</th><th>名称</th><th>作用 / 约束</th></tr></thead>
+        <tbody>
+          <tr><td>Resource</td><td><code>mise://tools</code></td><td>工具版本、请求、路径、来源配置</td></tr>
+          <tr><td>Resource</td><td><code>mise://tasks</code></td><td>任务定义（含 monorepo）</td></tr>
+          <tr><td>Resource</td><td><code>mise://env</code></td><td>解析后的变量值——<b>可能含 secret</b>；未信任项目读取失败</td></tr>
+          <tr><td>Resource</td><td><code>mise://config</code></td><td>活跃配置文件与项目根（不含 settings）</td></tr>
+          <tr><td>Tool</td><td><code>list_commands</code></td><td>列出 mise 命令与副作用，不执行</td></tr>
+          <tr><td>Tool</td><td><code>run_task</code></td><td>运行任务返回输出；<b>不会替用户信任项目</b>；未信任即拒绝</td></tr>
+          <tr><td>Tool</td><td><code>install_tool</code></td><td>安装工具；不接受 <code>tool[option=value]</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout green">
+      <b>沙箱预配链（已审阅的 checkout + 锁文件）</b>
+      <code>mise install --locked --include-lazy</code> → <code>mise doctor --json</code> → <code>mise doctor project --json</code>。monorepo 在 <code>install</code> 后再加一步 <code>--monorepo</code>。链式 <code>&amp;&amp;</code> 让前一步失败不被掩盖。
+    </div>
+    <div class="callout amber">
+      <b>让 MCP 能安全检查未信任项目</b>
+      在服务器配置里加 <code>"env": { "MISE_SAFE": "1" }</code>：资源可列工具/任务/配置，但 <code>mise://env</code> 不返回项目值、<code>run_task</code> 失败。改 <code>mise.toml</code> 后需重启 MCP 服务器。
+    </div>
+  </section>
+
+  <!-- ============ 自检清单 ============ -->
+  <section class="panel" id="panel-checklist">
+    <h2>学完自检清单</h2>
+    <p>勾选状态保存在本机浏览器（<code>localStorage</code>），不上传任何地方。</p>
+    <div class="progress"><i id="progressBar"></i></div>
+    <p id="progressText" style="margin:0 0 12px;color:var(--muted);font-size:13px"></p>
+    <div id="checklist"></div>
+    <p style="margin-top:10px"><button class="btn" id="resetBtn">清空本页勾选</button></p>
+  </section>
+
+  <footer>
+    <p>OKF 知识包 <code>jishu/build/tooling/mise</code> · 可视化学习站 · 采集 2026-12-28 · 信源：<a href="https://mise.jdx.dev/">mise.jdx.dev</a> · <a href="https://github.com/jdx/mise">github.com/jdx/mise</a></p>
+    <p>本页为单文件离线页面：无外部脚本、样式、字体或图片请求；内联 SVG 与原生 JavaScript。内容未实机执行验证，命令输出以官方文档为准。</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var STORE_KEY = 'okf-mise-wiki-progress-v1';
+
+  // ---------- Tabs ----------
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('nav.tabs button'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('section.panel'));
+  tabBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      tabBtns.forEach(function(b){ b.setAttribute('aria-selected', b === btn ? 'true' : 'false'); });
+      panels.forEach(function(p){ p.classList.toggle('active', p.id === 'panel-' + btn.dataset.tab); });
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    });
+  });
+
+  // ---------- 配置层级模拟器 ----------
+  var simIds = ['simGlobalNode','simProjectNode','simSubNode','simProjectEnv','simLocalEnv','simOverride'];
+  var simOut = document.getElementById('simOut');
+  function simRender(){
+    var g = document.getElementById('simGlobalNode').value;
+    var p = document.getElementById('simProjectNode').value;
+    var s = document.getElementById('simSubNode').value;
+    var pe = document.getElementById('simProjectEnv').value;
+    var le = document.getElementById('simLocalEnv').value;
+    var ov = document.getElementById('simOverride').value;
+
+    // node 解析：子目录 > 项目 > 全局；[tools] 按工具名整体替换
+    var nodeVal = '', nodeSrc = '（未声明）';
+    if (s) { nodeVal = s; nodeSrc = '子目录 mise.toml'; }
+    else if (p) { nodeVal = p; nodeSrc = '项目 mise.toml'; }
+    else if (g) { nodeVal = g; nodeSrc = '全局 config.toml'; }
+    var replaced = [];
+    if (s && p) replaced.push('子目录的 node 覆盖了项目的 ' + p + '（继承关系：只看最近条目）');
+    if (p && g) replaced.push('项目的 node 覆盖了全局的 ' + g);
+    if (!s && !p && g) replaced.push('项目未声明 node，继承全局 ' + g);
+    if (!g && !p && !s) replaced.push('没有任何配置声明 node');
+
+    // env 解析：override > local > project
+    var envVal = '', envSrc = '（未设置）';
+    if (ov === 'override') { envVal = 'ci-override'; envSrc = 'config.override.toml（最高优先级）'; }
+    else if (le) { envVal = le; envSrc = '项目 mise.local.toml'; }
+    else if (pe) { envVal = pe; envSrc = '项目 mise.toml'; }
+    var envNote = '';
+    if (ov === 'override' && (le || pe)) envNote = '全局覆盖压过项目配置';
+    else if (le && pe) envNote = 'mise.local.toml 高于 mise.toml';
+    else if (!ov && !le && !pe) envNote = '没有配置设置 NODE_ENV';
+
+    var rows = '<div class="tablewrap"><table><thead><tr><th>生效项</th><th>生效值</th><th>来自</th></tr></thead><tbody>' +
+      '<tr><td><code>node</code></td><td>' + (nodeVal ? '<code>' + nodeVal + '</code>' : '未设置') + '</td><td>' + nodeSrc + '</td></tr>' +
+      '<tr><td><code>NODE_ENV</code></td><td>' + (envVal ? '<code>' + envVal + '</code>' : '未设置') + '</td><td>' + envSrc + '</td></tr>' +
+      '</tbody></table></div>';
+    var notes = '';
+    var all = replaced.concat([envNote + (envNote ? '' : '')]);
+    if (replaced.length || envNote) {
+      notes = '<div class="callout" style="margin-top:8px"><b>为什么</b>' +
+        replaced.concat(envNote ? [envNote] : []).map(function(t){ return '· ' + t; }).join('<br>') + '</div>';
+    }
+    simOut.innerHTML = rows + notes;
+  }
+  simIds.forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('change', simRender);
+  });
+  simRender();
+
+  // ---------- 任务缓存判定 ----------
+  var tSel = ['tExp','tSrc','tOut','tOk'];
+  var taskVerdict = document.getElementById('taskVerdict');
+  function taskRender(){
+    var exp = document.getElementById('tExp').value === 'true';
+    var src = document.getElementById('tSrc').value === 'yes';
+    var out = document.getElementById('tOut').value === 'yes';
+    var ok = document.getElementById('tOk').value === 'yes';
+    var title, body, color = '#fbfdfb', border = '#c5cdc8';
+
+    if (src) {
+      title = '判定：必须重新运行任务';
+      body = 'sources 变了 → 新鲜度检查判定 stale。若开启了产物缓存且新输入的缓存键此前出现过（比如切回旧分支），可能直接恢复 outputs 并重放日志；否则运行任务，成功后存缓存条目。';
+      color = '#fff9ec'; border = '#e8c97a';
+    } else if (out && ok) {
+      title = '判定：跳过任务（up-to-date）';
+      body = 'outputs 都在且 sources 未变 → 打印 [build] sources up-to-date, skipping。若开启产物缓存，还会重放上次日志（规则：跳过需要新鲜度 + 缓存键与上次一致）。';
+      color = '#f0fbf6'; border = '#9ed9bd';
+    } else if (!out && ok && exp) {
+      title = '判定：从产物缓存恢复 outputs';
+      body = 'outputs 被删了，但上次成功运行把 outputs + 日志存进了缓存（键未变）→ 打印 [build] restored outputs from cache <key>，不用重跑。注意：只有实验性产物缓存能恢复；输出的每个模式都必须是任务目录内相对路径。';
+      color = '#f2f0ff'; border = '#b9b1f0';
+    } else if (!out && ok && !exp) {
+      title = '判定：重新运行任务';
+      body = '只开了新鲜度检查（稳定特性）→ 输出缺失会被判 stale，任务重跑。要「删了也能恢复」需 [settings] experimental = true 并给任务设 cache = { enabled = true }（且任务有显式 outputs 或 outputs = []）。';
+      color = '#fff9ec'; border = '#e8c97a';
+    } else if (!ok) {
+      title = '判定：运行任务（没有可复用的成功记录）';
+      body = '首次运行 / 上次失败 / 带 secrets 的任务永不缓存 / raw 或 interactive 任务不存日志 → 直接运行。失败不写缓存，任务保持 stale 直到成功。';
+      color = '#fff5f7'; border = '#ffb3c1';
+    } else {
+      title = '判定：运行任务';
+      body = '按当前输入运行；成功后若满足产物缓存条件则写入缓存。';
+    }
+    taskVerdict.style.background = color;
+    taskVerdict.style.borderColor = border;
+    taskVerdict.innerHTML = '<strong>' + title + '</strong>' + body;
+  }
+  tSel.forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('change', taskRender);
+  });
+  taskRender();
+
+  // ---------- 通道选择 ----------
+  var chSel = document.getElementById('chSel');
+  var channelVerdict = document.getElementById('channelVerdict');
+  function channelRender(){
+    var v = chSel.value;
+    var map = {
+      terminal: ['推荐：mise activate + hook-env', '激活后提示符前刷新 PATH 与 [env]，命令直接执行（最快）；[env] 对整个 shell 生效。也可用 mise exec 临时绕过。', '#f0fbf6', '#9ed9bd'],
+      ide: ['推荐：shims 或编辑器集成', 'IDE 不跑你的 shell 配置。把 ~/.local/share/mise/shims 放进 PATH（或使用官方 IDE integration），让 linter/语言服务器拿到正确工具；注意 shim 只给被调用的工具注入 [env]。', '#eef3fe', '#bcd0f1'],
+      ci: ['推荐：mise install --locked + mise run / mise exec --', 'CI 不依赖交互 shell 状态：显式 install 与 run；缓存 installs 目录；不需要 mise trust（CI 默认信任项目配置，或设 MISE_SAFE=1 只解析）。', '#eef3fe', '#bcd0f1'],
+      agent: ['推荐：Claude Code 用 SessionStart hook 写 $CLAUDE_ENV_FILE；其他用 shims / exec', 'hook-env 一行在每条命令前刷新，跟随 Agent 的 cd；shims 覆盖登录 shell 场景但 [env] 只对工具子进程可见。MCP 客户端可用 mise mcp，未信任时开 MISE_SAFE=1。', '#f2f0ff', '#b9b1f0'],
+      'try': ['推荐：mise exec node@24 -- node --version', '零侵入：只给这一条命令注入指定版本，不改 shell、不改配置。评估满意后再用 mise use 写入项目 mise.toml。', '#fbfdfb', '#c5cdc8']
+    };
+    var r = map[v];
+    channelVerdict.style.background = r[2];
+    channelVerdict.style.borderColor = r[3];
+    channelVerdict.innerHTML = '<strong>' + r[0] + '</strong>' + r[1];
+  }
+  chSel.addEventListener('change', channelRender);
+  channelRender();
+
+  // ---------- 安全信任判定 ----------
+  var sIds = ['sConfig','sWho','sTrusted'];
+  var secVerdict = document.getElementById('secVerdict');
+  var plainSafe = true;
+  function secRender(){
+    var cfg = document.getElementById('sConfig').value;
+    var who = document.getElementById('sWho').value;
+    var tr = document.getElementById('sTrusted').value;
+    var title, body, color = '#fbfdfb', border = '#c5cdc8';
+    var needTrust = cfg !== 'plain';
+
+    if (!needTrust) {
+      title = '判定：免信任，直接加载';
+      body = '只含 min_version / 纯版本 tools / 无 secrets 的 tasks 的配置天然免信任——不管谁加载（激活 shell、shim、MCP）都能读取工具版本。';
+      color = '#f0fbf6'; border = '#9ed9bd';
+    } else if (tr === 'changed') {
+      title = '判定：paranoid 模式下需重新批准';
+      body = 'paranoid = ["config"] 下，配置内容变化（包括 AI Agent 改写）后视为未信任，需要重新 mise trust；不批准则按未信任处理。未开启 paranoid 时，已信任路径的内容改动仍然可信——这是默认信任模型的主要风险点。';
+      color = '#fff5e7'; border = '#ead0a3';
+    } else if (tr === 'yes') {
+      title = '判定：按信任方式处理';
+      body = {
+        terminal: '已信任 → 正常加载配置。',
+        shell: '已信任 → 激活的 shell 正常注入 PATH/[env]。',
+        shim: '已信任 → shim 正常解析版本。',
+        mcp: '已信任 → 资源可读、run_task 可执行（注意 mise://env 可能含 secret）。',
+        auto: '已信任 → 自动化脚本可加载；如果只是解析版本，仍建议 MISE_SAFE=1。'
+      }[who];
+      color = '#f0fbf6'; border = '#9ed9bd';
+    } else {
+      // 未信任
+      if (who === 'terminal') {
+        title = '判定：隐式信任（手敲命令即信任）';
+        body = '终端里手敲普通 mise 命令会信任该目录并打印「mise trusted <dir> because you ran a mise command there. Undo with mise untrust <file>.」；而 mise run / install / exec / watch 等本身就会隐式信任。';
+        color = '#fff9ec'; border = '#e8c97a';
+      } else if (who === 'shell') {
+        title = '判定：跳过并警告（从不询问）';
+        body = '激活的 shell 进入未信任项目时跳过该配置并警告「<path> is not trusted, run mise trust to enable it」；其他可信配置照常生效。';
+        color = '#fff9ec'; border = '#e8c97a';
+      } else if (who === 'shim') {
+        title = '判定：失败（默认），除非 shims.untrusted_config = "skip"';
+        body = 'shim 无法弹出询问 → 默认失败并提示 mise trust；显式设置 shims.untrusted_config = "skip" 时改为警告并跳过未信任配置继续运行。';
+        color = '#fff5f7'; border = '#ffb3c1';
+      } else if (who === 'mcp') {
+        title = '判定：拒绝（MCP 不会替你信任）';
+        body = 'mise mcp 的 run_task / install_tool 不会隐式信任项目：未信任就拒绝并列出要执行的 mise trust 命令；资源读取也会失败。先在服务器 env 里设 MISE_SAFE=1 可安全列出工具/任务/配置。';
+        color = '#fff5f7'; border = '#ffb3c1';
+      } else {
+        title = '判定：不能询问 → 报错';
+        body = '非终端（脚本、编辑器扩展、$(mise env) 被捕获）无法展示信任提示 → 报错 Config files in <path> are not trusted。修改需要人工先 mise trust，或只做版本解析时用 MISE_SAFE=1。';
+        color = '#fff5f7'; border = '#ffb3c1';
+      }
+    }
+    secVerdict.style.background = color;
+    secVerdict.style.borderColor = border;
+    secVerdict.innerHTML = '<strong>' + title + '</strong>' + body;
+  }
+  sIds.forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('change', secRender);
+  });
+  secRender();
+
+  // ---------- Checklist with localStorage ----------
+  var items = [
+    '能说出 mise 的三种身份：dev tools / env vars / tasks（外加 bootstrap）',
+    '能说出配置加载顺序：系统 → 全局 → 父目录 → 当前目录 → 全局覆盖',
+    '[tools] 按工具名整体替换，[env] 按变量名覆盖——两者规则不同',
+    '会区分 activate（hook-env）、shims、exec 三条通道并知道各自适用场景',
+    '能说出 registry → backend → 版本解析 → installs/<tool>/<version> 的流程图',
+    '知道 packslip / aqua / github / 语言包 / 插件 的推荐顺序与 ubi 已移除',
+    '知道 depends 可并行、run steps 串行、depends_post 在后',
+    '能区分新鲜度检查（稳定）与产物缓存（实验，需要 experimental）',
+    '知道 monorepo 的 //path:task、:task、//...:test 与 config_roots 限制',
+    '知道配置信任绑定路径而非内容，以及 paranoid / MISE_SAFE 的用途',
+    '知道 mise.lock 记录精确版本+校验和，CI 用 mise install --locked',
+    '能说出 Claude Code hook-env 接入与 mise mcp 的安全约束（不替用户信任）'
+  ];
+  var listEl = document.getElementById('checklist');
+  var bar = document.getElementById('progressBar');
+  var txt = document.getElementById('progressText');
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch(e) { state = {}; }
+  function save(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e) {}
+  }
+  function renderChecks(){
+    var done = 0;
+    listEl.innerHTML = '';
+    items.forEach(function(label, i){
+      if (state[i]) done++;
+      var row = document.createElement('label');
+      row.className = 'check' + (state[i] ? ' done' : '');
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = !!state[i];
+      cb.addEventListener('change', function(){
+        state[i] = cb.checked;
+        save();
+        renderChecks();
+      });
+      var span = document.createElement('span');
+      span.textContent = label;
+      row.appendChild(cb);
+      row.appendChild(span);
+      listEl.appendChild(row);
+    });
+    var pct = items.length ? Math.round(done * 100 / items.length) : 0;
+    bar.style.width = pct + '%';
+    txt.textContent = '已完成 ' + done + ' / ' + items.length + ' 项（' + pct + '%）';
+  }
+  var resetBtn = document.getElementById('resetBtn');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function(){
+      state = {};
+      save();
+      renderChecks();
+    });
+  }
+  renderChecks();
+})();
+</script>
+</body>
+</html>

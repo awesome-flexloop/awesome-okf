@@ -254,3 +254,13 @@ huashu-douyin-kit 20 n
 AI分身 15 n
 豆包 20 n
 剪映 15 n
+mise 20 n
+mise-en-place 10 n
+mise.toml 15 n
+mise.lock 15 n
+hook-env 15 n
+shims 15 n
+dev tools 15 n
+任务运行器 15 n
+配置信任 10 n
+垫片 10 n
