@@ -260,6 +260,24 @@ mise.toml 15 n
 mise.lock 15 n
 hook-env 15 n
 shims 15 n
+GitHub MCP Server 20 n
+github-mcp-server 15 n
+Streamable HTTP 10 n
+OAuth PKCE 10 n
+Toolsets 10 n
+toolset 10 n
+Lockdown 10 n
+MRTR 10 n
+MCP Apps 10 n
+toolsnaps 10 n
+X-MCP-Toolsets 10 n
+X-MCP-Features 10 n
+Mcp-Param 10 n
+BearerAuthTransport 10 n
+go-github 10 n
+githubv4 10 n
+outputSchema 10 n
+structuredContent 10 n
 dev tools 15 n
 任务运行器 15 n
 配置信任 10 n

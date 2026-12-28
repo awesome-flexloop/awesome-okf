@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub MCP Server 可视化学习站 · 权限 · 协议 · 治理</title>
+<style>
+  :root{
+    --bg:#f4f6fa; --paper:#ffffff; --ink:#141a24; --muted:#5d687b; --line:#dde3ee;
+    --indigo:#4f46e5; --blue:#2563eb; --teal:#0d9488; --green:#15803d; --amber:#b45309; --red:#be123c; --violet:#7c3aed;
+    --shadow:0 10px 30px rgba(20,26,36,.08); --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:
+      radial-gradient(900px 420px at 8% -8%, rgba(79,70,229,.16), transparent 60%),
+      radial-gradient(760px 420px at 96% 0%, rgba(13,148,136,.12), transparent 60%),
+      var(--bg);
+    color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;}
+  a{color:#1d4ed8;text-decoration:none;border-bottom:1px dashed rgba(29,78,216,.4)}
+  a:hover{border-bottom-style:solid}
+  code{background:#e9edf7;border-radius:6px;padding:1px 6px;font-size:.92em}
+  pre{background:#101625;color:#dbe6ff;border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.6}
+  pre code{background:transparent;padding:0;color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:28px 18px 80px}
+  header.hero{background:linear-gradient(135deg,#0e1424 0%,#1b2450 55%,#0c2c36 100%);color:#fff;border-radius:24px;padding:34px 30px 26px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  header.hero::after{content:"";position:absolute;inset:auto -60px -120px auto;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(79,70,229,.45),transparent 65%);pointer-events:none}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#c7d2fe;border:1px solid rgba(199,210,254,.35);padding:4px 10px;border-radius:999px}
+  h1{margin:14px 0 8px;font-size:clamp(24px,4.2vw,40px);line-height:1.25;letter-spacing:-.01em}
+  .sub{color:#cdd7eb;max-width:860px;margin:0 0 18px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px}
+  .badge{font-size:12px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#eef2ff}
+  .badge.warn{background:rgba(190,18,60,.2);border-color:rgba(190,18,60,.5);color:#ffd4df}
+  nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 16px;position:sticky;top:10px;z-index:20;background:rgba(244,246,250,.9);backdrop-filter:blur(8px);padding:8px;border-radius:14px;border:1px solid var(--line)}
+  nav.tabs button{appearance:none;border:1px solid transparent;background:transparent;color:var(--muted);font:inherit;font-size:14px;font-weight:600;padding:8px 13px;border-radius:10px;cursor:pointer;transition:.18s}
+  nav.tabs button:hover{background:#fff;color:var(--ink)}
+  nav.tabs button[aria-selected="true"]{background:var(--ink);color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.16)}
+  section.panel{display:none;animation:fade .22s ease}
+  section.panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 4px 14px rgba(20,26,36,.04)}
+  .card h3{margin:0 0 8px;font-size:17px}
+  .card p{margin:0;color:#3c475c}
+  .callout{border-left:4px solid var(--indigo);background:#f0efff;border-radius:12px;padding:14px 16px;margin:14px 0}
+  .callout.amber{border-left-color:var(--amber);background:#fff8eb}
+  .callout.red{border-left-color:var(--red);background:#fff2f6}
+  .callout.green{border-left-color:var(--green);background:#effbf3}
+  .callout b{display:block;margin-bottom:2px}
+  table{width:100%;border-collapse:collapse;font-size:14px;background:var(--paper);border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#eef1f8;font-size:12px;letter-spacing:.03em;color:#43506b}
+  tr:last-child td{border-bottom:none}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:10px 0}
+  .pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid}
+  .pill.ok{color:var(--green);border-color:rgba(21,128,61,.35);background:rgba(21,128,61,.08)}
+  .pill.info{color:var(--blue);border-color:rgba(37,99,235,.35);background:rgba(37,99,235,.08)}
+  .pill.warn{color:var(--amber);border-color:rgba(180,83,9,.4);background:rgba(180,83,9,.1)}
+  .pill.exp{color:var(--violet);border-color:rgba(124,58,237,.35);background:rgba(124,58,237,.08)}
+  .pill.bad{color:var(--red);border-color:rgba(190,18,60,.35);background:rgba(190,18,60,.08)}
+  .step{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:8px}
+  .step .num{flex:0 0 28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+  .step h4{margin:0 0 2px;font-size:15px}
+  .step p{margin:0;font-size:13px;color:var(--muted)}
+  .check{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:8px;cursor:pointer}
+  .check input{margin-top:4px;width:17px;height:17px;accent-color:var(--green);flex:0 0 auto}
+  .check.done{background:#effbf3;border-color:rgba(21,128,61,.3)}
+  .check.done span{text-decoration:line-through;color:#6c7a73}
+  .progress{height:10px;border-radius:999px;background:#e6eaf2;overflow:hidden;margin:8px 0 14px}
+  .progress > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--indigo),var(--teal));transition:width .25s}
+  .btn{appearance:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}
+  .btn:hover{border-color:#a9b8d0}
+  .probe{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:10px}
+  label.field{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--muted)}
+  select{padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;font:inherit;font-size:14px}
+  .verdict{margin-top:12px;padding:14px;border-radius:12px;border:1px dashed #c5cde0;background:#fbfcff;font-size:14px}
+  .verdict strong{display:block;margin-bottom:2px}
+  .diagram{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:12px;margin:12px 0;overflow-x:auto}
+  .diagram svg{display:block;max-width:100%;height:auto;margin:0 auto}
+  h2{margin-top:26px;font-size:22px}
+  h3{margin-top:16px}
+  footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+  @media (max-width:640px){
+    .wrap{padding:16px 12px 60px}
+    header.hero{padding:24px 18px 20px;border-radius:18px}
+    nav.tabs{top:4px}
+    nav.tabs button{font-size:13px;padding:7px 10px}
+  }
+  @media print{
+    nav.tabs,.btn{display:none!important}
+    section.panel{display:block!important;page-break-inside:avoid}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="kicker">OKF · 可视化学习站 · 单文件离线</span>
+    <h1>GitHub MCP Server：权限 · 协议 · 治理</h1>
+    <p class="sub">基于 <code>github/github-mcp-server</code> 上游快照 <code>abadc77</code>（2026-12-24）的源码精读：本地 stdio 与远程 Streamable HTTP 双形态、PAT/OAuth/GitHub App 三种认证、23 个工具集与 99 条工具、scope 过滤与 Lockdown 边界、18 个工作流技能、17 个特性标志与五条可迁移洞察。</p>
+    <div class="badges">
+      <span class="badge">11 概念 · 4 示例 · 3 参考</span>
+      <span class="badge">80 条事实 F-001~F-080</span>
+      <span class="badge">零外部请求 · localStorage 保存进度</span>
+      <span class="badge warn">已源码静态复核 · 未实机执行</span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="学习站导航">
+    <button role="tab" aria-selected="true" data-tab="overview">总览</button>
+    <button role="tab" aria-selected="false" data-tab="arch">架构</button>
+    <button role="tab" aria-selected="false" data-tab="auth">鉴权决策</button>
+    <button role="tab" aria-selected="false" data-tab="tools">工具面模拟</button>
+    <button role="tab" aria-selected="false" data-tab="config">配置偏序</button>
+    <button role="tab" aria-selected="false" data-tab="security">安全边界</button>
+    <button role="tab" aria-selected="false" data-tab="protocol">协议与特性</button>
+    <button role="tab" aria-selected="false" data-tab="insights">洞察与模式</button>
+    <button role="tab" aria-selected="false" data-tab="checklist">自检清单</button>
+  </nav>
+
+  <!-- 总览 -->
+  <section class="panel active" id="tab-overview">
+    <div class="grid g3">
+      <div class="card"><h3>双形态同源</h3><p>本地 <code>stdio</code>/<code>http</code> 二进制与 OCI 镜像 ghcr.io/github/github-mcp-server；远程服务 <code>api.githubcopilot.com/mcp/</code> 以本仓为库构建，并额外提供 4 个 Copilot/文档工具（F-004~F-006）。</p></div>
+      <div class="card"><h3>工具面即权限面</h3><p>经典 PAT 启动时按 <code>X-OAuth-Scopes</code> 隐藏无权限工具；OAuth 远程按需挑战；细粒度 PAT/App 由 API 强制权限（F-029~F-034）。</p></div>
+      <div class="card"><h3>工作流收拢</h3><p>23 个工具集 → 5 个默认工具集 → 18 个按连接工具过滤的 Skills → MCP Apps 表单与多轮确认（F-016、F-021、F-051、F-054）。</p></div>
+    </div>
+    <div class="callout"><b>一句话心智模型</b>GitHub MCP Server 不是 API 透传代理，而是把 GitHub 的认证与权限模型投影成「模型能看见、能调用的工具清单」，并在清单之上叠加只读、排除、特性与内容过滤四层偏序约束。</div>
+    <h2>四条阅读路径</h2>
+    <div class="tablewrap"><table>
+      <tr><th>目的</th><th>路径</th><th>对应概念页</th></tr>
+      <tr><td>马上接入</td><td>远程 HTTP 或 Docker OAuth → 只读最小配置</td><td>00 → 01 → 示例·最小权限只读接入</td></tr>
+      <tr><td>团队 / CI</td><td>认证互斥 → 配置偏序 → scope/Lockdown</td><td>02 → 04 → 05</td></tr>
+      <tr><td>自托管</td><td>Streamable HTTP → 代理与 OAuth → MRTR</td><td>06 → 示例·自托管 Streamable HTTP</td></tr>
+      <tr><td>理解设计</td><td>工具集与技能 → 特性标志 → 协议分水岭 → 洞察</td><td>03 → 07 → 08 → 10</td></tr>
+    </table></div>
+    <div class="callout amber"><b>口径冲突登记（F-078）</b><code>docs/policies-and-governance.md</code>（标注 2025-07）称本地需要 PAT；当前 README、<code>docs/oauth-login.md</code>、<code>docs/github-app-auth.md</code> 与 <code>main.go</code> 已支持本地 PAT/OAuth/GitHub App 三种认证。本包以 README 与源码为准。</div>
+  </section>
+
+  <!-- 架构 -->
+  <section class="panel" id="tab-arch">
+    <h2>端到端架构</h2>
+    <div class="diagram">
+      <svg viewBox="0 0 900 400" role="img" aria-label="GitHub MCP Server 端到端架构图">
+        <defs>
+          <marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#4f46e5"/></marker>
+        </defs>
+        <rect x="20" y="30" width="180" height="340" rx="14" fill="#eef2ff" stroke="#a5b4fc"/>
+        <text x="110" y="60" text-anchor="middle" font-size="15" font-weight="700" fill="#312e81">MCP Host</text>
+        <rect x="42" y="88" width="136" height="42" rx="9" fill="#fff" stroke="#c7d2fe"/><text x="110" y="114" text-anchor="middle" font-size="12">VS Code / Copilot</text>
+        <rect x="42" y="142" width="136" height="42" rx="9" fill="#fff" stroke="#c7d2fe"/><text x="110" y="168" text-anchor="middle" font-size="12">Claude / Cursor</text>
+        <rect x="42" y="196" width="136" height="42" rx="9" fill="#fff" stroke="#c7d2fe"/><text x="110" y="222" text-anchor="middle" font-size="12">Copilot CLI / 其他</text>
+        <text x="110" y="292" text-anchor="middle" font-size="11" fill="#4f46e5">stdio 或 Streamable HTTP</text>
+        <rect x="250" y="30" width="400" height="340" rx="14" fill="#f8fafc" stroke="#94a3b8"/>
+        <text x="450" y="60" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">GitHub MCP Server（Go · Cobra/Viper）</text>
+        <rect x="275" y="82" width="350" height="42" rx="9" fill="#fff7ed" stroke="#fdba74"/><text x="450" y="108" text-anchor="middle" font-size="12.5">鉴权层：PAT · OAuth PKCE · GitHub App</text>
+        <rect x="275" y="140" width="350" height="62" rx="9" fill="#f0efff" stroke="#a5b4fc"/><text x="450" y="164" text-anchor="middle" font-size="12.5" font-weight="700">pkg/inventory 工具清单管线</text><text x="450" y="186" text-anchor="middle" font-size="11" fill="#4338ca">toolsets → tools → exclude → read-only → features → scopes</text>
+        <rect x="275" y="218" width="350" height="42" rx="9" fill="#ecfeff" stroke="#67e8f9"/><text x="450" y="244" text-anchor="middle" font-size="12.5">API 客户端：REST · GraphQL · Raw</text>
+        <rect x="275" y="276" width="350" height="70" rx="9" fill="#f0fdf4" stroke="#86efac"/><text x="450" y="300" text-anchor="middle" font-size="12.5">安全与观测</text><text x="450" y="322" text-anchor="middle" font-size="11" fill="#166534">BearerAuthTransport AllowedHosts · RepoAccessCache · 错误上下文</text>
+        <rect x="700" y="30" width="180" height="340" rx="14" fill="#eef2ff" stroke="#a5b4fc"/>
+        <text x="790" y="60" text-anchor="middle" font-size="15" font-weight="700" fill="#312e81">GitHub 平台</text>
+        <rect x="722" y="92" width="136" height="42" rx="9" fill="#fff" stroke="#c7d2fe"/><text x="790" y="118" text-anchor="middle" font-size="12">原生权限模型</text>
+        <rect x="722" y="148" width="136" height="42" rx="9" fill="#fff" stroke="#c7d2fe"/><text x="790" y="174" text-anchor="middle" font-size="12">组织策略 / SSO</text>
+        <rect x="722" y="204" width="136" height="42" rx="9" fill="#fff" stroke="#c7d2fe"/><text x="790" y="230" text-anchor="middle" font-size="12">标准审计日志</text>
+        <rect x="722" y="260" width="136" height="42" rx="9" fill="#fff" stroke="#c7d2fe"/><text x="790" y="286" text-anchor="middle" font-size="12">API 限流</text>
+        <line x1="200" y1="200" x2="248" y2="200" stroke="#4f46e5" stroke-width="2" marker-end="url(#ar)"/>
+        <line x1="650" y1="200" x2="698" y2="200" stroke="#4f46e5" stroke-width="2" marker-end="url(#ar)"/>
+      </svg>
+    </div>
+    <h2>入口装配链（F-007~F-015）</h2>
+    <div class="step"><span class="num">1</span><div><h4>Cobra / Viper 解析</h4><p><code>cmd/github-mcp-server/main.go</code> 注册 <code>stdio</code> 与 <code>http</code>；<code>GITHUB_</code> 前缀自动映射，<code>-</code>→<code>_</code>。</p></div></div>
+    <div class="step"><span class="num">2</span><div><h4>构造三类 API 客户端</h4><p><code>internal/ghmcp/server.go</code> 解析 REST/Upload/GraphQL/Raw URL；<code>BearerAuthTransport</code> 以 <code>AllowedHosts</code> 防止跨主机重定向泄密；本地 REST 启用 ETag 条件缓存，Raw 不缓存大文件体。</p></div></div>
+    <div class="step"><span class="num">3</span><div><h4>构建库存并注册</h4><p><code>NewInventory</code> 依次叠加弃用别名、只读、toolsets、tools、exclude、特性规则、scope 过滤；未启用 <code>skills</code> 时注入 server instructions。</p></div></div>
+    <div class="step"><span class="num">4</span><div><h4>对外提供工具与工作流</h4><p>工具通过 REST/GraphQL/Raw 调用 GitHub；授权始终由 GitHub 原生权限模型执行；技能目录按同一连接工具面过滤。</p></div></div>
+  </section>
+
+  <!-- 鉴权决策 -->
+  <section class="panel" id="tab-auth">
+    <h2>鉴权决策树模拟器</h2>
+    <p>选择部署目标与交互条件，查看当前上游快照口径下的推荐认证方式。</p>
+    <div class="probe">
+      <label class="field">目标主机<select id="auth-host"><option value="github">github.com</option><option value="ghes">GitHub Enterprise Server / ghe.com</option></select></label>
+      <label class="field">交互能力<select id="auth-interactive"><option value="yes">有浏览器 / 可交互</option><option value="no">无浏览器 / 非交互 CI</option></select></label>
+      <label class="field">已有凭据<select id="auth-token"><option value="no">无长期令牌</option><option value="yes">有细粒度 PAT / App 私钥</option></select></label>
+    </div>
+    <div class="verdict" id="auth-verdict"></div>
+    <h2>三选一互斥矩阵（F-027~F-042）</h2>
+    <div class="tablewrap"><table>
+      <tr><th>方式</th><th>命令</th><th>令牌落盘</th><th>关键约束</th></tr>
+      <tr><td>静态 PAT</td><td>stdio / http / 远程</td><td>由宿主保管</td><td>优先级高于 OAuth；Classic PAT 触发 scope 过滤</td></tr>
+      <tr><td>本地 OAuth PKCE</td><td>仅 stdio</td><td>仅内存，重启需重登</td><td>官方构建内置 github.com 应用；Docker 固定 8085 loopback，端口占用直接报错</td></tr>
+      <tr><td>GitHub App</td><td>仅 stdio</td><td>私钥 PEM 文件挂载</td><td>无内联私钥 flag；签 JWT 换安装令牌并自动刷新；与 PAT/OAuth 互斥</td></tr>
+    </table></div>
+    <div class="callout amber"><b>Docker 固定端口的两条安全性质</b>只发布到 <code>127.0.0.1:8085:8085</code>（容器内监听所有接口，全网卡发布会暴露授权码）；端口被占直接失败而不降级设备码流程，因为该端口可能属于可截获重定向的其他进程（F-037）。</div>
+  </section>
+
+  <!-- 工具面模拟 -->
+  <section class="panel" id="tab-tools">
+    <h2>工具面收敛模拟器</h2>
+    <p>勾选认证与收窄开关，观察「工具面即权限面」如何生效（示例性推演，非实机 <code>tools/list</code> 输出）。</p>
+    <div class="probe">
+      <label class="field">凭据类型<select id="sim-cred"><option value="classic">Classic PAT（含 repo, gist）</option><option value="fine">细粒度 PAT / GitHub App</option><option value="oauth">本地 OAuth（--oauth-scopes=repo,read:org）</option></select></label>
+      <label class="field">工具集<select id="sim-set"><option value="default">默认 5 个（context, repos, issues, pull_requests, users）</option><option value="minimal">仅 context, repos</option><option value="all">all（全量工具集）</option></select></label>
+      <label class="field">收窄开关<select id="sim-lock"><option value="none">无</option><option value="readonly">--read-only</option><option value="readonly-exclude">--read-only + --exclude-tools=get_file_contents</option></select></label>
+    </div>
+    <div class="verdict" id="sim-verdict"></div>
+    <h2>工具面四层结构（F-016~F-023、F-050~F-054、F-063）</h2>
+    <div class="grid g2">
+      <div class="card"><h3>23 个工具集 / 99 条工具</h3><p>默认仅 5 个；<code>all</code> 全开；<code>default,stargazers</code> 追加。Actions 与 Projects 的 25 条旧工具名经 <code>DeprecatedToolAliases</code> 静默映射。</p></div>
+      <div class="card"><h3>18 个工作流技能</h3><p><code>--features=skills</code> 替代静态 instructions；按工具集、只读、exclude、特性与 scope 过滤；清单带 SHA-256 摘要，加载技能不授予工具权限。</p></div>
+      <div class="card"><h3>MCP Apps 表单</h3><p>默认启用，<code>_meta.ui</code> 提供 <code>get_me</code>、<code>issue_write</code>、<code>create_pull_request</code>、<code>update_pull_request</code> 的富表单与结果视图。</p></div>
+      <div class="card"><h3>远程差异</h3><p>Copilot 与文档搜索 4 个工具仅远程提供；远程未知 toolset 静默忽略、未知工具报错，本地未知工具启动失败。</p></div>
+    </div>
+  </section>
+
+  <!-- 配置偏序 -->
+  <section class="panel" id="tab-config">
+    <h2>配置优先级偏序判定器</h2>
+    <p>配置不是简单并集：先固定上界，再叠加白名单。</p>
+    <div class="probe">
+      <label class="field">显式 --tools 请求<select id="cfg-explicit"><option value="no">无</option><option value="write">请求 create_issue（写工具）</option></select></label>
+      <label class="field">read-only<select id="cfg-ro"><option value="no">关闭</option><option value="yes">开启</option></select></label>
+      <label class="field">exclude-tools<select id="cfg-ex"><option value="no">无</option><option value="yes">排除 create_issue</option></select></label>
+      <label class="field">HTTP 服务端 lockdown<select id="cfg-ld"><option value="no">未开启</option><option value="yes">已开启（上限）</option></select></label>
+      <label class="field">请求头 X-MCP-Lockdown<select id="cfg-ldh"><option value="false">false</option><option value="true">true</option></select></label>
+    </div>
+    <div class="verdict" id="cfg-verdict"></div>
+    <h2>本地与远程配置面对照（F-017~F-026）</h2>
+    <div class="tablewrap"><table>
+      <tr><th>维度</th><th>本地</th><th>远程</th></tr>
+      <tr><td>Toolsets</td><td><code>--toolsets</code> / <code>GITHUB_TOOLSETS</code></td><td><code>X-MCP-Toolsets</code> / <code>/x/{toolset}</code></td></tr>
+      <tr><td>单个工具</td><td><code>--tools</code> / <code>GITHUB_TOOLS</code></td><td><code>X-MCP-Tools</code></td></tr>
+      <tr><td>排除</td><td><code>--exclude-tools</code></td><td><code>X-MCP-Exclude-Tools</code></td></tr>
+      <tr><td>只读</td><td><code>--read-only</code></td><td><code>X-MCP-Readonly</code> / <code>/readonly</code></td></tr>
+      <tr><td>Lockdown</td><td><code>--lockdown-mode</code>（上界）</td><td><code>X-MCP-Lockdown</code>（只能收紧）</td></tr>
+      <tr><td>Features</td><td><code>--features</code> / <code>GITHUB_FEATURES</code></td><td><code>X-MCP-Features</code> 或 <code>?features=</code>（头优先、不合并）</td></tr>
+    </table></div>
+  </section>
+
+  <!-- 安全边界 -->
+  <section class="panel" id="tab-security">
+    <h2>三层边界：认证 ≠ 授权 ≠ 注入过滤</h2>
+    <div class="grid g3">
+      <div class="card"><h3>① 认证</h3><p>所有操作必须有有效令牌；无匿名访问。PAT、OAuth、GitHub App 三选一互斥（F-027、F-076）。</p></div>
+      <div class="card"><h3>② 授权</h3><p>由 GitHub 原生权限模型执行；MCP 服务不能让人访问超出其 API 权限的资源；组织策略与 SSO 叠加（F-076）。</p></div>
+      <div class="card"><h3>③ 内容过滤</h3><p>Lockdown 仅过滤公开仓库中无 push 权限作者的内容；明确<b>不是</b>授权边界（F-043）。</p></div>
+    </div>
+    <div class="callout red"><b>Lockdown 不等于数据隔离</b>被某个工具过滤掉的文本仍可能经其他工具或同一凭据直接调用 GitHub API 获得。可信机器人例外：<code>github-actions[bot]</code> 与 <code>copilot</code>（F-044）。</div>
+    <h2>Scope 过滤矩阵（F-029~F-034）</h2>
+    <div class="tablewrap"><table>
+      <tr><th>凭据</th><th>工具清单处理</th><th>权限执行方</th></tr>
+      <tr><td>Classic PAT（ghp_）</td><td>启动时 HEAD /user 读 X-OAuth-Scopes，隐藏缺权限工具；探测失败 fail-open</td><td>GitHub API</td></tr>
+      <tr><td>远程 OAuth</td><td>全部工具可见，按需 403 + WWW-Authenticate 挑战补授权</td><td>GitHub API + OAuth 策略</td></tr>
+      <tr><td>细粒度 PAT / GitHub App / S2S</td><td>不做工具筛选，全部显示</td><td>GitHub API 强制权限</td></tr>
+    </table></div>
+    <h2>企业治理控制面与缺口（F-075~F-078）</h2>
+    <p>六类控制面：Copilot Policy、Editor Preview、OAuth App 策略、GitHub App 安装、PAT 策略、SSO 叠加。当前<b>没有单一总开关</b>，也<b>没有 MCP 专用审计日志</b>（仅以普通 API 调用进入标准审计日志）。</p>
+  </section>
+
+  <!-- 协议与特性 -->
+  <section class="panel" id="tab-protocol">
+    <h2><code>2026-07-28</code> 协议分水岭（F-065、F-066）</h2>
+    <div class="callout green"><b>显式版本白名单，而非数值比较</b><code>outputSchema</code>、<code>structuredContent</code>、<code>Mcp-Param-*</code> 校验与 <code>files_extension</code> 仅对受支持协议版本启用；未知版本按 legacy 处理，不会因字符串排序更大就被判为支持。</div>
+    <div class="grid g2">
+      <div class="card"><h3>Streamable HTTP 参数头</h3><p>协议 <code>2026-07-28</code>+ 校验 <code>Mcp-Method</code>、<code>Mcp-Name</code> 与 <code>Mcp-Param-*</code>；<code>owner</code>/<code>repo</code> 标注 <code>x-mcp-header</code>，不匹配在进入处理器前返回 HTTP 400 + JSON-RPC <code>-32020</code>。</p></div>
+      <div class="card"><h3>图标缓存与代理</h3><p><code>/icons/</code> 免鉴权，内容哈希 URL 一年 <code>immutable</code> + 强 ETag/304；网关须原样透传缓存头。<code>--base-url</code>/<code>--base-path</code> 构造 OAuth 资源元数据。</p></div>
+      <div class="card"><h3>MRTR 状态密钥</h3><p>HTTP 暴露多轮确认变更工具需 32 字节 Base64 <code>GITHUB_MCP_SERVER_MRTR_STATE_KEY</code>；缺省不暴露、格式非法拒绝启动、集群副本须同密钥。</p></div>
+      <div class="card"><h3>错误与快照测试</h3><p><code>GitHubAPIError</code>/<code>GitHubGraphQLError</code> 存 context 供中间件检查；<code>toolsnaps</code> 对每个工具 schema 做快照，CI 强制提交。</p></div>
+    </div>
+    <h2>特性标志速览（F-056~F-061）</h2>
+    <div class="tablewrap"><table>
+      <tr><th>标志</th><th>作用</th><th>启用方式</th></tr>
+      <tr><td><code>csv_output</code></td><td><code>list_*</code> 工具返回 CSV 降上下文</td><td>Insiders 自动 / 显式 opt-in</td></tr>
+      <tr><td><code>skills</code></td><td>以Skills替代 server instructions</td><td>Insiders 自动 / 显式 opt-in</td></tr>
+      <tr><td><code>issue_dependencies</code></td><td>暴露 issue 依赖读写工具</td><td>Insiders 自动</td></tr>
+      <tr><td><code>mcp_apps_disable_form_deferral</code></td><td>写工具直接执行，保留结果视图</td><td>显式 opt-in</td></tr>
+      <tr><td><code>files_extension</code></td><td>公开仓匿名 raw 下载 URL</td><td>显式 opt-in（Insiders 不开）</td></tr>
+      <tr><td><code>disable_embedded_resources</code></td><td>文本/图片改为普通内容块</td><td>显式 opt-in</td></tr>
+      <tr><td><code>search_code_retry_408</code></td><td>HTTP 408 重试一次，延迟 100ms</td><td>显式 opt-in</td></tr>
+    </table></div>
+  </section>
+
+  <!-- 洞察 -->
+  <section class="panel" id="tab-insights">
+    <h2>五条核心洞察（作者解读）</h2>
+    <div class="grid g2">
+      <div class="card"><h3>I-01 工具面即权限面</h3><p>把最小权限前移到 <code>tools/list</code>，上下文与可执行面同时收敛。<span class="pill info">F-016 · F-029 · F-036</span></p></div>
+      <div class="card"><h3>I-02 配置是带优先级的偏序</h3><p>read-only 与 exclude 定义上界，HTTP lockdown 只能收紧；组合不是并集。<span class="pill info">F-019 · F-020 · F-047</span></p></div>
+      <div class="card"><h3>I-03 三层边界互不替代</h3><p>认证、授权、注入过滤各司其职；Lockdown 是内容降噪，不是授权边界。<span class="pill warn">F-043 · F-046 · F-076</span></p></div>
+      <div class="card"><h3>I-04 从工具列表走向工作流</h3><p>toolsets → skills → MCP Apps，演进方向是收拢而非线性堆工具。<span class="pill info">F-051 · F-054 · F-063</span></p></div>
+      <div class="card"><h3>I-05 渐进增强靠显式协议白名单</h3><p>未知版本按 legacy 处理，不因版本号更大就当支持。<span class="pill info">F-065 · F-066</span></p></div>
+    </div>
+    <h2>五个 L1 可迁移模式</h2>
+    <div class="tablewrap"><table>
+      <tr><th>模式</th><th>核心做法</th><th>反模式</th></tr>
+      <tr><td>P-1 工具面前置裁剪</td><td>角色化 toolsets + 默认最小集 + 只读上界</td><td>默认全量暴露让模型自行挑选</td></tr>
+      <tr><td>P-2 凭据能力投影</td><td>启动探测 scope → 隐藏工具 → 按需挑战</td><td>先全列工具再统一报 403</td></tr>
+      <tr><td>P-3 分层安全声明</td><td>逐层声明认证/授权/内容过滤与审计缺口</td><td>把内容过滤器宣称为授权边界</td></tr>
+      <tr><td>P-4 技能随工具过滤</td><td>Required/Optional tools + SHA-256 清单</td><td>无条件注入全部工作流提示词</td></tr>
+      <tr><td>P-5 版本时代分派</td><td>显式版本白名单 + 旧版本逐字节兼容</td><td>用版本号字符串比较代替白名单</td></tr>
+    </table></div>
+  </section>
+
+  <!-- 自检清单 -->
+  <section class="panel" id="tab-checklist">
+    <h2>接入前自检清单</h2>
+    <p>勾选状态保存在本机浏览器 localStorage；进度 <b id="chk-count">0 / 12</b>。</p>
+    <div class="progress"><i id="chk-bar"></i></div>
+    <div id="chk-list"></div>
+    <button class="btn" id="chk-reset">重置进度</button>
+  </section>
+
+  <footer>
+    信源：<code>github/github-mcp-server</code> 上游快照 <code>abadc77</code>（2026-12-24）· 事实台账 F-001~F-080 · 只读静态核对，未编译、未运行。配套知识包见同目录 <code>index.md</code>。
+  </footer>
+</div>
+<script>
+(function(){
+  var tabs=document.querySelectorAll('nav.tabs button');
+  tabs.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      tabs.forEach(function(b){b.setAttribute('aria-selected','false');});
+      document.querySelectorAll('section.panel').forEach(function(p){p.classList.remove('active');});
+      btn.setAttribute('aria-selected','true');
+      var el=document.getElementById('tab-'+btn.dataset.tab);
+      if(el) el.classList.add('active');
+    });
+  });
+
+  function val(id){return document.getElementById(id).value;}
+  function authRender(){
+    var host=val('auth-host'), inter=val('auth-interactive'), tok=val('auth-token');
+    var out='', warn='';
+    if(tok==='yes'){
+      out='<strong>推荐：静态 PAT 或 GitHub App 安装令牌</strong>静态凭据优先于 OAuth；若为 GitHub App，须用 --app-private-key-path 挂载 RSA PEM，且与 PAT 互斥。'+(host==='ghes'?' 自定义主机需设置 --gh-host 并带 https:// 前缀。':'');
+    }else if(host==='ghes'){
+      out='<strong>推荐：自带 OAuth 应用（--oauth-client-id）</strong>内置 OAuth 应用仅注册于 github.com，GHES / ghe.com 必须自带应用；GHES 的 HTTP 部署还需另设 OAuth 代理并用 --authorization-server 宣告。';
+      warn='回调 URL 须注册在该主机：原生随机端口用 http://localhost/callback，Docker 固定端口用 http://localhost:8085/callback。';
+    }else if(inter==='yes'){
+      out='<strong>推荐：本地 OAuth PKCE 登录</strong>官方二进制与镜像内置 github.com 应用；授权码流程由 PKCE 保护，令牌仅存内存。原生二进制使用随机 loopback 端口；Docker 需固定 8085 并仅发布到 127.0.0.1。';
+    }else{
+      out='<strong>推荐：GitHub App 认证或设备码流程</strong>非交互服务优先 GitHub App（签短期 JWT 换安装令牌并自动刷新）；临时人工授权可在无浏览器时使用 device-code 流程。';
+      warn='静态 PAT 优先于 OAuth；若同时配置 PAT、OAuth 与 GitHub App，服务启动将报互斥错误。';
+    }
+    document.getElementById('auth-verdict').innerHTML=out+(warn?'<br><span class="pill warn">注意</span> '+warn:'');
+  }
+  ['auth-host','auth-interactive','auth-token'].forEach(function(id){document.getElementById(id).addEventListener('change',authRender);});
+  authRender();
+
+  function simRender(){
+    var cred=val('sim-cred'), set=val('sim-set'), lock=val('sim-lock');
+    var rows=[], n=0;
+    var base = set==='minimal'?['context','repos']:(set==='default'?['context','repos','issues','pull_requests','users']:['全部 23 个工具集']);
+    rows.push('候选工具集：'+base.join('、'));
+    n += set==='minimal'?2:(set==='default'?5:23);
+    if(cred==='classic'){
+      rows.push('Classic PAT（repo, gist）：启动时按 X-OAuth-Scopes 隐藏需 admin:org / project / notifications 的工具；写工具保留；只读仓库工具始终可见');
+      rows.push('范围探测失败时 fail-open 并打印 WARN');
+    }else if(cred==='oauth'){
+      rows.push('OAuth --oauth-scopes=repo,read:org：同时收窄令牌授权与工具清单，隐藏依赖 gist / workflow / notifications 的工具');
+    }else{
+      rows.push('细粒度 PAT / GitHub App：跳过工具筛选，全部候选工具显示，权限由 GitHub API 强制');
+    }
+    if(lock==='readonly'){
+      rows.push('<span class="pill warn">上界</span> --read-only：所有写工具（create_issue、create_pull_request、create_or_update_file 等）被压制，即使 --tools 显式点名');
+    }else if(lock==='readonly-exclude'){
+      rows.push('<span class="pill warn">上界</span> --read-only：所有写工具被压制');
+      rows.push('<span class="pill bad">排除</span> --exclude-tools=get_file_contents：再移除大文件读取工具，优先级高于 toolsets 与 --tools');
+    }else{
+      rows.push('<span class="pill info">提示</span> 未设只读上界：写工具按凭据权限可见');
+    }
+    rows.push('技能目录按上述最终工具面继续过滤；加载技能不额外授予工具权限');
+    document.getElementById('sim-verdict').innerHTML='<strong>推演结果</strong>'+rows.map(function(r){return '• '+r;}).join('<br>')+'<br><span class="pill ok">估算候选工具集数</span> '+n+'（工具条目数随运行期 flags 与协议版本变化）';
+  }
+  ['sim-cred','sim-set','sim-lock'].forEach(function(id){document.getElementById(id).addEventListener('change',simRender);});
+  simRender();
+
+  function cfgRender(){
+    var exp=val('cfg-explicit'), ro=val('cfg-ro'), ex=val('cfg-ex'), ld=val('cfg-ld'), ldh=val('cfg-ldh');
+    var out=[];
+    if(exp==='write'){
+      out.push('显式 --tools 请求 create_issue');
+      out.push(ro==='yes'?'<span class="pill bad">压制</span> read-only 优先级更高：create_issue 不暴露':'<span class="pill ok">放行</span> 无只读约束，create_issue 可暴露（仍需凭据权限）');
+      out.push(ex==='yes'?'<span class="pill bad">压制</span> exclude-tools 优先级高于显式 --tools：create_issue 最终不暴露':'exclude-tools 未命中该工具');
+    }
+    var effectiveLd = (ld==='yes') || (ldh==='true');
+    if(ld==='yes' && ldh==='false'){
+      out.push('<span class="pill warn">上界生效</span> 服务端已开启 lockdown，X-MCP-Lockdown: false 不能放松，最终仍为开启');
+    }else if(effectiveLd){
+      out.push('<span class="pill info">Lockdown 开启</span> 公共仓库中无 push 权限作者的内容按工具报错或过滤；可信机器人 github-actions[bot] 与 copilot 例外');
+    }else{
+      out.push('Lockdown 关闭');
+    }
+    out.push('<span class="pill info">边界</span> Lockdown 仅做内容过滤，不改变底层凭据的读写权限');
+    document.getElementById('cfg-verdict').innerHTML='<strong>偏序判定</strong>'+out.join('<br>');
+  }
+  ['cfg-explicit','cfg-ro','cfg-ex','cfg-ld','cfg-ldh'].forEach(function(id){document.getElementById(id).addEventListener('change',cfgRender);});
+  cfgRender();
+
+  var items=[
+    '确定部署形态：远程 HTTP 还是本地 stdio / 自托管 http',
+    '认证三选一互斥：PAT、OAuth PKCE、GitHub App 只配一种',
+    '若用 Docker OAuth：端口 8085 仅发布到 127.0.0.1，且端口占用不降级',
+    '若用 GitHub App：私钥以只读文件挂载，不用命令行内联',
+    '按角色收窄 --toolsets，默认 5 个工具集作为起点',
+    '固定 --read-only 与 --exclude-tools 上界，再叠加显式工具',
+    'Classic PAT 使用最小 scope；细粒度 PAT / App 由 API 强制权限',
+    '需降低公共仓库不可信内容进入上下文时开启 lockdown，并知晓其非授权边界',
+    '若启用 skills：核对技能目录随当前工具面过滤，且不隐式授权',
+    '客户端要消费 structuredContent 时显式声明受支持协议版本 2026-07-28+',
+    'HTTP 暴露多轮确认工具前配置稳定的 32 字节 Base64 MRTR 状态密钥',
+    '企业场景核对六类治理控制面与「无单一总开关 / 无 MCP 专用审计」缺口'
+  ];
+  var KEY='okf-gh-mcp-checks-v1';
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){state={};}
+  function chkRender(){
+    var box=document.getElementById('chk-list');
+    box.innerHTML=items.map(function(t,i){
+      var done=!!state[i];
+      return '<label class="check'+(done?' done':'')+'"><input type="checkbox" data-i="'+i+'"'+(done?' checked':'')+'><span>'+(i+1)+'. '+t+'</span></label>';
+    }).join('');
+    var done=items.filter(function(_,i){return !!state[i];}).length;
+    document.getElementById('chk-count').textContent=done+' / '+items.length;
+    document.getElementById('chk-bar').style.width=(100*done/items.length)+'%';
+    box.querySelectorAll('input').forEach(function(cb){
+      cb.addEventListener('change',function(){
+        state[cb.dataset.i]=cb.checked;
+        try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+        chkRender();
+      });
+    });
+  }
+  chkRender();
+  document.getElementById('chk-reset').addEventListener('click',function(){
+    state={};try{localStorage.removeItem(KEY);}catch(e){}chkRender();
+  });
+})();
+</script>
+</body>
+</html>
