@@ -17,10 +17,10 @@ stale_after: 2027-06-30
 
 ```mermaid
 flowchart LR
-    A["现状<br/>.tool-versions · .nvmrc · .envrc · Makefile"] --> B["阶段 1 读旧格式<br/>mise 兼容读取"]
-    B --> C["阶段 2 写 mise.toml<br/>逐项迁移"]
-    C --> D["阶段 3 统一<br/>删旧文件 / 保留精确写回"]
-    D --> E["阶段 4 可选<br/>任务/锁文件/CI"]
+    A["现状 .tool-versions · .nvmrc · .envrc · Makefile"] --> B["阶段 1 读旧格式 mise 兼容读取"]
+    B --> C["阶段 2 写 mise.toml 逐项迁移"]
+    C --> D["阶段 3 统一 删旧文件 / 保留精确写回"]
+    D --> E["阶段 4 可选 任务/锁文件/CI"]
 ```
 
 官方建议对 asdf → mise 采用**逐项目迁移**；迁移期间两个工具可以并存，**但不要共用 data 目录**。

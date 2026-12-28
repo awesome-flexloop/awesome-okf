@@ -22,12 +22,12 @@ sources:
 
 ```mermaid
 flowchart LR
-    S1["① 安装<br/>curl mise.run | sh"] --> S2["② 试运行<br/>mise exec node@24 -- node -v"]
-    S2 --> S3["③ 写进项目<br/>mise use node@24"]
-    S3 --> S4["④ 加环境变量<br/>mise set NODE_ENV=development"]
-    S4 --> S5["⑤ 加任务<br/>mise tasks add hello -- ..."]
-    S5 --> S6["⑥ 运行<br/>mise run hello"]
-    S6 --> S7["⑦ 可选：激活 shell<br/>eval \"$(mise activate bash)\""]
+    S1["1 安装 curl mise.run | sh"] --> S2["2 试运行 mise exec node@24 -- node -v"]
+    S2 --> S3["3 写进项目 mise use node@24"]
+    S3 --> S4["4 加环境变量 mise set NODE_ENV=development"]
+    S4 --> S5["5 加任务 mise tasks add hello -- ..."]
+    S5 --> S6["6 运行 mise run hello"]
+    S6 --> S7["7 可选：激活 shell eval “$(mise activate bash)”"]
 ```
 
 ## ① 安装

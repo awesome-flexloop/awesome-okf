@@ -23,10 +23,10 @@ mise 管理的是「某个目录下应该用哪个版本的 node/python」——
 ```mermaid
 flowchart TB
     Q["在目录 A 运行 node"] --> C{"走哪条通道？"}
-    C -->|交互 shell + activate| A1["提示符前 hook-env 改写 PATH<br/>直接执行 installs/node/24.x/bin/node"]
-    C -->|shim 在 PATH 上| S1["shims/node 转发器<br/>按当前目录解析版本再 exec"]
-    C -->|显式命令| E1["mise exec -- node …<br/>mise run 内执行"]
-    C -->|无 shim 无 activate| X["系统 node（版本不受控）"]
+    C -->|"交互 shell + activate"| A1["提示符前 hook-env 改写 PATH 直接执行 installs/node/24.x/bin/node"]
+    C -->|"shim 在 PATH 上"| S1["shims/node 转发器 按当前目录解析版本再 exec"]
+    C -->|"显式命令"| E1["mise exec -- node … mise run 内执行"]
+    C -->|"无 shim 无 activate"| X["系统 node（版本不受控）"]
 ```
 
 ## 通道一：`mise activate`（交互式 shell 首选）

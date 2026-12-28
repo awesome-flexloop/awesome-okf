@@ -44,11 +44,11 @@ mise bootstrap status      # 查看状态
 
 ```mermaid
 flowchart LR
-    A["settings → accounts → plugins<br/>files(pre-packages)"] --> B["packages<br/>apt sources + 包管理器"]
-    B --> C["files → ssh → services → firewall → compose"]
-    C --> D["repos → dotfiles → shell activate<br/>macos defaults / launchd / systemd / user"]
-    D --> E["tools → dotfiles(requires_tools)<br/>插件包 → settings → 用户服务"]
-    E --> F["tasks.bootstrap → final hook"]
+    A["settings - accounts - plugins files(pre-packages)"] --> B["packages apt sources + 包管理器"]
+    B --> C["files - ssh - services - firewall - compose"]
+    C --> D["repos - dotfiles - shell activate macos defaults / launchd / systemd / user"]
+    D --> E["tools - dotfiles(requires_tools) 插件包 - settings - 用户服务"]
+    E --> F["tasks.bootstrap - final hook"]
 ```
 
 ## 能声明什么

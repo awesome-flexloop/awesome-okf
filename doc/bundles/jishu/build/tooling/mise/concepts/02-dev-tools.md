@@ -29,11 +29,11 @@ sources:
 
 ```mermaid
 flowchart LR
-    A["mise.toml<br/>[tools] node = 24"] --> B["Registry<br/>node → core:node"]
-    B --> C["Backend<br/>列版本 / 安装"]
-    A --> D["版本请求解析<br/>24 → 24.x.y"]
+    A["mise.toml [tools] node = 24"] --> B["Registry node - core:node"]
+    B --> C["Backend 列版本 / 安装"]
+    A --> D["版本请求解析 24 - 24.x.y"]
     C --> D
-    D --> E["installs/node/24.x.y<br/>复用已安装版本"]
+    D --> E["installs/node/24.x.y 复用已安装版本"]
     E --> F["PATH / shims / exec / run"]
 ```
 

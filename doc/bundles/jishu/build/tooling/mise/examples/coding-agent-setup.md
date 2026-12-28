@@ -19,11 +19,11 @@ Agent 在项目里执行 `npm test`、`pytest`、`cargo build` 时，拿到的�
 
 ```mermaid
 flowchart TB
-    U["用户：帮我跑测试"] --> A["Agent Bash 工具<br/>非交互 shell"]
-    A --> H["每条命令前：eval \"$(mise hook-env -s bash)\"<br/>(Claude Code: SessionStart 写入 CLAUDE_ENV_FILE)"]
-    H --> R["读当前目录的 mise.toml<br/>注入 PATH + [env]"]
-    R --> C["npm test → node 24.x"]
-    A --> M["或 MCP：mise --cd proj mcp<br/>run_task / install_tool / resources"]
+    U["用户：帮我跑测试"] --> A["Agent Bash 工具 非交互 shell"]
+    A --> H["每条命令前：eval “$(mise hook-env -s bash)” (Claude Code: SessionStart 写入 CLAUDE_ENV_FILE)"]
+    H --> R["读当前目录的 mise.toml 注入 PATH + [env]"]
+    R --> C["npm test - node 24.x"]
+    A --> M["或 MCP：mise --cd proj mcp run_task / install_tool / resources"]
 ```
 
 ## 1) 项目的 `AGENTS.md` / `CLAUDE.md` 加一句

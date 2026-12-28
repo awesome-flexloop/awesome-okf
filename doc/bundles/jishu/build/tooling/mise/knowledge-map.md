@@ -16,11 +16,11 @@ stale_after: 2027-06-30
 ```mermaid
 flowchart TB
     subgraph L3["迁移层（洞察 / 模式 / 选型）"]
-      I["14 洞察与可迁移模式<br/>I-01~I-05 · P-1~P-5"]
+      I["14 洞察与可迁移模式 I-01~I-05 · P-1~P-5"]
       C["13 生态对比、架构与选型"]
     end
     subgraph L2["机制层（怎么运转）"]
-      M1["02 Dev Tools<br/>工具解析四步模型"]
+      M1["02 Dev Tools 工具解析四步模型"]
       M2["03 后端与 Registry"]
       M3["04 环境变量"]
       M4["05 配置系统"]

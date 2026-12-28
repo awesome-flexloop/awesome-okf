@@ -69,9 +69,9 @@ printf 'node %s (APP_ENV=%s)\n' "$(node --version)" "$APP_ENV"
 
 ```mermaid
 flowchart LR
-    A["mise run check"] --> B["depends: lint ∥ test<br/>并行，不分先后"]
-    B --> C["run steps<br/>按顺序执行"]
-    C --> D["depends_post<br/>主任务完成后"]
+    A["mise run check"] --> B["depends: lint ∥ test 并行，不分先后"]
+    B --> C["run steps 按顺序执行"]
+    C --> D["depends_post 主任务完成后"]
 ```
 
 ## 依赖与执行顺序：四个关键字

@@ -31,10 +31,10 @@ AI Coding Agent（Claude Code、Codex 等）通常在**非交互 shell** 中执�
 ```mermaid
 flowchart TB
     A["AI Agent 执行命令"] --> B{"Agent 类型"}
-    B -->|Claude Code| C["SessionStart hook 写 $CLAUDE_ENV_FILE<br/>每条 Bash 命令前 eval \"$(mise hook-env -s bash)\""]
-    B -->|Codex 等走登录 shell| D["登录 profile 加 shims 到 PATH"]
-    B -->|支持 MCP 的客户端| E["mise --cd <project> mcp<br/>读 resources / 调 run_task、install_tool"]
-    B -->|其他 Agent| F["每次命令前 source hook-env 输出<br/>或退化为 shims"]
+    B -->|"Claude Code"| C["SessionStart hook 写 $CLAUDE_ENV_FILE 每条 Bash 命令前 eval “$(mise hook-env -s bash)”"]
+    B -->|"Codex 等走登录 shell"| D["登录 profile 加 shims 到 PATH"]
+    B -->|"支持 MCP 的客户端"| E["mise --cd <project> mcp 读 resources / 调 run_task、install_tool"]
+    B -->|"其他 Agent"| F["每次命令前 source hook-env 输出 或退化为 shims"]
 ```
 
 ### 1) Claude Code：`hook-env` 注入（推荐）

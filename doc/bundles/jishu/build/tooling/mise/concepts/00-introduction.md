@@ -36,10 +36,10 @@ mise 的 README 用三句话概括其能力（它们**彼此独立**，可以只
 ```mermaid
 flowchart TB
     subgraph OLD["过去：四个工具各管一段"]
-      A1["nvm / pyenv / asdf<br/>工具版本"]
-      A2["direnv + .envrc<br/>环境变量"]
-      A3["Makefile / justfile<br/>任务"]
-      A4["shell 脚本 / dotfiles 工具<br/>机器初始化"]
+      A1["nvm / pyenv / asdf 工具版本"]
+      A2["direnv + .envrc 环境变量"]
+      A3["Makefile / justfile 任务"]
+      A4["shell 脚本 / dotfiles 工具 机器初始化"]
     end
     subgraph NEW["现在：一份 mise.toml"]
       B1["[tools]"]

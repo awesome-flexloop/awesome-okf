@@ -132,8 +132,8 @@ mise install --monorepo               # 安装所有 config_roots 的工具并�
 
 ```mermaid
 flowchart TB
-    R["根 mise.toml<br/>monorepo_root = true<br/>config_roots = projects/frontend, projects/backend"] --> F["projects/frontend/mise.toml<br/>tools.node = 22 · tasks: build, test"]
-    R --> B["projects/backend/mise.toml<br/>tasks: build, serve"]
+    R["根 mise.toml monorepo_root = true config_roots = projects/frontend, projects/backend"] --> F["projects/frontend/mise.toml tools.node = 22 · tasks: build, test"]
+    R --> B["projects/backend/mise.toml tasks: build, serve"]
     F --> F1["//projects/frontend:build"]
     F --> F2["//projects/frontend:test"]
     B --> B1["//projects/backend:build"]

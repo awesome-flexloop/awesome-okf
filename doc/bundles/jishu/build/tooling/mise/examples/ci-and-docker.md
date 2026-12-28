@@ -22,11 +22,11 @@ stale_after: 2027-06-30
 
 ```mermaid
 flowchart LR
-    A["checkout"] --> B["setup mise<br/>jdx/mise-action"]
-    B --> C["cache installs/<tool>/<ver><br/>key: os + hash(mise.lock)"]
+    A["checkout"] --> B["setup mise jdx/mise-action"]
+    B --> C["cache installs/<tool>/<ver> key: os + hash(mise.lock)"]
     C --> D["mise install --locked"]
-    D --> E["mise run ci<br/>或 mise exec -- <cmd>"]
-    E --> F["mise lock --check<br/>（可选）"]
+    D --> E["mise run ci 或 mise exec -- <cmd>"]
+    E --> F["mise lock --check （可选）"]
 ```
 
 ## GitHub Actions（推荐：`jdx/mise-action`）

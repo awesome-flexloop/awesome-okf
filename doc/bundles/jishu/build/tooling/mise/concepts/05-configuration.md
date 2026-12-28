@@ -28,9 +28,9 @@ mise use --dry-run node@24   # 预览修改会写到哪个文件
 
 ```mermaid
 flowchart TB
-    A["1. 系统配置 /etc/mise<br/>conf.d/*.toml · config.toml · config.&lt;env&gt;.toml"] --> B["2. 全局配置 ~/.config/mise<br/>config.override.toml ≥ conf.d &gt; config.toml &gt; config.local.toml"]
-    B --> C["3. 从文件系统根到当前目录逐级<br/>每层：mise.local.toml &gt; mise.toml &gt; mise/… &gt; .mise/… &gt; .config/mise/… &gt; .tool-versions"]
-    C --> D["4. 全局覆盖文件 config.override.toml<br/>压过一切，包括 mise.local.toml"]
+    A["1. 系统配置 /etc/mise conf.d/*.toml · config.toml · config.&lt;env&gt;.toml"] --> B["2. 全局配置 ~/.config/mise config.override.toml ≥ conf.d &gt; config.toml &gt; config.local.toml"]
+    B --> C["3. 从文件系统根到当前目录逐级 每层：mise.local.toml &gt; mise.toml &gt; mise/… &gt; .mise/… &gt; .config/mise/… &gt; .tool-versions"]
+    C --> D["4. 全局覆盖文件 config.override.toml 压过一切，包括 mise.local.toml"]
 ```
 
 要点：

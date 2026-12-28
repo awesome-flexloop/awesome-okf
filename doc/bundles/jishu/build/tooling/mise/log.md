@@ -50,3 +50,10 @@ stale_after: 2027-06-30
   - [references/index.md](references/index.md)：登记源码快照信源 S-33 并入 toctree；[references/official-docs-map.md](references/official-docs-map.md)：新增快照 `docs/` 目录增补节。
   - [index.md](index.md) / [knowledge-map.md](knowledge-map.md) / `visual-wiki.html`：同步参考篇数、边界说明与徽章。
 - **口径**：源码核验只回答「代码与文档是否支持该说法」；运行期输出、时序仍以官方文档示例为准。
+
+## 2026-12-28 修复：Mermaid 图兼容性规范化
+
+- **问题**：仓库 Mermaid 检查器在 mise 知识包的 18 个文件中报出 84 项问题：`<br/>` HTML 标签（VS Code 预览不支持）、标签内 `\"` 反斜杠转义双引号（Mermaid 词法器不支持）、中文边标签未加双引号、带圈数字 ①②…（VS Code 解析中断）、Unicode 箭头 `→`（兼容性告警）。
+- **修复**：用 `lib/checks/mermaid` 的自动修复处理 16 个文件（移除 `<br/>` 改单行、边标签补双引号、带圈数字改阿拉伯数字、`→` 改 `-`），并手工把 3 处 `\"…\"` 改为中文弯引号 `“…”`（`concepts/01-quickstart.md`、`concepts/12-ai-agents-and-mcp.md`、`examples/coding-agent-setup.md`）；同时把 Python 写入造成的 CRLF 归一为 LF。
+- **验证**：mise 知识包 Mermaid 检查 `remaining issues: 0`，`check-mermaid-quotes.py` 30 个文件全部通过；toctrees / bundles-index / asset-baseline / utf8 门禁通过。
+- **范围**：只改 Mermaid 代码块内的文本，不改图意与正文事实。

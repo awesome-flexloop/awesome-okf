@@ -26,11 +26,11 @@ sources:
 ```mermaid
 flowchart TB
     subgraph M["mise 覆盖"]
-      T["Dev tools 版本管理<br/>[tools]"]
-      E["环境变量加载<br/>[env]"]
-      K["任务运行器<br/>[tasks]"]
-      B["机器初始化<br/>[bootstrap] / [dotfiles]"]
-      L["锁文件 / 更新 PR<br/>mise.lock"]
+      T["Dev tools 版本管理 [tools]"]
+      E["环境变量加载 [env]"]
+      K["任务运行器 [tasks]"]
+      B["机器初始化 [bootstrap] / [dotfiles]"]
+      L["锁文件 / 更新 PR mise.lock"]
     end
     subgraph NEIGHBOR["相邻工具"]
       A1["asdf / nvm / pyenv"]

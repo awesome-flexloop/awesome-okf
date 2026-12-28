@@ -88,9 +88,9 @@ echo "$APP_HOME"      # → 项目根目录
 
 ```mermaid
 flowchart LR
-    A["mise.toml"] --> B["[tools]<br/>node 24 · python 3.13<br/>rust stable · rg 15"]
-    A --> C["[env]<br/>PYTHONUNBUFFERED · NODE_ENV<br/>APP_HOME={{config_root}}"]
-    A --> D["指令<br/>_.file=.env · _.path · _.python.venv"]
+    A["mise.toml"] --> B["[tools] node 24 · python 3.13 rust stable · rg 15"]
+    A --> C["[env] PYTHONUNBUFFERED · NODE_ENV APP_HOME={{config_root}}"]
+    A --> D["指令 _.file=.env · _.path · _.python.venv"]
     B --> E["mise install"]
     C --> F["mise exec / run / activate"]
     D --> F

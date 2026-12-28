@@ -42,11 +42,11 @@ sources:
 
 ```mermaid
 flowchart LR
-    A["项目里的 mise.toml<br/>[tools] · [env] · [tasks]"] --> B["mise CLI"]
-    B --> C["Dev Tools 通道<br/>install → installs/&lt;tool&gt;/&lt;version&gt;"]
-    B --> D["Env 通道<br/>[env] + .env + PATH"]
-    B --> E["Task 通道<br/>depends · env · tools · cache"]
-    B --> F["Bootstrap 通道<br/>packages · files · dotfiles · services"]
+    A["项目里的 mise.toml [tools] · [env] · [tasks]"] --> B["mise CLI"]
+    B --> C["Dev Tools 通道 install - installs/&lt;tool&gt;/&lt;version&gt;"]
+    B --> D["Env 通道 [env] + .env + PATH"]
+    B --> E["Task 通道 depends · env · tools · cache"]
+    B --> F["Bootstrap 通道 packages · files · dotfiles · services"]
     C --> G["shell / 编辑器 / CI / AI Agent"]
     D --> G
     E --> G
