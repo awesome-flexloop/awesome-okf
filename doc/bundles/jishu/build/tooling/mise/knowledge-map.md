@@ -91,6 +91,7 @@ flowchart LR
 - [CLI 命令速查表](../references/cli-cheatsheet.md)
 - [官方文档地图](../references/official-docs-map.md)
 - [事实台账与核验边界](../references/facts-and-verification.md)
+- [源码核验记录（上游快照 c65d662）](../references/source-verification.md)
 - [可视化学习站（离线 HTML）](../visual-wiki.html)
 
 ## 相关

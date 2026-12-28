@@ -25,11 +25,11 @@ mise 的安全设计围绕一句话展开：**项目配置能执行代码**。�
 | 风险 | 控制 | 默认 |
 |---|---|---|
 | 进入目录或在该目录运行 mise 时，仓库配置直接执行代码 | **配置信任（configuration trust）** | **开启** |
-| 自动化流程需要读别人写的配置 | **安全模式（`MISE_SAFE=1`）** | 关闭 |
+| 自动化流程需要读别人写的配置 | **安全模式（`MISE_SAFE=1` 或 `[settings] safe = true`）** | 关闭 |
 | 已信任的配置事后被改（如 AI Agent 改了工作区） | **paranoid 模式**（`paranoid = ["config"]`） | 关闭 |
 | 下载被篡改或替换 | **下载校验**（后端与上游支持时） | 开启（条件性） |
 | 新发布的版本本身是恶意的 | **最小发布年龄（minimum release age）** | **24 小时**（默认所有后端） |
-| 任务/命令读写或访问了不该访问的东西 | **沙箱（sandboxing）** | 关闭；仅 Linux / macOS |
+| 任务/命令读写或访问了不该访问的东西 | **沙箱（sandboxing）** | 关闭；Linux / macOS 强制实施，Windows 仅过滤环境变量 |
 | Secret 出现在 shell、日志或不需要它的进程里 | **Secrets 机制**（opt-in） | 需显式启用 |
 
 ## 配置信任（configuration trust）
@@ -72,9 +72,17 @@ mise trust --ignore / --unignore
 
 ```sh
 MISE_SAFE=1 mise lock --bump --json
+# 等价：在全局/系统配置里写 [settings] safe = true（仅全局级生效）
 ```
 
-适合「自动化只需读项目配置」的场景（如机器人给自己不控制的 PR bump `mise.lock`）。安全模式下：`mise://env` 不返回项目值、`run_task` 失败；**拒绝任务、模板 `exec()` 和插件安装，跳过 hooks 与 `_.source` 脚本**；但通过 HTTP 的版本解析仍然可用。
+适合「自动化只需读项目配置」的场景（如机器人给自己不控制的 PR bump `mise.lock`）。项目配置无需信任即可加载，但**所有能执行代码或改变环境的部分都被拿掉**：
+
+- **报错拒绝**：模板 `exec()`、`read_file()`、`get_env()`；任务；`postinstall`、`install_env`、spm `install_command` 三个工具选项；asdf 插件脚本；S3 请求；插件安装；mise secrets；`mise daemons`。
+- **跳过**：hooks（等同 `--no-hooks`）。
+- **忽略**：项目级 `[env]`、`[shell_alias]`、`[settings]`（只保留会**延长**等待的 `minimum_release_age`）、缩短等待的工具选项、`[deps]`、lazy 工具、`path:` 版本、读不安全的 include、`[skills]`、`[bootstrap]`、`[dotfiles]`。
+- **凭据隔离**：项目模板看到空 `env`；项目 `api_url` 或下载 URL 指向的主机拿不到 forge token 与 netrc 凭据；项目的 `[tool_alias]` 不能改写全局配置已声明的工具后端。
+- **仍然可用**：全局与系统配置照常生效；核心工具、`aqua:`、`github:`、`pypi:`、`npm:` 等走 HTTP API 的版本解析与 `mise.lock` 更新照常工作。
+- **MCP 场景**：`mise://env` 不返回项目值，`run_task` 失败（见 [12 AI Agent 与 MCP](12-ai-agents-and-mcp.md)）。
 
 ## paranoid 模式：专治「信任后又被改」
 
@@ -90,7 +98,7 @@ MISE_SAFE=1 mise lock --bump --json
 
 ## 沙箱、secrets 与威胁模型边界
 
-- **沙箱**默认关闭、仅 Linux / macOS；它限制的是**你通过 mise 运行的任务/命令**，**不沙箱 mise 自己**（配置求值、安装工具、运行 hooks 时）。
+- **沙箱**默认关闭（`sandbox.deny_*` 均默认 `false`），且只约束**你通过 mise 运行的任务/命令**，**不沙箱 mise 自己**（配置求值、安装工具、运行 hooks 时）。平台差异：Linux（Landlock + seccomp）与 macOS（Seatbelt）才真正强制；**Windows 上只过滤环境变量并告警，文件与网络限制不生效，命令仍会照常运行**。`--allow-net=<host>` 在 Linux/macOS 直接报错不支持。
 - **secrets**：`[secrets.*]` 只在项目配置生效；声明了 `secrets` 的任务不会被缓存，也不会被 hooks / MCP 的某些路径自动运行；`redact = true` 让值在任务输出与 CI 日志中打码。
 - 官方威胁模型把「已信任的配置」与「你选择安装的工具」视为**信任边界之外**——它们本来就能以你的权限做任何事。不可信项目/工具请放在隔离环境（无敏感文件与凭证）里运行。
 
@@ -106,5 +114,6 @@ MISE_SAFE=1 mise lock --bump --json
 - [配置系统](05-configuration.md)
 - [AI Coding Agent 与 MCP](12-ai-agents-and-mcp.md)
 - [锁文件、可复现与升级](10-lockfile-and-upgrade.md)
+- [源码核验记录](../references/source-verification.md)（本篇信任/安全模式/沙箱口径已对照上游快照 `c65d662` 静态复核）
 
 [^mise-security]: Security overview，<https://mise.jdx.dev/security.html>。

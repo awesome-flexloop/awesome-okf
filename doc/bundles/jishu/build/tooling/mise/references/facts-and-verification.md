@@ -14,8 +14,9 @@ stale_after: 2027-06-30
 ## 核验方式与边界
 
 - **已核验（官方事实 F-001~F-062）**：mise 本体的事实来自 mise 官方文档站 `mise.jdx.dev` 与 GitHub 仓库 `jdx/mise` README（采集于 2026-12-28），多页面交叉核对；版本号/命令/设置名以官方页面原文为准。
+- **源码静态复核（2026-12-28）**：以 `jdx/mise` 上游快照 `c65d662`（2026-12-27，Cargo 版本 `2026.12.20`）为对象，抽样核对 31 条机制类事实：27 条一致、3 条细化（F-013、F-044、F-046，已回写本表）、1 条台账摘要修正（F-052）；未发现被推翻的事实。逐条证据位置与未覆盖主题清单见 [源码核验记录](source-verification.md)。
 - **第三方对比事实（F-063~F-072）**：仅用于 [13 生态对比](../concepts/13-ecosystem-and-comparison.md) 的竞品对比，来自第三方评测/目录页 S-25~S-32（采集于 2026-12-28，见 [信源索引](index.md)）；**非官方口径**，各项目能力变化快，引用前请回查其官方文档。
-- **未实机验证**：本包制作环境（Windows）**未安装 mise**，未执行任何 mise 命令；所有命令示例与输出（如 `[build] sources up-to-date, skipping`）摘自官方文档示例，实际输出可能随版本略有差异。
+- **未实机验证**：制作环境（Windows）**既未安装 mise 也无 Rust 工具链**，未编译、未运行任何 mise 命令；所有命令示例与输出（如 `[build] sources up-to-date, skipping`）摘自官方文档示例，实际输出可能随版本略有差异。源码静态复核只回答「代码与文档是否支持该说法」，不代表运行结果。
 - **动态事实**：GitHub 数字、registry 工具数量、版本号为 2026-12-28 快照；mise 采用日历版本、发布频繁，细节以最新官方文档为准。
 - **实验性特性**：文档标注 `(experimental)` 的特性（`upgrade --pr`、任务矩阵、远端执行/缓存、内置 shell、`nix:`/`spinel:` 后端、`ci` 等）接口可能变化，文中均已标注。
 
@@ -35,7 +36,7 @@ stale_after: 2027-06-30
 | F-010 | 工具解析四步：读配置 → registry 映射后端 → 版本解析 → 注入 PATH；`mise exec`/`mise run` 自动装缺失工具 | Dev tools | [02](../concepts/02-dev-tools.md) |
 | F-011 | 版本请求语法含 `latest`、前缀 `24`、`lts`、`prefix:`、`sub:`、`path:`、`ref:`/`rev:`/`tag:`/`branch:` | Version requests | [02](../concepts/02-dev-tools.md) |
 | F-012 | `[tools]` 按工具名整体替换；`[env]`/`[vars]`/`[settings]` 按变量/键合并 | mise.toml reference | [05](../concepts/05-configuration.md) |
-| F-013 | 已安装版本位于 `installs/<tool>/<version>/`；Windows 用短路径 `%LOCALAPPDATA%\mise\i\`（260 字符限制余量） | Directories | [02](../concepts/02-dev-tools.md) |
+| F-013 | 已安装版本默认位于 `installs/<tool>/<version>/`；Windows 默认把安装存储放在短路径 `%LOCALAPPDATA%\mise\i\`（为 260 字符限制留余量）；另有实验性 identity install layout（真实目录 `installs/<label>-<hash>/`，`installs/<tool>/<version>` 变为链接） | Directories / install-layout | [02](../concepts/02-dev-tools.md) |
 | F-014 | 四类目录可用 `MISE_CONFIG_DIR`/`MISE_CACHE_DIR`/`MISE_STATE_DIR`/`MISE_DATA_DIR` 覆盖；须在启动 mise 的环境设置，勿写进 `[env]` | Directories | [02](../concepts/02-dev-tools.md) |
 | F-015 | 自动更新 `auto_update` 只能写在全局配置的工具条目；CI/离线/`locked = true` 时不更新 | Dev tools | [02](../concepts/02-dev-tools.md) |
 | F-016 | `minimum_release_age` 默认 24h，对新发布生效窗口常为 24–48h | Security | [09](../concepts/09-security-and-trust.md) |
@@ -66,15 +67,15 @@ stale_after: 2027-06-30
 | F-041 | 配置信任默认开启；只含 `min_version`/纯版本 `[tools]`/无 secrets 的 `[tasks]` 的配置免信任；含模板、工具选项、`[env]`、hooks、settings 等需信任 | Security | [09](../concepts/09-security-and-trust.md) |
 | F-042 | 终端里手敲普通 mise 命令会隐式信任目录并打印提示；激活 shell 跳过并警告、从不询问 | Security / 信任 | [09](../concepts/09-security-and-trust.md) |
 | F-043 | `mise run`、`mise <task>`、`mise install`、`mise exec`、`mise watch`、`daemons start/restart/register` 会隐式信任项目配置 | Security | [09](../concepts/09-security-and-trust.md) |
-| F-044 | `MISE_SAFE=1` 安全模式：拒绝任务、模板 `exec()`、插件安装，跳过 hooks 与 `_.source`；HTTP 版本解析可用 | Security | [09](../concepts/09-security-and-trust.md) |
+| F-044 | 安全模式经 `MISE_SAFE=1` 或全局级 `[settings] safe = true` 开启：报错拒绝任务、模板 `exec()`/`read_file()`/`get_env()`、插件安装、asdf 插件脚本、secrets、daemons 等；跳过 hooks；忽略项目级 `[env]`/`[shell_alias]`/`[settings]`/`[deps]`/`[skills]`/`[bootstrap]`/`[dotfiles]` 等；HTTP 版本解析与 `mise.lock` 更新仍可用 | Security / `safe` 设置 | [09](../concepts/09-security-and-trust.md) |
 | F-045 | 默认信任绑定路径而非内容；`paranoid = ["config"]` 要求内容变化后重新批准（`.miserc.toml` 除外） | Security | [09](../concepts/09-security-and-trust.md) |
-| F-046 | 沙箱默认关闭，仅 Linux/macOS；只约束通过 mise 运行的任务/命令，不沙箱 mise 自身 | Security | [09](../concepts/09-security-and-trust.md) |
+| F-046 | 沙箱默认关闭（`sandbox.deny_*` 默认 `false`）；Linux（Landlock + seccomp）与 macOS（Seatbelt）才强制实施，Windows 仅过滤环境变量并告警后照常运行（文件/网络限制不生效）；只约束通过 mise 运行的任务/命令，不沙箱 mise 自身 | Security / sandboxing | [09](../concepts/09-security-and-trust.md) |
 | F-047 | `mise lock` 写 `mise.lock`（版本+URL+校验和）；`mise install --locked` 严格安装；锁文件只锁当前 config root | mise.lock | [10](../concepts/10-lockfile-and-upgrade.md) |
 | F-048 | 锁定安装 ≠ 离线安装；`mise.lock` 只管工具不管应用依赖 | mise.lock | [10](../concepts/10-lockfile-and-upgrade.md) |
 | F-049 | `lockfile` 设置三态：`true` 自动创建并维护；未设置只维护已有；`false` 关闭（与 `locked = true` 冲突） | mise.lock | [10](../concepts/10-lockfile-and-upgrade.md) |
 | F-050 | `mise lock --bump` 不改 `mise.toml`；精确 pin 保持不变；`--json` 输出变化对象 | mise.lock | [10](../concepts/10-lockfile-and-upgrade.md) |
 | F-051 | `mise upgrade --bump --pr [--deps]`（实验）可替代 Renovate/Dependabot 的部分角色 | mise.lock / upgrade-prs | [10](../concepts/10-lockfile-and-upgrade.md) |
-| F-052 | `mise bootstrap` 25 步运行顺序（packages → files → repos → dotfiles → shell activate → tools → … → tasks.bootstrap → final hook） | Bootstrap | [11](../concepts/11-bootstrap-and-dotfiles.md) |
+| F-052 | `mise bootstrap` 25 步运行顺序：`settings` → `accounts` → `plugins` → `files`(pre-packages) → `packages` → `files` → `ssh` → `services` → `firewall` → `compose` → `repos` → `dotfiles` → `mise-shell-activate` → macOS defaults/launchd(14–16) → `linux-systemd-units` → `user` → `tools` → `dotfiles`(requires_tools) → `packages`(插件) → `settings` → `services`(requires_tools) → `task` → `final-hook` | Bootstrap | [11](../concepts/11-bootstrap-and-dotfiles.md) |
 | F-053 | bootstrap 声明式部分只改差异；hooks 与 `bootstrap` 任务每次都运行；一次运行非事务 | Bootstrap | [11](../concepts/11-bootstrap-and-dotfiles.md) |
 | F-054 | `--only` 与 `--skip` 不能混用；`--only dotfiles,tools` 等按部分名选 | Bootstrap | [11](../concepts/11-bootstrap-and-dotfiles.md) |
 | F-055 | dotfiles 历史检查点支持 `mise dot undo` 撤销上次变更 | Dotfiles | [11](../concepts/11-bootstrap-and-dotfiles.md) |
@@ -104,5 +105,6 @@ stale_after: 2027-06-30
 ## 相关文档
 
 - [信源索引](index.md)
+- [源码核验记录（上游快照 c65d662）](source-verification.md)
 - [官方文档地图](official-docs-map.md)
 - [CLI 命令速查表](cli-cheatsheet.md)

@@ -90,14 +90,15 @@ flowchart LR
 | [AI Coding Agent 接入](examples/coding-agent-setup.md) | Claude Code hook、MCP server、`AGENTS.md` 一行约束、沙箱预配链 |
 | [示例索引](examples/index.md) | 示例与概念的对应关系 |
 
-### references/ — 信源与速查（4 篇，含索引）
+### references/ — 信源与速查（5 篇，含索引）
 
 | 文档 | 说明 |
 |---|---|
-| [官方文档地图](references/official-docs-map.md) | mise.jdx.dev 全部主题页与 Markdown 镜像（`.md` / `llms.txt`）入口 |
+| [官方文档地图](references/official-docs-map.md) | mise.jdx.dev 全部主题页与 Markdown 镜像（`.md` / `llms.txt`）入口，附上游快照 `docs/` 目录增补 |
 | [CLI 命令速查表](references/cli-cheatsheet.md) | 按场景分组的常用命令与关键参数 |
-| [事实台账与核验边界](references/facts-and-verification.md) | 编号事实 F-001~F-072、未实机验证项与时效说明 |
-| [信源索引](references/index.md) | 信源登记（官方 S-01~S-24 + 第三方生态对比 S-25~S-32）与使用约定 |
+| [事实台账与核验边界](references/facts-and-verification.md) | 编号事实 F-001~F-072、源码静态复核结论、未实机验证项与时效说明 |
+| [源码核验记录（上游快照 c65d662）](references/source-verification.md) | 31 条机制类事实的静态源码核对（证据行号）、3 处口径细化、25 步 bootstrap 准确顺序、快照内未覆盖主题清单 |
+| [信源索引](references/index.md) | 信源登记（官方 S-01~S-24 + 第三方生态对比 S-25~S-32 + 上游源码快照 S-33）与使用约定 |
 
 ### 其他
 
@@ -117,10 +118,11 @@ flowchart LR
 
 ## 已知边界与未验证项
 
-- **未实机执行**：本包内容全部来自官方文档与仓库 README 的交叉阅读，制作环境未安装 mise、未执行任何命令；命令行为与输出示例以官方文档为准。
-- **版本时点**：mise 为日历版本（如 `2026.12.9`）且发布频繁；部分特性标注 `(experimental)`（如 `mise upgrade --pr`、任务矩阵、远程执行、内置 shell 等），其接口可能变化。`stale_after: 2027-06-30`。
+- **未实机执行**：本包内容来自官方文档、仓库 README 与上游源码快照 `c65d662`（2026-12-27）的静态阅读；制作环境未安装 mise 与 Rust 工具链，未编译、未执行任何命令。2026-12-28 已用源码快照对 31 条机制类事实做静态复核（27 条一致、3 条细化、1 条台账摘要修正，无推翻），见 [源码核验记录](references/source-verification.md)；命令行为与输出示例仍以官方文档为准。
+- **版本时点**：mise 为日历版本（如 `2026.12.9`）且发布频繁；部分特性标注 `(experimental)`（如 `mise upgrade --pr`、`mise oci`、`[deps]`、identity install layout、任务矩阵、远程执行、内置 shell、OpenTelemetry 等），其接口可能变化。`stale_after: 2027-06-30`。
 - **动态数字**：GitHub 37.5k stars / 1.6k forks / 约 1.19 万次提交、registry「1,000+ 工具」均为 2026-12-28 快照。
-- **平台差异**：Windows 原生可用（核心工具与后端），但 asdf 插件是 shell 脚本、需要 Unix 环境；沙箱功能目前仅 Linux / macOS。
+- **平台差异**：Windows 原生可用（核心工具与后端），但 asdf 插件是 shell 脚本、需要 Unix 环境；沙箱在 Linux / macOS 强制实施，Windows 上只过滤环境变量并告警后照常运行。
+- **未覆盖主题**：上游快照中已文档化但本包未展开的主题（`[deps]`、OCI 镜像、LSP、`lockfile_mode`、tool stubs 等）登记在 [源码核验记录](references/source-verification.md) 的候选补写清单。
 - **缩写说明**：文中 `shim`（垫片）指 mise 生成的轻量转发可执行文件；`Tera` 是 Rust 生态的模板引擎；`MCP` 是 Model Context Protocol。
 
 ## 主题关联

@@ -91,7 +91,18 @@ stale_after: 2027-06-30
 
 官方 CLI 参考按子命令组织：`https://mise.jdx.dev/cli/<command>.md`（如 [`cli/run`](https://mise.jdx.dev/cli/run.html)、[`cli/lock`](https://mise.jdx.dev/cli/lock.html)、[`cli/upgrade`](https://mise.jdx.dev/cli/upgrade.html)、[`cli/doctor`](https://mise.jdx.dev/cli/doctor.html)）——本包高频命令整理在 [CLI 命令速查表](cli-cheatsheet.md)。
 
+## 快照 `docs/` 目录增补（上游快照 c65d662，2026-12-27）
+
+上表是主条目索引；上游快照 `c65d662` 的 `docs/` 目录实际更全：`dev-tools/` 25 页、`tasks/` 25 页、`bootstrap/` 27 页、`dotfiles/` 11 页、`learn/` 15 页、`security/` 3 页、`configuration/` 7 页、`agents/` 3 页、`concepts/` 3 页等（页面路径与线上 `mise.jdx.dev` 对应，如 `docs/dev-tools/deps.md` ↔ `/dev-tools/deps.html`）。上表未列出、但快照内已有正式文档页的主题：
+
+- `dev-tools/deps`（项目依赖 `[deps]`/`mise deps`，实验）、`dev-tools/mise-oci`（OCI 镜像，实验）、`dev-tools/install-layout`（identity install layout，实验）、`dev-tools/tool-stubs`（工具占位文件）、`dev-tools/update-groups`（更新分组）、`dev-tools/verify-tools`（校验已装工具）、`dev-tools/self-updating-tools`、`dev-tools/github-tokens`、`dev-tools/packslip-resources`、`dev-tools/packslip-verification`、`dev-tools/lock-ci`、`dev-tools/system-installs`；
+- `tasks/revisions`（`--at REV`）、`tasks/resource-locks`（任务资源锁）、`tasks/opentelemetry`、`tasks/incremental-builds`、`tasks/web-api`、`tasks/dependency-order`、`tasks/running-tasks`、`tasks/toml-tasks`、`tasks/remote-cache-protocol`；
+- 顶层 `lsp`（`mise lsp` 语言服务器）、`demo`、`cache-behavior`、`diagnose`、`direnv`、`ide-integration`、`paranoid`；`configuration/` 下的 `environments`、`environment-variables`、`vars`、`playground`、`project-diagnostics`、`reference/`；`bootstrap/` 与 `dotfiles/` 的专题子页（accounts、firewall、launchd、systemd、remote、secrets、sync、history 等）。
+
+逐条说明与「本包未覆盖」的候选补写清单见 [源码核验记录](source-verification.md)。
+
 ## 相关文档
 
 - [信源索引](index.md)
 - [事实台账与核验边界](facts-and-verification.md)
+- [源码核验记录](source-verification.md)

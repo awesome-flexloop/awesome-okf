@@ -57,7 +57,15 @@ stale_after: 2027-06-30
 
 > 上述第三方页面为 2026-12-28 采集的快照；竞品能力变化快，引用时请回查各项目官方文档。对应事实已登记为 [事实台账](facts-and-verification.md) 的 F-063~F-072。
 
-详细页面地图见 [官方文档地图](official-docs-map.md)；命令速查见 [CLI 命令速查表](cli-cheatsheet.md)；核验边界见 [事实台账与核验边界](facts-and-verification.md)。
+### 上游源码快照（S-33，仅用于静态复核）
+
+| 编号 | 信源 | 位置 | 本包用途 |
+|---|---|---|---|
+| S-33 | `jdx/mise` 上游快照 `c65d662`（2026-12-27，Cargo 版本 `2026.12.20`） | <https://github.com/jdx/mise/tree/c65d662d22f2cca0a6d08d3b4457ccaa196d68d1> | 源码静态复核：`settings.toml` 默认值、`src/`/`crates/` 实现与注释、同快照 `docs/` 原文（见 [源码核验记录](source-verification.md)） |
+
+> 源码快照只用于核对「代码与文档是否支持台账说法」，不作运行时结果证明；快照之后上游仍会变化。
+
+详细页面地图见 [官方文档地图](official-docs-map.md)；命令速查见 [CLI 命令速查表](cli-cheatsheet.md)；核验边界见 [事实台账与核验边界](facts-and-verification.md)；源码静态复核见 [源码核验记录](source-verification.md)。
 
 ```{toctree}
 :hidden:
@@ -66,4 +74,5 @@ stale_after: 2027-06-30
 official-docs-map
 cli-cheatsheet
 facts-and-verification
+source-verification
 ```

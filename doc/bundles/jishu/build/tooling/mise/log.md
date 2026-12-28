@@ -35,3 +35,18 @@ stale_after: 2027-06-30
   - [references/facts-and-verification.md](references/facts-and-verification.md)：新增第三方对比事实 F-063~F-072，并更新核验边界与解读性内容说明。
   - `index.md` / `visual-wiki.html`：事实计数改为 F-001~F-072，补充第三方信源说明。
 - **口径**：首版「未引用第三方」仅适用于 mise 本体事实；本次竞品对比为第三方评测/目录页快照，非各项目官方口径，引用前需回查其官方文档。
+
+## 2026-12-28 更新：上游源码快照静态核验（c65d662）
+
+- **动因**：用户把 `jdx/mise` 克隆到本地源码区后，用真实源码快照对既有知识包做静态复核，而不是只停留在文档二手阅读。
+- **核验对象**：上游仓库 `jdx/mise` 快照 `c65d662`（`main`，2026-12-27，`Cargo.toml` 版本 `2026.12.20`）的 `src/`、`crates/`、`settings.toml` 与 `docs/`；只读静态核对，**未编译、未运行**（环境无 Rust 工具链与 mise）。
+- **结果**：抽样 31 条机制类事实——27 条一致、3 条细化、1 条台账摘要修正、0 条推翻。
+  - 细化：F-013（默认安装布局不变，另有实验性 identity install layout 与 Windows `%LOCALAPPDATA%\mise\i` 安装存储）；F-044（安全模式也可经全局 `[settings] safe = true` 开启，拒绝/忽略范围比原文更长）；F-046（沙箱在 Linux/macOS 强制，Windows 仅过滤环境变量并告警后照常运行）。
+  - 修正：F-052 台账摘要的 25 步 bootstrap 顺序改为与 `docs/bootstrap.md` 一致的完整顺序（`settings → accounts → plugins → files → packages → …`）。
+- **产出**：
+  - 新增 [references/source-verification.md](references/source-verification.md)：逐条核验表（含 `仓库相对路径:行` 证据）、三处口径细化、25 步准确顺序、快照内已文档化但本包未覆盖的主题清单（`[deps]`、`mise oci`、`mise lsp`、`lockfile_mode`、tool stubs 等）。
+  - [concepts/09-security-and-trust.md](concepts/09-security-and-trust.md)：重写「安全模式」一节，补充沙箱平台差异。
+  - [references/facts-and-verification.md](references/facts-and-verification.md)：更新核验方式与 F-013/F-044/F-046/F-052 描述，新增源码静态复核说明。
+  - [references/index.md](references/index.md)：登记源码快照信源 S-33 并入 toctree；[references/official-docs-map.md](references/official-docs-map.md)：新增快照 `docs/` 目录增补节。
+  - [index.md](index.md) / [knowledge-map.md](knowledge-map.md) / `visual-wiki.html`：同步参考篇数、边界说明与徽章。
+- **口径**：源码核验只回答「代码与文档是否支持该说法」；运行期输出、时序仍以官方文档示例为准。
