@@ -278,6 +278,16 @@ go-github 10 n
 githubv4 10 n
 outputSchema 10 n
 structuredContent 10 n
+PyGithub 20 n
+PyGithub-asyncio 15 n
+githubasyncio 15 n
+GithubObject 10 n
+CompletableGithubObject 10 n
+Requester 10 n
+PaginatedList 10 n
+NotSet 10 n
+niquests 10 n
+vcrpy 10 n
 dev tools 15 n
 任务运行器 15 n
 配置信任 10 n

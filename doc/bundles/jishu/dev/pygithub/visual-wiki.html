@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PyGithub 可视化学习站 · 对象图 · 请求策略 · 异步镜像</title>
+<style>
+  :root{
+    --bg:#f3f6f4; --paper:#ffffff; --ink:#14201c; --muted:#5a6b64; --line:#dae4de;
+    --green:#147d4f; --teal:#0d9488; --blue:#2563eb; --indigo:#4f46e5; --amber:#b45309; --red:#be123c; --violet:#7c3aed;
+    --shadow:0 10px 30px rgba(20,32,28,.08); --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:
+      radial-gradient(880px 420px at 6% -8%, rgba(20,125,79,.16), transparent 60%),
+      radial-gradient(780px 420px at 96% 0%, rgba(37,99,235,.12), transparent 60%),
+      var(--bg);
+    color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;}
+  a{color:#0f6b46;text-decoration:none;border-bottom:1px dashed rgba(15,107,70,.4)}
+  a:hover{border-bottom-style:solid}
+  code{background:#e7f0ea;border-radius:6px;padding:1px 6px;font-size:.92em}
+  pre{background:#101a18;color:#d9f2e6;border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.6}
+  pre code{background:transparent;padding:0;color:inherit}
+  .wrap{max-width:1140px;margin:0 auto;padding:28px 18px 80px}
+  header.hero{background:linear-gradient(135deg,#0c1b17 0%,#123a2e 55%,#0d2b47 100%);color:#fff;border-radius:24px;padding:34px 30px 26px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  header.hero::after{content:"";position:absolute;inset:auto -60px -130px auto;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(13,148,136,.45),transparent 65%);pointer-events:none}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a7f3d0;border:1px solid rgba(167,243,208,.35);padding:4px 10px;border-radius:999px}
+  h1{margin:14px 0 8px;font-size:clamp(24px,4.2vw,40px);line-height:1.25;letter-spacing:-.01em}
+  .sub{color:#cde3d9;max-width:880px;margin:0 0 18px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px}
+  .badge{font-size:12px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#eefbf5}
+  .badge.warn{background:rgba(190,18,60,.22);border-color:rgba(190,18,60,.5);color:#ffd4df}
+  nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 16px;position:sticky;top:10px;z-index:20;background:rgba(243,246,244,.92);backdrop-filter:blur(8px);padding:8px;border-radius:14px;border:1px solid var(--line)}
+  nav.tabs button{appearance:none;border:1px solid transparent;background:transparent;color:var(--muted);font:inherit;font-size:14px;font-weight:600;padding:8px 13px;border-radius:10px;cursor:pointer;transition:.18s}
+  nav.tabs button:hover{background:#fff;color:var(--ink)}
+  nav.tabs button[aria-selected="true"]{background:var(--ink);color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.16)}
+  section.panel{display:none;animation:fade .22s ease}
+  section.panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(225px,1fr))}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 4px 14px rgba(20,32,28,.04)}
+  .card h3{margin:0 0 8px;font-size:17px}
+  .card p{margin:0;color:#3c4d46}
+  .card ul{margin:8px 0 0;padding-left:20px;color:#3c4d46}
+  .callout{border-left:4px solid var(--green);background:#ecf9f1;border-radius:12px;padding:14px 16px;margin:14px 0}
+  .callout.amber{border-left-color:var(--amber);background:#fff8eb}
+  .callout.red{border-left-color:var(--red);background:#fff2f6}
+  .callout.blue{border-left-color:var(--blue);background:#eff5ff}
+  .callout b{display:block;margin-bottom:2px}
+  table{width:100%;border-collapse:collapse;font-size:14px;background:var(--paper);border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#ecf2ee;font-size:12px;letter-spacing:.03em;color:#3c5147}
+  tr:last-child td{border-bottom:none}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:10px 0}
+  .pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid}
+  .pill.ok{color:var(--green);border-color:rgba(20,125,79,.35);background:rgba(20,125,79,.08)}
+  .pill.info{color:var(--blue);border-color:rgba(37,99,235,.35);background:rgba(37,99,235,.08)}
+  .pill.warn{color:var(--amber);border-color:rgba(180,83,9,.4);background:rgba(180,83,9,.1)}
+  .pill.exp{color:var(--violet);border-color:rgba(124,58,237,.35);background:rgba(124,58,237,.08)}
+  .pill.bad{color:var(--red);border-color:rgba(190,18,60,.35);background:rgba(190,18,60,.08)}
+  .step{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:8px}
+  .step .num{flex:0 0 28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+  .step h4{margin:0 0 2px;font-size:15px}
+  .step p{margin:0;font-size:13px;color:var(--muted)}
+  .check{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:8px;cursor:pointer}
+  .check input{margin-top:4px;width:17px;height:17px;accent-color:var(--green);flex:0 0 auto}
+  .check.done{background:#effbf3;border-color:rgba(20,125,79,.3)}
+  .check.done span{text-decoration:line-through;color:#6c7a73}
+  .progress{height:10px;border-radius:999px;background:#e6ece8;overflow:hidden;margin:8px 0 14px}
+  .progress > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--blue));transition:width .25s}
+  .btn{appearance:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}
+  .btn:hover{border-color:#9fb8aa}
+  .probe{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));margin-top:10px}
+  label.field{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--muted)}
+  select{padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;font:inherit;font-size:14px}
+  .verdict{margin-top:12px;padding:14px;border-radius:12px;border:1px dashed #c3d2c9;background:#fbfdfb;font-size:14px}
+  .verdict strong{display:block;margin-bottom:4px}
+  .verdict pre{margin:8px 0 0}
+  .diagram{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:12px;margin:12px 0;overflow-x:auto}
+  .diagram svg{display:block;max-width:100%;height:auto;margin:0 auto}
+  .stat{font-size:26px;font-weight:800;line-height:1.2;color:var(--green)}
+  .stat-label{font-size:12px;color:var(--muted);font-weight:600}
+  h2{margin-top:26px;font-size:22px}
+  h3{margin-top:16px}
+  footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+  @media (max-width:640px){
+    .wrap{padding:16px 12px 60px}
+    header.hero{padding:24px 18px 20px;border-radius:18px}
+    nav.tabs{top:4px}
+    nav.tabs button{font-size:13px;padding:7px 10px}
+  }
+  @media print{
+    nav.tabs,.btn{display:none!important}
+    section.panel{display:block!important;page-break-inside:avoid}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="kicker">OKF · 可视化学习站 · 单文件离线</span>
+    <h1>PyGithub：把 REST/GraphQL API 变成有句柄、有策略的对象图</h1>
+    <p class="sub">基于 <code>PyGithub/PyGithub</code> 上游快照 <code>c46b502</code>（2026-12-09）的源码精读：三基类对象模型与懒加载句柄、NotSet/None 三态参数、<code>Requester</code> 唯一策略收敛、七种 Auth、<code>PaginatedList</code> 双模分页、OpenAPI 映射法、AST 生成异步镜像与五条可迁移洞察。</p>
+    <div class="badges">
+      <span class="badge">11 概念 · 4 示例 · 3 参考</span>
+      <span class="badge">80 条事实 F-001~F-080</span>
+      <span class="badge">8 个交互模拟器 · localStorage 保存进度</span>
+      <span class="badge warn">已源码静态复核 · 未实机执行</span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="学习站导航">
+    <button role="tab" aria-selected="true" data-tab="overview">总览</button>
+    <button role="tab" aria-selected="false" data-tab="object">对象与懒加载</button>
+    <button role="tab" aria-selected="false" data-tab="requester">请求管线</button>
+    <button role="tab" aria-selected="false" data-tab="auth">认证决策</button>
+    <button role="tab" aria-selected="false" data-tab="pagination">分页与映射</button>
+    <button role="tab" aria-selected="false" data-tab="async">异步镜像</button>
+    <button role="tab" aria-selected="false" data-tab="insights">洞察与清单</button>
+  </nav>
+
+  <!-- ============ 总览 ============ -->
+  <section class="panel active" id="panel-overview" role="tabpanel">
+    <div class="grid g3">
+      <div class="card"><div class="stat">181</div><div class="stat-label">github/*.py 同步模块（唯一手写真相）</div></div>
+      <div class="card"><div class="stat">220</div><div class="stat-label">类定义：65 Completable · 101 NonCompletable</div></div>
+      <div class="card"><div class="stat">560</div><div class="stat-label">去重 VERB PATH（628 行 :calls: 注解）</div></div>
+      <div class="card"><div class="stat">7</div><div class="stat-label">Auth 策略（含 AppAuth 与 InstallationAuth）</div></div>
+      <div class="card"><div class="stat">1026</div><div class="stat-label">tests/ReplayData 回放磁带（152 顶层测试）</div></div>
+      <div class="card"><div class="stat">6513</div><div class="stat-label">generate_async.py 行数（CI 构建期生成）</div></div>
+    </div>
+
+    <h2>四层架构：从业务代码到 HTTP，再回到对象图</h2>
+    <div class="diagram">
+      <svg viewBox="0 0 920 380" role="img" aria-label="PyGithub 四层架构图">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3c5147"/></marker>
+        </defs>
+        <rect x="20" y="24" width="210" height="66" rx="12" fill="#ecf9f1" stroke="#147d4f"/>
+        <text x="125" y="52" text-anchor="middle" font-size="15" font-weight="700" fill="#14201c">业务代码</text>
+        <text x="125" y="74" text-anchor="middle" font-size="12" fill="#3c4d46">Github(auth=...)</text>
+        <rect x="270" y="24" width="220" height="66" rx="12" fill="#eff5ff" stroke="#2563eb"/>
+        <text x="380" y="52" text-anchor="middle" font-size="15" font-weight="700" fill="#14201c">MainClass.Github</text>
+        <text x="380" y="74" text-anchor="middle" font-size="12" fill="#3c4d46">入口 · 工厂 · 派生实例</text>
+        <rect x="530" y="24" width="240" height="66" rx="12" fill="#fff8eb" stroke="#b45309"/>
+        <text x="650" y="52" text-anchor="middle" font-size="15" font-weight="700" fill="#14201c">Requester</text>
+        <text x="650" y="74" text-anchor="middle" font-size="12" fill="#3c4d46">认证 · 节流 · 重定向 · 限流 · 异常</text>
+        <rect x="810" y="24" width="90" height="66" rx="12" fill="#f3f0ff" stroke="#7c3aed"/>
+        <text x="855" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="#14201c">HTTP</text>
+        <text x="855" y="74" text-anchor="middle" font-size="11" fill="#3c4d46">Session</text>
+
+        <line x1="230" y1="57" x2="268" y2="57" stroke="#3c5147" marker-end="url(#arr)"/>
+        <line x1="490" y1="57" x2="528" y2="57" stroke="#3c5147" marker-end="url(#arr)"/>
+        <line x1="770" y1="57" x2="808" y2="57" stroke="#3c5147" marker-end="url(#arr)"/>
+
+        <rect x="270" y="160" width="270" height="76" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+        <text x="405" y="188" text-anchor="middle" font-size="15" font-weight="700" fill="#14201c">GithubObject 对象图</text>
+        <text x="405" y="210" text-anchor="middle" font-size="12" fill="#3c4d46">Completable 延迟句柄 · NonCompletable 内嵌</text>
+        <text x="405" y="228" text-anchor="middle" font-size="11" fill="#5a6b64">NotSet / None / Value 三态属性</text>
+
+        <rect x="580" y="160" width="220" height="76" rx="12" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+        <text x="690" y="188" text-anchor="middle" font-size="15" font-weight="700" fill="#14201c">PaginatedList</text>
+        <text x="690" y="210" text-anchor="middle" font-size="12" fill="#3c4d46">REST Link 头 · GraphQL pageInfo</text>
+        <text x="690" y="228" text-anchor="middle" font-size="11" fill="#5a6b64">惰性按页 · totalCount 探测</text>
+
+        <rect x="530" y="296" width="270" height="56" rx="12" fill="#ecf9f1" stroke="#147d4f"/>
+        <text x="665" y="320" text-anchor="middle" font-size="14" font-weight="700" fill="#14201c">GitHub REST v3 / GraphQL API</text>
+        <text x="665" y="340" text-anchor="middle" font-size="11" fill="#3c4d46">默认 https://api.github.com · 15s 超时</text>
+
+        <path d="M380 90 L380 160" stroke="#3c5147" marker-end="url(#arr)" fill="none"/>
+        <path d="M540 198 L580 198" stroke="#3c5147" marker-end="url(#arr)" fill="none"/>
+        <path d="M690 236 L690 294" stroke="#3c5147" marker-end="url(#arr)" fill="none"/>
+        <path d="M855 90 L855 324 L802 324" stroke="#3c5147" marker-end="url(#arr)" fill="none"/>
+        <path d="M650 90 L650 140 L405 140 L405 158" stroke="#2563eb" stroke-dasharray="5 4" marker-end="url(#arr)" fill="none"/>
+        <text x="530" y="134" text-anchor="middle" font-size="11" fill="#2563eb">补全请求 / 注解声明 :calls: :graphql:</text>
+      </svg>
+    </div>
+
+    <div class="callout"><b>核心心智模型</b>对象不是快照，而是带 URL 的延迟计算句柄；属性访问才是请求边界。默认请求间隔 0.25s、写间隔 1.0s 都收敛在 <code>Requester</code>，资源类只声明端点。同步 181 个模块是唯一手写源，异步包由 CI 通过 AST + 正则生成。</div>
+
+    <h2>学习路径与文档入口</h2>
+    <div class="grid g2">
+      <div class="card"><h3>① 只想马上用</h3><p><a href="concepts/00-introduction.md">00 定位与架构</a> → <a href="concepts/01-quickstart.md">01 快速上手</a> → <a href="examples/first-repo-and-issues.md">示例：首个仓库与 Issue</a></p></div>
+      <div class="card"><h3>② 理解「不取不发」</h3><p><a href="concepts/02-object-model.md">02 对象模型</a> → <a href="concepts/03-lazy-loading.md">03 懒加载</a> → <a href="examples/lazy-and-pagination.md">示例：懒加载与分页组合</a></p></div>
+      <div class="card"><h3>③ 辨识认证与权限</h3><p><a href="concepts/05-authentication.md">05 认证策略</a> → <a href="concepts/04-http-and-requester.md">04 HTTP 层</a> → <a href="examples/app-installation-auth.md">示例：App 安装令牌</a></p></div>
+      <div class="card"><h3>④ 排查限流与异常</h3><p><a href="concepts/07-errors-and-retry.md">07 异常与重试</a> → <a href="references/cheatsheet.md">常量与异常速查</a> → <a href="references/facts-and-verification.md">事实台账 F-001~F-080</a></p></div>
+      <div class="card"><h3>⑤ 贡献代码或异步迁移</h3><p><a href="concepts/08-graphql-and-openapi.md">08 GraphQL 与 OpenAPI</a> → <a href="concepts/09-async-generation.md">09 异步生成</a> → <a href="concepts/10-insights-and-patterns.md">10 洞察与模式</a></p></div>
+      <div class="card"><h3>⑥ 全局索引</h3><p><a href="index.md">知识包首页</a> · <a href="knowledge-map.md">知识地图</a> · <a href="references/source-map.md">上游源码地图</a> · <a href="log.md">变更日志</a></p></div>
+    </div>
+
+    <div class="callout amber"><b>核验边界</b>全部内容来自上游快照 <code>c46b502</code> 的只读静态核对；未安装 PyGithub、未运行 pytest、未发起 GitHub 远程请求。统计图（181 模块 / 560 组 VERB PATH 等）与 <code>OPENAPI.md</code> 的 737 paths / 1111 操作 / 535 实现分属不同快照与口径，不可混用（F-080）。<code>from __future__ import annotations</code>、setuptools 后端等上游约定仅对上游工程有效，不外推为 SpecWeave 治理规则。</div>
+  </section>
+
+  <!-- ============ 对象与懒加载 ============ -->
+  <section class="panel" id="panel-object" role="tabpanel">
+    <h2>三基类与属性状态机</h2>
+    <div class="grid g3">
+      <div class="card"><h3><span class="pill ok">Completable</span> 补全对象</h3><p>构造时仅持有 <code>_requester</code> 与 <code>_url</code>；首次访问未设置属性时触发 <code>_completeIfNotSet()</code> GET，合并后置完成态。支持 <code>update()</code> 条件 GET（304 返回 <code>False</code>）。</p></div>
+      <div class="card"><h3><span class="pill info">NonCompletable</span> 内嵌对象</h3><p>随父对象响应一并构造，无独立 URL、不可单独补全。若被要求补全且无 URL，抛 <code>IncompletableObject(400)</code>。</p></div>
+      <div class="card"><h3><span class="pill exp">NotSet / None / Value</span> 三态</h3><p><code>NotSet</code> 表示「省略」，<code>remove_unset_items()</code> 从请求体剔除；<code>None</code> 表示「置空」，序列化为 <code>null</code>；普通值正常发送。</p></div>
+    </div>
+
+    <h2>模拟器 1 · 懒加载请求计数</h2>
+    <p>观察「拿到引用」与「拿到数据」为何是两个时刻，以及哪些入口是特例。</p>
+    <div class="probe">
+      <label class="field">场景
+        <select id="lazy-scene">
+          <option value="name">repo = g.get_repo("owner/name"); repo.name</option>
+          <option value="desc">repo = g.get_repo("owner/name"); repo.description</option>
+          <option value="user">g.get_user("octocat")</option>
+          <option value="update304">repo.update() 返回 304</option>
+          <option value="lazytrue">Github(lazy=True) + 访问未填充属性</option>
+        </select>
+      </label>
+    </div>
+    <div class="verdict" id="lazy-verdict"></div>
+
+    <h2>模拟器 2 · NotSet / None / Value 构造器</h2>
+    <p>PATCH 更新 Issue 时，同一个「不传」与「置空」语义如何反映在 JSON 请求体中。</p>
+    <div class="probe">
+      <label class="field">issue.edit(body=...)
+        <select id="tri-state">
+          <option value="unset">不传参数（默认 NotSet）</option>
+          <option value="null">body=None（清空正文）</option>
+          <option value="value">body="新正文"</option>
+        </select>
+      </label>
+    </div>
+    <div class="verdict" id="tri-verdict"></div>
+
+    <div class="callout amber"><b>反模式提醒</b>不要在 <code>__repr__</code> 里读属性（会隐式触发网络请求），也不要对大列表逐项访问未返回字段（N+1 请求）。批量遍历只读取列表响应已填充的字段；需要刷新时用 <code>update()</code> 复用 ETag。</div>
+    <p>深入：<a href="concepts/02-object-model.md">02 对象模型与属性模式</a> · <a href="concepts/03-lazy-loading.md">03 懒加载与条件更新</a> · <a href="examples/lazy-and-pagination.md">示例：懒加载与分页</a></p>
+  </section>
+
+  <!-- ============ 请求管线 ============ -->
+  <section class="panel" id="panel-requester">
+    <h2>Requester：唯一的策略收敛点</h2>
+    <p>所有资源共享同一个 <code>Requester</code>：认证头注入、最小请求间隔、重定向与主机白名单、限流头解析、异常映射都集中在此处；资源类只通过 <code>:calls:</code> 注解声明 <code>(VERB, PATH, params)</code>。</p>
+    <div class="tablewrap"><table>
+      <tr><th>默认常量</th><th>值</th><th>作用</th></tr>
+      <tr><td><code>DEFAULT_BASE_URL</code></td><td><code>https://api.github.com</code></td><td>解析 GraphQL URL 与允许域</td></tr>
+      <tr><td><code>DEFAULT_SECONDS_BETWEEN_REQUESTS</code></td><td>0.25s</td><td>任意相邻请求最小间隔</td></tr>
+      <tr><td><code>DEFAULT_SECONDS_BETWEEN_WRITES</code></td><td>1.0s</td><td>写请求最小间隔</td></tr>
+      <tr><td><code>DEFAULT_TIMEOUT</code></td><td>15s</td><td>单次请求超时</td></tr>
+      <tr><td><code>DEFAULT_PER_PAGE</code></td><td>30</td><td>分页默认每页条数</td></tr>
+      <tr><td><code>PROCESSING_202_WAIT_TIME</code></td><td>2s</td><td>202 GET/HEAD 重试等待</td></tr>
+      <tr><td><code>DEFAULT_SECONDARY_RATE_WAIT</code></td><td>60s</td><td>次要限流默认退避</td></tr>
+    </table></div>
+
+    <h2>模拟器 3 · HTTP 响应与策略分支</h2>
+    <div class="probe">
+      <label class="field">响应情形
+        <select id="http-scene">
+          <option value="ok-read">200 OK · GET 读取</option>
+          <option value="ok-write">201 Created · POST 写入</option>
+          <option value="r302">302 跨主机重定向</option>
+          <option value="r301">301 协议或主机变更</option>
+          <option value="primary">403 主限流（有 X-RateLimit-Reset）</option>
+          <option value="secondary">403 次要限流（无 Retry-After）</option>
+          <option value="maxwait">403 退避超过 max_rate_limit_wait</option>
+          <option value="badcred">401 bad credentials</option>
+          <option value="notfound">404 not found</option>
+        </select>
+      </label>
+    </div>
+    <div class="verdict" id="http-verdict"></div>
+
+    <h2>异常映射速查</h2>
+    <div class="tablewrap"><table>
+      <tr><th>条件</th><th>异常类</th></tr>
+      <tr><td>401 + <code>bad credentials</code></td><td><code>BadCredentialsException</code></td></tr>
+      <tr><td>401 + <code>X-GitHub-OTP: required</code></td><td><code>TwoFactorException</code></td></tr>
+      <tr><td>403 + bad user agent</td><td><code>BadUserAgentException</code></td></tr>
+      <tr><td>403 + 主/次限流消息</td><td><code>RateLimitExceededException</code></td></tr>
+      <tr><td>403 且退避超过上限</td><td><code>RateLimitExceededExceedsMaxWait</code>（含 <code>wait</code>）</td></tr>
+      <tr><td>404 + <code>not found</code></td><td><code>UnknownObjectException</code></td></tr>
+      <tr><td>懒对象无 URL 可补全</td><td><code>IncompletableObject(400)</code></td></tr>
+      <tr><td>字段类型解析失败</td><td><code>BadAttributeException</code>（独立继承 <code>Exception</code>）</td></tr>
+    </table></div>
+    <p>深入：<a href="concepts/04-http-and-requester.md">04 HTTP 层 Requester</a> · <a href="concepts/07-errors-and-retry.md">07 异常体系与重试</a> · <a href="references/cheatsheet.md">速查表</a></p>
+  </section>
+
+  <!-- ============ 认证决策 ============ -->
+  <section class="panel" id="panel-auth">
+    <h2>Auth 决定能力维度，而非仅登录方式</h2>
+    <p>七种具体 Auth 实现同时决定入口类、可用 API 面与令牌刷新责任。推荐统一使用 <code>Github(auth=...)</code>；<code>login_or_token</code> / <code>password</code> / <code>jwt</code> / <code>app_auth</code> 为 deprecated 参数。</p>
+    <div class="probe">
+      <label class="field">身份类型
+        <select id="auth-scene">
+          <option value="token">PAT / fine-grained token</option>
+          <option value="login">用户名密码（已弃用）</option>
+          <option value="netrc">.netrc 凭证</option>
+          <option value="appauth">GitHub App JWT（枚举安装）</option>
+          <option value="installation">GitHub App installation token</option>
+          <option value="user">App user-to-server token</option>
+        </select>
+      </label>
+    </div>
+    <div class="verdict" id="auth-verdict"></div>
+
+    <div class="callout blue"><b>令牌刷新责任内建</b><code>AppInstallationAuth</code> 在 <code>expires_at - 20s</code> 前自动刷新；<code>AppUserAuth</code> 在访问 <code>token</code> 时自动刷新。两者通过 <code>WithRequester</code> 拿到 Requester，无需在业务循环里手写刷新逻辑。App JWT 默认 300 秒过期、<code>iat</code> 偏移 -60 秒、RS256 签名（15–600 秒可调）。</div>
+    <div class="callout red"><b>安全边界</b>开启调试日志前先确认 <code>Auth.mask_authentication()</code> 生效（<code>Auth.Token._masked_token</code> 返回 <code>"token (oauth token removed)"</code>）。跨主机 302 时 <code>Requester</code> 主动剥离 <code>Authorization</code>，301 拒绝协议/主机变更。</div>
+    <p>深入：<a href="concepts/05-authentication.md">05 认证策略</a> · <a href="examples/app-installation-auth.md">示例：GitHub App 安装令牌接入</a></p>
+  </section>
+
+  <!-- ============ 分页与映射 ============ -->
+  <section class="panel" id="panel-pagination">
+    <h2>PaginatedList：REST 与 GraphQL 双模分页</h2>
+    <div class="probe">
+      <label class="field">操作
+        <select id="page-scene">
+          <option value="iter">for x in paginated_list（惰性按页）</option>
+          <option value="totalCount">访问 totalCount</option>
+          <option value="index">paginated_list[0] / [:10]</option>
+          <option value="pages">paginated_list.pages()</option>
+          <option value="getpage">paginated_list.get_page(2)</option>
+          <option value="gqlgetpage">GraphQL 下调用 get_page(2)</option>
+        </select>
+      </label>
+    </div>
+    <div class="verdict" id="page-verdict"></div>
+
+    <h2>模拟器 4 · OpenAPI 路径 → 方法名 4 步预测法</h2>
+    <p>选择上游端点，观察如何由归属类、动词与后缀、响应类型、请求体推导方法签名。</p>
+    <div class="probe">
+      <label class="field">端点
+        <select id="api-scene">
+          <option value="subissue">POST /repos/{owner}/{repo}/issues/{issue_number}/sub-issues</option>
+          <option value="autolink">POST /repos/{owner}/{repo}/autolinks</option>
+          <option value="issue">GET /repos/{owner}/{repo}/issues/{issue_number}</option>
+          <option value="comment">PATCH /repos/{owner}/{repo}/issues/comments/{comment_id}</option>
+        </select>
+      </label>
+    </div>
+    <div class="verdict" id="api-verdict"></div>
+
+    <div class="callout"><b>注解驱动覆盖率</b><code>:calls:</code> 注解 628 行、去重 560 组 VERB PATH；<code>:graphql:</code> 注解 14 处。PyGithub 并未追求 100% REST 覆盖，而是把缺口显式留在 <code>OPENAPI.md</code> 规范对照中。补齐端点时先按 4 步法定位归属类与方法名，再补 <code>tests/ReplayData</code> 回放磁带。</div>
+    <div class="callout amber"><b>GraphQL 边界</b><code>doc/graphql.rst</code> 列出 6 个入口：<code>graphql_query</code>、<code>graphql_query_class</code>、<code>graphql_node</code>、<code>graphql_node_class</code>、<code>graphql_named_mutation</code>、<code>graphql_named_mutation_class</code>。分页响应需含 <code>totalCount</code> 与四字段 <code>pageInfo</code>；<code>nodes</code> 缺失时 <code>_getPage()</code> 抛 <code>RuntimeError</code>。</div>
+    <p>深入：<a href="concepts/06-pagination.md">06 分页抽象</a> · <a href="concepts/08-graphql-and-openapi.md">08 GraphQL 与 OpenAPI 映射</a> · <a href="examples/openapi-to-method.md">示例：从 OpenAPI 推导方法</a></p>
+  </section>
+
+  <!-- ============ 异步镜像 ============ -->
+  <section class="panel" id="panel-async">
+    <h2>同步单一真相 + AST 生成镜像</h2>
+    <div class="diagram">
+      <svg viewBox="0 0 900 210" role="img" aria-label="PyGithub 异步镜像生成流水线">
+        <defs><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3c5147"/></marker></defs>
+        <rect x="16" y="34" width="190" height="70" rx="12" fill="#ecf9f1" stroke="#147d4f"/>
+        <text x="111" y="62" text-anchor="middle" font-size="14" font-weight="700">github/ 181 模块</text>
+        <text x="111" y="84" text-anchor="middle" font-size="11" fill="#3c4d46">唯一手写真相 · :calls: 注解</text>
+        <rect x="246" y="34" width="200" height="70" rx="12" fill="#fff8eb" stroke="#b45309"/>
+        <text x="346" y="62" text-anchor="middle" font-size="14" font-weight="700">generate_async.py</text>
+        <text x="346" y="84" text-anchor="middle" font-size="11" fill="#3c4d46">6513 行 · AST + 正则 · ruff</text>
+        <rect x="486" y="34" width="180" height="70" rx="12" fill="#eff5ff" stroke="#2563eb"/>
+        <text x="576" y="62" text-anchor="middle" font-size="14" font-weight="700">githubasyncio/</text>
+        <text x="576" y="84" text-anchor="middle" font-size="11" fill="#3c4d46">CI 构建期生成 · 禁手改</text>
+        <rect x="706" y="34" width="178" height="70" rx="12" fill="#f3f0ff" stroke="#7c3aed"/>
+        <text x="795" y="62" text-anchor="middle" font-size="14" font-weight="700">PyGithub-asyncio</text>
+        <text x="795" y="84" text-anchor="middle" font-size="11" fill="#3c4d46">依赖 niquests&gt;=3.12,&lt;4</text>
+        <line x1="206" y1="69" x2="244" y2="69" stroke="#3c5147" marker-end="url(#arr2)"/>
+        <line x1="446" y1="69" x2="484" y2="69" stroke="#3c5147" marker-end="url(#arr2)"/>
+        <line x1="666" y1="69" x2="704" y2="69" stroke="#3c5147" marker-end="url(#arr2)"/>
+        <rect x="246" y="136" width="638" height="52" rx="12" fill="#ffffff" stroke="#dae4de"/>
+        <text x="565" y="158" text-anchor="middle" font-size="12" font-weight="700">scripts/sync_async.sh + .github/workflows/ci.yml &amp; _build-pkg.yml</text>
+        <text x="565" y="177" text-anchor="middle" font-size="11" fill="#5a6b64">源码快照的 async/ 目录不含 githubasyncio/ 生成物；测试复用 tests/ReplayData 磁带</text>
+      </svg>
+    </div>
+    <div class="callout amber"><b>语义代价</b>构造函数不可 await，使 <code>Github(lazy=True)</code> 在异步下失效；<code>__getitem__</code> 不可 await，须改为 <code>getitem()</code>。同步用 <code>threading.Lock</code>，异步用 <code>asyncio.Lock</code>，两者不可混用。</div>
+    <h2>同步 → 异步迁移六条规则</h2>
+    <div class="step"><span class="num">1</span><div><h4>改导入</h4><p><code>from github import Github</code> → <code>from githubasyncio import Github</code>（以 <code>async/README.md</code> 与 <code>async/pyproject.toml</code> 为准；<code>doc/async.rst</code> 规则 1 的 <code>github.asyncio</code> 与同页示例冲突，见 F-080）</p></div></div>
+    <div class="step"><span class="num">2</span><div><h4>触网方法加 await</h4><p><code>get_repo()</code> 仅拼 URL 构造句柄，无需 await；真正发请求的方法才加</p></div></div>
+    <div class="step"><span class="num">3</span><div><h4>懒加载属性加 await</h4><p><code>repo.description</code> → <code>await repo.description</code></p></div></div>
+    <div class="step"><span class="num">4</span><div><h4>迭代加 async</h4><p><code>for item in paginated_list</code> → <code>async for item in paginated_list</code></p></div></div>
+    <div class="step"><span class="num">5</span><div><h4>下标取值改方法</h4><p><code>repos[0]</code> → <code>await repos.getitem(0)</code></p></div></div>
+    <div class="step"><span class="num">6</span><div><h4>上下文管理改 async</h4><p><code>with Github(...) as g</code> → <code>async with Github(...) as g</code>；<code>lazy=True</code> 无效</p></div></div>
+    <p>深入：<a href="concepts/09-async-generation.md">09 异步包生成与迁移</a> · <a href="references/facts-and-verification.md">事实台账 F-080 勘误</a></p>
+  </section>
+
+  <!-- ============ 洞察与清单 ============ -->
+  <section class="panel" id="panel-insights">
+    <h2>五条核心洞察（I-01~I-05）</h2>
+    <div class="grid g2">
+      <div class="card"><h3>I-01 对象不是快照，而是带 URL 的延迟计算句柄</h3><p>「拿到引用」与「拿到数据」拆成两个时刻，属性访问才是请求边界；<code>update()</code> 条件 GET 复用 304。</p></div>
+      <div class="card"><h3>I-02 Requester 是唯一策略收敛点</h3><p>节流、重定向、主机白名单、限流退避、异常映射集中在 HTTP 层，资源类只声明端点。</p></div>
+      <div class="card"><h3>I-03 同步单一真相 + AST 生成镜像</h3><p>181 个同步模块一次编辑，异步镜像在 CI 构建期生成，代价是构造不可 await。</p></div>
+      <div class="card"><h3>I-04 注解驱动覆盖率</h3><p><code>:calls:</code> / <code>:graphql:</code> 让端点清单随源码同变，而非独立维护的覆盖率表格。</p></div>
+      <div class="card"><h3>I-05 Auth 决定能力维度</h3><p>认证策略同时决定入口类、可用 API 面与刷新责任；App JWT 须换 installation token。</p></div>
+    </div>
+
+    <h2>五个 L1 可迁移模式（P-1~P-5）</h2>
+    <div class="tablewrap"><table>
+      <tr><th>模式</th><th>触发场景</th><th>反模式</th><th>跨领域迁移</th></tr>
+      <tr><td><b>P-1 句柄延迟补全</b></td><td>列表只返回部分字段、严格限流</td><td><code>__repr__</code> 读属性、大列表 N+1</td><td>ORM 代理对象、inode 句柄、DOM 虚拟列表</td></tr>
+      <tr><td><b>P-2 三态可选参数</b></td><td>PATCH 区分不传 / 置空 / 赋值</td><td>用 <code>None</code> 作默认值</td><td>CLI flag 覆盖、配置合并、表单部分更新</td></tr>
+      <tr><td><b>P-3 单一 HTTP 策略收敛</b></td><td>多资源 SDK、爬虫、网关客户端</td><td>302 跨主机透传 Authorization</td><td>微服务 SDK、Webhook 出站投递、多租户代理</td></tr>
+      <tr><td><b>P-4 注解驱动覆盖率</b></td><td>随规范演进的 API 绑定与权限矩阵</td><td>手工维护与代码脱节的表格</td><td>OpenAPI 客户端、权限策略清单、迁移覆盖表</td></tr>
+      <tr><td><b>P-5 AST 生成镜像</b></td><td>同步/异步双形态、跨语言绑定</td><td>长期维护第二套手写实现</td><td>TypeScript 声明、gRPC stub、同步到异步适配层</td></tr>
+    </table></div>
+    <p>完整触发/步骤/检验标准见 <a href="concepts/10-insights-and-patterns.md">10 洞察与可迁移模式</a>。</p>
+
+    <h2>自检清单（进度自动保存在本机浏览器）</h2>
+    <div class="progress"><i id="chk-bar"></i></div>
+    <p>已完成 <b id="chk-count">0 / 12</b> · <button class="btn" id="chk-reset" type="button">重置进度</button></p>
+    <div id="chk-list"></div>
+    <footer>本学习站为 <a href="index.md">PyGithub 知识包</a> 的离线可视化 companions，零外部请求、全部脚本内联。事实依据：<a href="references/facts-and-verification.md">F-001~F-080 事实台账</a>。上游快照 <code>c46b502</code>（2026-12-09），静态复核于 2026-12-28，<code>stale_after: 2027-06-30</code>。</footer>
+  </section>
+</div>
+
+<script>
+(function(){
+  var tabs=Array.prototype.slice.call(document.querySelectorAll('nav.tabs button'));
+  tabs.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      tabs.forEach(function(b){b.setAttribute('aria-selected',String(b===btn));});
+      document.querySelectorAll('section.panel').forEach(function(p){
+        p.classList.toggle('active',p.id==='panel-'+btn.dataset.tab);
+      });
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  });
+
+  function setHtml(id,html){document.getElementById(id).innerHTML=html;}
+
+  var lazyData={
+    name:{n:0,steps:['<span class="pill ok">0 次 HTTP</span> <code>get_repo()</code> 仅按 URL 构造 Repository 句柄，不发起请求','<code>repo.name</code> 已被列表/构造响应填充，直接返回值'],code:'repo = g.get_repo("owner/name")  # 0 requests\nprint(repo.name)               # 0 requests'},
+    desc:{n:1,steps:['<span class="pill warn">1 次 HTTP</span> <code>get_repo()</code> 构造句柄（0 次）','<code>repo.description</code> 为 NotSet → <code>_completeIfNotSet()</code> 发 GET /repos/owner/name 补全'],code:'repo = g.get_repo("owner/name")  # 0 requests\nprint(repo.description)        # GET /repos/owner/name'},
+    user:{n:1,steps:['<span class="pill info">特例</span> <code>get_user(login)</code> 按名称查询时直接发 GET /users/{login}，尽早暴露 404','这与「默认 lazy=False 也不等于所有入口立即发请求」并存，见 F-037、F-038'],code:'user = g.get_user("octocat")  # GET /users/octocat'},
+    update304:{n:1,steps:['<code>update()</code> 携带 ETag / If-None-Match 发起条件 GET','<span class="pill ok">304 Not Modified</span> 响应未变更，返回 <code>False</code>，不重建对象'],code:'changed = repo.update()  # GET with If-None-Match -> 304\nassert changed is False'},
+    lazytrue:{n:1,steps:['<code>Github(lazy=True)</code> 使新建可补全对象保持未完成','访问未填充属性仍会按 URL 补全；<span class="pill bad">异步限制</span> 构造函数不可 await，故 lazy=True 在异步包中无效'],code:'g = Github(auth=auth, lazy=True)\nrepo = g.get_repo("owner/name")  # 未完成\nrepo.description                 # 触发补全'}
+  };
+  function lazyRender(){
+    var d=lazyData[document.getElementById('lazy-scene').value];
+    setHtml('lazy-verdict','<strong>请求预算：'+d.n+' 次 HTTP</strong>'+d.steps.join('<br>')+'<pre><code>'+d.code+'</code></pre>');
+  }
+  document.getElementById('lazy-scene').addEventListener('change',lazyRender);lazyRender();
+
+  var triData={
+    unset:{body:'{}',note:'<span class="pill ok">省略</span> <code>NotSet</code> 被 <code>remove_unset_items()</code> 剔除，请求体不含 <code>body</code> 键'},
+    'null':{body:'{"body": null}',note:'<span class="pill warn">置空</span> <code>None</code> 保留并序列化为 <code>null</code>，可清空 Issue 正文'},
+    value:{body:'{"body": "新正文"}',note:'<span class="pill info">赋值</span> 普通字符串按原值发送'}
+  };
+  function triRender(){
+    var k=document.getElementById('tri-state').value,d=triData[k];
+    setHtml('tri-verdict','<strong>序列化结果</strong>'+d.note+'<pre><code>PATCH /repos/owner/name/issues/1\n'+d.body+'</code></pre><span class="pill exp">Opt[T] = T | _NotSetType</span> 三态语义固化在类型签名中');
+  }
+  document.getElementById('tri-state').addEventListener('change',triRender);triRender();
+
+  var httpData={
+    'ok-read':{pill:'ok',title:'200 OK · GET',body:'节流 0.25s 后放行 → 解析限流头 <code>X-RateLimit-*</code> → 返回资源对象或 PaginatedList。',code:'GET /repos/owner/name -> 200 OK'},
+    'ok-write':{pill:'ok',title:'201 Created · POST',body:'写请求间隔 1.0s；<code>DEFAULT_TIMEOUT = 15s</code>；若响应 202 且为 GET/HEAD，按 <code>PROCESSING_202_WAIT_TIME = 2s</code> 重试。',code:'POST /repos/owner/name/issues -> 201 Created'},
+    'r302':{pill:'warn',title:'302 跨主机重定向',body:'<b>主动剥离 <code>Authorization</code></b>，避免凭据泄漏到第三方主机；仅在允许域白名单内继续。',code:'302 Location: https://other.host/...\nAuthorization: <removed>'},
+    'r301':{pill:'bad',title:'301 协议或主机变更',body:'拒绝协议/主机变更并抛出异常，不跟随跳转到非预期目标。',code:'301 -> rejected (scheme/host change)'},
+    'primary':{pill:'warn',title:'403 主限流',body:'<code>GithubRetry.increment()</code> 读取响应体与 <code>X-RateLimit-Reset</code>，退避至 <code>Reset + 1s</code> 后重试。',code:'403 "API rate limit exceeded"\nwait until X-RateLimit-Reset + 1s'},
+    'secondary':{pill:'warn',title:'403 次要限流',body:'无 <code>Retry-After</code> 时按 <code>DEFAULT_SECONDARY_RATE_WAIT = 60s</code> 退避；<code>allowed_methods</code> 含 GET/POST。',code:'403 "You have exceeded a secondary rate limit"\nwait = 60s'},
+    'maxwait':{pill:'bad',title:'403 超过 max_rate_limit_wait',body:'退避时长超过上限，抛 <code>RateLimitExceededExceedsMaxWait</code>（含 <code>wait</code> 属性），不再无限等待。',code:'raise RateLimitExceededExceedsMaxWait(wait=...)'},
+    'badcred':{pill:'bad',title:'401 bad credentials',body:'<code>createException</code> 映射为 <code>BadCredentialsException</code>；若带 <code>X-GitHub-OTP: required</code> 则为 <code>TwoFactorException</code>。',code:'401 {"message": "Bad credentials"}\n-> BadCredentialsException'},
+    'notfound':{pill:'bad',title:'404 not found',body:'映射为 <code>UnknownObjectException</code>，携带 <code>status</code> / <code>data</code> / <code>headers</code> / <code>message</code>。',code:'404 {"message": "Not Found"}\n-> UnknownObjectException'}
+  };
+  function httpRender(){
+    var d=httpData[document.getElementById('http-scene').value];
+    setHtml('http-verdict','<strong><span class="pill '+d.pill+'">'+d.title+'</span></strong>'+d.body+'<pre><code>'+d.code+'</code></pre>');
+  }
+  document.getElementById('http-scene').addEventListener('change',httpRender);httpRender();
+
+  var authData={
+    token:{cls:'Auth.Token',entry:'Github(auth=...)',header:'Authorization: token <token>',dep:'无',refresh:'令牌由调用方维护',note:'CI 与脚本首选；使用最小权限 PAT / fine-grained token。'},
+    login:{cls:'Auth.Login',entry:'Github(auth=...)',header:'HTTP Basic Auth',dep:'无',refresh:'无',note:'用户名密码方式已弃用；GitHub 已停止密码认证，仅作遗留兼容入口。'},
+    netrc:{cls:'Auth.NetrcAuth',entry:'Github(auth=...)',header:'HTTP Basic Auth',dep:'无',refresh:'无',note:'从本地 .netrc 读取凭证；实现 WithRequester 以共享 Requester。'},
+    appauth:{cls:'Auth.AppAuth',entry:'GithubIntegration(auth=...)',header:'Authorization: Bearer <JWT>',dep:'PyGithub[jwt]（除非提供 sign_func）',refresh:'JWT 默认 300s 过期、iat -60s、RS256；15–600s 可调',note:'仅用于枚举安装与换取 installation token，不能直接当普通用户令牌操作仓库。'},
+    installation:{cls:'Auth.AppInstallationAuth',entry:'Github(auth=...) 或 get_github_for_installation',header:'Authorization: token <installation token>',dep:'PyGithub[jwt]',refresh:'withRequester() 用 AppAuth 构造 GithubIntegration；expires_at - 20s 前自动刷新',note:'GitHub App 访问仓库的标准路径。'},
+    user:{cls:'Auth.AppUserAuth',entry:'Github(auth=...)',header:'Bearer user-to-server token',dep:'PyGithub[jwt]',refresh:'持有 refresh_token，访问 token 属性时自动刷新',note:'官方文档记录用户访问令牌 8 小时过期、refresh token 6 个月过期。'}
+  };
+  function authRender(){
+    var d=authData[document.getElementById('auth-scene').value];
+    setHtml('auth-verdict','<strong><span class="pill ok">'+d.cls+'</span></strong>'+d.note+
+      '<div class="tablewrap"><table><tr><th>维度</th><th>值</th></tr>'+
+      '<tr><td>入口类</td><td><code>'+d.entry+'</code></td></tr>'+
+      '<tr><td>请求头</td><td><code>'+d.header+'</code></td></tr>'+
+      '<tr><td>附加依赖</td><td>'+d.dep+'</td></tr>'+
+      '<tr><td>刷新责任</td><td>'+d.refresh+'</td></tr></table></div>');
+  }
+  document.getElementById('auth-scene').addEventListener('change',authRender);authRender();
+
+  var pageData={
+    iter:{mode:'REST + GraphQL',body:'惰性按页拉取：仅在迭代到页尾时按 <code>Link: next</code> 或 <code>pageInfo.endCursor</code> 取下一页。',code:'for issue in repo.get_issues(): ...'},
+    totalCount:{mode:'REST + GraphQL',body:'<span class="pill warn">1 次探测</span> 首次访问触发 <code>per_page=1</code> 探测请求；REST 取 <code>Link: last</code> 的 page 参数或响应 <code>total_count</code>。',code:'n = repo.get_issues().totalCount  # per_page=1 probe'},
+    index:{mode:'REST + GraphQL',body:'按需取到目标索引所在页；切片 <code>[:10]</code> 只拉取必要页。',code:'first = repo.get_issues()[0]'},
+    pages:{mode:'REST + GraphQL',body:'按页迭代；<code>Page(list[T])</code> 保存元素与响应头（含 <code>rate_limit</code>），已取页返回浅拷贝。',code:'for page in repo.get_issues().pages(): ...'},
+    getpage:{mode:'仅 REST',body:'0 起算直接取第 n 页；<code>override_attributes()</code> 与 <code>merge_dicts()</code> 可给列表元素注入父级 URL 等属性。',code:'p = repo.get_issues().get_page(2)'},
+    gqlgetpage:{mode:'GraphQL 不支持',body:'<span class="pill bad">RuntimeError</span> GraphQL 使用 <code>pageInfo</code> 游标而非页号，<code>get_page()</code> 直接抛错。',code:'repo.get_issues().get_page(2)  # RuntimeError'}
+  };
+  function pageRender(){
+    var d=pageData[document.getElementById('page-scene').value];
+    setHtml('page-verdict','<strong>'+d.mode+'</strong>'+d.body+'<pre><code>'+d.code+'</code></pre>');
+  }
+  document.getElementById('page-scene').addEventListener('change',pageRender);pageRender();
+
+  var apiData={
+    subissue:{cls:'Issue',method:'create_sub_issue(...)\n# :calls: POST /repos/{owner}/{repo}/issues/{issue_number}/sub-issues',ret:'SubIssue',params:'归属由最深命名资源 issues 决定；集合创建在父类 Issue；请求体字段按 Opt[T] = NotSet 推导。'},
+    autolink:{cls:'Repository',method:'create_autolink(...)\n# :calls: POST /repos/{owner}/{repo}/autolinks',ret:'Autolink',params:'集合读/创建在父类 Repository；POST 路径以资源复数结尾时方法名为 create_<singular>。'},
+    issue:{cls:'Issue',method:'Issue（属性懒补全）或 Repository.get_issue(number)\n# :calls: GET /repos/{owner}/{repo}/issues/{issue_number}',ret:'Issue',params:'由路径后缀与响应类型确定；单个资源读取常由对象句柄延迟补全承担。'},
+    comment:{cls:'IssueComment',method:'edit(body=NotSet, ...)\n# :calls: PATCH /repos/{owner}/{repo}/issues/comments/{comment_id}',ret:'IssueComment',params:'自我变更在子类；PATCH 参数区分 NotSet / None / Value 三态。'}
+  };
+  function apiRender(){
+    var d=apiData[document.getElementById('api-scene').value];
+    setHtml('api-verdict','<strong>4 步预测结果</strong><div class="tablewrap"><table>'+
+      '<tr><td>① 归属类</td><td><code>'+d.cls+'</code></td></tr>'+
+      '<tr><td>② 方法名</td><td><code>'+d.method.replace(/\n/g,'<br>')+'</code></td></tr>'+
+      '<tr><td>③ 返回类型</td><td><code>'+d.ret+'</code></td></tr>'+
+      '<tr><td>④ 参数</td><td>'+d.params+'</td></tr></table></div>'+
+      '<span class="pill info">验收</span> 补齐方法后须同步在 <code>tests/ReplayData/</code> 补回放磁带，<code>Framework.py</code> 要求所有录制请求被使用且无孤儿磁带。');
+  }
+  document.getElementById('api-scene').addEventListener('change',apiRender);apiRender();
+
+  var items=[
+    '选型确认：仅需读/写 GitHub 资源时用 PyGithub，需要 AI 工具调用协议时看同组 github-mcp-server',
+    '传入认证使用 Github(auth=...)，避免已弃用的 login_or_token / password / jwt / app_auth',
+    '批量遍历只读取列表已返回字段，避免对大列表逐项访问未填充属性造成 N+1 请求',
+    '刷新对象用 update() 复用 ETag（304 返回 False），不要重建对象',
+    'PATCH/POST 参数区分 NotSet（省略）、None（置空）与具体值',
+    '自托管 GHES 时把 base_url 规范到 /api/v3，确保主机白名单匹配',
+    '开启调试日志前确认 Auth.mask_authentication() 生效',
+    '批量操作前用 current_rate_limits 零请求评估预算，尊重 0.25s / 1.0s 节流',
+    'GitHub App 走 AppAuth -> GithubIntegration -> AppInstallationAuth，不把 JWT 当普通令牌',
+    'GraphQL 入口按 doc/graphql.rst 六选一，分页响应需含 totalCount 与完整 pageInfo',
+    '补端点先按 4 步预测法定位归属类与方法名，再补 tests/ReplayData 回放磁带',
+    '迁移异步按六条规则机械改造，禁止手改 githubasyncio/ 生成物，并记住 lazy=True 无效'
+  ];
+  var KEY='okf-pygithub-checks-v1';
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){state={};}
+  function chkRender(){
+    var box=document.getElementById('chk-list');
+    box.innerHTML=items.map(function(t,i){
+      var done=!!state[i];
+      return '<label class="check'+(done?' done':'')+'"><input type="checkbox" data-i="'+i+'"'+(done?' checked':'')+'><span>'+(i+1)+'. '+t+'</span></label>';
+    }).join('');
+    var done=items.filter(function(_,i){return !!state[i];}).length;
+    document.getElementById('chk-count').textContent=done+' / '+items.length;
+    document.getElementById('chk-bar').style.width=(100*done/items.length)+'%';
+    box.querySelectorAll('input').forEach(function(cb){
+      cb.addEventListener('change',function(){
+        state[cb.dataset.i]=cb.checked;
+        try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+        chkRender();
+      });
+    });
+  }
+  chkRender();
+  document.getElementById('chk-reset').addEventListener('click',function(){
+    state={};try{localStorage.removeItem(KEY);}catch(e){}chkRender();
+  });
+})();
+</script>
+</body>
+</html>
