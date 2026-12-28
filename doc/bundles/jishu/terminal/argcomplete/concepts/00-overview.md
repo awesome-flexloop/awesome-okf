@@ -69,7 +69,7 @@ sources:
 
 ## 支持范围
 
-维护者明确只对 Linux 与 macOS 上的 **bash 与 zsh** 提供支持；fish、tcsh、xonsh、PowerShell 与 Windows 相关脚本放在 `contrib` 目录，作为「有资源可参考」而非受支持承诺。`shell_integration.py` 中的 `shell_codes` 映射确实包含 `bash`、`tcsh`、`fish`、`powershell` 四项，zsh 复用 bash 代码段并依赖 `#compdef` 头部。
+维护者明确只对 Linux 与 macOS 上的 **bash 与 zsh** 提供支持；README 把 fish、tcsh、xonsh、PowerShell 与 Windows 的相关资源指向 `contrib/README.rst`，作为参考而非受支持承诺。`shell_integration.py` 的 `shell_codes` 映射包含 `bash`、`tcsh`、`fish`、`powershell` 四项，但 `shellcode()` 对 bash/zsh、fish、powershell 走显式分支，只有其余 shell（如 tcsh）才走 `shell_codes` 兜底；zsh 与 bash 共用 `bashcode`（依赖 `#compdef` 头部与共享辅助函数），源码中不存在独立的 `zshcode`。
 
 ## 相关概念
 

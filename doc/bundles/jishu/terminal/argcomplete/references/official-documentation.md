@@ -19,7 +19,7 @@ sources:
 
 - 文档站：<https://kislyuk.github.io/argcomplete/>
 - 源码仓库：<https://github.com/kislyuk/argcomplete>
-- 许可证页：Apache License 2.0（见仓库 `LICENSE`）
+- 许可证页：Apache License 2.0（见仓库 `LICENSE.rst`）
 
 ## 构建来源
 
@@ -27,7 +27,7 @@ sources:
 
 | 站点区块 | 来源文件 | 说明 |
 |---|---|---|
-| 首页正文（Synopsis、Installation、Features、Shells、Global completion、FAQ） | `README.rst`（快照 15,036 B） | 逐段对应，官网即该文件的渲染 |
+| 首页正文（Installation、Synopsis、Specifying completers、Global completion、Activating global completion、Zsh Support、Python Support、Support for other shells、Common Problems、Debugging、Acknowledgments、Links、License） | `README.rst`（快照 15,036 B） | 逐段对应，官网即该文件的渲染；README 没有 Features、Shells、FAQ、Troubleshooting 等小节 |
 | 首页引入指令 | `docs/index.rst`（293 B） | 仅做 `include`，另挂 autodoc 生成的 API 页与 `Changes.rst` 变更日志 |
 | API 页 | `argcomplete/**.py` docstring | 由 autodoc 抽取 |
 | 变更日志 | `Changes.rst`（19,675 B） | 版本沿革 |
@@ -39,13 +39,12 @@ sources:
 
 | 结论 | 出处 |
 |---|---|
-| 用 `eval "$(register-python-argcomplete my-python-app)"` 注册 | README「Synopsis」 |
-| 全局补全需 bash ≥ 4.2 与 `bash-completion` 包 | README「Global completion」 |
-| macOS 自带 bash 3.2 不支持 `complete -D`，建议改用 zsh | README「Global completion」 |
-| zsh 需 ≥ 5.1 才能正确处理描述与 `nospace` | README「zsh」小节 |
-| 只有 bash 与 zsh 由维护者支持，其余 shell 在 `contrib` | README 开头声明 |
-| `_ARC_DEBUG` 会打乱 shell 侧命令行合成状态 | README「Troubleshooting」小节 |
-| 声明的最低 Python 版本为 3.11+ | README「Installation」小节（与 `pyproject.toml` 的 `>=3.10` 不一致） |
+| 用 `eval "$(register-python-argcomplete my-python-app)"` 注册 | README「Synopsis」小节 |
+| 全局补全依赖 `complete -D`，要求 bash ≥ 4.2；macOS 自带 bash 3.2 不支持，建议改用 zsh 或安装新版 bash | README「Global completion」小节（Bash version compatibility 提示） |
+| zsh 最低版本为 5.1，并支持把 argparse 帮助串显示为补全描述 | README「Zsh Support」小节 |
+| 只有 Linux 与 macOS 上的 bash 与 zsh 由维护者支持，其他 shell 的资源指向 `contrib` 目录 | README「Support for other shells」小节 |
+| `_ARC_DEBUG` 会打乱 shell 侧命令行合成状态 | README「Debugging」小节 |
+| 声明的最低 Python 版本为 3.11+ | README「Python Support」小节（与 `pyproject.toml` 的 `>=3.10` 不一致） |
 
 ## 使用边界
 

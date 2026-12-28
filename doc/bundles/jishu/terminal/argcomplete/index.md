@@ -31,7 +31,7 @@ sources:
 1. **补全是一次一次性进程**：shell 每次按 Tab 都会以「补全模式」重新启动目标程序，程序打印候选后立即退出，交互式进程不被复用。
 2. **契约是环境变量与文件描述符，不是函数调用**：`COMP_LINE`、`COMP_POINT`、`_ARGCOMPLETE` 等变量与输出用 fd 8、调试用 fd 9 构成跨语言接口，因此任何语言都可复刻。
 3. **发现靠首字节扫描**：默认不注册全局补全时，shell 在前 1024 字节内查找 `PYTHON_ARGCOMPLETE_OK` 魔法串决定是否接管。
-4. **补全器遵循 argparse 的既有语义**：候选来自 `action.completer`、`choices` 或默认文件补全器，顺序固定且可被 validator 过滤。
+4. **补全器遵循 argparse 的既有语义**：候选来自 `action.completer`、`choices` 或默认文件补全器，按固定顺序收集；补全器产出的候选经 validator 过滤，选项串与子命令名仍按前缀匹配。
 5. **口径要分开登记**：`pyproject.toml` 声明 `requires-python = ">=3.10"`，而 `README.rst` 写「requires Python 3.11+」；本包按两处原文登记，不合并为单一结论。
 
 ## 学习路径

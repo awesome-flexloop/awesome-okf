@@ -37,14 +37,14 @@ bash 的全局模式依赖 `complete -D`，该选项自 bash 4.2 起提供；mac
 | `COMP_POINT` | shell | Python | 光标在 `COMP_LINE` 中的字符偏移 |
 | `COMP_TYPE` | bash | 传递给目标程序 | 补全触发类型（普通 Tab、列表、唯一补全等） |
 | `_ARGCOMPLETE` | shell | Python | 参数起始索引：`1` 为 `<script> [args]`，`2` 为 `python <script> [args]`，`3` 为 `python -m <module> [args]` |
-| `_ARGCOMPLETE_SHELL` | shell | Python | 取值 `bash` / `zsh` / `powershell`，决定输出格式 |
+| `_ARGCOMPLETE_SHELL` | shell | Python | 取值 `bash` / `zsh` / `fish` / `powershell`，决定输出格式（各驱动按自身 shell 写入） |
 | `_ARGCOMPLETE_COMP_WORDBREAKS` | bash | Python | bash 的 `COMP_WORDBREAKS`，用于与 readline 分词对齐 |
-| `_ARGCOMPLETE_SUPPRESS_SPACE` | shell | Python | 为 `1` 时不追加尾随空格（zsh 恒为 `1`） |
+| `_ARGCOMPLETE_SUPPRESS_SPACE` | shell | Python | 为 `1` 时不追加尾随空格（zsh、fish、PowerShell 驱动恒设 `1`；bash 在可用 `compopt` 时设为 `1`） |
 | `_ARGCOMPLETE_IFS` | shell | Python | 候选分隔符，默认 `\013`（垂直制表），**长度必须为 1** |
 | `_ARGCOMPLETE_DFS` | shell | Python | 描述分隔符，fish 设为 `\t`，**长度必须为 1** |
 | `_ARGCOMPLETE_STDOUT_FILENAME` | shell | Python | 用临时文件替代 fd 8 接收输出，PowerShell 走此路径且按 UTF-8 写入 |
 | `PYTHONSAFEPATH` | shell 导出为 `1` | 解释器 | 不把脚本所在目录或当前目录前置到 `sys.path`，避免补全把工作目录里的同名模块导入 |
-| `_ARC_DEBUG` | 用户 | 两侧 | 打开后不再静音，调试流改道 stderr |
+| `_ARC_DEBUG` | 用户 | 两侧 | 打开后 `debug()` 才输出；shell 驱动同时把 fd 9 与程序 stdout/stderr 接到终端 |
 
 ## 文件描述符分工
 

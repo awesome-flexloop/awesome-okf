@@ -85,7 +85,7 @@ if __name__ == "__main__":
     main()
 ```
 
-`add_argument` 返回的就是 action 对象，因此「先接收、再赋 `.completer`」是标准写法；写成 `parser.add_argument(...).completer = f` 不是合法语句。
+`add_argument` 返回的就是 action 对象，因此既可以把返回值接到变量再赋 `.completer`，也可以直接链式写 `parser.add_argument(...).completer = f`；两种写法都是合法语句。
 
 ## 三个要点
 
@@ -96,7 +96,7 @@ if __name__ == "__main__":
 
 **二、返回值决定显示形态**。返回 `dict` 得到「候选 + 描述」，返回列表只有候选名，返回带 `.complete(prefix, index)` 的对象则走 readline 协议。
 
-**三、远端查询要自设超时与兜底**。补全进程只启动一次，一次 5 秒的请求等于 5 秒内无法输入。示例用 `timeout=1`，失败时 `argcomplete.warn(...)` 后返回空列表——`warn` 在非调试模式下不输出，不会污染候选流。
+**三、远端查询要自设超时与兜底**。补全进程只启动一次，一次 5 秒的请求等于 5 秒内无法输入。示例用 `timeout=1`，失败时调用 `argcomplete.warn(...)` 后返回空列表。`warn` 会把提示直接写到调试流（进入补全后优先 fd 9，失败退回 `sys.stderr`），不受 `_ARC_DEBUG` 控制；它不会混入 fd 8 的候选串，但会在终端打断当前命令行。若只想在调试时记录信息，改用 `argcomplete.debug(...)`。
 
 ## validator：统一收紧候选
 
@@ -107,15 +107,15 @@ argcomplete.autocomplete(
 )
 ```
 
-这行把默认的「前缀匹配」改成「子串、忽略大小写」。注意 validator 作用在**全部**候选上，包括选项串与子命令名，过度放宽会让选项混进参数值补全。
+这行把默认的「前缀匹配」改成「子串、忽略大小写」。validator 只作用于补全器产出的候选（包括 `choices` 自动包装成的 `ChoicesCompleter`）；选项串与子命令名分别由 `startswith` 过滤，不经过 validator。因此放宽 validator 只会影响值候选（可能列出本不属于当前前缀的值），不会改变选项串或子命令名的过滤方式。
 
 ## SuppressCompleter：显式关闭
 
 `--debug-token` 这类值为机密的参数不应出现在 Tab 中。它与「不设置 completer」的区别是：后者会落回默认的 `FilesCompleter`，把当前目录文件名当候选暴露出来。
 
-## 自定义返回列表要自己过滤前缀
+## 自定义补全器同样受 validator 过滤
 
-内置 `ChoicesCompleter` 会按前缀裁剪；自定义函数返回的列表**不会**被再裁剪一次。示例中每个函数都显式 `startswith(prefix)`，否则会出现「输入 `k` 却列出全部组织」的现象。
+默认 validator 会对所有补全器返回的候选按前缀裁剪，自定义函数返回的列表**同样会被裁剪**；`ChoicesCompleter` 自身也只是返回全部 `choices`，并不自行按前缀过滤。示例中每个函数显式 `startswith(prefix)` 只是减少无用候选，并不是让前缀匹配生效的必要条件。若传入自定义 `validator`（例如子串匹配），所有补全器的候选都按新规则过滤。
 
 ## 相关概念
 

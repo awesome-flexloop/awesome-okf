@@ -37,27 +37,26 @@ argcomplete 使用 `packages/_shlex.py` 这份 vendored 副本，并让分词规
 
 - bash 把 `=`、`:`、`@` 等字符也算作词边界，readline 按这套边界定位插入点；
 - 若 Python 侧按标准 `shlex` 的纯空白分词，两边对「词」的定义不一致，插入位置就会错位；
-- 因此 shell 侧把 `COMP_WORDBREAKS` 原样写入 `_ARGCOMPLETE_COMP_WORDBREAKS`，Python 侧据此构造分词器；变量缺失时退回内置默认串。
+- 因此 shell 侧把 `COMP_WORDBREAKS` 原样写入 `_ARGCOMPLETE_COMP_WORDBREAKS`，Python 侧据此构造分词器；变量缺失时取空串（不启用自定义 wordbreak），不回退到内置默认列表。
 
 `packages/` 里同时存在 `_argparse.py`，两者同属「把与解释器版本相关的行为钉住」这一策略。
 
-## 引号内的补全
+## 引号内外的转义
 
-当 `prequote` 非空（用户已经敲了 `"`、`'` 或未闭合的引号）时：
+`quote_completions` 按 `cword_prequote`（引号状态）与 `_ARGCOMPLETE_SHELL` 选择转义与裁剪规则：
 
-1. 已在引号内的部分不再重复转义，只对 `prefix` 之后新增的字符做处理；
-2. 候选插入点取 `last_wordbreak_pos` 之后，避免把 `--opt=` 的前缀整体替换；
-3. 若当前词带 `word_before_quote`，则只补「引号内那一段」，这正是 bash 用户输入 `--opt="foo` 时的期望。
-
-zsh 不走这套转义：它把候选与描述一起交给 `_describe`，由 zsh 自己做引用，因此 `bashcode` 在 zsh 分支里显式改用 `_describe` 并关闭补全后的自动空格（`nospace`）。
+1. **不在引号内（`cword_prequote == ""`）**：若 `last_wordbreak_pos` 非空，先把每个候选裁剪为最后一个 wordbreak 之后的部分（对应 bash 的 `__ltrim_colon_completions` 行为，避免把 `--opt=` 等前缀重复插入）；随后转义反斜杠与 `();<>|&!` 等 bash 特殊字符（完整的 `special_chars` 集合）。
+2. **双引号内（`prequote == '"'`）**：不按 wordbreak 裁剪，只额外转义 `"`、`` ` ``、`$`、`!`（连同反斜杠）。
+3. **单引号内（`prequote == "'"`）**：不转义反斜杠，而是把每个 `'` 替换为 `'\''`，以闭合再重开单引号。
+4. **bash 的引号前缀**：若当前词在开引号之前已有前缀（`word_before_quote` 非空），只把以该前缀开头的候选取其剩余后缀返回，由 readline 保留引号前已输入的部分。
+5. **zsh**：只额外转义反斜杠与冒号（`_describe` 把冒号当描述分隔符）；描述与 `nospace` 由 shell 侧辅助函数 `__python_argcomplete_zsh` 调用 `_describe` 处理。zsh 驱动会设 `_ARGCOMPLETE_SUPPRESS_SPACE=1`，因此 Python 侧不追加尾随空格。
 
 ## 唯一候选的空格追加
 
 命中唯一候选时，多数人期望光标后自动补一个空格，便于继续输入下一个参数。argcomplete 的条件是：
 
-- 默认追加；
-- 若候选以 `/`、`:`、`=` 结尾，则**不**追加——这些是「还要继续输入」的续接符；
-- 若 `_ARGCOMPLETE_SUPPRESS_SPACE` 等于 `"1"`，全部不追加（zsh 恒为该值，由 `nospace` 接管）；
+- 默认追加，但仅在引号外（`cword_prequote == ""`）且候选不以 `/`、`:`、`=` 结尾时执行；这些续接符表示「还要继续输入」；
+- 若 `_ARGCOMPLETE_SUPPRESS_SPACE` 等于 `"1"`，`__init__` 中 `append_space` 默认为 `False`，全部不追加（zsh、fish、PowerShell 驱动恒设该值；zsh 把 `nospace` 交给 `_describe`/`compopt`）；
 - 也可在调用时传 `append_space=False` 关闭。
 
 这条规则看似细节，实际决定补全是否「顺手」：少了空格要手动敲，多了空格会让用户无法继续在同一路径下补全。
