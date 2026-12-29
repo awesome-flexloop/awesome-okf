@@ -33,7 +33,7 @@ sources:
 | 11 | `safe_actions` | `.finders` | 允许在补全期执行的 action 类集合 |
 | 12 | `debug` | `.io` | 写调试信息（受 `_ARC_DEBUG` 控制） |
 | 12 | `mute_stderr` | `.io` | 静音上下文管理器 |
-| 12 | `warn` | `.io` | 用户可见告警（静音时丢弃） |
+| 12 | `warn` | `.io` | 用户可见告警，直接写到调试流（不受 `_ARC_DEBUG` 控制、无静音开关） |
 | 13 | `split_line` | `.lexers` | 命令行切分（公开版，五元组） |
 | 14 | `get_num_consumed_args` | `.packages._argparse` | 计算某 action 已消费的参数个数 |
 | 15 | `shellcode` | `.shell_integration` | 生成各 shell 注册代码 |
@@ -42,22 +42,34 @@ sources:
 ## CompletionFinder 调用签名
 
 ```python
+# 构造函数 CompletionFinder.__init__（finders.py:56-65）
 CompletionFinder(
     argument_parser=None,
     always_complete_options=True,   # True | False | "long" | "short"
+    exclude=None,
+    validator=None,                 # (completion, prefix) -> bool
+    print_suppressed=False,
+    default_completer=FilesCompleter(),
+    append_space=None,
+)
+
+# 补全入口 CompletionFinder.__call__（finders.py:81-92）
+__call__(
+    argument_parser,                # 必填，无默认值
+    always_complete_options=True,
     exit_method=os._exit,
     output_stream=None,
     exclude=None,
-    validator=None,                 # (completion, prefix) -> bool
+    validator=None,
     print_suppressed=False,
     append_space=None,
     default_completer=FilesCompleter(),
 )
 ```
 
-`__call__` 接受同名参数并在开头回灌构造参数，因此每次补全都是干净状态。可覆写的公开方法：`collect_completions`、`filter_completions`、`quote_completions`。
+`exit_method` 与 `output_stream` 只在 `__call__` 中出现；`__call__` 开头把其余构造相关参数回灌 `self.__init__(...)`，因此每次补全都从干净状态开始。可覆写的公开方法：`collect_completions`、`filter_completions`、`quote_completions`。
 
-`ExclusiveCompletionFinder`（`finders.py` 第 690 行）继承 `CompletionFinder`，语义为「一旦某个补全器给出候选，就不再混入其他来源的候选」，适合多来源候选互相干扰的场景。
+`ExclusiveCompletionFinder`（`finders.py` 第 690 行）继承 `CompletionFinder` 并覆写 `_action_allowed`：当 action 已记录在 `parser._seen_non_default_actions` 中时，不再参与补全；`_AppendAction` 与 `_AppendConstAction` 例外，仍允许重复补全。它按 action 是否已出现过去重，而不是「某个补全器给出候选后就停止其它来源」。
 
 ## 协议变量
 
@@ -69,11 +81,11 @@ CompletionFinder(
 | `_ARGCOMPLETE_IFS` | `CompletionFinder.__call__`（默认 `\013`，长度须为 1） |
 | `_ARGCOMPLETE_DFS` | `CompletionFinder.__call__`（可选，长度须为 1） |
 | `_ARGCOMPLETE_STDOUT_FILENAME` | `CompletionFinder.__call__`（替代 fd 8） |
-| `_ARGCOMPLETE_SUPPRESS_SPACE` | `CompletionFinder._init_append_space` |
-| `_ARGCOMPLETE_SHELL` | `quote_completions` / 输出方言选择 |
-| `_ARGCOMPLETE_COMP_WORDBREAKS` | `lexers` 分词器构造 |
+| `_ARGCOMPLETE_SUPPRESS_SPACE` | `CompletionFinder.__init__`（`append_space is None` 时读取，`finders.py:77-79`） |
+| `_ARGCOMPLETE_SHELL` | `CompletionFinder.__call__`（PowerShell 输出文件编码）、`_get_completions` 与 `quote_completions`（方言与转义）；由 bash/zsh/fish/PowerShell 驱动写入 |
+| `_ARGCOMPLETE_COMP_WORDBREAKS` | `lexers._split_line` 分词器构造（缺失时取 `""`） |
 | `COMP_LINE` / `COMP_POINT` | `CompletionFinder.__call__` |
-| `_ARC_DEBUG` | `io.debug`、`_init_debug_stream` |
+| `_ARC_DEBUG` | `io` 模块导入时读取（`io.py:8`），并影响 shell 驱动的重定向 |
 
 ## 输出与退出码
 
@@ -84,7 +96,7 @@ CompletionFinder(
 | 带描述（zsh） | 每项为 `候选:描述` |
 | 无 `_ARGCOMPLETE` | 立即 `return`，不写任何字节 |
 | fd 8 不可用 | 调试信息「Unable to open fd 8 for writing」，退出码 1 |
-| IFS/DFS 长度 ≠ 1 | 退出码 1 |
+| IFS 长度 ≠ 1，或非空 DFS 长度 ≠ 1 | 退出码 1 |
 | `COMP_POINT` 非整数 | 退出码 1 |
 
 ## 相关概念

@@ -43,7 +43,7 @@ eval "$(register-python-argcomplete my-python-app)"
 全局模式（覆盖 `python script.py`、`python -m module` 与 shim）：
 
 ```bash
-# 1) 确认 bash >= 4.2 且已安装 bash-completion
+# 1) 确认 bash >= 4.2；系统通常通过 bash-completion 目录自动加载，也可手工 source
 # 2) 安装补全脚本
 activate-global-python-argcomplete          # 系统级
 activate-global-python-argcomplete --user   # 用户级
@@ -62,19 +62,21 @@ bashcompinit
 eval "$(register-python-argcomplete my-python-app)"
 ```
 
-全局：
+全局（与 bash 相同的安装命令）：
 
 ```bash
-activate-global-python-argcomplete --dest=- > ~/.python-argcomplete.zsh
+mkdir -p ~/.zsh/completions
+activate-global-python-argcomplete --dest=- > ~/.zsh/completions/_python-argcomplete
 ```
 
 ```zsh
-# ~/.zshrc
-source ~/.python-argcomplete.zsh
-compdef _python-argcomplete python
+# ~/.zshenv：把存放 _python-argcomplete 的目录加入 fpath
+fpath=(~/.zsh/completions $fpath)
+# ~/.zshrc：初始化补全系统（只需一次）
+autoload -Uz compinit && compinit
 ```
 
-描述列与 `nospace` 需要 zsh ≥ 5.1；希望选项排在位置参数之后时追加 `zstyle ":completion:*" tag-order "options:-"`。
+也可以直接运行 `activate-global-python-argcomplete --user`，让脚本自动写入 zsh 的 fpath 配置与 bash 的 `~/.bash_completion`。`_python-argcomplete` 文件首行是 `#compdef -default-`，由 `compinit` 作为默认补全器加载，不需要 `compdef _python-argcomplete python` 这类手动绑定（内部处理器名为 `_python_argcomplete_global`）。官方声明最低 zsh 版本为 5.1，并支持显示描述列；希望选项排在位置参数之后时追加 `zstyle ":completion:*" tag-order "options:-"`（使用建议，非 README 内容）。
 
 ## fish
 
@@ -82,7 +84,7 @@ compdef _python-argcomplete python
 register-python-argcomplete -s fish my-python-app | source
 ```
 
-fish 路径下的关键差异是 `_ARGCOMPLETE_DFS` 为制表符，因此补全函数返回 `dict` 时右侧描述会显示在 fish 的帮助列。fish 支持属 `contrib` 范围。
+fish 路径下的关键差异是 `_ARGCOMPLETE_DFS` 为制表符，因此补全函数返回 `dict` 时右侧描述会显示在 fish 的帮助列。维护者只承诺支持 bash 与 zsh，fish 等其它 shell 的资源见 `contrib/README.rst`（README「Support for other shells」）。
 
 ## PowerShell
 
@@ -98,7 +100,7 @@ PowerShell 不使用 fd 8，而是由 `_ARGCOMPLETE_STDOUT_FILENAME` 指定的�
 eval `register-python-argcomplete -s tcsh my-python-app`
 ```
 
-实际执行由 `python-argcomplete-tcsh` 驱动，同属 `contrib`。
+`tcshcode` 模板调用外部命令 `python-argcomplete-tcsh`，但本快照的打包入口没有提供该命令，`contrib/README.rst` 也未收录 tcsh 说明；相关测试在 `test/test_contrib_shells.py` 中被跳过并标注 tcsh 不受支持。
 
 ## 选择建议
 
@@ -115,5 +117,5 @@ eval `register-python-argcomplete -s tcsh my-python-app`
 - [激活协议](../concepts/01-activation-protocol.md)
 - [故障排查](03-debugging-and-troubleshooting.md)
 
-[^argcomplete-docs]: 安装片段、版本门槛与 `tag-order` 建议见官方文档，登记于[官方文档登记](../references/official-documentation.md)。
+[^argcomplete-docs]: 安装片段与版本门槛见官方文档，登记于[官方文档登记](../references/official-documentation.md)；`tag-order` 是使用建议，不来自 README。
 [^argcomplete-source]: 选项集合取自 `scripts/register_python_argcomplete.py` 与 `scripts/activate_global_python_argcomplete.py`，登记于[源码快照登记](../references/source-snapshot.md)。

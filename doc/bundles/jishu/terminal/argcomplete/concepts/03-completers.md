@@ -60,8 +60,8 @@ def __call__(self, *, prefix, action, parser, parsed_args):
 
 | 类 | 行为 | 要点 |
 |---|---|---|
-| `ChoicesCompleter` | 返回给定 `choices` 中以前缀开头的项 | 最常用；对 `dict` 只取键 |
-| `FilesCompleter` | 借 `bash -c "bind; compgen -A file"` 列出文件 | 可传 `file_patterns` 限定扩展名（如 `["*.py"]`），始终附带目录候选；依赖系统中存在 bash |
+| `ChoicesCompleter` | 返回给定 `choices` 的全部项（非字符串会 `str()`） | 自身不按前缀过滤，由默认 validator 裁剪；对 `dict` 只取键 |
+| `FilesCompleter` | 借 `bash -c "bind; compgen -A file"` 列出文件 | 构造参数为 `allowednames`（如 `["*.py"]` 或 `"py"`）与 `directories=True`；启用扩展名过滤时，仅在 `directories=True` 下附带目录候选；依赖系统中存在 bash |
 | `_FilteredFilesCompleter` | 文件列表再按谓词过滤 | 内部基类，`DirectoriesCompleter` 即 `predicate=os.path.isdir` |
 | `DirectoriesCompleter` | 只列目录 | 适合 `--output-dir` 一类参数 |
 | `EnvironCompleter` | 列环境变量名 | 实现为 `ChoicesCompleter(os.environ)` 的常量实例 |
@@ -100,11 +100,11 @@ def regions(prefix, **kwargs):
 argcomplete.autocomplete(parser, validator=lambda c, p: c.lower().startswith(p.lower()))
 ```
 
-默认实现就是大小写敏感的前缀匹配。改成子串匹配、忽略大小写或加白名单，都在这一层完成，比在每个补全器里重复过滤更省事。
+默认实现就是大小写敏感的前缀匹配。改成子串匹配、忽略大小写或加白名单，都在这一层完成，比在每个补全器里重复过滤更省事。注意 validator 只过滤补全器产出的候选（含 `choices` 自动包装的 `ChoicesCompleter`）；选项串与子命令名仍由 `startswith` 过滤，不经过 validator。
 
 ## 失败与提示
 
-补全器内部若遇到可恢复问题（例如远端接口登录失败），用 `argcomplete.warn()` 输出提示；它会尊重当前的静音状态，只在 `_ARC_DEBUG` 或显式开启时可见，不会污染候选流。真正不可恢复时才抛 `ArgcompleteException`。
+补全器内部若遇到可恢复问题（例如远端接口登录失败），用 `argcomplete.warn()` 输出提示。`warn()` 直接写到 `debug_stream`（进入补全后优先 fd 9，失败退回 `sys.stderr`），**不受 `_ARC_DEBUG` 控制、也没有静音开关**；由于候选走独立的 fd 8，它不会混入候选串，但在 bash/zsh 的真实 Tab 场景会打印到终端并打断命令行交互（PowerShell 驱动把 stderr 重定向到 `Out-Null`，通常看不到）。若只想记录调试日志，用仅在 `_ARC_DEBUG` 下输出的 `debug()`。真正不可恢复时才抛 `ArgcompleteException`。
 
 ## 相关概念
 

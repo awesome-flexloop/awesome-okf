@@ -58,13 +58,13 @@ python demo.py --org python myrepo main
 不依赖 shell 注册，直接构造环境变量：
 
 ```bash
-COMP_LINE='python demo.py --org k' COMP_POINT=22 _ARGCOMPLETE=1 python demo.py 8>&1 1>/dev/null | cat -v
+COMP_LINE='python demo.py --org k' COMP_POINT=22 _ARGCOMPLETE=2 python demo.py 8>&1 1>/dev/null | cat -v
 ```
 
 预期看到 `kubernetes`，若候选多于一个则以 `^K`（`\013`）分隔。要点有三：
 
-- `COMP_POINT` 是光标字节偏移，必须与 `COMP_LINE` 对应；
-- `_ARGCOMPLETE=1` 表示「`COMP_LINE` 第一个词是程序名」，程序名会被切片掉；
+- `COMP_POINT` 是光标字符偏移（不是字节偏移），必须与 `COMP_LINE[:point]` 的切片一致；
+- `_ARGCOMPLETE` 告诉 Python 从第几个词开始取用户参数：`1` 对应 `<script> [args]`，`2` 对应 `python <script> [args]`，`3` 对应 `python -m <module> [args]`；本例 `COMP_LINE` 以 `python` 开头，故用 `2`（用 `1` 会把 `demo.py` 当成第一个参数，本例虽可能碰巧仍输出 `kubernetes`，但起点词已错位）；
 - `8>&1` 把候选通道接回终端，`1>/dev/null` 丢弃程序自身输出。
 
 `cat -v` 用来显式分隔符，否则垂直制表符在终端里不可见。
@@ -95,7 +95,7 @@ complete -r demo.py
 | 现象 | 原因 |
 |---|---|
 | 按 Tab 毫无反应 | 注册名与调用方式不一致；或标记不在前 1024 字节内 |
-| 补全项出现在错误位置 | `COMP_POINT` 用了字符数而非字节偏移（含中文时最明显） |
+| 补全项出现在错误位置 | `COMP_POINT` 用了字节数而非字符偏移（Python 按字符切片，含中文时最明显） |
 | 终端被程序日志刷屏 | 未走 `8>&1 1>/dev/null`，或使用了 `_ARC_DEBUG` 之外的方式打开 stdout |
 | 只补出文件 | 该参数没有 `choices` 也没有 `completer`，落回 `FilesCompleter` |
 

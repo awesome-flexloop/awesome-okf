@@ -20,26 +20,38 @@ sources:
 ## 入口签名
 
 ```python
+# 构造函数 CompletionFinder.__init__（finders.py:56-65）
 CompletionFinder(
-    argument_parser,
+    argument_parser=None,
     always_complete_options=True,   # True / False / "long" / "short"
+    exclude=None,
+    validator=None,
+    print_suppressed=False,
+    default_completer=FilesCompleter(),
+    append_space=None,              # 默认取 _ARGCOMPLETE_SUPPRESS_SPACE != "1"
+)
+
+# 补全入口 CompletionFinder.__call__（finders.py:81-92）
+__call__(
+    argument_parser,                # 必填，无默认值
+    always_complete_options=True,
     exit_method=os._exit,
     output_stream=None,
     exclude=None,
     validator=None,
     print_suppressed=False,
-    append_space=None,              # 默认取 _ARGCOMPLETE_SUPPRESS_SPACE != "1"
+    append_space=None,
     default_completer=FilesCompleter(),
 )
 ```
 
-`__call__` 与构造函数同名参数一一对应，并在开头把参数回灌给 `__init__`。因此两次补全之间不会残留上一次的 `exclude` 或 `validator`。
+`exit_method` 与 `output_stream` 只在 `__call__` 中出现，不属于构造函数参数；`__call__` 开头把其余构造相关参数回灌给 `self.__init__(...)`，因此两次补全之间不会残留上一次的 `exclude` 或 `validator`。注意构造函数里 `argument_parser` 可为 `None`，而 `__call__` 调用时必填。
 
 参数语义要点：
 
 - `always_complete_options`：控制「未输入 `-` 时是否提示选项」。`True` 短长选项都提示，`False` 都不提示，`"long"` 只提示长选项与无长选项形式的短选项，`"short"` 反之。
 - `exclude`：从候选中剔除的字符串集合，用于隐藏不希望在 Tab 中出现的选项。
-- `validator`：`(completion, prefix) -> bool`，对每个候选做最终过滤；默认实现是前缀匹配。
+- `validator`：`(completion, prefix) -> bool`，只对补全器（含 `choices` 自动包装的 `ChoicesCompleter`）返回的候选做过滤；选项串与子命令名分别用 `startswith` 过滤，不经过 validator；默认实现是前缀匹配。
 - `print_suppressed`：是否补全 `help=argparse.SUPPRESS` 的选项。
 - `default_completer`：没有更具体补全器时的兜底，默认文件补全。
 
@@ -69,7 +81,7 @@ CompletionFinder(
 
 ## 副作用控制
 
-补全期不能真的执行用户的 `type=` 转换器或自定义 `action`，否则可能写文件、发请求。因此 `CompletionFinder` 用 `self.completing` 标志把 action 调用替换成桩；只有被列入 `safe_actions` 的动作类才会在补全期真正执行。
+补全期不能真的执行自定义 `action` 的副作用，否则可能写文件、发请求。因此 `CompletionFinder` 用 `self.completing` 标志把 action 调用替换成桩；只有被列入 `safe_actions` 的动作类才会在补全期真正执行。但 `action` 的 `type=` 转换器仍会在 `argparse` 解析已给出的参数值时实际执行（`packages/_argparse.py` 的 `take_action` 会调用 `self._get_values(...)`），因此 `type=` 函数应保持快速、无副作用。补全器在 `parsed_args` 中看到的字段值也来自这次解析。
 
 ```python
 # 让自定义 action 在补全期也执行（默认安全动作之外）
@@ -92,7 +104,7 @@ argcomplete.safe_actions.add(MySafeAction)
 2. 子命令名（当下一个位置参数是 `_SubParsersAction`）；
 3. 当前活动 action 的补全器输出（`_complete_active_option`）。
 
-随后 `filter_completions` 去重并按 `exclude` 剔除；`quote_completions` 依据当前引号状态与 `COMP_WORDBREAKS` 做转义，并在唯一候选时追加空格（见[词法与引号](05-lexing-and-quoting.md)）。
+随后 `filter_completions` 去重并按 `exclude` 剔除；`quote_completions` 依据当前引号状态与 `COMP_WORDBREAKS` 做转义，并在引号外、唯一候选且不以续接符结尾时追加空格（见[词法与引号](05-lexing-and-quoting.md)）。
 
 `collect_completions`、`filter_completions`、`quote_completions` 都是公开方法，可在子类中覆写——这是扩展 argcomplete 行为而不改内部实现的推荐姿势。
 
